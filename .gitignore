@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Node (only used by tools/, never shipped in the extension)
+node_modules/
+package-lock.json
+
+# Packaged extension uploads
+*.zip
+
+# Local-only Claude Code settings (launch.json is shared, this isn't)
+.claude/settings.local.json

@@ -1,0 +1,775 @@
+:root {
+  --bg: #4b4b53;
+  --toolbar-bg: #1b1b1f;
+  --toolbar-fg: #ececf1;
+  --toolbar-muted: #9b9ba6;
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-hover: rgba(255, 255, 255, 0.13);
+  --hairline: rgba(255, 255, 255, 0.11);
+  --accent: #3b82f6;
+  --page-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --margin-tint: #fbfbf6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  font: 13px/1.4 system-ui, -apple-system, sans-serif;
+  overscroll-behavior: none;
+}
+
+body { display: flex; flex-direction: column; }
+
+/* ---------- Toolbar ---------- */
+
+#toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 7px 12px;
+  background: var(--toolbar-bg);
+  color: var(--toolbar-fg);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  font-feature-settings: 'tnum' 1;
+  z-index: 20;
+}
+
+.tb-group { display: flex; align-items: center; gap: 2px; }
+.tb-right { margin-left: auto; gap: 10px; }
+
+/* Hairline divider between logical groups. */
+.tb-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 8px;
+  background: var(--hairline);
+  flex: none;
+}
+
+/* ---- Icon buttons ---- */
+
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--toolbar-fg);
+  cursor: pointer;
+  transition: background-color 0.13s ease, color 0.13s ease;
+}
+.tb-btn:hover { background: var(--surface-hover); }
+.tb-btn:active { background: var(--surface-hover); transform: translateY(0.5px); }
+.tb-btn-sm { width: 26px; height: 26px; border-radius: 6px; }
+
+#toolbar svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tb-btn-sm svg { width: 15px; height: 15px; stroke-width: 2.1; }
+
+#toolbar :is(button, input, label):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ---- Segmented tool control ---- */
+
+.tb-segmented {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 1px;
+}
+.tb-segmented .tb-btn { width: 30px; height: 28px; border-radius: 8px; }
+#toolbar .tool.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+#toolbar .tool.active:hover { background: var(--accent); filter: brightness(1.07); }
+
+/* ---- Zoom stepper + page field ---- */
+
+.tb-stepper {
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 2px 3px;
+  gap: 1px;
+}
+#zoom-label {
+  min-width: 46px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--toolbar-fg);
+  user-select: none;
+}
+
+.tb-field { gap: 5px; }
+#page-input {
+  width: 44px;
+  height: 28px;
+  text-align: center;
+  background: var(--surface);
+  color: var(--toolbar-fg);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0 4px;
+  font: inherit;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.13s ease, border-color 0.13s ease;
+}
+#page-input:hover { background: var(--surface-hover); }
+#page-input:focus {
+  outline: none;
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+#page-input::-webkit-outer-spin-button,
+#page-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#page-total {
+  font-size: 12px;
+  color: var(--toolbar-muted);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* ---- Contextual controls: only what the active tool uses ---- */
+
+.tb-contextual { gap: 8px; margin-left: 8px; }
+#pen-color-wrap, #highlight-color-wrap, #pen-size-wrap { display: none; }
+body.tool-pen #pen-color-wrap,
+body.tool-arrow #pen-color-wrap,
+body.tool-text #pen-color-wrap,
+body.tool-pen #pen-size-wrap,
+body.tool-arrow #pen-size-wrap,
+body.tool-highlight #highlight-color-wrap { display: inline-flex; }
+body.tool-pan .tb-contextual,
+body.tool-eraser .tb-contextual { display: none; }
+
+.tb-swatch {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+  transition: box-shadow 0.13s ease;
+}
+.tb-swatch:hover { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5); }
+.tb-swatch input[type="color"] {
+  width: 100%; height: 100%;
+  padding: 0; margin: 0; border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tb-swatch input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.tb-swatch input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 50%;
+}
+
+.tb-range { display: inline-flex; align-items: center; }
+#pen-size {
+  width: 78px;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#pen-size::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-hover);
+}
+#pen-size::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Primary action ---- */
+
+.tb-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: filter 0.13s ease;
+}
+.tb-primary:hover { filter: brightness(1.1); }
+.tb-primary:active { filter: brightness(0.95); }
+.tb-primary svg { width: 16px; height: 16px; }
+
+#save-state {
+  font-size: 12px;
+  color: var(--toolbar-muted);
+  white-space: nowrap;
+}
+
+/* Narrow windows: shed the least essential affordances progressively so the
+   toolbar stays a single row instead of wrapping the Save button onto its
+   own line. Nothing becomes unreachable — only labels and the size slider
+   (still adjustable by reopening a wider window) go away. */
+@media (max-width: 780px) {
+  .tb-sep { margin: 0 4px; }
+  #pen-size-wrap { display: none !important; }
+  .tb-primary span { display: none; }
+  .tb-primary { padding: 0 9px; }
+}
+@media (max-width: 560px) {
+  #save-state { display: none; }
+  #toolbar { padding: 7px 8px; }
+  .tb-sep { margin: 0 2px; }
+}
+
+/* ---------- File access banner ---------- */
+
+#file-access-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #854d0e;
+  color: #fef9c3;
+  z-index: 15;
+}
+#file-access-banner[hidden] { display: none; }
+#file-access-banner button {
+  background: #a16207; color: #fef9c3;
+  border: none; border-radius: 4px; padding: 4px 10px; cursor: pointer;
+}
+
+/* ---------- Viewer ---------- */
+
+#viewer-container {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+#empty-state {
+  color: #d4d4d8;
+  text-align: center;
+  padding-top: 18vh;
+}
+#empty-state h1 { font-weight: 500; font-size: 22px; }
+#empty-state button {
+  margin-top: 12px;
+  background: var(--accent); color: white;
+  border: none; border-radius: 6px;
+  padding: 10px 22px; font-size: 15px; cursor: pointer;
+}
+
+#pages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* ---------- Page ---------- */
+
+.page-container {
+  position: relative;
+  background: white;
+  box-shadow: var(--page-shadow);
+  flex: none;
+}
+
+/* Tint the stretched margin area so it reads as writable space. */
+.page-container.stretched {
+  background:
+    linear-gradient(var(--margin-tint), var(--margin-tint)) no-repeat;
+  background-size: 100% 100%;
+}
+
+.page-container canvas.pdf-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: white;
+}
+
+.page-container canvas.ink-canvas,
+.page-container canvas.live-canvas,
+.page-container canvas.highlight-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Opaque highlight color multiplied over the page: white stays, text shows. */
+.page-container canvas.highlight-canvas { mix-blend-mode: multiply; }
+
+/* Stacking (bottom -> top): pdf, highlight, selectable text, IMAGES, ink,
+   notes, live stroke — images are the lowest annotation layer so ink and
+   typed text can sit on top of them. z-indexes cooperate with DOM order.
+   Display-only canvases never take pointer events — input goes to the live
+   canvas (pen/eraser), the text layer (selection), images/notes, or the
+   container. */
+.page-container canvas.pdf-canvas,
+.page-container canvas.highlight-canvas,
+.page-container canvas.ink-canvas { pointer-events: none; }
+.page-container canvas.ink-canvas { z-index: 2; }
+.page-container canvas.live-canvas { z-index: 4; touch-action: none; }
+body.tool-pan .page-container canvas.live-canvas,
+body.tool-highlight .page-container canvas.live-canvas,
+body.tool-text .page-container canvas.live-canvas { pointer-events: none; }
+body.tool-pen .page-container canvas.live-canvas,
+body.tool-arrow .page-container canvas.live-canvas { cursor: crosshair; }
+body.tool-eraser .page-container canvas.live-canvas { cursor: cell; }
+body.tool-text .page-container { cursor: text; }
+
+/* ---------- PDF.js text layer (selectable text) ---------- */
+
+.text-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  /* Width/height are set inline to the page viewport size: pdf.js positions
+     spans in PERCENTAGES of this element, so it must cover exactly the page
+     area, never the stretched margin. */
+  overflow: hidden;
+  line-height: 1;
+  text-align: initial;
+  transform-origin: 0 0;
+  forced-color-adjust: none;
+  caret-color: transparent;
+  z-index: 1;
+}
+.text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  /* pdf.js v5+ sizes glyphs through CSS vars set inline on each span. */
+  font-size: calc(
+    var(--total-scale-factor, var(--scale-factor, 1)) * var(--font-height, 0px)
+  );
+  transform: rotate(var(--angle, 0deg)) scaleX(var(--scale-x, 1));
+}
+.text-layer ::selection {
+  background: rgba(47, 111, 210, 0.35);
+}
+body.tool-highlight .text-layer ::selection {
+  background: rgba(255, 226, 52, 0.55);
+}
+/* Selection must reach the text layer only when panning or highlighting. */
+body.tool-pen .text-layer,
+body.tool-eraser .text-layer,
+body.tool-text .text-layer { pointer-events: none; user-select: none; }
+
+.object-layer {
+  position: absolute;
+  left: 0; top: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* Images below ink (DOM-after the text layer, so they still win pointer
+   hits over text spans for dragging); notes above ink. */
+.object-layer.image-layer { z-index: 1; }
+.object-layer.note-layer { z-index: 3; }
+
+/* ---------- Text notes ---------- */
+
+.annot-note {
+  position: absolute;
+  pointer-events: auto;
+  min-width: 12px;
+  min-height: 1em;
+  outline: 1px dashed transparent;
+  cursor: grab;
+}
+.annot-note:hover, .annot-note.selected, .annot-note.editing {
+  outline-color: var(--accent);
+}
+.annot-note.editing { cursor: text; }
+.annot-note .note-text {
+  /* Fixed width (set inline); text wraps within it and the box grows
+     downward. This is what keeps a pasted paragraph inside the page. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  outline: none;
+  min-width: 8px;
+  min-height: 1em;
+}
+body.tool-pan .annot-note .note-text { pointer-events: none; }
+body.tool-pan .annot-note.editing .note-text { pointer-events: auto; }
+
+/* Move grip on the left edge — drag to reposition the box (with its text) in
+   any tool, even while editing. */
+.annot-note .note-grip {
+  position: absolute;
+  left: -17px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 28px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  border-radius: 4px;
+  cursor: move;
+  touch-action: none;
+}
+.annot-note:hover .note-grip,
+.annot-note.selected .note-grip,
+.annot-note.editing .note-grip { display: flex; }
+.annot-note .note-grip svg {
+  width: 12px; height: 16px;
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: none;
+  pointer-events: none;
+}
+
+/* Width handle on the right edge — drags width only (font is unchanged,
+   text reflows). Height follows the content. */
+.annot-note .note-handle {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11px; height: 11px;
+  background: var(--accent);
+  border: 2px solid white;
+  border-radius: 3px;
+  cursor: ew-resize;
+  display: none;
+}
+.annot-note:hover .note-handle,
+.annot-note.selected .note-handle,
+.annot-note.editing .note-handle { display: block; }
+
+/* ---- Floating text toolbar (font size / colour / delete) ---- */
+
+.note-toolbar {
+  position: fixed;
+  display: none;
+  align-items: center;
+  gap: 1px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+  z-index: 60;
+  user-select: none;
+}
+.note-toolbar.show { display: flex; }
+.note-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 38px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: #3f3f46;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+}
+.note-toolbar button:hover { background: rgba(0, 0, 0, 0.07); }
+/* Both "A" glyphs are the same, larger size — the caret alone signals
+   increase vs decrease. */
+.note-toolbar .nt-a { font-size: 18px; font-weight: 700; }
+.note-toolbar .nt-caret {
+  width: 12px; height: 12px;
+  stroke-width: 3;
+  color: #6b7280;
+}
+.note-toolbar .nt-sep {
+  width: 1px; height: 20px;
+  background: rgba(0, 0, 0, 0.12);
+  margin: 0 3px;
+}
+.note-toolbar svg {
+  width: 20px; height: 20px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.note-toolbar button.nt-del:hover { background: #fee2e2; color: #dc2626; }
+.note-toolbar .nt-bold {
+  font-size: 17px;
+  font-weight: 800;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.note-toolbar .nt-bold.active {
+  background: var(--accent);
+  color: #fff;
+}
+.note-toolbar .nt-bold.active:hover { background: var(--accent); filter: brightness(1.08); }
+
+/* Bold runs inside a note (the note itself sets font-weight via shorthand). */
+.annot-note .note-text b { font-weight: 700; }
+.nt-swatch {
+  display: inline-flex;
+  width: 22px; height: 22px;
+  margin: 0 3px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.18);
+}
+.nt-swatch input[type="color"] {
+  width: 100%; height: 100%;
+  padding: 0; margin: 0; border: none;
+  background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.nt-swatch input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.nt-swatch input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
+
+.annot-image {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  outline: 1px dashed transparent;
+}
+.annot-image:hover, .annot-image.selected { outline-color: var(--accent); }
+.annot-image img {
+  width: 100%; height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.annot-image .img-del {
+  position: absolute;
+  top: -10px; right: -10px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #dc2626; color: white;
+  font-size: 12px; line-height: 20px; text-align: center;
+  cursor: pointer;
+  display: none;
+}
+.annot-image .img-handle {
+  position: absolute;
+  right: -6px; bottom: -6px;
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border: 2px solid white;
+  border-radius: 3px;
+  cursor: nwse-resize;
+  display: none;
+}
+.annot-image:hover .img-del,
+.annot-image:hover .img-handle,
+.annot-image.selected .img-del,
+.annot-image.selected .img-handle { display: block; }
+
+/* Per-page controls (stretch) */
+.page-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: rgba(24, 24, 27, 0.72);
+  backdrop-filter: blur(8px);
+  border-radius: 9px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 5;
+}
+.page-container:hover .page-controls { opacity: 1; }
+.page-controls button {
+  background: transparent;
+  color: #ececf1;
+  border: none;
+  border-radius: 7px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.13s ease;
+}
+.page-controls button:hover { background: rgba(255, 255, 255, 0.15); }
+
+.page-number-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(24, 24, 27, 0.62);
+  backdrop-filter: blur(8px);
+  color: #ececf1;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Dashed divider where the original page ends and the margin begins */
+.margin-divider {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 0;
+  border-left: 1px dashed #c8c4b4;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ---------- Export overlay ---------- */
+
+#export-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+#export-overlay[hidden] { display: none; }
+.export-box {
+  background: var(--toolbar-bg);
+  color: var(--toolbar-fg);
+  border-radius: 10px;
+  padding: 22px 30px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+.spinner {
+  width: 22px; height: 22px;
+  border: 3px solid #52525b;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- First-run onboarding tour ---------- */
+
+.tour-catcher {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: transparent; /* dimming comes from the spotlight's box-shadow */
+  transition: background-color 0.2s ease;
+}
+/* Centered (no-target) steps dim the whole screen instead. */
+.tour-catcher.dim { background: rgba(12, 12, 16, 0.55); }
+
+.tour-spotlight {
+  position: fixed;
+  z-index: 1001;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 9999px rgba(12, 12, 16, 0.55),
+    0 0 0 2px var(--accent),
+    0 0 0 6px rgba(59, 130, 246, 0.35);
+  pointer-events: none;
+  transition: top 0.22s ease, left 0.22s ease, width 0.22s ease, height 0.22s ease;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 1002;
+  width: 328px;
+  max-width: calc(100vw - 24px);
+  background: #fff;
+  color: #1b1b1f;
+  border-radius: 13px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.32);
+  padding: 18px 18px 14px;
+  font: 13px/1.5 system-ui, -apple-system, sans-serif;
+  transition: top 0.22s ease, left 0.22s ease;
+}
+.tour-card h3 {
+  margin: 0 0 7px;
+  font-size: 15.5px;
+  font-weight: 650;
+  padding-right: 20px;
+}
+.tour-card p { margin: 0 0 15px; color: #46464f; }
+.tour-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: #9ca3af;
+  font-size: 13px;
+  cursor: pointer;
+}
+.tour-close:hover { background: rgba(0, 0, 0, 0.06); color: #46464f; }
+.tour-foot { display: flex; align-items: center; gap: 8px; }
+.tour-count {
+  margin-right: auto;
+  font-size: 12px;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+.tour-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+.tour-btn.secondary { background: #f0f0f3; color: #46464f; }
+.tour-btn.secondary:hover { background: #e4e4e8; }
+.tour-btn.primary { background: var(--accent); color: #fff; }
+.tour-btn.primary:hover { filter: brightness(1.08); }
+
+/* Force a page's hover controls visible during the "stretch" step. */
+.page-container.tour-show-controls .page-controls { opacity: 1; }
+
+.tour-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 1003; /* above the card, so it rains in front of everything */
+  pointer-events: none;
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8" /><title>Icon generator</title></head>
+<body style="background:#222;color:#eee;font:13px system-ui;padding:16px">
+<p id="log">generating…</p>
+<div id="out"></div>
+<script>
+// Dev-only: renders the extension icons + store promo tile to canvas and
+// PUTs them to the dev server, which writes them into tools/fixtures/.
+// Run by opening this page while `node tools/dev-server.mjs` is running.
+
+const ACCENT_A = '#4f8ef7';
+const ACCENT_B = '#2563eb';
+const MARGIN_TINT = '#fdf3dc';
+const INK = '#dc3b32';
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+/** The mark: a page whose right-hand margin is stretched and written in. */
+function drawIcon(ctx, S, { bleed = true } = {}) {
+  const u = (v) => v * S;
+  ctx.clearRect(0, 0, S, S);
+
+  if (bleed) {
+    const g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, ACCENT_A);
+    g.addColorStop(1, ACCENT_B);
+    roundRect(ctx, 0, 0, S, S, u(0.22));
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+
+  // White page card.
+  const px = u(0.17), py = u(0.15), pw = u(0.66), ph = u(0.70);
+  const pr = u(0.06);
+  roundRect(ctx, px, py, pw, ph, pr);
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+
+  // Cream "stretched margin" band on the right of the page.
+  const divX = px + pw * 0.55;
+  ctx.save();
+  roundRect(ctx, px, py, pw, ph, pr);
+  ctx.clip();
+  ctx.fillStyle = MARGIN_TINT;
+  ctx.fillRect(divX, py, px + pw - divX, ph);
+  ctx.restore();
+
+  // Divider where the original page ends.
+  ctx.strokeStyle = '#ded5bb';
+  ctx.lineWidth = Math.max(1, u(0.014));
+  ctx.beginPath();
+  ctx.moveTo(divX, py);
+  ctx.lineTo(divX, py + ph);
+  ctx.stroke();
+
+  // Body text lines on the document side.
+  const detail = S >= 40 ? 4 : S >= 28 ? 3 : 2;
+  ctx.fillStyle = '#a8b0bd';
+  const lw = (divX - px) - u(0.10);
+  const lh = Math.max(1, u(0.045));
+  const gap = ph / (detail + 1);
+  for (let i = 0; i < detail; i++) {
+    const y = py + gap * (i + 1) - lh / 2;
+    const w = i === detail - 1 ? lw * 0.6 : lw;
+    roundRect(ctx, px + u(0.05), y, w, lh, lh / 2);
+    ctx.fill();
+  }
+
+  // Handwritten mark in the margin.
+  ctx.strokeStyle = INK;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = Math.max(1.5, u(0.062));
+  const mx = divX + (px + pw - divX) / 2;
+  const my = py + ph / 2;
+  const r = (px + pw - divX) * 0.30;
+  ctx.beginPath();
+  if (S >= 28) {
+    // Small scribble.
+    ctx.moveTo(mx - r, my + r * 0.9);
+    ctx.quadraticCurveTo(mx - r * 0.2, my - r * 1.5, mx + r * 0.5, my - r * 0.1);
+    ctx.quadraticCurveTo(mx + r * 1.0, my + r * 0.5, mx + r * 0.2, my + r * 1.0);
+  } else {
+    // Single bold stroke reads better at 16px.
+    ctx.moveTo(mx - r * 0.9, my + r);
+    ctx.lineTo(mx + r * 0.9, my - r);
+  }
+  ctx.stroke();
+}
+
+/** Largest font size (<= start) at which `text` fits within `maxW`. */
+function fitFont(ctx, text, maxW, start, weight) {
+  let size = start;
+  for (; size > 6; size -= 1) {
+    ctx.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`;
+    if (ctx.measureText(text).width <= maxW) break;
+  }
+  return size;
+}
+
+function drawPromo(ctx, W, H) {
+  ctx.fillStyle = '#17171b';
+  ctx.fillRect(0, 0, W, H);
+  // Soft accent glow behind the mark.
+  const g = ctx.createRadialGradient(W * 0.22, H * 0.5, 0, W * 0.22, H * 0.5, W * 0.6);
+  g.addColorStop(0, 'rgba(59,130,246,0.30)');
+  g.addColorStop(1, 'rgba(59,130,246,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  const S = Math.round(H * 0.46);
+  const ix = Math.round(W * 0.055), iy = Math.round((H - S) / 2);
+  ctx.save();
+  ctx.translate(ix, iy);
+  ctx.shadowColor = 'rgba(0,0,0,0.45)';
+  ctx.shadowBlur = H * 0.06;
+  ctx.shadowOffsetY = H * 0.02;
+  drawIcon(ctx, S);
+  ctx.restore();
+  ctx.shadowColor = 'transparent';
+
+  // Text column, auto-fitted so nothing ever clips at either tile size.
+  const tx = ix + S + Math.round(W * 0.05);
+  const maxW = W - tx - Math.round(W * 0.05);
+  const title = 'PDF Note Taker';
+  const l1 = 'Annotate, highlight & write';
+  const l2 = 'in expandable page margins';
+
+  const tSize = fitFont(ctx, title, maxW, Math.round(H * 0.145), 600);
+  const sSize = fitFont(
+    ctx,
+    l1.length > l2.length ? l1 : l2,
+    maxW,
+    Math.round(tSize * 0.52),
+    400
+  );
+  const lead = sSize * 1.35;
+  const block = tSize + lead * 2;
+  let y = (H - block) / 2 + tSize * 0.82;
+
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#f4f4f7';
+  ctx.font = `600 ${tSize}px system-ui, -apple-system, sans-serif`;
+  ctx.fillText(title, tx, y);
+
+  ctx.fillStyle = '#a5accd';
+  ctx.font = `400 ${sSize}px system-ui, -apple-system, sans-serif`;
+  y += lead * 1.05;
+  ctx.fillText(l1, tx, y);
+  y += lead;
+  ctx.fillText(l2, tx, y);
+}
+
+async function put(name, canvas) {
+  const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+  const res = await fetch('/tools/fixtures/' + name, { method: 'PUT', body: blob });
+  return `${name} ${canvas.width}x${canvas.height} ${blob.size}B -> ${res.status}`;
+}
+
+(async () => {
+  const results = [];
+  for (const S of [16, 32, 48, 128, 512]) {
+    const c = document.createElement('canvas');
+    c.width = c.height = S;
+    drawIcon(c.getContext('2d'), S);
+    document.getElementById('out').appendChild(c);
+    results.push(await put(`icon-${S}.png`, c));
+  }
+  const promo = document.createElement('canvas');
+  promo.width = 440; promo.height = 280;
+  drawPromo(promo.getContext('2d'), 440, 280);
+  document.getElementById('out').appendChild(promo);
+  results.push(await put('promo-440x280.png', promo));
+
+  const marquee = document.createElement('canvas');
+  marquee.width = 1400; marquee.height = 560;
+  drawPromo(marquee.getContext('2d'), 1400, 560);
+  results.push(await put('promo-1400x560.png', marquee));
+
+  document.getElementById('log').textContent = results.join(' | ');
+  window.__iconResults = results;
+})();
+</script>
+</body>
+</html>

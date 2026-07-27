@@ -1,0 +1,179 @@
+# PDF Note Taker
+
+*(working title during development: “Infinite Margin PDF Viewer”)*
+
+A zero-cost, fully client-side Chrome extension (Manifest V3) that replaces
+Chrome's PDF viewer with a workspace where individual pages can be **stretched
+horizontally** to create blank margins. You can handwrite in the margins
+(stylus pressure supported), drop or paste images, and **export a real PDF**
+with everything baked into the pages — the page boxes are physically expanded,
+so the notes survive in any PDF reader.
+
+Everything runs locally: PDF.js renders, pdf-lib rewrites the binary in a Web
+Worker, annotations persist in IndexedDB. No servers, no accounts.
+
+## Install (unpacked)
+
+1. Open `chrome://extensions`, enable **Developer mode**.
+2. **Load unpacked** → select this folder.
+3. Optional, for local files: open the extension's details page and enable
+   **Allow access to file URLs**.
+
+Then navigate to any `.pdf` URL — the viewer takes over. The toolbar icon
+opens an empty viewer with an *Open PDF…* picker, which works without any
+interception.
+
+## Using it
+
+- **First-run tour**: a short guided tour spotlights the tools, page
+  stretching, images, and Save. Opening straight into a PDF runs the full
+  tour continuously; launching the empty viewer (toolbar icon, no PDF) starts
+  the tour too but with an extra **“Open a PDF”** gate step — it pauses there
+  and auto-continues into the rest once you open a file. It shows once
+  (remembered in `localStorage`); replay it anytime from the console with
+  `pdfNoteTaker.startTour()`.
+- Hover a page → **+ margin** stretches that page (up to 4×); the dashed line
+  marks where the original page ends.
+- The toolbar page number is editable: type a page and press Enter (or just
+  click away) to jump straight to it; it keeps tracking as you scroll.
+- Tools live in a segmented control in the toolbar: **pan**, **pen**
+  (pressure-sensitive with a stylus), **arrow** (drag tail→head to point at
+  something), **highlighter**, **text**, and **eraser** (removes strokes,
+  arrows and highlights). `V` / `P` / `A` / `H` / `T` / `E` switch tools,
+  `Ctrl/Cmd+Z` undoes. The colour swatch and pen-size slider are
+  **contextual** — only the controls the active tool actually uses are shown
+  (pen & arrow → colour + size, text → colour, highlighter → its own
+  colour), so the toolbar stays uncluttered. Narrow windows progressively
+  drop the size slider and the Save label rather than wrapping.
+- **Arrows** share the ink layer and the pen's colour/size. On export the
+  shaft is drawn as a stroked line and the head as a filled triangle, both
+  baked into the page (verified in the exported content stream).
+- **Highlighter**: select text on the page like normal text selection —
+  releasing the mouse turns the selection into a tight per-line highlight
+  (its own color swatch in the toolbar; multiply-blended so text stays
+  legible).
+- **Text**: click anywhere (page or margin) and type; Enter adds lines,
+  Escape finishes. Each note has a **fixed box width** — text wraps within it
+  and the box grows downward, so a pasted paragraph stays inside the page
+  instead of running off the edge. The right-edge handle **resizes the box
+  width** (text reflows; the font is unchanged), and the **left-edge grip**
+  moves the whole box (with its text) in any tool, even while typing. A
+  floating toolbar over the selected note has a colour swatch, **A− / A+
+  font-size buttons**, a **B (bold)** button, and delete. Select any part of
+  the text and hit **B** (or `Ctrl/Cmd+B`) to bold just that range; with
+  nothing selected it bolds the whole note. Bold survives export — the
+  baked PDF uses embedded Helvetica-Bold for those runs. Double-click to re-edit. Exported notes
+  are real selectable PDF text, wrapped to the box width using the embedded
+  Helvetica's own metrics (non-Latin characters display in the viewer but
+  degrade to `?` in the exported file).
+- Images can be added three ways: the **Add image…** toolbar picker (inserts
+  onto the visible part of the current page), **drag-and-drop** onto any
+  page, or **paste** — both copied image data and image files copied in the
+  OS file manager. Drag to move, corner handle to resize, × to delete.
+  Non-PNG/JPEG formats are converted to PNG on insert so export always works.
+- Images are the **lowest annotation layer**: ink strokes and typed notes go
+  on top of them (in text mode, clicking an image places a note right on
+  it), and the export bakes the same order.
+- Annotations **draft-autosave** to this browser (the "Draft saved"
+  indicator), keyed by the PDF's content fingerprint, so they reattach and
+  stay editable on reopen. This is separate from the Save button and never
+  touches the file on disk.
+- **Save** bakes stretched pages and all annotations into the PDF and writes
+  it **back to the same file** (File System Access API). After an in-place
+  save the viewer reloads the baked file, so what you saved becomes
+  **flattened page content — no longer editable** in the session (reopening
+  it is already non-editable since the fingerprint changes). Opening via *Open
+  PDF…* saves straight back to the opened file; for intercepted URLs the
+  first save asks where once, then every save silently overwrites that same
+  file. The chosen destination is remembered across reloads (the handle is
+  persisted with the document record). Browsers without the API get the old
+  `<name>-annotated.pdf` download. Unannotated pages are untouched.
+  Every save stamps a fresh trailer `/ID`: PDF.js fingerprints documents by
+  their `/ID` (falling back to hashing the first bytes, which appended
+  content doesn't change), so without this a saved file would inherit the
+  original's fingerprint, re-attach the stored annotations on reopen, and
+  bake them in twice on the next save.
+
+## Architecture
+
+```
+manifest.json            MV3; DNR + tabs + unlimitedStorage, <all_urls>
+background.js            declarativeNetRequest redirect for http(s) *.pdf
+                         main-frame navigations; tabs.onUpdated rewrite for
+                         file:// PDFs (DNR cannot match the file: scheme)
+viewer/
+  viewer.html/.css       toolbar + vertical page stack
+  viewer.js              PDF.js orchestration; IntersectionObserver-based
+                         virtualization (visible page ± 1 viewport rendered,
+                         the rest torn down); zoom, stretch, undo, autosave,
+                         export driver; pdf.js TextLayer per page (selectable
+                         text — sized to the page area only, since pdf.js
+                         positions spans in % of its container, and fed the
+                         --total-scale-factor/--scale-round-* CSS vars its
+                         v6 sizing math expects)
+  coords.js              the ONLY place CSS px <-> PDF user-space conversion
+                         happens (via the PDF.js viewport transform, which
+                         also handles /Rotate and CropBox offsets)
+  annotations.js         pointer-event ink capture (pressure + coalesced
+                         events), segment-hit-test eraser, image drop/paste/
+                         drag/resize, selection->highlight capture (client
+                         rects merged per line), text-note create/edit/move
+  ink.js                 shared perfect-freehand stroke outlining, used by
+                         BOTH the live canvas and the export worker so
+                         on-screen and exported ink match exactly
+  store.js               IndexedDB (docs + image blobs), keyed by PDF.js
+                         fingerprint
+  onboarding.js          first-run guided tour (dependency-free coachmarks:
+                         dimmed backdrop + spotlight + popover), shown once
+                         per localStorage flag
+  export-worker.js       module Web Worker: pdf-lib expands MediaBox+CropBox
+                         (rotation-aware), draws stroke outlines via
+                         drawSvgPath, multiply-blended highlight rectangles,
+                         typed notes as real text (embedded Helvetica), and
+                         embeds images/notes upright on rotated pages
+libs/                    pdf.js, pdf.js worker, pdf-lib (ESM), perfect-freehand
+                         — all packaged locally (MV3 forbids remote code)
+  wasm/                  pdf.js on-demand decoders: OpenJPEG (JPEG2000),
+                         JBIG2, QCMS (ICC color), + their nowasm JS fallbacks
+  standard_fonts/        the 14 standard PDF fonts (pdf.js standardFontDataUrl)
+  cmaps/                 CJK character maps, packed .bcmap (pdf.js cMapUrl)
+  iccs/                  ICC profile for QCMS color management
+tools/                   dev-only: static dev server + PDF fixture generator
+```
+
+Key invariants:
+
+- **All annotation geometry is stored in PDF user-space points** (y-up,
+  including CropBox offset) from the moment of capture. Rendering converts
+  back through the current viewport, so data is zoom-independent and the
+  export needs no CSS math.
+- Export runs in a Web Worker inside the viewer page (not an MV3 offscreen
+  document) so the original PDF bytes transfer zero-copy.
+- The margin is created by growing the **CropBox** (what viewers display) on
+  the page's *visual* right — `+x`, `+y`, `-x`, `-y` for `/Rotate`
+  0/90/180/270 — and expanding the MediaBox to the union.
+- `getDocument` is passed `wasmUrl` / `standardFontDataUrl` / `cMapUrl` /
+  `iccUrl` (all pointing into `libs/`, all requiring a trailing slash). Miss
+  `wasmUrl` and JPEG2000/JBIG2 images fail to decode ("OpenJPEG failed to
+  initialize"). The manifest grants `'wasm-unsafe-eval'` so those decoders'
+  WASM runs under the MV3 extension CSP.
+
+## Publishing
+
+Store copy, permission justifications, privacy policy and the packaging
+command all live in [`store/STORE_LISTING.md`](store/STORE_LISTING.md).
+Icons and promo tiles are generated by opening `tools/make-icons.html`
+while the dev server runs. `tools/` and `store/` are development-only and
+are excluded from the published ZIP.
+
+## Development
+
+```sh
+node tools/dev-server.mjs
+# open http://localhost:8321/viewer/viewer.html?file=/tools/fixtures/sample.pdf
+```
+
+The viewer is plain web tech, so everything except URL interception can be
+exercised without loading the extension. Generate test PDFs (plain,
+CropBox≠MediaBox, rotated pages) with `tools/make-fixtures.mjs` (needs
+`pdf-lib` available to Node).

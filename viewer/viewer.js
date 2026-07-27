@@ -1,0 +1,889 @@
+// Viewer orchestration: loads the PDF with PDF.js, virtualizes page
+// rendering (visible page ± ~1 viewport), owns zoom / stretch / undo /
+// autosave, and drives the export worker.
+
+import * as pdfjsLib from '../libs/pdf.min.mjs';
+import { pdfLenToCss } from './coords.js';
+import * as store from './store.js';
+import {
+  initGlobalAnnotationListeners,
+  attachPageInteraction,
+  insertImageFiles,
+  redrawInk,
+  redrawHighlights,
+  rebuildObjects,
+} from './annotations.js';
+import {
+  maybeStartOnboarding,
+  onboardingPdfOpened,
+  startOnboarding,
+} from './onboarding.js';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
+  '../libs/pdf.worker.min.mjs',
+  import.meta.url
+).toString();
+
+// pdf.js loads on-demand assets by URL: WASM image/color decoders
+// (JPEG2000/OpenJPEG, JBIG2, QCMS), the 14 standard fonts, CJK CMaps, and an
+// ICC profile. Without these it can't decode JPEG2000 images ("OpenJPEG
+// failed to initialize") or embed missing standard fonts. All are vendored
+// under libs/ so nothing is fetched remotely (MV3 forbids remote code).
+// getFactoryUrlProp requires each URL to end with a trailing slash.
+const asset = (dir) => new URL(`../libs/${dir}/`, import.meta.url).toString();
+const PDF_DOC_OPTIONS = {
+  wasmUrl: asset('wasm'),
+  iccUrl: asset('iccs'),
+  standardFontDataUrl: asset('standard_fonts'),
+  cMapUrl: asset('cmaps'),
+  cMapPacked: true,
+
+  // Errors only. Real-world PDFs routinely contain harmless defects that
+  // pdf.js reports at WARNINGS (its default) — e.g. "TT: undefined function:
+  // N" when an embedded TrueType font's glyph program calls a function its
+  // fpgm table never defines. pdf.js recovers on its own (there, by dropping
+  // that font's hinting) and the page still renders correctly, but every such
+  // warning is collected on the extension's chrome://extensions Errors page,
+  // where it looks like a fault in this extension. Genuine failures still
+  // surface: errors are logged and load/render rejections are caught below.
+  // Raise to VerbosityLevel.WARNINGS when debugging a rendering problem.
+  verbosity: pdfjsLib.VerbosityLevel.ERRORS,
+};
+
+const $ = (id) => document.getElementById(id);
+const viewerContainer = $('viewer-container');
+const pagesEl = $('pages');
+
+export const app = {
+  pdf: null,
+  originalBytes: null, // pristine copy of the source PDF, needed at export
+  fingerprint: null,
+  fileName: 'document.pdf',
+  fileHandle: null, // FileSystemFileHandle to save back to (in-place saves)
+  doc: null, // persisted record: { fingerprint, pages: { [num]: pageData } }
+  pages: [], // PageView objects, index = pageNum - 1
+  scale: 1.25,
+  tool: 'pan',
+  penColor: '#d22f2f',
+  penSize: 3, // stroke diameter in PDF points (zoom-independent)
+  highlightColor: '#ffe234',
+  currentPageNum: 1,
+  undoStack: [],
+
+  pageData(num) {
+    if (!this.doc.pages[num]) {
+      this.doc.pages[num] = {
+        stretch: 1,
+        strokes: [],
+        arrows: [],
+        images: [],
+        highlights: [],
+        notes: [],
+      };
+    }
+    return normalizePageData(this.doc.pages[num]);
+  },
+
+  pushUndo(op) {
+    this.undoStack.push(op);
+    if (this.undoStack.length > 100) this.undoStack.shift();
+  },
+
+  scheduleSave,
+  refreshPageOverlays,
+};
+
+/** Records saved by older versions may predate highlights/notes. */
+function normalizePageData(pd) {
+  pd.strokes ??= [];
+  pd.arrows ??= [];
+  pd.images ??= [];
+  pd.highlights ??= [];
+  pd.notes ??= [];
+  return pd;
+}
+
+// ---------------------------------------------------------------- boot
+
+function parseFileParam() {
+  // The DNR redirect appends the intercepted URL unencoded after "?file=",
+  // so everything from there to the end of the href (including any query
+  // string or fragment the PDF URL itself had) is the raw URL. The file://
+  // path (tabs.onUpdated) arrives percent-encoded instead.
+  const href = location.href;
+  const i = href.indexOf('?file=');
+  if (i < 0) return null;
+  let raw = href.slice(i + 6);
+  if (!/^(https?|file|blob|data):/i.test(raw)) {
+    try {
+      raw = decodeURIComponent(raw);
+    } catch {
+      /* keep raw as-is */
+    }
+  }
+  return raw;
+}
+
+function nameFromUrl(url) {
+  try {
+    const path = new URL(url, location.href).pathname;
+    const base = decodeURIComponent(path.split('/').pop() || '');
+    return base || 'document.pdf';
+  } catch {
+    return 'document.pdf';
+  }
+}
+
+async function main() {
+  wireToolbar();
+  initGlobalAnnotationListeners(app);
+
+  // Replay/reset the tour on demand (no dedicated UI yet).
+  window.pdfNoteTaker = {
+    startTour: startOnboarding,
+    resetTour: () => {
+      try {
+        localStorage.removeItem('pdfnt.onboarded.v1');
+      } catch {
+        /* ignore */
+      }
+    },
+  };
+
+  setBodyToolClass();
+
+  const raw = parseFileParam();
+  if (!raw) {
+    // No PDF (opened via the toolbar icon): start the tour on the empty
+    // viewer — it begins with the "open a file" gate and continues once a
+    // document is opened.
+    setTimeout(maybeStartOnboarding, 400);
+    return;
+  }
+
+  try {
+    const resp = await fetch(raw);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    await openPdf(await resp.arrayBuffer(), nameFromUrl(raw));
+  } catch (err) {
+    console.error('Failed to load PDF:', err);
+    if (/^file:/i.test(raw)) {
+      $('file-access-banner').hidden = false;
+    } else {
+      const p = document.querySelector('#empty-state p');
+      p.textContent = `Could not load ${raw} (${err.message}). ` +
+        'You can still open a local copy below.';
+    }
+  }
+}
+
+async function openPdf(arrayBuffer, name) {
+  app.originalBytes = new Uint8Array(arrayBuffer);
+  // PDF.js transfers (detaches) the buffer it is given — hand it a copy.
+  app.pdf = await pdfjsLib.getDocument({
+    data: app.originalBytes.slice(),
+    ...PDF_DOC_OPTIONS,
+  })
+    .promise;
+  app.fingerprint = app.pdf.fingerprints[0];
+  app.fileName = name;
+  document.title = name;
+
+  const rec = await store.loadDoc(app.fingerprint);
+  app.doc = rec || { fingerprint: app.fingerprint, pages: {} };
+  Object.values(app.doc.pages).forEach(normalizePageData);
+  // A previously chosen save destination survives reloads via the record
+  // (FileSystemFileHandle is structured-cloneable into IndexedDB).
+  app.fileHandle = (rec && rec.fileHandle) || null;
+  app.undoStack.length = 0;
+
+  // Startup-only cleanup of blobs orphaned by a previous session. Never
+  // prune mid-session: an undone image deletion must find its blob again.
+  const liveIds = Object.values(app.doc.pages).flatMap((pd) =>
+    (pd.images || []).map((im) => im.id)
+  );
+  store.pruneImageBlobs(app.fingerprint, liveIds).catch(() => {});
+
+  $('empty-state').hidden = true;
+  $('file-access-banner').hidden = true;
+  await buildPages();
+  setBodyToolClass();
+  updatePageIndicator();
+
+  // First-run guided tour: resume from the "open a file" gate if the tour was
+  // waiting, otherwise auto-start the (gate-less) tour for a PDF-first launch.
+  setTimeout(onboardingPdfOpened, 500);
+}
+
+/**
+ * Replace the working document with the just-saved (baked) bytes, so the
+ * annotations become flattened page content — no longer editable overlays.
+ * The baked file has a fresh fingerprint, so nothing re-attaches; we restore
+ * the save handle (it points at this same file) for future in-place saves,
+ * and keep the scroll position so the reload is seamless.
+ */
+async function reloadBakedFile(bakedBytes, handle) {
+  const scrollTop = viewerContainer.scrollTop;
+  const scrollLeft = viewerContainer.scrollLeft;
+  await openPdf(bakedBytes.slice().buffer, app.fileName);
+  if (handle) {
+    app.fileHandle = handle; // in-memory: this session's next save
+    // Only persist a real (structured-cloneable) handle; anything else would
+    // make every later autosave throw DataCloneError.
+    if (
+      typeof FileSystemFileHandle !== 'undefined' &&
+      handle instanceof FileSystemFileHandle
+    ) {
+      app.doc.fileHandle = handle;
+      try {
+        await store.saveDoc(app.doc);
+      } catch {
+        /* handle persistence is best-effort */
+      }
+    }
+  }
+  viewerContainer.scrollTop = scrollTop;
+  viewerContainer.scrollLeft = scrollLeft;
+}
+
+// ---------------------------------------------------------------- pages
+
+async function buildPages() {
+  pagesEl.textContent = '';
+  app.pages = [];
+
+  const proxies = await Promise.all(
+    Array.from({ length: app.pdf.numPages }, (_, i) => app.pdf.getPage(i + 1))
+  );
+
+  for (const page of proxies) {
+    const vp1 = page.getViewport({ scale: 1 });
+    const pv = {
+      num: page.pageNumber,
+      page,
+      baseW: vp1.width, // visual page size in PDF points (rotation applied)
+      baseH: vp1.height,
+      viewport: null,
+      container: null,
+      pdfCanvas: null,
+      highlightCanvas: null,
+      inkCanvas: null,
+      liveCanvas: null,
+      imageLayer: null,
+      noteLayer: null,
+      textLayerDiv: null,
+      textLayer: null, // pdf.js TextLayer instance, for cancel()
+      divider: null,
+      rendered: false,
+      renderedScale: 0,
+      rendering: false,
+      visible: false,
+    };
+    createPageShell(pv);
+    app.pages.push(pv);
+  }
+
+  setupObserver();
+}
+
+function createPageShell(pv) {
+  const c = document.createElement('div');
+  c.className = 'page-container';
+  c.dataset.page = pv.num;
+
+  pv.pdfCanvas = document.createElement('canvas');
+  pv.pdfCanvas.className = 'pdf-canvas';
+  pv.highlightCanvas = document.createElement('canvas');
+  pv.highlightCanvas.className = 'highlight-canvas';
+  pv.textLayerDiv = document.createElement('div');
+  pv.textLayerDiv.className = 'text-layer';
+  pv.inkCanvas = document.createElement('canvas');
+  pv.inkCanvas.className = 'ink-canvas';
+  pv.imageLayer = document.createElement('div');
+  pv.imageLayer.className = 'object-layer image-layer';
+  pv.noteLayer = document.createElement('div');
+  pv.noteLayer.className = 'object-layer note-layer';
+  pv.liveCanvas = document.createElement('canvas');
+  pv.liveCanvas.className = 'live-canvas';
+
+  pv.divider = document.createElement('div');
+  pv.divider.className = 'margin-divider';
+
+  const controls = document.createElement('div');
+  controls.className = 'page-controls';
+  const shrink = document.createElement('button');
+  shrink.textContent = '− margin';
+  shrink.title = 'Remove margin width';
+  shrink.addEventListener('click', () => changeStretch(pv, -1));
+  const grow = document.createElement('button');
+  grow.textContent = '+ margin';
+  grow.title = 'Stretch this page to add note space';
+  grow.addEventListener('click', () => changeStretch(pv, +1));
+  controls.append(shrink, grow);
+
+  const badge = document.createElement('div');
+  badge.className = 'page-number-badge';
+  badge.textContent = pv.num;
+
+  c.append(
+    pv.pdfCanvas,
+    pv.highlightCanvas,
+    pv.textLayerDiv,
+    pv.imageLayer,
+    pv.inkCanvas,
+    pv.noteLayer,
+    pv.liveCanvas,
+    pv.divider,
+    controls,
+    badge
+  );
+  pagesEl.appendChild(c);
+  pv.container = c;
+
+  sizePageShell(pv);
+  attachPageInteraction(pv, app);
+}
+
+/** Container CSS size from scale + stretch; keeps pv.viewport current. */
+function sizePageShell(pv) {
+  const stretch = stretchOf(pv);
+  pv.viewport = pv.page.getViewport({ scale: app.scale });
+  // pdf.js v6 TextLayer sizes itself with CSS vars the host must provide:
+  // it writes width/height as round(down, var(--total-scale-factor) * <pts>,
+  // var(--scale-round-x)) onto the text-layer div.
+  pv.container.style.setProperty('--scale-factor', app.scale);
+  pv.container.style.setProperty('--total-scale-factor', app.scale);
+  pv.container.style.setProperty('--scale-round-x', '1px');
+  pv.container.style.setProperty('--scale-round-y', '1px');
+  const pageW = Math.round(pv.baseW * app.scale);
+  const w = Math.round(pv.baseW * app.scale * stretch);
+  const h = Math.round(pv.baseH * app.scale);
+  pv.container.style.width = w + 'px';
+  pv.container.style.height = h + 'px';
+  pv.textLayerDiv.style.width = pageW + 'px';
+  pv.textLayerDiv.style.height = h + 'px';
+  pv.container.classList.toggle('stretched', stretch > 1);
+  pv.divider.style.left = pageW + 'px';
+  pv.divider.style.display = stretch > 1 ? '' : 'none';
+}
+
+function stretchOf(pv) {
+  const pd = app.doc.pages[pv.num];
+  return (pd && pd.stretch) || 1;
+}
+
+function changeStretch(pv, delta) {
+  const pd = app.pageData(pv.num);
+  const next = Math.min(4, Math.max(1, (pd.stretch || 1) + delta));
+  if (next === pd.stretch) return;
+  pd.stretch = next;
+  sizePageShell(pv);
+  refreshPageOverlays(pv);
+  scheduleSave();
+}
+
+/** Re-size overlay canvases to the container and repaint their contents. */
+function refreshPageOverlays(pv) {
+  if (!pv.rendered) return;
+  sizeOverlayCanvases(pv);
+  redrawInk(pv, app);
+  redrawHighlights(pv, app);
+  rebuildObjects(pv, app);
+}
+
+function sizeOverlayCanvases(pv) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = pv.container.clientWidth;
+  const h = pv.container.clientHeight;
+  for (const canvas of [pv.inkCanvas, pv.liveCanvas, pv.highlightCanvas]) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+}
+
+// ------------------------------------------------------- virtualization
+
+let observer = null;
+
+function setupObserver() {
+  if (observer) observer.disconnect();
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const en of entries) {
+        const pv = app.pages[+en.target.dataset.page - 1];
+        if (!pv) continue;
+        pv.visible = en.isIntersecting;
+        if (en.isIntersecting) ensureRendered(pv);
+        else teardownPage(pv);
+      }
+    },
+    // One viewport of lookahead above and below keeps the visible page and
+    // its immediate neighbors rendered, everything else torn down.
+    { root: viewerContainer, rootMargin: '100% 0px' }
+  );
+  for (const pv of app.pages) observer.observe(pv.container);
+}
+
+async function ensureRendered(pv) {
+  if (pv.rendering) return;
+  if (pv.rendered && pv.renderedScale === app.scale) return;
+  pv.rendering = true;
+  try {
+    // Loop: if the zoom changed while a render was in flight, render again
+    // at the new scale rather than cancelling mid-frame.
+    do {
+      const scale = app.scale;
+      const viewport = pv.page.getViewport({ scale });
+      const dpr = window.devicePixelRatio || 1;
+      pv.pdfCanvas.width = Math.round(viewport.width * dpr);
+      pv.pdfCanvas.height = Math.round(viewport.height * dpr);
+      pv.pdfCanvas.style.width = Math.round(viewport.width) + 'px';
+      pv.pdfCanvas.style.height = Math.round(viewport.height) + 'px';
+      const task = pv.page.render({
+        canvasContext: pv.pdfCanvas.getContext('2d'),
+        viewport,
+        transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
+      });
+      await task.promise;
+      pv.renderedScale = scale;
+    } while (pv.renderedScale !== app.scale);
+    pv.rendered = true;
+    pv.viewport = pv.page.getViewport({ scale: app.scale });
+    sizeOverlayCanvases(pv);
+    redrawInk(pv, app);
+    redrawHighlights(pv, app);
+    rebuildObjects(pv, app);
+    renderTextLayer(pv);
+  } catch (err) {
+    if (!/cancel/i.test(String(err && err.name))) {
+      console.error(`Render failed for page ${pv.num}:`, err);
+    }
+  } finally {
+    pv.rendering = false;
+  }
+}
+
+async function renderTextLayer(pv) {
+  if (pv.textLayer) {
+    pv.textLayer.cancel();
+    pv.textLayer = null;
+  }
+  pv.textLayerDiv.textContent = '';
+  try {
+    pv.textLayer = new pdfjsLib.TextLayer({
+      textContentSource: pv.page.streamTextContent(),
+      container: pv.textLayerDiv,
+      viewport: pv.viewport,
+    });
+    await pv.textLayer.render();
+  } catch {
+    // Cancelled mid-render (zoom/teardown) — selection is just unavailable
+    // for this pass; the next ensureRendered rebuilds it.
+  }
+}
+
+function teardownPage(pv) {
+  if (!pv.rendered) return;
+  pv.rendered = false;
+  pv.renderedScale = 0;
+  // Zero-size the canvases to free their backing stores; the container
+  // keeps its CSS size so the scroll height is unchanged.
+  for (const canvas of [pv.pdfCanvas, pv.highlightCanvas, pv.inkCanvas, pv.liveCanvas]) {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+  if (pv.textLayer) {
+    pv.textLayer.cancel();
+    pv.textLayer = null;
+  }
+  pv.textLayerDiv.textContent = '';
+  pv.imageLayer.textContent = '';
+  pv.noteLayer.textContent = '';
+}
+
+// ------------------------------------------------------------- toolbar
+
+function wireToolbar() {
+  const fileInput = $('file-input');
+  // Prefer the File System Access picker: it yields a writable handle, so
+  // Save can write straight back into the opened file.
+  const pickFile = async () => {
+    if (!window.showOpenFilePicker) {
+      fileInput.click();
+      return;
+    }
+    let handle;
+    try {
+      [handle] = await window.showOpenFilePicker({
+        types: [
+          { description: 'PDF documents', accept: { 'application/pdf': ['.pdf'] } },
+        ],
+      });
+    } catch {
+      return; // user cancelled
+    }
+    const file = await handle.getFile();
+    await openPdf(await file.arrayBuffer(), file.name);
+    rememberFileHandle(handle);
+  };
+  $('btn-open').addEventListener('click', pickFile);
+  $('btn-open-empty').addEventListener('click', pickFile);
+  fileInput.addEventListener('change', async () => {
+    const f = fileInput.files[0];
+    if (!f) return;
+    await openPdf(await f.arrayBuffer(), f.name);
+    fileInput.value = '';
+  });
+
+  const imageInput = $('image-input');
+  $('btn-add-image').addEventListener('click', () => {
+    if (app.pdf) imageInput.click();
+  });
+  imageInput.addEventListener('change', async () => {
+    await insertImageFiles(app, [...imageInput.files]);
+    imageInput.value = '';
+  });
+
+  $('btn-zoom-in').addEventListener('click', () => setZoom(app.scale * 1.25));
+  $('btn-zoom-out').addEventListener('click', () => setZoom(app.scale / 1.25));
+
+  const pageInput = $('page-input');
+  const jumpFromInput = () => {
+    const n = parseInt(pageInput.value, 10);
+    if (Number.isFinite(n)) goToPage(n);
+  };
+  pageInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.keyCode === 13) {
+      jumpFromInput();
+      pageInput.blur();
+    }
+  });
+  pageInput.addEventListener('change', jumpFromInput);
+  pageInput.addEventListener('focus', () => pageInput.select());
+
+  for (const tool of ['pan', 'pen', 'arrow', 'highlight', 'text', 'eraser']) {
+    $(`tool-${tool}`).addEventListener('click', () => setTool(tool));
+  }
+  $('pen-color').addEventListener('input', (e) => {
+    app.penColor = e.target.value;
+  });
+  $('highlight-color').addEventListener('input', (e) => {
+    app.highlightColor = e.target.value;
+  });
+  $('pen-size').addEventListener('input', (e) => {
+    app.penSize = parseFloat(e.target.value);
+  });
+  $('btn-undo').addEventListener('click', undo);
+  $('btn-export').addEventListener('click', savePdf);
+
+  $('btn-open-settings').addEventListener('click', () => {
+    if (typeof chrome !== 'undefined' && chrome.tabs) {
+      chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` });
+    }
+  });
+  $('btn-banner-close').addEventListener('click', () => {
+    $('file-access-banner').hidden = true;
+  });
+
+  viewerContainer.addEventListener('scroll', onScroll, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    // Never steal keys from form fields or a note being typed into.
+    if (e.target.isContentEditable || e.target.matches('input, textarea')) {
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      undo();
+    } else if (e.key === 'v') setTool('pan');
+    else if (e.key === 'p') setTool('pen');
+    else if (e.key === 'a') setTool('arrow');
+    else if (e.key === 'h') setTool('highlight');
+    else if (e.key === 't') setTool('text');
+    else if (e.key === 'e') setTool('eraser');
+  });
+
+  // Flush any pending save when the tab is backgrounded or closed.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushSave();
+  });
+}
+
+function setTool(tool) {
+  app.tool = tool;
+  for (const t of ['pan', 'pen', 'arrow', 'highlight', 'text', 'eraser']) {
+    $(`tool-${t}`).classList.toggle('active', t === tool);
+  }
+  setBodyToolClass();
+}
+
+function setBodyToolClass() {
+  document.body.className = `tool-${app.tool}`;
+}
+
+function setZoom(scale) {
+  const next = Math.min(4, Math.max(0.4, scale));
+  if (next === app.scale) return;
+  const ratio = next / app.scale;
+  app.scale = next;
+  $('zoom-label').textContent = Math.round(next * 100) + '%';
+  for (const pv of app.pages) sizePageShell(pv);
+  viewerContainer.scrollTop *= ratio;
+  viewerContainer.scrollLeft *= ratio;
+  for (const pv of app.pages) if (pv.visible) ensureRendered(pv);
+}
+
+let scrollRaf = 0;
+function onScroll() {
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = 0;
+    updatePageIndicator();
+  });
+}
+
+/** Scroll so page n sits at the top of the view (clamped to the document). */
+function goToPage(n) {
+  if (!app.pages.length) return;
+  const num = Math.min(app.pages.length, Math.max(1, n));
+  const pv = app.pages[num - 1];
+  viewerContainer.scrollTop = Math.max(0, pv.container.offsetTop - 24);
+  app.currentPageNum = num;
+  updatePageIndicator();
+}
+
+function updatePageIndicator() {
+  if (!app.pages.length) return;
+  const mid = viewerContainer.scrollTop + viewerContainer.clientHeight / 2;
+  let current = app.currentPageNum;
+  for (const pv of app.pages) {
+    const top = pv.container.offsetTop;
+    if (top <= mid && mid < top + pv.container.offsetHeight) {
+      current = pv.num;
+      break;
+    }
+    if (top > mid) break;
+  }
+  app.currentPageNum = current;
+  const input = $('page-input');
+  // Don't overwrite a page number the user is in the middle of typing.
+  if (document.activeElement !== input) input.value = current;
+  input.max = app.pdf.numPages;
+  $('page-total').textContent = `/ ${app.pdf.numPages}`;
+}
+
+// ---------------------------------------------------------------- undo
+
+function undo() {
+  const op = app.undoStack.pop();
+  if (!op) return;
+  const pd = app.pageData(op.num);
+  const pv = app.pages[op.num - 1];
+  switch (op.type) {
+    case 'stroke-add': {
+      const i = pd.strokes.findIndex((s) => s.id === op.strokeId);
+      if (i >= 0) pd.strokes.splice(i, 1);
+      break;
+    }
+    case 'stroke-remove':
+      pd.strokes.splice(Math.min(op.index, pd.strokes.length), 0, op.stroke);
+      break;
+    case 'arrow-add': {
+      const i = pd.arrows.findIndex((a) => a.id === op.arrowId);
+      if (i >= 0) pd.arrows.splice(i, 1);
+      break;
+    }
+    case 'arrow-remove':
+      pd.arrows.splice(Math.min(op.index, pd.arrows.length), 0, op.arrow);
+      break;
+    case 'image-add': {
+      const i = pd.images.findIndex((im) => im.id === op.imageId);
+      if (i >= 0) pd.images.splice(i, 1);
+      break;
+    }
+    case 'image-remove':
+      pd.images.push(op.image);
+      break;
+    case 'highlight-add': {
+      const i = pd.highlights.findIndex((h) => h.id === op.highlightId);
+      if (i >= 0) pd.highlights.splice(i, 1);
+      break;
+    }
+    case 'highlight-remove':
+      pd.highlights.splice(
+        Math.min(op.index, pd.highlights.length),
+        0,
+        op.highlight
+      );
+      break;
+    case 'note-add': {
+      const i = pd.notes.findIndex((n) => n.id === op.noteId);
+      if (i >= 0) pd.notes.splice(i, 1);
+      break;
+    }
+    case 'note-remove':
+      pd.notes.push(op.note);
+      break;
+  }
+  if (pv && pv.rendered) {
+    redrawInk(pv, app);
+    redrawHighlights(pv, app);
+    rebuildObjects(pv, app);
+  }
+  scheduleSave();
+}
+
+// ------------------------------------------------------------- autosave
+
+let saveTimer = 0;
+
+function scheduleSave() {
+  // "Draft" = annotations autosaved to the browser (IndexedDB), distinct
+  // from the Save button which bakes a real PDF file.
+  $('save-state').textContent = 'Saving draft…';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, 500);
+}
+
+async function flushSave() {
+  clearTimeout(saveTimer);
+  if (!app.doc) return;
+  try {
+    await store.saveDoc(app.doc);
+    $('save-state').textContent = 'Draft saved';
+  } catch (err) {
+    console.error('Autosave failed:', err);
+    $('save-state').textContent = 'Draft save failed';
+  }
+}
+
+// ----------------------------------------------------------------- save
+
+function rememberFileHandle(handle) {
+  app.fileHandle = handle;
+  // Persist only real handles (they clone into IndexedDB; test doubles
+  // and polyfills would make the whole record un-storable).
+  if (
+    typeof FileSystemFileHandle !== 'undefined' &&
+    handle instanceof FileSystemFileHandle &&
+    app.doc
+  ) {
+    app.doc.fileHandle = handle;
+    scheduleSave();
+  }
+}
+
+/**
+ * Resolve where to write: the known handle (re-requesting permission if it
+ * lapsed), else a one-time "Save as" picker whose choice is remembered.
+ * Returns null when the File System Access API is unavailable (caller falls
+ * back to a download); throws AbortError when the user cancels the picker.
+ */
+async function resolveSaveHandle() {
+  if (app.fileHandle) {
+    const h = app.fileHandle;
+    if (!h.queryPermission) return h;
+    if ((await h.queryPermission({ mode: 'readwrite' })) === 'granted') return h;
+    if ((await h.requestPermission({ mode: 'readwrite' })) === 'granted') return h;
+    // Permission refused for the remembered file — offer a fresh pick.
+  }
+  if (!window.showSaveFilePicker) return null;
+  const handle = await window.showSaveFilePicker({
+    suggestedName: app.fileName,
+    types: [{ description: 'PDF document', accept: { 'application/pdf': ['.pdf'] } }],
+  });
+  rememberFileHandle(handle);
+  return handle;
+}
+
+async function savePdf() {
+  if (!app.pdf) return;
+  // Resolve the destination FIRST, while the click's user activation is
+  // fresh — permission prompts and pickers refuse stale activations, and
+  // the worker run below can outlive one.
+  let handle = null;
+  try {
+    handle = await resolveSaveHandle();
+  } catch (err) {
+    if (err && err.name === 'AbortError') return; // user cancelled Save
+    console.warn('Save picker unavailable, falling back to download:', err);
+  }
+  const overlay = $('export-overlay');
+  overlay.hidden = false;
+  try {
+    const pagesPayload = [];
+    const transfers = [];
+    for (const [numStr, pd] of Object.entries(app.doc.pages)) {
+      const stretch = pd.stretch || 1;
+      const empty =
+        !pd.strokes.length &&
+        !pd.arrows.length &&
+        !pd.images.length &&
+        !pd.highlights.length &&
+        !pd.notes.length;
+      if (stretch === 1 && empty) continue;
+      const images = [];
+      for (const im of pd.images) {
+        const blob = await store.getImageBlob(app.fingerprint, im.id);
+        if (!blob) continue;
+        const bytes = await blob.arrayBuffer();
+        transfers.push(bytes);
+        images.push({ bytes, mime: blob.type, cx: im.cx, cy: im.cy, w: im.w, h: im.h });
+      }
+      pagesPayload.push({
+        pageIndex: Number(numStr) - 1,
+        stretch,
+        strokes: pd.strokes,
+        arrows: pd.arrows,
+        highlights: pd.highlights,
+        notes: pd.notes,
+        images,
+      });
+    }
+
+    const bytes = app.originalBytes.slice().buffer;
+    transfers.push(bytes);
+
+    const worker = new Worker(new URL('./export-worker.js', import.meta.url), {
+      type: 'module',
+    });
+    const result = await new Promise((resolve, reject) => {
+      worker.onmessage = (e) => resolve(e.data);
+      worker.onerror = (e) => reject(new Error(e.message || 'Worker error'));
+      worker.postMessage({ bytes, pages: pagesPayload }, transfers);
+    });
+    worker.terminate();
+    if (!result.ok) throw new Error(result.error);
+
+    const blob = new Blob([result.bytes], { type: 'application/pdf' });
+    if (handle) {
+      // Overwrite the same file every save — no new copies.
+      const writable = await handle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      // Commit: reload the baked file so what was just saved is now flattened
+      // page content and can no longer be edited/moved in this session.
+      await reloadBakedFile(result.bytes, handle);
+      $('save-state').textContent = `Saved to ${handle.name || app.fileName}`;
+    } else {
+      // No File System Access API: classic download fallback.
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = app.fileName.replace(/\.pdf$/i, '') + '-annotated.pdf';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+    }
+  } catch (err) {
+    console.error('Save failed:', err);
+    alert('Save failed: ' + err.message);
+  } finally {
+    overlay.hidden = true;
+  }
+}
+
+main();

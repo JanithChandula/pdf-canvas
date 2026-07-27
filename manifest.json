@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "PDF Note Taker – Annotate, Highlight & Margin Notes",
+  "short_name": "PDF Notes",
+  "version": "1.0.0",
+  "description": "Take notes on any PDF: handwrite, highlight, add text and images in expandable margins, then save into the original PDF.",
+  "minimum_chrome_version": "110",
+  "permissions": ["declarativeNetRequest", "tabs", "unlimitedStorage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "PDF Note Taker",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["viewer/viewer.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
