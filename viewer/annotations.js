@@ -669,6 +669,12 @@ function createImageEl(pv, app, im) {
   });
   el.addEventListener('pointermove', (e) => {
     if (!mode) return;
+    // See the note handler: a release we never saw would otherwise leave the
+    // image stuck to the pointer.
+    if (!(e.buttons & 1)) {
+      commit();
+      return;
+    }
     const dx = e.clientX - mode.startX;
     const dy = e.clientY - mode.startY;
     if (mode.resize) {
@@ -696,6 +702,7 @@ function createImageEl(pv, app, im) {
   };
   el.addEventListener('pointerup', commit);
   el.addEventListener('pointercancel', commit);
+  el.addEventListener('lostpointercapture', commit);
 
   el.append(img, del, handle);
   return el;
@@ -972,6 +979,14 @@ function createNoteEl(pv, app, note) {
   });
   el.addEventListener('pointermove', (e) => {
     if (!mode) return;
+    // End the drag if the button is no longer held. Without this, a release
+    // we never saw — let go outside the window, focus stolen by another app,
+    // pointer capture broken — leaves the box stuck to the pointer and it
+    // keeps resizing on every later mouse move.
+    if (!(e.buttons & 1)) {
+      commit();
+      return;
+    }
     const dx = e.clientX - mode.startX;
     const dy = e.clientY - mode.startY;
     if (mode.resize) {
@@ -994,6 +1009,9 @@ function createNoteEl(pv, app, note) {
   };
   el.addEventListener('pointerup', commit);
   el.addEventListener('pointercancel', commit);
+  // Losing capture (element re-rendered, browser stole the pointer) also ends
+  // the drag — otherwise the release that follows never reaches us.
+  el.addEventListener('lostpointercapture', commit);
 
   // Double-click edits from any tool.
   el.addEventListener('dblclick', () => {
