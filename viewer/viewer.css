@@ -604,7 +604,6 @@ body.tool-pan .annot-note.editing .note-text { pointer-events: auto; }
 .page-controls {
   position: absolute;
   top: 8px;
-  right: 8px;
   display: flex;
   gap: 2px;
   padding: 2px;
@@ -615,15 +614,20 @@ body.tool-pan .annot-note.editing .note-text { pointer-events: auto; }
   transition: opacity 0.15s ease;
   z-index: 5;
 }
+/* Each cluster sits on the side of the page it widens. */
+.page-controls.right { right: 8px; }
+.page-controls.left { left: 8px; }
 .page-container:hover .page-controls { opacity: 1; }
 .page-controls button {
   background: transparent;
   color: #ececf1;
   border: none;
   border-radius: 7px;
-  padding: 4px 9px;
+  min-width: 26px;
+  padding: 4px 8px;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1;
   cursor: pointer;
   transition: background-color 0.13s ease;
 }

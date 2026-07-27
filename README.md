@@ -32,8 +32,10 @@ interception.
   and auto-continues into the rest once you open a file. It shows once
   (remembered in `localStorage`); replay it anytime from the console with
   `pdfNoteTaker.startTour()`.
-- Hover a page → **+ margin** stretches that page (up to 4×); the dashed line
-  marks where the original page ends.
+- Hover a page → **+** on either side widens that side's margin (up to 3 page
+  widths each, independently). The **left** margin gives you a Cornell-style
+  cue column, the **right** a wide notes column; dashed rules mark where the
+  original page starts and ends. Margins are per page.
 - The toolbar page number is editable: type a page and press Enter (or just
   click away) to jump straight to it; it keeps tracking as you scroll.
 - Tools live in a segmented control in the toolbar: **pan**, **pen**
@@ -149,9 +151,17 @@ Key invariants:
   export needs no CSS math.
 - Export runs in a Web Worker inside the viewer page (not an MV3 offscreen
   document) so the original PDF bytes transfer zero-copy.
-- The margin is created by growing the **CropBox** (what viewers display) on
-  the page's *visual* right — `+x`, `+y`, `-x`, `-y` for `/Rotate`
-  0/90/180/270 — and expanding the MediaBox to the union.
+- Margins are created by growing the **CropBox** (what viewers display) on the
+  page's *visual* left/right, then expanding the MediaBox to the union. Which
+  user-space axis and sign that is depends on `/Rotate`: visual right is
+  `+x`, `+y`, `-x`, `-y` for 0/90/180/270, and visual left is the opposite.
+  Growing leftward moves the box origin negative, so left-margin annotations
+  simply have coordinates left of the page origin.
+- Because a left margin shifts the page within its container, `pv.viewport`
+  is a **shifted wrapper** around the real pdf.js viewport that offsets CSS
+  coordinates by the left margin. `coords.js` and all of `annotations.js` use
+  it unchanged; only the pdf.js `TextLayer` gets the unshifted
+  `pv.pdfViewport`, since it needs a genuine `PageViewport`.
 - `getDocument` is passed `wasmUrl` / `standardFontDataUrl` / `cMapUrl` /
   `iccUrl` (all pointing into `libs/`, all requiring a trailing slash). Miss
   `wasmUrl` and JPEG2000/JBIG2 images fail to decode ("OpenJPEG failed to
