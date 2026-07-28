@@ -56,6 +56,7 @@ const pagesEl = $('pages');
 
 export const app = {
   pdf: null,
+  pdfLoadingTask: null, // owns destroy() for releasing the document
   originalBytes: null, // pristine copy of the source PDF, needed at export
   fingerprint: null,
   fileName: 'document.pdf',
@@ -187,19 +188,51 @@ async function main() {
   }
 }
 
+// Every openPdf() run takes a token. Loading spans several awaits, so a
+// second load (opening another file, or the reload after Save) can start
+// while the first is mid-flight; without this guard the two interleave and
+// each appends its own copy of the page list — the document appears twice.
+// A run whose token has been superseded abandons its work instead.
+let loadToken = 0;
+
+/**
+ * Release a document's worker-side resources. `destroy()` lives on the
+ * loading task, not on PDFDocumentProxy. Freeing memory must never be able
+ * to fail the operation that triggered it, so this swallows everything.
+ */
+function releaseDocument(loadingTask) {
+  try {
+    Promise.resolve(loadingTask?.destroy?.()).catch(() => {});
+  } catch {
+    /* never let cleanup break the caller */
+  }
+}
+
 async function openPdf(arrayBuffer, name) {
-  app.originalBytes = new Uint8Array(arrayBuffer);
+  const token = ++loadToken;
+  const originalBytes = new Uint8Array(arrayBuffer);
   // PDF.js transfers (detaches) the buffer it is given — hand it a copy.
-  app.pdf = await pdfjsLib.getDocument({
-    data: app.originalBytes.slice(),
+  const loadingTask = pdfjsLib.getDocument({
+    data: originalBytes.slice(),
     ...PDF_DOC_OPTIONS,
-  })
-    .promise;
-  app.fingerprint = app.pdf.fingerprints[0];
+  });
+  const pdf = await loadingTask.promise;
+  if (token !== loadToken) {
+    releaseDocument(loadingTask);
+    return;
+  }
+  // Release the previous document; every Save reloads the baked file, so
+  // these would otherwise accumulate for the life of the tab.
+  const prevTask = app.pdfLoadingTask;
+  app.pdfLoadingTask = loadingTask;
+  app.originalBytes = originalBytes;
+  app.pdf = pdf;
+  app.fingerprint = pdf.fingerprints[0];
   app.fileName = name;
   document.title = name;
 
   const rec = await store.loadDoc(app.fingerprint);
+  if (token !== loadToken) return;
   app.doc = rec || { fingerprint: app.fingerprint, pages: {} };
   Object.values(app.doc.pages).forEach(normalizePageData);
   // A previously chosen save destination survives reloads via the record
@@ -216,7 +249,9 @@ async function openPdf(arrayBuffer, name) {
 
   $('empty-state').hidden = true;
   $('file-access-banner').hidden = true;
-  await buildPages();
+  await buildPages(token);
+  if (token !== loadToken) return;
+  if (prevTask && prevTask !== loadingTask) releaseDocument(prevTask);
   setBodyToolClass();
   updatePageIndicator();
 
@@ -258,13 +293,16 @@ async function reloadBakedFile(bakedBytes, handle) {
 
 // ---------------------------------------------------------------- pages
 
-async function buildPages() {
-  pagesEl.textContent = '';
-  app.pages = [];
-
+async function buildPages(token) {
   const proxies = await Promise.all(
     Array.from({ length: app.pdf.numPages }, (_, i) => app.pdf.getPage(i + 1))
   );
+  if (token !== undefined && token !== loadToken) return; // superseded
+
+  // Clear and repopulate with no await in between, so overlapping loads can
+  // never both append into the same list.
+  pagesEl.textContent = '';
+  app.pages = [];
 
   for (const page of proxies) {
     const vp1 = page.getViewport({ scale: 1 });
@@ -445,8 +483,16 @@ function changeMargin(pv, side, delta) {
   const next = Math.min(3, Math.max(0, (pd[key] || 0) + delta));
   if (next === pd[key]) return;
   pd[key] = next;
-  sizePageShell(pv);
-  refreshPageOverlays(pv);
+  // Margins live on the page record, so resize every view of this page
+  // number rather than just the clicked one. There should only ever be one,
+  // but a view whose width has drifted from the record would otherwise jump
+  // several steps at once on the next click — looking like one click added
+  // two margins.
+  for (const view of app.pages) {
+    if (view.num !== pv.num) continue;
+    sizePageShell(view);
+    refreshPageOverlays(view);
+  }
   scheduleSave();
 }
 
@@ -528,9 +574,12 @@ async function ensureRendered(pv) {
     rebuildObjects(pv, app);
     renderTextLayer(pv);
   } catch (err) {
-    if (!/cancel/i.test(String(err && err.name))) {
-      console.error(`Render failed for page ${pv.num}:`, err);
-    }
+    // Cancellations, and pages belonging to a document that has since been
+    // replaced (its worker is gone), are expected — not failures.
+    const benign =
+      /cancel|destroy/i.test(String((err && err.name) + ' ' + (err && err.message))) ||
+      !app.pages.includes(pv);
+    if (!benign) console.error(`Render failed for page ${pv.num}:`, err);
   } finally {
     pv.rendering = false;
   }
@@ -938,10 +987,18 @@ async function savePdf() {
       const writable = await handle.createWritable();
       await writable.write(blob);
       await writable.close();
-      // Commit: reload the baked file so what was just saved is now flattened
-      // page content and can no longer be edited/moved in this session.
-      await reloadBakedFile(result.bytes, handle);
+      // The file is on disk from here on, so nothing below may report the
+      // save as failed. Commit: reload the baked file so what was just saved
+      // is flattened page content and no longer editable in this session.
       $('save-state').textContent = `Saved to ${handle.name || app.fileName}`;
+      try {
+        await reloadBakedFile(result.bytes, handle);
+      } catch (err) {
+        // Saved fine; only the post-save reload failed. Say so honestly
+        // rather than claiming the save failed.
+        console.error('Saved, but reloading the baked file failed:', err);
+        $('save-state').textContent = 'Saved — reload the tab to continue';
+      }
     } else {
       // No File System Access API: classic download fallback.
       const url = URL.createObjectURL(blob);
