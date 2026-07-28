@@ -73,7 +73,8 @@ export const app = {
   pageData(num) {
     if (!this.doc.pages[num]) {
       this.doc.pages[num] = {
-        stretch: 1,
+        mL: 0, // left margin, in page-width units
+        mR: 0, // right margin, in page-width units
         strokes: [],
         arrows: [],
         images: [],
@@ -100,6 +101,15 @@ function normalizePageData(pd) {
   pd.images ??= [];
   pd.highlights ??= [];
   pd.notes ??= [];
+  // Margins are stored per side in page-width units (1 = one page width).
+  // Records saved when there was only a right margin carry `stretch`, a
+  // multiplier of the whole width, so stretch 2 == one page width on the
+  // right. Migrate it once and keep the field off new records.
+  if (pd.mL === undefined || pd.mR === undefined) {
+    pd.mL ??= 0;
+    pd.mR ??= Math.max(0, (pd.stretch || 1) - 1);
+    delete pd.stretch;
+  }
   return pd;
 }
 
@@ -273,7 +283,10 @@ async function buildPages() {
       noteLayer: null,
       textLayerDiv: null,
       textLayer: null, // pdf.js TextLayer instance, for cancel()
-      divider: null,
+      dividerL: null,
+      dividerR: null,
+      pdfViewport: null, // real pdf.js viewport (TextLayer)
+      leftCss: 0, // left margin width in CSS px
       rendered: false,
       renderedScale: 0,
       rendering: false,
@@ -306,20 +319,30 @@ function createPageShell(pv) {
   pv.liveCanvas = document.createElement('canvas');
   pv.liveCanvas.className = 'live-canvas';
 
-  pv.divider = document.createElement('div');
-  pv.divider.className = 'margin-divider';
+  pv.dividerL = document.createElement('div');
+  pv.dividerL.className = 'margin-divider';
+  pv.dividerR = document.createElement('div');
+  pv.dividerR.className = 'margin-divider';
 
-  const controls = document.createElement('div');
-  controls.className = 'page-controls';
-  const shrink = document.createElement('button');
-  shrink.textContent = '− margin';
-  shrink.title = 'Remove margin width';
-  shrink.addEventListener('click', () => changeStretch(pv, -1));
-  const grow = document.createElement('button');
-  grow.textContent = '+ margin';
-  grow.title = 'Stretch this page to add note space';
-  grow.addEventListener('click', () => changeStretch(pv, +1));
-  controls.append(shrink, grow);
+  // One control cluster per side, each sitting on the side it affects.
+  const makeControls = (side) => {
+    const box = document.createElement('div');
+    box.className = `page-controls ${side}`;
+    const label = side === 'left' ? 'left margin' : 'right margin';
+    const shrink = document.createElement('button');
+    shrink.textContent = '−';
+    shrink.title = `Remove ${label}`;
+    shrink.addEventListener('click', () => changeMargin(pv, side, -1));
+    const grow = document.createElement('button');
+    grow.textContent = '+';
+    grow.title = `Add ${label} — blank space for notes`;
+    grow.addEventListener('click', () => changeMargin(pv, side, +1));
+    // Keep − nearest the page on the left so the pair reads outward.
+    box.append(...(side === 'left' ? [grow, shrink] : [shrink, grow]));
+    return box;
+  };
+  const controlsL = makeControls('left');
+  const controlsR = makeControls('right');
 
   const badge = document.createElement('div');
   badge.className = 'page-number-badge';
@@ -333,8 +356,10 @@ function createPageShell(pv) {
     pv.inkCanvas,
     pv.noteLayer,
     pv.liveCanvas,
-    pv.divider,
-    controls,
+    pv.dividerL,
+    pv.dividerR,
+    controlsL,
+    controlsR,
     badge
   );
   pagesEl.appendChild(c);
@@ -344,10 +369,43 @@ function createPageShell(pv) {
   attachPageInteraction(pv, app);
 }
 
-/** Container CSS size from scale + stretch; keeps pv.viewport current. */
+/**
+ * A viewport wrapper that shifts CSS coordinates by the page's left margin.
+ * PDF.js maps PDF points to coordinates whose origin is the page's own
+ * top-left; once a left margin exists the page sits that far into the
+ * container, so every annotation conversion must account for the offset.
+ * Wrapping it here keeps coords.js and all of annotations.js untouched —
+ * they only ever use these three members.
+ */
+function shiftViewport(vp, dx) {
+  if (!dx) return vp;
+  return {
+    scale: vp.scale,
+    width: vp.width,
+    height: vp.height,
+    convertToPdfPoint: (x, y) => vp.convertToPdfPoint(x - dx, y),
+    convertToViewportPoint: (px, py) => {
+      const [x, y] = vp.convertToViewportPoint(px, py);
+      return [x + dx, y];
+    },
+  };
+}
+
+/** Margins for a page, in page-width units, migrating the legacy `stretch`. */
+function marginsOf(pv) {
+  const pd = app.doc.pages[pv.num];
+  if (!pd) return { mL: 0, mR: 0 };
+  return {
+    mL: pd.mL ?? 0,
+    mR: pd.mR ?? Math.max(0, (pd.stretch || 1) - 1),
+  };
+}
+
+/** Container CSS size from scale + margins; keeps pv.viewport current. */
 function sizePageShell(pv) {
-  const stretch = stretchOf(pv);
-  pv.viewport = pv.page.getViewport({ scale: app.scale });
+  const { mL, mR } = marginsOf(pv);
+  const real = pv.page.getViewport({ scale: app.scale });
+  pv.pdfViewport = real; // unshifted — pdf.js TextLayer needs the real one
   // pdf.js v6 TextLayer sizes itself with CSS vars the host must provide:
   // it writes width/height as round(down, var(--total-scale-factor) * <pts>,
   // var(--scale-round-x)) onto the text-layer div.
@@ -355,28 +413,38 @@ function sizePageShell(pv) {
   pv.container.style.setProperty('--total-scale-factor', app.scale);
   pv.container.style.setProperty('--scale-round-x', '1px');
   pv.container.style.setProperty('--scale-round-y', '1px');
+
   const pageW = Math.round(pv.baseW * app.scale);
-  const w = Math.round(pv.baseW * app.scale * stretch);
   const h = Math.round(pv.baseH * app.scale);
-  pv.container.style.width = w + 'px';
+  const leftCss = Math.round(pv.baseW * app.scale * mL);
+  const rightCss = Math.round(pv.baseW * app.scale * mR);
+  pv.leftCss = leftCss;
+  pv.viewport = shiftViewport(real, leftCss);
+
+  pv.container.style.width = leftCss + pageW + rightCss + 'px';
   pv.container.style.height = h + 'px';
+  pv.container.classList.toggle('stretched', mL > 0 || mR > 0);
+
+  // The page itself — canvas and selectable text — sits after the left margin.
+  pv.pdfCanvas.style.left = leftCss + 'px';
+  pv.textLayerDiv.style.left = leftCss + 'px';
   pv.textLayerDiv.style.width = pageW + 'px';
   pv.textLayerDiv.style.height = h + 'px';
-  pv.container.classList.toggle('stretched', stretch > 1);
-  pv.divider.style.left = pageW + 'px';
-  pv.divider.style.display = stretch > 1 ? '' : 'none';
+
+  // Dashed rules marking where the original page starts and ends.
+  pv.dividerL.style.left = leftCss + 'px';
+  pv.dividerL.style.display = mL > 0 ? '' : 'none';
+  pv.dividerR.style.left = leftCss + pageW + 'px';
+  pv.dividerR.style.display = mR > 0 ? '' : 'none';
 }
 
-function stretchOf(pv) {
-  const pd = app.doc.pages[pv.num];
-  return (pd && pd.stretch) || 1;
-}
-
-function changeStretch(pv, delta) {
+/** Grow/shrink one side's margin by `delta` page widths. */
+function changeMargin(pv, side, delta) {
   const pd = app.pageData(pv.num);
-  const next = Math.min(4, Math.max(1, (pd.stretch || 1) + delta));
-  if (next === pd.stretch) return;
-  pd.stretch = next;
+  const key = side === 'left' ? 'mL' : 'mR';
+  const next = Math.min(3, Math.max(0, (pd[key] || 0) + delta));
+  if (next === pd[key]) return;
+  pd[key] = next;
   sizePageShell(pv);
   refreshPageOverlays(pv);
   scheduleSave();
@@ -452,7 +520,8 @@ async function ensureRendered(pv) {
       pv.renderedScale = scale;
     } while (pv.renderedScale !== app.scale);
     pv.rendered = true;
-    pv.viewport = pv.page.getViewport({ scale: app.scale });
+    pv.pdfViewport = pv.page.getViewport({ scale: app.scale });
+    pv.viewport = shiftViewport(pv.pdfViewport, pv.leftCss || 0);
     sizeOverlayCanvases(pv);
     redrawInk(pv, app);
     redrawHighlights(pv, app);
@@ -477,7 +546,9 @@ async function renderTextLayer(pv) {
     pv.textLayer = new pdfjsLib.TextLayer({
       textContentSource: pv.page.streamTextContent(),
       container: pv.textLayerDiv,
-      viewport: pv.viewport,
+      // The real viewport: TextLayer needs a genuine PageViewport, and the
+      // div itself is already offset by the left margin.
+      viewport: pv.pdfViewport,
     });
     await pv.textLayer.render();
   } catch {
@@ -818,14 +889,15 @@ async function savePdf() {
     const pagesPayload = [];
     const transfers = [];
     for (const [numStr, pd] of Object.entries(app.doc.pages)) {
-      const stretch = pd.stretch || 1;
+      const mL = pd.mL || 0;
+      const mR = pd.mR || 0;
       const empty =
         !pd.strokes.length &&
         !pd.arrows.length &&
         !pd.images.length &&
         !pd.highlights.length &&
         !pd.notes.length;
-      if (stretch === 1 && empty) continue;
+      if (!mL && !mR && empty) continue;
       const images = [];
       for (const im of pd.images) {
         const blob = await store.getImageBlob(app.fingerprint, im.id);
@@ -836,7 +908,8 @@ async function savePdf() {
       }
       pagesPayload.push({
         pageIndex: Number(numStr) - 1,
-        stretch,
+        mL,
+        mR,
         strokes: pd.strokes,
         arrows: pd.arrows,
         highlights: pd.highlights,

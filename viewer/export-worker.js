@@ -4,7 +4,8 @@
 // while a worker receives the ArrayBuffer as a zero-copy transferable and
 // keeps the UI thread free.
 //
-// Input :  { bytes, pages: [{ pageIndex, stretch, strokes, arrows, images, ... }] }
+// Input :  { bytes, pages: [{ pageIndex, mL, mR, strokes, arrows, images, ... }] }
+//   mL/mR : left & right margins in page-width units (legacy: `stretch`)
 //   strokes: [{ color, size, sim, points: [[x, y, pressure]] }]  (PDF points)
 //   arrows : [{ color, size, x1, y1, x2, y2 }]  (tail -> head, PDF points)
 //   images : [{ bytes, mime, cx, cy, w, h }]  (center + visual size, PDF pts)
@@ -66,12 +67,25 @@ self.onmessage = async (e) => {
 
 async function processPage(
   doc,
-  { pageIndex, stretch, strokes, images, highlights = [], notes = [], arrows = [] }
+  {
+    pageIndex,
+    stretch,
+    mL,
+    mR,
+    strokes,
+    images,
+    highlights = [],
+    notes = [],
+    arrows = [],
+  }
 ) {
   const page = doc.getPage(pageIndex);
   const rot = normalizeRotation(page.getRotation().angle);
 
-  if (stretch > 1) expandBoxes(page, rot, stretch);
+  // `stretch` is the legacy right-only field; mL/mR supersede it.
+  const marginL = mL ?? 0;
+  const marginR = mR ?? Math.max(0, (stretch || 1) - 1);
+  if (marginL > 0 || marginR > 0) expandBoxes(page, rot, marginL, marginR);
 
   // Paint order mirrors the on-screen stacking (bottom -> top): highlights
   // (multiply-blended so text stays legible), then IMAGES as the lowest
@@ -299,22 +313,30 @@ function normalizeRotation(angle) {
  *   0 -> +x , 90 -> +y , 180 -> -x , 270 -> -y
  * (matching the PDF.js viewport transform the annotations were captured in).
  */
-function expandBoxes(page, rot, stretch) {
+function expandBoxes(page, rot, mL, mR) {
   const cb = page.getCropBox();
   const mb = page.getMediaBox();
   const nc = { x: cb.x, y: cb.y, width: cb.width, height: cb.height };
+  // Margins are given in page-width units on the *visual* left/right; which
+  // user-space axis and direction that is depends on /Rotate. For 0 and 180
+  // the page grows horizontally, for 90/270 vertically, and the box origin
+  // moves whenever growth happens in the negative direction.
+  const left = cb.width * mL;
+  const right = cb.width * mR;
+  const up = cb.height * mL;
+  const down = cb.height * mR;
   if (rot === 0) {
-    nc.width += cb.width * (stretch - 1);
+    nc.x -= left;
+    nc.width += left + right;
   } else if (rot === 90) {
-    nc.height += cb.height * (stretch - 1);
+    nc.y -= up;
+    nc.height += up + down;
   } else if (rot === 180) {
-    const extra = cb.width * (stretch - 1);
-    nc.x -= extra;
-    nc.width += extra;
+    nc.x -= right;
+    nc.width += left + right;
   } else {
-    const extra = cb.height * (stretch - 1);
-    nc.y -= extra;
-    nc.height += extra;
+    nc.y -= down;
+    nc.height += up + down;
   }
   page.setCropBox(nc.x, nc.y, nc.width, nc.height);
 
