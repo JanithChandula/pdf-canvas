@@ -40,6 +40,20 @@ function pageData(app, pv) {
   return app.pageData(pv.num);
 }
 
+/**
+ * Image files on a clipboard. Copied image DATA arrives as items; image
+ * FILES copied in the OS file manager arrive in `files` — accept both.
+ */
+function imageFilesFromClipboard(dt) {
+  if (!dt) return [];
+  const fromItems = [...(dt.items || [])]
+    .filter((i) => i.type.startsWith('image/'))
+    .map((i) => i.getAsFile())
+    .filter(Boolean);
+  if (fromItems.length) return fromItems;
+  return [...(dt.files || [])].filter((f) => f.type.startsWith('image/'));
+}
+
 // ------------------------------------------------------------------ ink
 
 export function redrawInk(pv, app) {
@@ -563,18 +577,10 @@ export function initGlobalAnnotationListeners(app) {
   });
 
   window.addEventListener('paste', (e) => {
+    // Notes handle their own paste (see createNoteEl) so an image pasted
+    // while typing still lands on the page rather than inside the text box.
     if (!app.pdf || e.target.isContentEditable) return;
-    // Copied image DATA arrives as items; image FILES copied in the OS file
-    // manager arrive in clipboardData.files — accept both.
-    const fromItems = [...(e.clipboardData?.items || [])]
-      .filter((i) => i.type.startsWith('image/'))
-      .map((i) => i.getAsFile())
-      .filter(Boolean);
-    const files = fromItems.length
-      ? fromItems
-      : [...(e.clipboardData?.files || [])].filter((f) =>
-          f.type.startsWith('image/')
-        );
+    const files = imageFilesFromClipboard(e.clipboardData);
     if (files.length) insertImageFiles(app, files);
   });
 
@@ -691,21 +697,36 @@ async function addImage(pv, app, file, cssX, cssY) {
   objectUrls.set(im.id, URL.createObjectURL(blob));
   pd.images.push(im);
   app.pushUndo({ type: 'image-add', num: pv.num, imageId: im.id });
-  rebuildObjects(pv, app);
+  rebuildImages(pv, app); // leaves any focused note (and its caret) intact
   app.scheduleSave();
 }
 
 export function rebuildObjects(pv, app) {
-  // The note els are about to be recreated; drop the toolbar's stale target
-  // (without deleting an in-progress empty note).
-  if (activeNote && activeNote.pv === pv) clearActiveNote(false);
+  rebuildImages(pv, app);
+  rebuildNotes(pv, app);
+}
+
+/**
+ * Rebuild only the image layer. Kept separate because recreating the note
+ * elements destroys whichever one has focus — inserting an image while the
+ * user is typing would otherwise throw away their caret mid-sentence.
+ */
+export function rebuildImages(pv, app) {
   pv.imageLayer.textContent = '';
-  pv.noteLayer.textContent = '';
   const pd = app.doc.pages[pv.num];
   if (!pd) return;
   for (const im of pd.images || []) {
     pv.imageLayer.appendChild(createImageEl(pv, app, im));
   }
+}
+
+function rebuildNotes(pv, app) {
+  // The note els are about to be recreated; drop the toolbar's stale target
+  // (without deleting an in-progress empty note).
+  if (activeNote && activeNote.pv === pv) clearActiveNote(false);
+  pv.noteLayer.textContent = '';
+  const pd = app.doc.pages[pv.num];
+  if (!pd) return;
   for (const note of pd.notes || []) {
     pv.noteLayer.appendChild(createNoteEl(pv, app, note));
   }
@@ -747,7 +768,7 @@ function createImageEl(pv, app, im) {
       app.pushUndo({ type: 'image-remove', num: pv.num, image: pd.images[i] });
       pd.images.splice(i, 1);
     }
-    rebuildObjects(pv, app);
+    rebuildImages(pv, app);
     app.scheduleSave();
   });
 
@@ -1020,11 +1041,21 @@ function createNoteEl(pv, app, note) {
   // Paste as plain text: keeps the stored model to <b>/<br> only, and stops
   // pasted web markup (fonts, colours, links) leaking into the note.
   text.addEventListener('paste', (e) => {
-    if (!e.clipboardData) return;
-    const plain = e.clipboardData.getData('text/plain');
-    if (!plain) return; // let image paste fall through to the global handler
+    const dt = e.clipboardData;
+    if (!dt) return;
+    // A note stores plain text runs only, so the browser must never insert
+    // anything itself: contenteditable happily embeds a pasted image as an
+    // <img>, which the run serializer then silently drops on the next
+    // rebuild — the image looks pasted, then disappears. Always take over.
     e.preventDefault();
-    document.execCommand('insertText', false, plain);
+    const plain = dt.getData('text/plain');
+    if (plain) {
+      document.execCommand('insertText', false, plain);
+      return;
+    }
+    // Image pasted while typing: place it on the page, not in the text box.
+    const files = imageFilesFromClipboard(dt);
+    if (files.length) insertImageFiles(app, files);
   });
   text.addEventListener('focus', () => {
     el.classList.add('editing');
