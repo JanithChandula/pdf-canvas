@@ -9,6 +9,17 @@
 // PUTs them to the dev server, which writes them into tools/fixtures/.
 // Run by opening this page while `node tools/dev-server.mjs` is running.
 
+// Tile copy. Marquee leads with the differentiator; the small tile has far
+// less room, so it leads with the product name.
+const MARQUEE_TILE = {
+  headline: ['Notes beside the text.', 'Not on top of it.'],
+  brand: 'PDF Note Taker & Annotator',
+};
+const SMALL_TILE = {
+  headline: ['PDF Note Taker'],
+  brand: 'Notes beside the text, not on top of it.',
+};
+
 const ACCENT_A = '#4f8ef7';
 const ACCENT_B = '#2563eb';
 const MARGIN_TINT = '#fdf3dc';
@@ -20,9 +31,11 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 
 /** The mark: a page whose right-hand margin is stretched and written in. */
-function drawIcon(ctx, S, { bleed = true } = {}) {
+function drawIcon(ctx, S, { bleed = true, clear = true } = {}) {
   const u = (v) => v * S;
-  ctx.clearRect(0, 0, S, S);
+  // Only clear when the icon owns the canvas. Composited onto a promo tile,
+  // clearing would punch transparent holes at the rounded corners.
+  if (clear) ctx.clearRect(0, 0, S, S);
 
   if (bleed) {
     const g = ctx.createLinearGradient(0, 0, S, S);
@@ -102,7 +115,7 @@ function fitFont(ctx, text, maxW, start, weight) {
   return size;
 }
 
-function drawPromo(ctx, W, H) {
+function drawPromo(ctx, W, H, content) {
   ctx.fillStyle = '#17171b';
   ctx.fillRect(0, 0, W, H);
   // Soft accent glow behind the mark.
@@ -119,40 +132,34 @@ function drawPromo(ctx, W, H) {
   ctx.shadowColor = 'rgba(0,0,0,0.45)';
   ctx.shadowBlur = H * 0.06;
   ctx.shadowOffsetY = H * 0.02;
-  drawIcon(ctx, S);
+  drawIcon(ctx, S, { clear: false });
   ctx.restore();
   ctx.shadowColor = 'transparent';
 
-  // Text column, auto-fitted so nothing ever clips at either tile size.
+  // Text column. The headline carries the tile; the brand line sits under it
+  // muted. Everything is auto-fitted so it can never clip at either size.
   const tx = ix + S + Math.round(W * 0.05);
   const maxW = W - tx - Math.round(W * 0.05);
-  const title = 'PDF Note Taker';
-  const l1 = 'Annotate, highlight & write';
-  const l2 = 'in expandable page margins';
+  const lines = content.headline;
+  const longest = lines.reduce((a, b) => (a.length > b.length ? a : b));
 
-  const tSize = fitFont(ctx, title, maxW, Math.round(H * 0.145), 600);
-  const sSize = fitFont(
-    ctx,
-    l1.length > l2.length ? l1 : l2,
-    maxW,
-    Math.round(tSize * 0.52),
-    400
-  );
-  const lead = sSize * 1.35;
-  const block = tSize + lead * 2;
-  let y = (H - block) / 2 + tSize * 0.82;
+  const hSize = fitFont(ctx, longest, maxW, Math.round(H * 0.155), 700);
+  const bSize = fitFont(ctx, content.brand, maxW, Math.round(hSize * 0.42), 400);
+  const lead = hSize * 1.16;
+  const block = lead * (lines.length - 1) + hSize + bSize * 2.0;
+  let y = (H - block) / 2 + hSize * 0.82;
 
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#f4f4f7';
-  ctx.font = `600 ${tSize}px system-ui, -apple-system, sans-serif`;
-  ctx.fillText(title, tx, y);
+  ctx.font = `700 ${hSize}px system-ui, -apple-system, sans-serif`;
+  lines.forEach((line, i) => {
+    ctx.fillText(line, tx, y + lead * i);
+  });
 
-  ctx.fillStyle = '#a5accd';
-  ctx.font = `400 ${sSize}px system-ui, -apple-system, sans-serif`;
-  y += lead * 1.05;
-  ctx.fillText(l1, tx, y);
-  y += lead;
-  ctx.fillText(l2, tx, y);
+  y += lead * (lines.length - 1) + bSize * 1.9;
+  ctx.fillStyle = '#8f97b8';
+  ctx.font = `400 ${bSize}px system-ui, -apple-system, sans-serif`;
+  ctx.fillText(content.brand, tx, y);
 }
 
 async function put(name, canvas) {
@@ -172,13 +179,13 @@ async function put(name, canvas) {
   }
   const promo = document.createElement('canvas');
   promo.width = 440; promo.height = 280;
-  drawPromo(promo.getContext('2d'), 440, 280);
+  drawPromo(promo.getContext('2d'), 440, 280, SMALL_TILE);
   document.getElementById('out').appendChild(promo);
   results.push(await put('promo-440x280.png', promo));
 
   const marquee = document.createElement('canvas');
   marquee.width = 1400; marquee.height = 560;
-  drawPromo(marquee.getContext('2d'), 1400, 560);
+  drawPromo(marquee.getContext('2d'), 1400, 560, MARQUEE_TILE);
   results.push(await put('promo-1400x560.png', marquee));
 
   document.getElementById('log').textContent = results.join(' | ');
