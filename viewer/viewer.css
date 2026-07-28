@@ -156,9 +156,11 @@ body { display: flex; flex-direction: column; }
 #pen-color-wrap, #highlight-color-wrap, #pen-size-wrap { display: none; }
 body.tool-pen #pen-color-wrap,
 body.tool-arrow #pen-color-wrap,
+body.tool-box #pen-color-wrap,
 body.tool-text #pen-color-wrap,
 body.tool-pen #pen-size-wrap,
 body.tool-arrow #pen-size-wrap,
+body.tool-box #pen-size-wrap,
 body.tool-highlight #highlight-color-wrap { display: inline-flex; }
 body.tool-pan .tb-contextual,
 body.tool-eraser .tb-contextual { display: none; }
@@ -352,7 +354,8 @@ body.tool-pan .page-container canvas.live-canvas,
 body.tool-highlight .page-container canvas.live-canvas,
 body.tool-text .page-container canvas.live-canvas { pointer-events: none; }
 body.tool-pen .page-container canvas.live-canvas,
-body.tool-arrow .page-container canvas.live-canvas { cursor: crosshair; }
+body.tool-arrow .page-container canvas.live-canvas,
+body.tool-box .page-container canvas.live-canvas { cursor: crosshair; }
 body.tool-eraser .page-container canvas.live-canvas { cursor: cell; }
 body.tool-text .page-container { cursor: text; }
 

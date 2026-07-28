@@ -8,6 +8,7 @@
 //   mL/mR : left & right margins in page-width units (legacy: `stretch`)
 //   strokes: [{ color, size, sim, points: [[x, y, pressure]] }]  (PDF points)
 //   arrows : [{ color, size, x1, y1, x2, y2 }]  (tail -> head, PDF points)
+//   boxes  : [{ color, size, x, y, w, h }]  hollow outline, PDF points
 //   images : [{ bytes, mime, cx, cy, w, h }]  (center + visual size, PDF pts)
 //   notes  : [{ color, size, x, y, w, text }]  (top-left + wrap width, PDF pts)
 // Output:  { ok: true, bytes: Uint8Array } | { ok: false, error }
@@ -77,6 +78,7 @@ async function processPage(
     highlights = [],
     notes = [],
     arrows = [],
+    boxes = [],
   }
 ) {
   const page = doc.getPage(pageIndex);
@@ -143,6 +145,21 @@ async function processPage(
       `M ${h0[0]} ${-h0[1]} L ${tip[0]} ${-tip[1]} ` +
       `L ${h2[0]} ${-h2[1]} Z`;
     page.drawSvgPath(headPath, { x: 0, y: 0, color });
+  }
+
+  for (const b of boxes) {
+    // Outline only. pdf-lib defaults to a black fill *only* when neither
+    // `color` nor `borderColor` is given, so passing borderColor alone
+    // leaves the middle transparent. Coordinates are already axis-aligned
+    // in user space, so no rotation is applied.
+    page.drawRectangle({
+      x: b.x,
+      y: b.y,
+      width: b.w,
+      height: b.h,
+      borderColor: hexToRgb(b.color),
+      borderWidth: b.size,
+    });
   }
 
   if (notes.length) {

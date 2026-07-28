@@ -78,6 +78,7 @@ export const app = {
         mR: 0, // right margin, in page-width units
         strokes: [],
         arrows: [],
+        boxes: [],
         images: [],
         highlights: [],
         notes: [],
@@ -99,6 +100,7 @@ export const app = {
 function normalizePageData(pd) {
   pd.strokes ??= [];
   pd.arrows ??= [];
+  pd.boxes ??= [];
   pd.images ??= [];
   pd.highlights ??= [];
   pd.notes ??= [];
@@ -685,7 +687,7 @@ function wireToolbar() {
   pageInput.addEventListener('change', jumpFromInput);
   pageInput.addEventListener('focus', () => pageInput.select());
 
-  for (const tool of ['pan', 'pen', 'arrow', 'highlight', 'text', 'eraser']) {
+  for (const tool of ['pan', 'pen', 'arrow', 'box', 'highlight', 'text', 'eraser']) {
     $(`tool-${tool}`).addEventListener('click', () => setTool(tool));
   }
   $('pen-color').addEventListener('input', (e) => {
@@ -722,6 +724,7 @@ function wireToolbar() {
     } else if (e.key === 'v') setTool('pan');
     else if (e.key === 'p') setTool('pen');
     else if (e.key === 'a') setTool('arrow');
+    else if (e.key === 'r') setTool('box');
     else if (e.key === 'h') setTool('highlight');
     else if (e.key === 't') setTool('text');
     else if (e.key === 'e') setTool('eraser');
@@ -735,7 +738,7 @@ function wireToolbar() {
 
 function setTool(tool) {
   app.tool = tool;
-  for (const t of ['pan', 'pen', 'arrow', 'highlight', 'text', 'eraser']) {
+  for (const t of ['pan', 'pen', 'arrow', 'box', 'highlight', 'text', 'eraser']) {
     $(`tool-${t}`).classList.toggle('active', t === tool);
   }
   setBodyToolClass();
@@ -819,6 +822,14 @@ function undo() {
     }
     case 'arrow-remove':
       pd.arrows.splice(Math.min(op.index, pd.arrows.length), 0, op.arrow);
+      break;
+    case 'box-add': {
+      const i = pd.boxes.findIndex((b) => b.id === op.boxId);
+      if (i >= 0) pd.boxes.splice(i, 1);
+      break;
+    }
+    case 'box-remove':
+      pd.boxes.splice(Math.min(op.index, pd.boxes.length), 0, op.box);
       break;
     case 'image-add': {
       const i = pd.images.findIndex((im) => im.id === op.imageId);
@@ -943,6 +954,7 @@ async function savePdf() {
       const empty =
         !pd.strokes.length &&
         !pd.arrows.length &&
+        !pd.boxes.length &&
         !pd.images.length &&
         !pd.highlights.length &&
         !pd.notes.length;
@@ -961,6 +973,7 @@ async function savePdf() {
         mR,
         strokes: pd.strokes,
         arrows: pd.arrows,
+        boxes: pd.boxes,
         highlights: pd.highlights,
         notes: pd.notes,
         images,
