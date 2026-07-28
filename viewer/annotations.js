@@ -36,12 +36,34 @@ export function redrawInk(pv, app) {
   for (const s of pd.strokes) {
     paintStroke(ctx, pv, s.points, s.size, s.color, s.sim, true);
   }
-  // Arrows share the ink layer (above images, below notes).
+  // Arrows and boxes share the ink layer (above images, below notes).
   for (const a of pd.arrows || []) {
     const [x1, y1] = pdfToCss(pv.viewport, a.x1, a.y1);
     const [x2, y2] = pdfToCss(pv.viewport, a.x2, a.y2);
     paintArrow(ctx, x1, y1, x2, y2, pdfLenToCss(pv.viewport, a.size), a.color);
   }
+  for (const b of pd.boxes || []) {
+    // Stored as an axis-aligned rect in PDF space; convert opposite corners
+    // so it stays correct at any zoom and on rotated pages.
+    const [ax, ay] = pdfToCss(pv.viewport, b.x, b.y);
+    const [bx, by] = pdfToCss(pv.viewport, b.x + b.w, b.y + b.h);
+    paintBox(ctx, ax, ay, bx, by, pdfLenToCss(pv.viewport, b.size), b.color);
+  }
+}
+
+/** Draw one hollow box (outline only — the middle stays transparent). */
+function paintBox(ctx, x1, y1, x2, y2, cssSize, color) {
+  const x = Math.min(x1, x2);
+  const y = Math.min(y1, y2);
+  const w = Math.abs(x2 - x1);
+  const h = Math.abs(y2 - y1);
+  if (w < 0.5 || h < 0.5) return;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = cssSize;
+  ctx.lineJoin = 'miter';
+  ctx.strokeRect(x, y, w, h); // no fill: interior shows the page through
+  ctx.restore();
 }
 
 /** Draw one arrow (shaft + filled head) in CSS-pixel coordinates. */
@@ -225,6 +247,8 @@ export function attachPageInteraction(pv, app) {
       clearCanvas(ctx, canvas);
       if (active.arrow) {
         paintArrow(ctx, active.x1, active.y1, active.x2, active.y2, active.cssSize, active.color);
+      } else if (active.box) {
+        paintBox(ctx, active.x1, active.y1, active.x2, active.y2, active.cssSize, active.color);
       } else {
         paintStroke(ctx, pv, active.pts, active.cssSize, active.color, active.sim, false);
       }
@@ -248,11 +272,11 @@ export function attachPageInteraction(pv, app) {
       eraseAt(pv, app, e.offsetX, e.offsetY);
       return;
     }
-    if (app.tool === 'arrow') {
+    if (app.tool === 'arrow' || app.tool === 'box') {
       const x = clampX(e.offsetX);
       const y = clampY(e.offsetY);
       active = {
-        arrow: true,
+        [app.tool]: true, // `arrow` or `box`
         x1: x,
         y1: y,
         x2: x,
@@ -279,9 +303,18 @@ export function attachPageInteraction(pv, app) {
       eraseAt(pv, app, e.offsetX, e.offsetY);
       return;
     }
-    if (active.arrow) {
+    if (active.arrow || active.box) {
       active.x2 = clampX(e.offsetX);
       active.y2 = clampY(e.offsetY);
+      // Shift constrains a box to a perfect square.
+      if (active.box && e.shiftKey) {
+        const side = Math.min(
+          Math.abs(active.x2 - active.x1),
+          Math.abs(active.y2 - active.y1)
+        );
+        active.x2 = active.x1 + Math.sign(active.x2 - active.x1) * side;
+        active.y2 = active.y1 + Math.sign(active.y2 - active.y1) * side;
+      }
       renderLive();
       return;
     }
@@ -295,9 +328,10 @@ export function attachPageInteraction(pv, app) {
     const a = active;
     active = null;
     if (a.erase) return;
-    if (a.arrow) {
+    if (a.arrow || a.box) {
       clearCanvas(canvas.getContext('2d'), canvas);
-      commitArrow(pv, app, a);
+      if (a.arrow) commitArrow(pv, app, a);
+      else commitBox(pv, app, a);
       return;
     }
     if (!a.pts.length) return;
@@ -342,6 +376,29 @@ function commitArrow(pv, app, a) {
   app.scheduleSave();
 }
 
+function commitBox(pv, app, a) {
+  // Ignore accidental taps (a real box needs a drag).
+  if (Math.abs(a.x2 - a.x1) < 6 || Math.abs(a.y2 - a.y1) < 6) return;
+  // Normalise to a bottom-left origin plus size in PDF space. Page rotation
+  // is always a multiple of 90°, so a screen-aligned box stays axis-aligned
+  // in user space and needs no rotation at export.
+  const [ax, ay] = cssToPdf(pv.viewport, a.x1, a.y1);
+  const [bx, by] = cssToPdf(pv.viewport, a.x2, a.y2);
+  const rec = {
+    id: uid(),
+    color: a.color,
+    size: app.penSize, // border width in PDF points
+    x: r2(Math.min(ax, bx)),
+    y: r2(Math.min(ay, by)),
+    w: r2(Math.abs(bx - ax)),
+    h: r2(Math.abs(by - ay)),
+  };
+  pageData(app, pv).boxes.push(rec);
+  app.pushUndo({ type: 'box-add', num: pv.num, boxId: rec.id });
+  redrawInk(pv, app);
+  app.scheduleSave();
+}
+
 /** Squared distance from point p to segment ab (all in PDF points). */
 function distSqToSegment(px, py, ax, ay, bx, by) {
   const dx = bx - ax;
@@ -361,7 +418,8 @@ function eraseAt(pv, app, cssX, cssY) {
     !pd ||
     (!pd.strokes.length &&
       !(pd.highlights || []).length &&
-      !(pd.arrows || []).length)
+      !(pd.arrows || []).length &&
+      !(pd.boxes || []).length)
   ) {
     return;
   }
@@ -419,6 +477,24 @@ function eraseAt(pv, app, cssX, cssY) {
     if (distSqToSegment(px, py, a.x1, a.y1, a.x2, a.y2) <= hitSq) {
       app.pushUndo({ type: 'arrow-remove', num: pv.num, arrow: a, index: i });
       arrows.splice(i, 1);
+      removed = true;
+    }
+  }
+  const boxes = pd.boxes || [];
+  for (let i = boxes.length - 1; i >= 0; i--) {
+    const b = boxes[i];
+    const hitSq = (radius + b.size / 2) ** 2;
+    // Only the outline is erasable — the hollow middle is not part of it.
+    const x2 = b.x + b.w;
+    const y2 = b.y + b.h;
+    const onEdge =
+      distSqToSegment(px, py, b.x, b.y, x2, b.y) <= hitSq ||
+      distSqToSegment(px, py, x2, b.y, x2, y2) <= hitSq ||
+      distSqToSegment(px, py, x2, y2, b.x, y2) <= hitSq ||
+      distSqToSegment(px, py, b.x, y2, b.x, b.y) <= hitSq;
+    if (onEdge) {
+      app.pushUndo({ type: 'box-remove', num: pv.num, box: b, index: i });
+      boxes.splice(i, 1);
       removed = true;
     }
   }

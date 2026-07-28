@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "PDF Note Taker – Annotate, Highlight & Margin Notes",
+  "name": "PDF Note Taker & Annotator – Margin Notes, Highlight",
   "short_name": "PDF Notes",
   "version": "1.0.0",
-  "description": "Take notes on any PDF: handwrite, highlight, add text and images in expandable margins, then save into the original PDF.",
+  "description": "Take notes beside any PDF. Widen the left or right margin, then handwrite, highlight, type and draw — all saved into the PDF.",
   "minimum_chrome_version": "110",
   "permissions": ["declarativeNetRequest", "tabs", "unlimitedStorage"],
   "host_permissions": ["<all_urls>"],

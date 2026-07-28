@@ -40,13 +40,19 @@ interception.
   click away) to jump straight to it; it keeps tracking as you scroll.
 - Tools live in a segmented control in the toolbar: **pan**, **pen**
   (pressure-sensitive with a stylus), **arrow** (drag tail→head to point at
-  something), **highlighter**, **text**, and **eraser** (removes strokes,
-  arrows and highlights). `V` / `P` / `A` / `H` / `T` / `E` switch tools,
+  something), **box** (drag a hollow rectangle; hold Shift for a square),
+  **highlighter**, **text**, and **eraser** (removes strokes, arrows, boxes
+  and highlights). `V` / `P` / `A` / `R` / `H` / `T` / `E` switch tools,
   `Ctrl/Cmd+Z` undoes. The colour swatch and pen-size slider are
   **contextual** — only the controls the active tool actually uses are shown
-  (pen & arrow → colour + size, text → colour, highlighter → its own
+  (pen, arrow & box → colour + size, text → colour, highlighter → its own
   colour), so the toolbar stays uncluttered. Narrow windows progressively
   drop the size slider and the Save label rather than wrapping.
+- **Boxes** are outline-only — the middle stays transparent so the page
+  shows through. pdf-lib only falls back to a black fill when *neither*
+  `color` nor `borderColor` is given, so the export passes `borderColor`
+  alone. They're stored axis-aligned in PDF space, which stays correct on
+  rotated pages, and only the outline is erasable (not the hollow middle).
 - **Arrows** share the ink layer and the pen's colour/size. On export the
   shaft is drawn as a stroked line and the head as a filled triangle, both
   baked into the page (verified in the exported content stream).
