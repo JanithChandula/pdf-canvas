@@ -19,6 +19,20 @@ const uid = () =>
 
 const objectUrls = new Map(); // imageId -> blob object URL (session cache)
 
+/**
+ * Revoke cached blob URLs. Each one pins its whole Blob in memory for the
+ * life of the tab, so they must be released when the document changes (or
+ * when an image is deleted) rather than accumulating.
+ */
+export function releaseImageUrls(keepIds) {
+  const keep = keepIds ? new Set(keepIds) : null;
+  for (const [id, url] of objectUrls) {
+    if (keep && keep.has(id)) continue;
+    URL.revokeObjectURL(url);
+    objectUrls.delete(id);
+  }
+}
+
 const DEFAULT_NOTE_W_PT = 220; // default text-note content width, PDF points
 const MIN_NOTE_W_CSS = 44; // minimum on-screen box width
 
@@ -87,6 +101,26 @@ function paintArrow(ctx, x1, y1, x2, y2, cssSize, color) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
+}
+
+/**
+ * The live canvas carries only the in-flight stroke, so its backing store is
+ * allocated on pointerdown and freed on release — at full page size and high
+ * zoom it would otherwise sit idle holding tens of megabytes. The scale comes
+ * from pv.overlayScale, which viewer.js caps against a pixel budget.
+ */
+function armLive(pv) {
+  const c = pv.liveCanvas;
+  if (c.width) return; // already armed
+  const s = pv.overlayScale || 1;
+  c.width = Math.round(pv.container.clientWidth * s);
+  c.height = Math.round(pv.container.clientHeight * s);
+  c.getContext('2d').setTransform(s, 0, 0, s, 0, 0);
+}
+
+function releaseLive(pv) {
+  pv.liveCanvas.width = 0;
+  pv.liveCanvas.height = 0;
 }
 
 function clearCanvas(ctx, canvas) {
@@ -263,6 +297,7 @@ export function attachPageInteraction(pv, app) {
     } catch {
       /* some stylus drivers report pointer ids capture rejects */
     }
+    armLive(pv); // allocate the scratch canvas for this gesture only
     // A stylus eraser end (buttons bit 32) erases regardless of active tool.
     const erase =
       app.tool === 'eraser' ||
@@ -329,7 +364,7 @@ export function attachPageInteraction(pv, app) {
     active = null;
     if (a.erase) return;
     if (a.arrow || a.box) {
-      clearCanvas(canvas.getContext('2d'), canvas);
+      releaseLive(pv);
       if (a.arrow) commitArrow(pv, app, a);
       else commitBox(pv, app, a);
       return;
@@ -348,7 +383,7 @@ export function attachPageInteraction(pv, app) {
     };
     pd.strokes.push(record);
     app.pushUndo({ type: 'stroke-add', num: pv.num, strokeId: record.id });
-    clearCanvas(canvas.getContext('2d'), canvas);
+    releaseLive(pv);
     redrawInk(pv, app);
     app.scheduleSave();
   };
@@ -1027,10 +1062,15 @@ function createNoteEl(pv, app, note) {
     // but the grip and width handle always take priority for move/resize.
     const onGrip = e.target.closest('.note-grip');
     const onHandle = e.target === handle;
+    // `text.contains` rather than `e.target === text`: contenteditable wraps
+    // lines after an Enter in <div>s and bold runs in <b>, so clicks land on
+    // those children. Requiring the exact element blocked caret placement on
+    // every line but the first — the caret appeared frozen and the click
+    // started a drag instead.
     if (
       !onGrip &&
       !onHandle &&
-      e.target === text &&
+      text.contains(e.target) &&
       (app.tool === 'text' || el.classList.contains('editing'))
     ) {
       return;
