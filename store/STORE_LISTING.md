@@ -80,6 +80,8 @@ No printing. No templates. No copying the reading into a separate notebook — t
 
 • Point with arrows — Drag an arrow to call out anything on the page. Perfect for tying a margin note to the exact line it refers to.
 
+• Box anything — Draw a hollow rectangle around a formula, diagram or clause. The middle stays transparent, so whatever you box is still fully readable.
+
 • Add images — Insert screenshots, diagrams or photos from a file picker, by drag-and-drop, or with a simple paste. Move and resize them freely.
 
 • Draw on top of images — Images sit on the lowest layer, so you can ink and annotate directly over any screenshot or diagram you add.
@@ -105,7 +107,7 @@ There is no account, no sign-up and no server. Your PDFs are never uploaded anyw
 
 1. Open any PDF — click a PDF link, open a local file, or use the toolbar's Open button.
 2. Hover a page and press + on the left or right edge to open up margin space.
-3. Pick a tool — pen, arrow, highlighter, text or eraser.
+3. Pick a tool — pen, arrow, box, highlighter, text or eraser.
 4. Press Save. Your annotations are baked into the PDF permanently.
 
 A short guided tour walks you through it the first time you open the extension.
@@ -118,7 +120,7 @@ A short guided tour walks you through it the first time you open the extension.
 • Saved files are flattened into the page content, exactly like printing to PDF — so they open identically in every reader.
 • Typed notes export using the standard PDF font, which covers Latin characters.
 
-Keywords: pdf note taker, pdf annotator, annotate pdf, highlight pdf, pdf highlighter, pdf notes, write on pdf, pdf markup, pdf editor, take notes on pdf, pdf reader with notes, margin notes, notes in margin, cornell notes, cornell notes pdf, study notes pdf, handwriting pdf, stylus pdf, pdf study tool, draw on pdf, pdf arrow tool, annotate lecture slides, annotate research papers.
+Keywords: pdf note taker, pdf annotator, annotate pdf, highlight pdf, pdf highlighter, pdf notes, write on pdf, pdf markup, pdf editor, take notes on pdf, pdf reader with notes, margin notes, notes in margin, cornell notes, cornell notes pdf, study notes pdf, handwriting pdf, stylus pdf, pdf study tool, draw on pdf, pdf arrow tool, box text in pdf, circle text in pdf, annotate lecture slides, annotate research papers.
 ```
 
 **~4,000 characters** — comfortably inside the 16,000 limit while staying
@@ -264,3 +266,101 @@ zip -r ../pdf-note-taker-1.0.0.zip . \
 Upload the resulting ZIP. First review typically takes a few days; the
 `<all_urls>` host permission may add a manual review step, which the
 justification above is written to satisfy.
+
+---
+
+## 10. Image generation prompts (ChatGPT / DALL·E)
+
+> **Read this first.** Chrome Web Store *screenshots* must honestly show the
+> real product — Google's policies require the listing to represent what the
+> extension actually does, and a reviewer comparing an AI-invented UI against
+> the real one is a rejection risk. AI image tools also cannot render
+> readable UI text. So:
+>
+> - **Screenshots (required)** → real captures of the extension. AI is used
+>   only for the *backdrop* behind the capture.
+> - **Promo tiles** → pure marketing art. AI is genuinely useful here.
+>
+> DALL·E cannot spell. Every prompt below forbids text on purpose — add all
+> wording yourself afterwards in Figma / Canva / Keynote, where it will be
+> crisp and correctly kerned.
+
+### A. Marquee promo tile background — 1400×560
+
+```
+A wide, premium, minimal abstract background for a software marketing banner.
+Deep charcoal base (#17171b). A soft radial glow of vivid blue (#3b82f6)
+blooming from the left third and fading to darkness on the right. Floating
+softly in space: a few thin rounded-rectangle shapes suggesting sheets of
+paper, tilted a few degrees, with gentle drop shadows. One sheet has a warm
+cream-coloured band (#fdf3dc) running down one edge, as if the page has been
+extended. Very subtle fine grid texture in the shadows. Cinematic soft
+lighting, clean flat vector style, generous empty negative space across the
+right two-thirds so text can be placed there later.
+ABSOLUTELY NO text, letters, numbers, words, logos, or user-interface
+elements of any kind. Wide 5:2 aspect ratio.
+```
+
+### B. Small promo tile background — 440×280
+
+```
+A compact, premium abstract background for a small app tile. Deep charcoal
+(#17171b) with a soft blue (#3b82f6) radial glow in the left half. A single
+minimal white rounded-rectangle sheet floating at a slight tilt with a soft
+shadow, and a warm cream (#fdf3dc) strip along its right edge. Clean flat
+vector, subtle depth, uncluttered, with clear empty space on the right side
+for text to be added later.
+ABSOLUTELY NO text, letters, numbers, words, or logos. Aspect ratio 11:7.
+```
+
+### C. Backdrop to composite real screenshots onto — 1280×800
+
+```
+A very soft, clean, out-of-focus background for a product screenshot mockup.
+Smooth mesh gradient blending deep slate grey into muted indigo, with a
+gentle blue (#3b82f6) light bloom in the upper left corner. Extremely subtle
+paper-grain texture. Calm, professional, understated — this is only a
+backdrop and must not compete for attention. Even lighting, no harsh
+contrast, no vignetting.
+ABSOLUTELY NO text, no objects, no UI, no devices, no logos. 16:10 ratio.
+```
+
+### D. Concept illustration — "notes beside the text" (optional hero art)
+
+```
+An elegant flat-vector editorial illustration, straight-on view. A single
+sheet of white paper with faint grey horizontal lines representing body text
+(abstract lines only, not real words). Attached seamlessly to its right edge
+is a wider warm cream (#fdf3dc) panel, as though the page itself has been
+extended sideways. A thin dashed vertical rule marks where the original page
+ends. In the cream panel: loose handwritten-looking red (#d22f2f) squiggles
+and a small circled shape — purely abstract marks, not letters. A soft drop
+shadow under the whole sheet. Minimal, generous white space, muted
+professional palette, one accent blue. Modern SaaS illustration style.
+ABSOLUTELY NO readable text, no real letters or numbers, no logos.
+```
+
+### E. Cornell-layout concept illustration (optional)
+
+```
+A clean minimal flat-vector illustration of a three-column document layout,
+straight-on. Left: a narrow warm cream column with a few short abstract red
+handwritten marks. Centre: a white page filled with faint grey horizontal
+lines suggesting printed body text (abstract lines, not real words). Right:
+a wider cream column with looser abstract handwritten marks and a small
+hand-drawn box outline. Thin dashed rules separate the three columns. Soft
+drop shadow, lots of breathing room, muted professional palette with a blue
+(#3b82f6) accent. Modern editorial illustration style.
+ABSOLUTELY NO readable text, no real letters or numbers, no logos.
+```
+
+### Compositing recipe
+
+1. Generate the backdrop (prompt C) and export at 1280×800.
+2. Capture the real extension at exactly 1280×800 (see §8), then place that
+   capture on the backdrop at ~88% scale with a soft shadow and rounded
+   corners.
+3. Add a caption band across the top ~130px in brand blue, caption in bold
+   white, one line, ≤7 words, ~44px — legible at thumbnail size.
+4. Keep the band, frame, shadow and type identical across all five images.
+   Consistency reads as product quality more than any single image does.
