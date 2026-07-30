@@ -19,11 +19,39 @@ const uid = () =>
 
 const objectUrls = new Map(); // imageId -> blob object URL (session cache)
 
+/**
+ * Revoke cached blob URLs. Each one pins its whole Blob in memory for the
+ * life of the tab, so they must be released when the document changes (or
+ * when an image is deleted) rather than accumulating.
+ */
+export function releaseImageUrls(keepIds) {
+  const keep = keepIds ? new Set(keepIds) : null;
+  for (const [id, url] of objectUrls) {
+    if (keep && keep.has(id)) continue;
+    URL.revokeObjectURL(url);
+    objectUrls.delete(id);
+  }
+}
+
 const DEFAULT_NOTE_W_PT = 220; // default text-note content width, PDF points
 const MIN_NOTE_W_CSS = 44; // minimum on-screen box width
 
 function pageData(app, pv) {
   return app.pageData(pv.num);
+}
+
+/**
+ * Image files on a clipboard. Copied image DATA arrives as items; image
+ * FILES copied in the OS file manager arrive in `files` — accept both.
+ */
+function imageFilesFromClipboard(dt) {
+  if (!dt) return [];
+  const fromItems = [...(dt.items || [])]
+    .filter((i) => i.type.startsWith('image/'))
+    .map((i) => i.getAsFile())
+    .filter(Boolean);
+  if (fromItems.length) return fromItems;
+  return [...(dt.files || [])].filter((f) => f.type.startsWith('image/'));
 }
 
 // ------------------------------------------------------------------ ink
@@ -87,6 +115,26 @@ function paintArrow(ctx, x1, y1, x2, y2, cssSize, color) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
+}
+
+/**
+ * The live canvas carries only the in-flight stroke, so its backing store is
+ * allocated on pointerdown and freed on release — at full page size and high
+ * zoom it would otherwise sit idle holding tens of megabytes. The scale comes
+ * from pv.overlayScale, which viewer.js caps against a pixel budget.
+ */
+function armLive(pv) {
+  const c = pv.liveCanvas;
+  if (c.width) return; // already armed
+  const s = pv.overlayScale || 1;
+  c.width = Math.round(pv.container.clientWidth * s);
+  c.height = Math.round(pv.container.clientHeight * s);
+  c.getContext('2d').setTransform(s, 0, 0, s, 0, 0);
+}
+
+function releaseLive(pv) {
+  pv.liveCanvas.width = 0;
+  pv.liveCanvas.height = 0;
 }
 
 function clearCanvas(ctx, canvas) {
@@ -263,6 +311,7 @@ export function attachPageInteraction(pv, app) {
     } catch {
       /* some stylus drivers report pointer ids capture rejects */
     }
+    armLive(pv); // allocate the scratch canvas for this gesture only
     // A stylus eraser end (buttons bit 32) erases regardless of active tool.
     const erase =
       app.tool === 'eraser' ||
@@ -329,7 +378,7 @@ export function attachPageInteraction(pv, app) {
     active = null;
     if (a.erase) return;
     if (a.arrow || a.box) {
-      clearCanvas(canvas.getContext('2d'), canvas);
+      releaseLive(pv);
       if (a.arrow) commitArrow(pv, app, a);
       else commitBox(pv, app, a);
       return;
@@ -348,7 +397,7 @@ export function attachPageInteraction(pv, app) {
     };
     pd.strokes.push(record);
     app.pushUndo({ type: 'stroke-add', num: pv.num, strokeId: record.id });
-    clearCanvas(canvas.getContext('2d'), canvas);
+    releaseLive(pv);
     redrawInk(pv, app);
     app.scheduleSave();
   };
@@ -528,18 +577,10 @@ export function initGlobalAnnotationListeners(app) {
   });
 
   window.addEventListener('paste', (e) => {
+    // Notes handle their own paste (see createNoteEl) so an image pasted
+    // while typing still lands on the page rather than inside the text box.
     if (!app.pdf || e.target.isContentEditable) return;
-    // Copied image DATA arrives as items; image FILES copied in the OS file
-    // manager arrive in clipboardData.files — accept both.
-    const fromItems = [...(e.clipboardData?.items || [])]
-      .filter((i) => i.type.startsWith('image/'))
-      .map((i) => i.getAsFile())
-      .filter(Boolean);
-    const files = fromItems.length
-      ? fromItems
-      : [...(e.clipboardData?.files || [])].filter((f) =>
-          f.type.startsWith('image/')
-        );
+    const files = imageFilesFromClipboard(e.clipboardData);
     if (files.length) insertImageFiles(app, files);
   });
 
@@ -656,21 +697,36 @@ async function addImage(pv, app, file, cssX, cssY) {
   objectUrls.set(im.id, URL.createObjectURL(blob));
   pd.images.push(im);
   app.pushUndo({ type: 'image-add', num: pv.num, imageId: im.id });
-  rebuildObjects(pv, app);
+  rebuildImages(pv, app); // leaves any focused note (and its caret) intact
   app.scheduleSave();
 }
 
 export function rebuildObjects(pv, app) {
-  // The note els are about to be recreated; drop the toolbar's stale target
-  // (without deleting an in-progress empty note).
-  if (activeNote && activeNote.pv === pv) clearActiveNote(false);
+  rebuildImages(pv, app);
+  rebuildNotes(pv, app);
+}
+
+/**
+ * Rebuild only the image layer. Kept separate because recreating the note
+ * elements destroys whichever one has focus — inserting an image while the
+ * user is typing would otherwise throw away their caret mid-sentence.
+ */
+export function rebuildImages(pv, app) {
   pv.imageLayer.textContent = '';
-  pv.noteLayer.textContent = '';
   const pd = app.doc.pages[pv.num];
   if (!pd) return;
   for (const im of pd.images || []) {
     pv.imageLayer.appendChild(createImageEl(pv, app, im));
   }
+}
+
+function rebuildNotes(pv, app) {
+  // The note els are about to be recreated; drop the toolbar's stale target
+  // (without deleting an in-progress empty note).
+  if (activeNote && activeNote.pv === pv) clearActiveNote(false);
+  pv.noteLayer.textContent = '';
+  const pd = app.doc.pages[pv.num];
+  if (!pd) return;
   for (const note of pd.notes || []) {
     pv.noteLayer.appendChild(createNoteEl(pv, app, note));
   }
@@ -712,7 +768,7 @@ function createImageEl(pv, app, im) {
       app.pushUndo({ type: 'image-remove', num: pv.num, image: pd.images[i] });
       pd.images.splice(i, 1);
     }
-    rebuildObjects(pv, app);
+    rebuildImages(pv, app);
     app.scheduleSave();
   });
 
@@ -985,11 +1041,21 @@ function createNoteEl(pv, app, note) {
   // Paste as plain text: keeps the stored model to <b>/<br> only, and stops
   // pasted web markup (fonts, colours, links) leaking into the note.
   text.addEventListener('paste', (e) => {
-    if (!e.clipboardData) return;
-    const plain = e.clipboardData.getData('text/plain');
-    if (!plain) return; // let image paste fall through to the global handler
+    const dt = e.clipboardData;
+    if (!dt) return;
+    // A note stores plain text runs only, so the browser must never insert
+    // anything itself: contenteditable happily embeds a pasted image as an
+    // <img>, which the run serializer then silently drops on the next
+    // rebuild — the image looks pasted, then disappears. Always take over.
     e.preventDefault();
-    document.execCommand('insertText', false, plain);
+    const plain = dt.getData('text/plain');
+    if (plain) {
+      document.execCommand('insertText', false, plain);
+      return;
+    }
+    // Image pasted while typing: place it on the page, not in the text box.
+    const files = imageFilesFromClipboard(dt);
+    if (files.length) insertImageFiles(app, files);
   });
   text.addEventListener('focus', () => {
     el.classList.add('editing');
@@ -1027,10 +1093,15 @@ function createNoteEl(pv, app, note) {
     // but the grip and width handle always take priority for move/resize.
     const onGrip = e.target.closest('.note-grip');
     const onHandle = e.target === handle;
+    // `text.contains` rather than `e.target === text`: contenteditable wraps
+    // lines after an Enter in <div>s and bold runs in <b>, so clicks land on
+    // those children. Requiring the exact element blocked caret placement on
+    // every line but the first — the caret appeared frozen and the click
+    // started a drag instead.
     if (
       !onGrip &&
       !onHandle &&
-      e.target === text &&
+      text.contains(e.target) &&
       (app.tool === 'text' || el.classList.contains('editing'))
     ) {
       return;

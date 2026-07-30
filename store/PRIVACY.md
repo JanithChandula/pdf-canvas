@@ -1,66 +1,89 @@
-# Privacy Policy — PDF Note Taker
+# Privacy Policy — PDF Note Taker & Annotator
 
-**Last updated: 22 July 2026**
+**Last updated: 28 July 2026**
 
 ## Summary
 
-PDF Note Taker does not collect, transmit, sell or share any user data. The
-extension has no servers, no accounts and no analytics. Everything it does
-happens locally inside your browser.
+PDF Note Taker does not collect, transmit, sell or share any personal data.
+There are no servers, no accounts and no analytics. Your PDFs and everything
+you write on them stay on your own computer.
 
 ## What the extension accesses
 
-**The PDF you open.** To display and annotate a document, the extension
-reads the bytes of the PDF file you have navigated to or opened. This
-happens entirely within your browser. The document is never uploaded to us
-or to any third party, because the extension has no server to upload it to.
+**The PDF you open.** To display and annotate a document, the extension reads
+that file — either from your disk, or by requesting it from the website you
+navigated to, exactly as your browser would have done anyway. The document is
+never sent to the developer or to any third party, because the extension has
+nowhere to send it: it makes no network requests other than retrieving the
+PDF you asked to view.
 
-**Your annotations.** Ink strokes, highlights, typed notes and any images
-you insert are saved in your browser's local IndexedDB storage on your own
-device, so your work reappears when you reopen the same document. This data
-never leaves your computer.
+**Page addresses, momentarily.** To know when to open its viewer, the
+extension checks whether a page you navigate to is a PDF. This check happens
+on your device as the navigation occurs. Addresses are not recorded, stored
+or transmitted, and no browsing history is collected.
 
-**The file you save to.** If you use the Save button, the extension writes
-the annotated PDF back to a file you have explicitly chosen through Chrome's
-own file picker. It cannot read or write any other file on your system.
+**A file you choose to save to.** If you use Save, the extension writes the
+annotated PDF back to a file you select through Chrome's own file picker. It
+remembers your choice so later saves go to the same file. It cannot read or
+write any other file on your system.
 
-## What the extension does NOT do
+## What is stored on your device
 
-- No data of any kind is transmitted to the developer or to third parties.
+Everything below lives in your browser's own storage, on your computer, and
+is never uploaded:
+
+| Stored | Where | Why |
+|---|---|---|
+| Your annotations — ink, highlights, arrows, boxes, typed notes, page margins | IndexedDB (`infinite-margin-pdf`) | So your work reappears when you reopen the same document |
+| Images you insert | IndexedDB | Same |
+| A reference to the file you chose to save to | IndexedDB | So repeat saves overwrite the same file instead of creating copies |
+| A flag recording that you have seen the welcome tour | Local storage (`pdfnt.onboarded.v1`) | So the tour is not shown every time |
+
+Annotations are matched to a document by a fingerprint calculated from the
+file's own contents. The fingerprint is derived and used entirely on your
+device.
+
+## What the extension does not do
+
+- No data of any kind is sent to the developer or to third parties.
 - No analytics, telemetry, tracking pixels, advertising or fingerprinting.
-- No user accounts, registration or sign-in.
-- No browsing history collection. The extension inspects tab URLs only to
-  detect that a tab is navigating to a PDF so it can open the viewer, and
-  those URLs are never stored or transmitted.
-- No remote code. All libraries are bundled inside the extension package.
+- No accounts, registration, sign-in or email collection.
+- No browsing history collection or profiling.
+- No remote code: every library ships inside the extension package, and
+  nothing is downloaded or executed from the internet at runtime.
 
-## Permissions and why they exist
+## Permissions and why each is needed
 
-| Permission | Why it is needed |
+| Permission | Reason |
 |---|---|
-| `declarativeNetRequest` | To redirect PDF links to the extension's viewer page. |
-| `tabs` | To detect navigations to local `file://` PDFs (which the redirect API cannot match) and to open the viewer from the toolbar icon. |
-| `unlimitedStorage` | So handwriting and inserted images can be stored locally beyond the default quota. |
-| Access to all sites | So the viewer can read the PDF you open, whichever website hosts it. Used for nothing else. |
+| `declarativeNetRequest` | Redirects PDF links to the extension's own viewer. A single static rule; no other traffic is read, blocked or modified. |
+| `tabs` | Chrome's redirect API cannot match local `file://` addresses, so the extension detects those navigations here. Also used to open the viewer from the toolbar icon and to open the extension's own settings page. |
+| `unlimitedStorage` | Handwriting and inserted images can exceed the small default storage quota. All of it stays on your device. |
+| Access to all sites | The viewer must be able to read whichever PDF you open, and a PDF can be hosted anywhere. It is used for nothing else — no other page content is read. |
 
-## Deleting your data
+## Your data is yours
 
-All data lives in your browser. Removing the extension, or clearing site data
-for it via `chrome://settings/content/all`, permanently deletes every stored
-annotation. There is nothing stored elsewhere for us to delete.
+All data is held locally. To delete it:
+
+- Remove the extension, or
+- Clear its site data via `chrome://settings/content/all`.
+
+Either permanently deletes every stored annotation. Nothing is stored
+elsewhere, so there is nothing for the developer to delete on your behalf.
+PDFs you have already saved to disk are ordinary files and are unaffected.
 
 ## Children's privacy
 
-The extension collects no data from anyone, including children under 13.
+The extension collects no data from any user, including children under 13.
 
 ## Changes to this policy
 
-If this policy changes, the updated version will be published at this same
-URL with a revised "last updated" date.
+Any future version will be published at this same address with an updated
+date above. Material changes will also be noted in the extension's Chrome Web
+Store listing.
 
 ## Contact
 
-Questions about this policy: **<your-contact-email@example.com>**
+Questions about this policy: **<support@jotlayer.com>**
 
-> Replace the address above with a real contact email before publishing —
-> the Chrome Web Store requires a working contact for the listing.
+Published at: <https://jotlayer.com/sidepdf/privacy>

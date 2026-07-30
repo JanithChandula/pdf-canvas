@@ -12,6 +12,7 @@ import {
   redrawInk,
   redrawHighlights,
   rebuildObjects,
+  releaseImageUrls,
 } from './annotations.js';
 import {
   maybeStartOnboarding,
@@ -227,6 +228,7 @@ async function openPdf(arrayBuffer, name) {
   // these would otherwise accumulate for the life of the tab.
   const prevTask = app.pdfLoadingTask;
   app.pdfLoadingTask = loadingTask;
+  releaseImageUrls(); // previous document's blob URLs pinned their Blobs
   app.originalBytes = originalBytes;
   app.pdf = pdf;
   app.fingerprint = pdf.fingerprints[0];
@@ -507,18 +509,46 @@ function refreshPageOverlays(pv) {
   rebuildObjects(pv, app);
 }
 
-function sizeOverlayCanvases(pv) {
+// Cap on an overlay canvas's backing store, in device pixels. A stretched
+// page at high zoom is enormous (a 7x-wide page at 400% is ~200 megapixels
+// = 800MB per canvas), so past this budget the overlays render at reduced
+// resolution instead of allocating without limit. Ink softens slightly at
+// extreme zoom; the alternative is exhausting the tab's memory.
+const OVERLAY_PIXEL_BUDGET = 8e6; // ~32MB per canvas
+
+/** Device-pixel scale to use for a w x h CSS area, honouring the budget. */
+function overlayScale(w, h) {
   const dpr = window.devicePixelRatio || 1;
+  const area = Math.max(1, w * h);
+  return Math.min(dpr, Math.sqrt(OVERLAY_PIXEL_BUDGET / area));
+}
+
+function sizeOverlayCanvases(pv) {
   const w = pv.container.clientWidth;
   const h = pv.container.clientHeight;
-  for (const canvas of [pv.inkCanvas, pv.liveCanvas, pv.highlightCanvas]) {
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+  const s = overlayScale(w, h);
+  pv.overlayScale = s;
+  // The live canvas is only needed while a stroke is in flight, so it is
+  // left unallocated here and armed on pointerdown (see armLiveCanvas).
+  for (const canvas of [pv.inkCanvas, pv.highlightCanvas]) {
+    canvas.width = Math.round(w * s);
+    canvas.height = Math.round(h * s);
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.getContext('2d').setTransform(s, 0, 0, s, 0, 0);
   }
+  pv.liveCanvas.style.width = w + 'px';
+  pv.liveCanvas.style.height = h + 'px';
+  releaseLiveCanvas(pv);
+}
+
+/**
+ * Free the live canvas between gestures — it would otherwise idle at full
+ * page size. annotations.js re-arms it on pointerdown from pv.overlayScale.
+ */
+function releaseLiveCanvas(pv) {
+  pv.liveCanvas.width = 0;
+  pv.liveCanvas.height = 0;
 }
 
 // ------------------------------------------------------- virtualization
@@ -625,6 +655,13 @@ function teardownPage(pv) {
   pv.textLayerDiv.textContent = '';
   pv.imageLayer.textContent = '';
   pv.noteLayer.textContent = '';
+  // Drop pdf.js's cached operator list for this page; without this every
+  // page visited in a long document stays resident for the whole session.
+  try {
+    pv.page.cleanup();
+  } catch {
+    /* cleanup is best-effort */
+  }
 }
 
 // ------------------------------------------------------------- toolbar
