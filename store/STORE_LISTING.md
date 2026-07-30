@@ -8,23 +8,31 @@ Character counts are given against the field limits Google enforces.
 ## 1. Extension name  (limit 75)
 
 ```
-PDF Note Taker – Annotate, Highlight & Margin Notes
+PDF Note Taker & Annotator – Margin Notes, Highlight
 ```
-**51 characters.** Leads with the highest-intent search term (“PDF note
-taker”), then the three phrases people actually type — *annotate*,
-*highlight*, *notes*. “Margin notes” is the differentiator no competitor
-ranks for.
+**52 characters.** Two changes that matter for search:
+
+1. **It now carries both query families.** People search either “pdf note
+   taker” *or* “pdf annotator” — these are largely separate audiences, and
+   the old title only matched the first. Carrying both roughly doubles the
+   queries this can rank for, at no cost to readability.
+2. **“Margin Notes” stays as the differentiator.** It's the one phrase no
+   competitor ranks for, and it's now literally true on *both* sides.
+
+Only ~40 characters show in store search results, which truncates to
+*“PDF Note Taker & Annotator – Margin Note…”* — brand, category and
+differentiator all still visible.
 
 Alternates, if you want a different emphasis:
 
 | Name | Chars | Leans toward |
 |---|---|---|
-| `PDF Note Taker – Annotate, Highlight & Edit PDFs` | 48 | Broadest reach; “edit” pulls big volume but attracts users expecting text editing |
-| `PDF Note Taker: Annotate, Highlight & Write on PDFs` | 51 | Handwriting / stylus users |
-| `PDF Annotator – Note Taker, Highlighter & Margins` | 49 | Ranks on “pdf annotator” first instead |
+| `PDF Note Taker – Cornell Margins, Highlight & Draw` | 50 | Students; owns “cornell notes”, a taught method with real search demand and no competition |
+| `PDF Annotator & Note Taker – Highlight, Draw, Notes` | 51 | Puts the higher-volume “pdf annotator” first |
+| `PDF Note Taker – Annotate, Highlight & Write on PDFs` | 52 | Handwriting / stylus users |
 
-> Avoid stuffing more keywords in. Google rejects listings for keyword spam
-> in the title, and the visible part in search results is only ~40 chars.
+> Don't stuff more keywords in. Google rejects listings for keyword spam in
+> the title, and every extra word shrinks what's visible in results.
 
 ---
 
@@ -34,40 +42,51 @@ This is the `description` field in `manifest.json` — the dashboard reads it
 from there.
 
 ```
-Take notes on any PDF: handwrite, highlight, add text and images in expandable margins, then save into the original PDF.
+Take notes beside any PDF. Widen the left or right margin, then handwrite, highlight, type and draw — all saved into the PDF.
 ```
-**120 characters.** Front-loads the benefit, names five searchable actions
-(notes, handwrite, highlight, text, images), and closes on the payoff.
+**125 characters.** The old version said “expandable margins,” which was
+vague. This one *shows the mechanic* in the first eight words — the thing
+no other extension does — then names four searchable actions and closes on
+the payoff that answers “will my notes survive?”
 
 ---
 
 ## 3. Detailed description  (limit 16,000)
 
 ```
-Turn any PDF into a notebook — without losing a single word of the original.
+Write your notes NEXT TO the text, not on top of it.
 
-PDF Note Taker replaces Chrome's built-in PDF viewer with a workspace built for studying, reviewing and marking up documents. Handwrite with a stylus, highlight text, type notes, and drop in images. The feature you won't find anywhere else: stretch any page sideways to open a blank margin, so your notes live beside the text instead of covering it.
+Every other PDF annotator makes you scribble over the document, cramming notes into whatever white space happens to be left. PDF Note Taker does something no other extension does: it widens the page itself. Add a margin to the left, the right, or both — and that blank space becomes a real part of the page, with room to actually think.
 
-When you're done, everything is saved back into the PDF itself — not a proprietary sidecar file. Open it in Preview, Acrobat, or on your phone, and your notes are simply part of the document.
+Then handwrite, highlight, type, draw arrows and drop in images. When you're done, everything is saved back into the PDF file itself — not a proprietary sidecar. Open it in Preview, Acrobat, or on your phone, and your notes are simply part of the document.
+
+
+★ CORNELL NOTES ON ANY PDF
+
+Because margins are independent on each side, you can build a proper Cornell layout on any document: a narrow cue column on the left for questions and keywords, the original page in the middle, and a wide notes column on the right.
+
+No printing. No templates. No copying the reading into a separate notebook — the source and your thinking finally live on the same page.
 
 
 ★ WHAT YOU CAN DO
 
-• Handwrite naturally — Pressure-sensitive inking for stylus and tablet users, with smooth, tapered strokes. Works with a mouse or trackpad too.
+• Widen either margin — The headline feature. Add blank space to the left, right or both sides of any page, one page at a time. It becomes genuine page geometry in the exported file.
 
-• Point with arrows — Drag an arrow to call out and label anything on the page. Great for connecting a margin note to the exact spot it refers to.
+• Handwrite naturally — Pressure-sensitive inking for stylus and tablet users, with smooth, tapered strokes. Works with a mouse or trackpad too.
 
 • Highlight real text — Select text the way you normally would and it becomes a clean, per-line highlight. The words stay perfectly readable underneath.
 
-• Type text notes — Click anywhere and start typing. Notes export as real, selectable, searchable PDF text — not flattened images.
+• Type formatted notes — Click anywhere and start typing. Resize the text box and text reflows; bold any word with Ctrl+B; change size and colour. Notes export as real, selectable, searchable PDF text — not flattened images.
+
+• Point with arrows — Drag an arrow to call out anything on the page. Perfect for tying a margin note to the exact line it refers to.
+
+• Box anything — Draw a hollow rectangle around a formula, diagram or clause. The middle stays transparent, so whatever you box is still fully readable.
 
 • Add images — Insert screenshots, diagrams or photos from a file picker, by drag-and-drop, or with a simple paste. Move and resize them freely.
 
-• Stretch page margins — The headline feature. Widen any page to create blank space for your notes, and that space becomes a genuine part of the exported page.
-
 • Draw on top of images — Images sit on the lowest layer, so you can ink and annotate directly over any screenshot or diagram you add.
 
-• Erase and undo — Remove individual strokes and highlights, with full undo support.
+• Erase and undo — Remove individual strokes, arrows and highlights, with full undo support.
 
 • Jump to any page — Type a page number in the toolbar and go straight there.
 
@@ -76,7 +95,7 @@ When you're done, everything is saved back into the PDF itself — not a proprie
 
 ★ BUILT FOR
 
-Students annotating lecture slides and textbooks. Researchers marking up papers. Lawyers and editors reviewing contracts and drafts. Engineers redlining specs and drawings. Anyone who prints PDFs just to scribble in the margins.
+Students annotating lecture slides and textbooks. Researchers marking up papers. Lawyers and editors reviewing contracts and drafts. Engineers redlining specs and drawings. Anyone who has ever printed a PDF just to scribble in the margins.
 
 
 ★ PRIVATE BY DESIGN — YOUR FILES NEVER LEAVE YOUR COMPUTER
@@ -87,9 +106,11 @@ There is no account, no sign-up and no server. Your PDFs are never uploaded anyw
 ★ HOW IT WORKS
 
 1. Open any PDF — click a PDF link, open a local file, or use the toolbar's Open button.
-2. Pick a tool — pen, highlighter, text or eraser.
-3. Need more room? Hover a page and press "+ margin" to stretch it.
+2. Hover a page and press + on the left or right edge to open up margin space.
+3. Pick a tool — pen, arrow, box, highlighter, text or eraser.
 4. Press Save. Your annotations are baked into the PDF permanently.
+
+A short guided tour walks you through it the first time you open the extension.
 
 
 ★ GOOD TO KNOW
@@ -99,13 +120,29 @@ There is no account, no sign-up and no server. Your PDFs are never uploaded anyw
 • Saved files are flattened into the page content, exactly like printing to PDF — so they open identically in every reader.
 • Typed notes export using the standard PDF font, which covers Latin characters.
 
-Keywords: pdf note taker, pdf annotator, annotate pdf, highlight pdf, pdf highlighter, pdf notes, write on pdf, pdf markup, pdf editor, take notes on pdf, pdf reader with notes, margin notes, handwriting pdf, stylus pdf, pdf study tool, draw arrows on pdf, pdf arrow tool.
+Keywords: pdf note taker, pdf annotator, annotate pdf, highlight pdf, pdf highlighter, pdf notes, write on pdf, pdf markup, pdf editor, take notes on pdf, pdf reader with notes, margin notes, notes in margin, cornell notes, cornell notes pdf, study notes pdf, handwriting pdf, stylus pdf, pdf study tool, draw on pdf, pdf arrow tool, box text in pdf, circle text in pdf, annotate lecture slides, annotate research papers.
 ```
 
-**~3,300 characters** — comfortably inside the 16,000 limit while staying
+**~4,000 characters** — comfortably inside the 16,000 limit while staying
 scannable. The trailing keyword line is a common, accepted CWS practice; if
 you'd rather not have it visible, delete that last paragraph (the terms
 already appear naturally throughout the copy above).
+
+Why this version converts better than the old one:
+
+- **The first line is now a claim, not a category.** “Write your notes NEXT
+  TO the text, not on top of it” states the benefit in words a user would
+  use themselves. The old opener (“Turn any PDF into a notebook”) could
+  describe any of a dozen competitors.
+- **Paragraph two names the enemy.** Saying what every *other* annotator
+  forces you to do makes the differentiator land in one read.
+- **Cornell notes gets its own section.** It's a formally taught method
+  people actively search for, it has effectively no competition in the
+  store, and — now that margins work on both sides — it's genuinely true.
+  It also turns an abstract feature (“wider pages”) into a concrete
+  workflow a student instantly recognises.
+- **Feature order follows value, not history.** Margins moved to the top of
+  the list; ink, highlight and text follow.
 
 ---
 
@@ -122,7 +159,7 @@ already appear naturally throughout the copy above).
 Required on the Privacy tab.
 
 ```
-PDF Note Taker has a single purpose: to display PDF documents and let the user annotate them with handwriting, highlights, typed notes and images, then save those annotations back into the PDF file.
+PDF Note Taker has a single purpose: to display PDF documents and let the user annotate them with handwriting, highlights, typed notes, arrows and images — including in margin space added to either side of a page — then save those annotations back into the PDF file.
 ```
 
 ---
@@ -187,11 +224,16 @@ paste that link.
 At least one is mandatory; five is the maximum and using all five helps
 conversion. Suggested set, in order:
 
-1. A stretched page with handwritten notes in the margin — this is the hook.
-2. Yellow highlights over body text, highlighter tool active in the toolbar.
-3. A typed text note plus an inserted image on a page.
-4. The toolbar in close-up with the tool row visible.
-5. A before/after of the exported PDF opened in another reader.
+1. **The Cornell layout** — one page with BOTH margins open: cue words on
+   the left, the document in the middle, notes on the right. This is the
+   hook and the thumbnail; it shows in one glance what nothing else does.
+   Caption: *“Write your notes next to the text, not on top of it.”*
+2. A single wide right margin with handwriting and an arrow pointing from a
+   margin note to the line it refers to.
+3. Yellow highlights over body text, highlighter active in the toolbar.
+4. A typed note (with a bold word) plus an inserted image on a page.
+5. The exported PDF open in Preview/Acrobat, notes baked in — proof the
+   work survives outside the extension.
 
 Quickest way to shoot them: run `node tools/dev-server.mjs`, open the viewer
 at exactly 1280×800, annotate a page, and take a full-window screenshot
@@ -224,3 +266,101 @@ zip -r ../pdf-note-taker-1.0.0.zip . \
 Upload the resulting ZIP. First review typically takes a few days; the
 `<all_urls>` host permission may add a manual review step, which the
 justification above is written to satisfy.
+
+---
+
+## 10. Image generation prompts (ChatGPT / DALL·E)
+
+> **Read this first.** Chrome Web Store *screenshots* must honestly show the
+> real product — Google's policies require the listing to represent what the
+> extension actually does, and a reviewer comparing an AI-invented UI against
+> the real one is a rejection risk. AI image tools also cannot render
+> readable UI text. So:
+>
+> - **Screenshots (required)** → real captures of the extension. AI is used
+>   only for the *backdrop* behind the capture.
+> - **Promo tiles** → pure marketing art. AI is genuinely useful here.
+>
+> DALL·E cannot spell. Every prompt below forbids text on purpose — add all
+> wording yourself afterwards in Figma / Canva / Keynote, where it will be
+> crisp and correctly kerned.
+
+### A. Marquee promo tile background — 1400×560
+
+```
+A wide, premium, minimal abstract background for a software marketing banner.
+Deep charcoal base (#17171b). A soft radial glow of vivid blue (#3b82f6)
+blooming from the left third and fading to darkness on the right. Floating
+softly in space: a few thin rounded-rectangle shapes suggesting sheets of
+paper, tilted a few degrees, with gentle drop shadows. One sheet has a warm
+cream-coloured band (#fdf3dc) running down one edge, as if the page has been
+extended. Very subtle fine grid texture in the shadows. Cinematic soft
+lighting, clean flat vector style, generous empty negative space across the
+right two-thirds so text can be placed there later.
+ABSOLUTELY NO text, letters, numbers, words, logos, or user-interface
+elements of any kind. Wide 5:2 aspect ratio.
+```
+
+### B. Small promo tile background — 440×280
+
+```
+A compact, premium abstract background for a small app tile. Deep charcoal
+(#17171b) with a soft blue (#3b82f6) radial glow in the left half. A single
+minimal white rounded-rectangle sheet floating at a slight tilt with a soft
+shadow, and a warm cream (#fdf3dc) strip along its right edge. Clean flat
+vector, subtle depth, uncluttered, with clear empty space on the right side
+for text to be added later.
+ABSOLUTELY NO text, letters, numbers, words, or logos. Aspect ratio 11:7.
+```
+
+### C. Backdrop to composite real screenshots onto — 1280×800
+
+```
+A very soft, clean, out-of-focus background for a product screenshot mockup.
+Smooth mesh gradient blending deep slate grey into muted indigo, with a
+gentle blue (#3b82f6) light bloom in the upper left corner. Extremely subtle
+paper-grain texture. Calm, professional, understated — this is only a
+backdrop and must not compete for attention. Even lighting, no harsh
+contrast, no vignetting.
+ABSOLUTELY NO text, no objects, no UI, no devices, no logos. 16:10 ratio.
+```
+
+### D. Concept illustration — "notes beside the text" (optional hero art)
+
+```
+An elegant flat-vector editorial illustration, straight-on view. A single
+sheet of white paper with faint grey horizontal lines representing body text
+(abstract lines only, not real words). Attached seamlessly to its right edge
+is a wider warm cream (#fdf3dc) panel, as though the page itself has been
+extended sideways. A thin dashed vertical rule marks where the original page
+ends. In the cream panel: loose handwritten-looking red (#d22f2f) squiggles
+and a small circled shape — purely abstract marks, not letters. A soft drop
+shadow under the whole sheet. Minimal, generous white space, muted
+professional palette, one accent blue. Modern SaaS illustration style.
+ABSOLUTELY NO readable text, no real letters or numbers, no logos.
+```
+
+### E. Cornell-layout concept illustration (optional)
+
+```
+A clean minimal flat-vector illustration of a three-column document layout,
+straight-on. Left: a narrow warm cream column with a few short abstract red
+handwritten marks. Centre: a white page filled with faint grey horizontal
+lines suggesting printed body text (abstract lines, not real words). Right:
+a wider cream column with looser abstract handwritten marks and a small
+hand-drawn box outline. Thin dashed rules separate the three columns. Soft
+drop shadow, lots of breathing room, muted professional palette with a blue
+(#3b82f6) accent. Modern editorial illustration style.
+ABSOLUTELY NO readable text, no real letters or numbers, no logos.
+```
+
+### Compositing recipe
+
+1. Generate the backdrop (prompt C) and export at 1280×800.
+2. Capture the real extension at exactly 1280×800 (see §8), then place that
+   capture on the backdrop at ~88% scale with a soft shadow and rounded
+   corners.
+3. Add a caption band across the top ~130px in brand blue, caption in bold
+   white, one line, ≤7 words, ~44px — legible at thumbnail size.
+4. Keep the band, frame, shadow and type identical across all five images.
+   Consistency reads as product quality more than any single image does.

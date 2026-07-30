@@ -12,6 +12,7 @@ import {
   redrawInk,
   redrawHighlights,
   rebuildObjects,
+  releaseImageUrls,
 } from './annotations.js';
 import {
   maybeStartOnboarding,
@@ -56,6 +57,7 @@ const pagesEl = $('pages');
 
 export const app = {
   pdf: null,
+  pdfLoadingTask: null, // owns destroy() for releasing the document
   originalBytes: null, // pristine copy of the source PDF, needed at export
   fingerprint: null,
   fileName: 'document.pdf',
@@ -73,9 +75,11 @@ export const app = {
   pageData(num) {
     if (!this.doc.pages[num]) {
       this.doc.pages[num] = {
-        stretch: 1,
+        mL: 0, // left margin, in page-width units
+        mR: 0, // right margin, in page-width units
         strokes: [],
         arrows: [],
+        boxes: [],
         images: [],
         highlights: [],
         notes: [],
@@ -97,9 +101,19 @@ export const app = {
 function normalizePageData(pd) {
   pd.strokes ??= [];
   pd.arrows ??= [];
+  pd.boxes ??= [];
   pd.images ??= [];
   pd.highlights ??= [];
   pd.notes ??= [];
+  // Margins are stored per side in page-width units (1 = one page width).
+  // Records saved when there was only a right margin carry `stretch`, a
+  // multiplier of the whole width, so stretch 2 == one page width on the
+  // right. Migrate it once and keep the field off new records.
+  if (pd.mL === undefined || pd.mR === undefined) {
+    pd.mL ??= 0;
+    pd.mR ??= Math.max(0, (pd.stretch || 1) - 1);
+    delete pd.stretch;
+  }
   return pd;
 }
 
@@ -177,19 +191,52 @@ async function main() {
   }
 }
 
+// Every openPdf() run takes a token. Loading spans several awaits, so a
+// second load (opening another file, or the reload after Save) can start
+// while the first is mid-flight; without this guard the two interleave and
+// each appends its own copy of the page list — the document appears twice.
+// A run whose token has been superseded abandons its work instead.
+let loadToken = 0;
+
+/**
+ * Release a document's worker-side resources. `destroy()` lives on the
+ * loading task, not on PDFDocumentProxy. Freeing memory must never be able
+ * to fail the operation that triggered it, so this swallows everything.
+ */
+function releaseDocument(loadingTask) {
+  try {
+    Promise.resolve(loadingTask?.destroy?.()).catch(() => {});
+  } catch {
+    /* never let cleanup break the caller */
+  }
+}
+
 async function openPdf(arrayBuffer, name) {
-  app.originalBytes = new Uint8Array(arrayBuffer);
+  const token = ++loadToken;
+  const originalBytes = new Uint8Array(arrayBuffer);
   // PDF.js transfers (detaches) the buffer it is given — hand it a copy.
-  app.pdf = await pdfjsLib.getDocument({
-    data: app.originalBytes.slice(),
+  const loadingTask = pdfjsLib.getDocument({
+    data: originalBytes.slice(),
     ...PDF_DOC_OPTIONS,
-  })
-    .promise;
-  app.fingerprint = app.pdf.fingerprints[0];
+  });
+  const pdf = await loadingTask.promise;
+  if (token !== loadToken) {
+    releaseDocument(loadingTask);
+    return;
+  }
+  // Release the previous document; every Save reloads the baked file, so
+  // these would otherwise accumulate for the life of the tab.
+  const prevTask = app.pdfLoadingTask;
+  app.pdfLoadingTask = loadingTask;
+  releaseImageUrls(); // previous document's blob URLs pinned their Blobs
+  app.originalBytes = originalBytes;
+  app.pdf = pdf;
+  app.fingerprint = pdf.fingerprints[0];
   app.fileName = name;
   document.title = name;
 
   const rec = await store.loadDoc(app.fingerprint);
+  if (token !== loadToken) return;
   app.doc = rec || { fingerprint: app.fingerprint, pages: {} };
   Object.values(app.doc.pages).forEach(normalizePageData);
   // A previously chosen save destination survives reloads via the record
@@ -206,7 +253,9 @@ async function openPdf(arrayBuffer, name) {
 
   $('empty-state').hidden = true;
   $('file-access-banner').hidden = true;
-  await buildPages();
+  await buildPages(token);
+  if (token !== loadToken) return;
+  if (prevTask && prevTask !== loadingTask) releaseDocument(prevTask);
   setBodyToolClass();
   updatePageIndicator();
 
@@ -248,13 +297,16 @@ async function reloadBakedFile(bakedBytes, handle) {
 
 // ---------------------------------------------------------------- pages
 
-async function buildPages() {
-  pagesEl.textContent = '';
-  app.pages = [];
-
+async function buildPages(token) {
   const proxies = await Promise.all(
     Array.from({ length: app.pdf.numPages }, (_, i) => app.pdf.getPage(i + 1))
   );
+  if (token !== undefined && token !== loadToken) return; // superseded
+
+  // Clear and repopulate with no await in between, so overlapping loads can
+  // never both append into the same list.
+  pagesEl.textContent = '';
+  app.pages = [];
 
   for (const page of proxies) {
     const vp1 = page.getViewport({ scale: 1 });
@@ -273,7 +325,10 @@ async function buildPages() {
       noteLayer: null,
       textLayerDiv: null,
       textLayer: null, // pdf.js TextLayer instance, for cancel()
-      divider: null,
+      dividerL: null,
+      dividerR: null,
+      pdfViewport: null, // real pdf.js viewport (TextLayer)
+      leftCss: 0, // left margin width in CSS px
       rendered: false,
       renderedScale: 0,
       rendering: false,
@@ -306,20 +361,30 @@ function createPageShell(pv) {
   pv.liveCanvas = document.createElement('canvas');
   pv.liveCanvas.className = 'live-canvas';
 
-  pv.divider = document.createElement('div');
-  pv.divider.className = 'margin-divider';
+  pv.dividerL = document.createElement('div');
+  pv.dividerL.className = 'margin-divider';
+  pv.dividerR = document.createElement('div');
+  pv.dividerR.className = 'margin-divider';
 
-  const controls = document.createElement('div');
-  controls.className = 'page-controls';
-  const shrink = document.createElement('button');
-  shrink.textContent = '− margin';
-  shrink.title = 'Remove margin width';
-  shrink.addEventListener('click', () => changeStretch(pv, -1));
-  const grow = document.createElement('button');
-  grow.textContent = '+ margin';
-  grow.title = 'Stretch this page to add note space';
-  grow.addEventListener('click', () => changeStretch(pv, +1));
-  controls.append(shrink, grow);
+  // One control cluster per side, each sitting on the side it affects.
+  const makeControls = (side) => {
+    const box = document.createElement('div');
+    box.className = `page-controls ${side}`;
+    const label = side === 'left' ? 'left margin' : 'right margin';
+    const shrink = document.createElement('button');
+    shrink.textContent = '−';
+    shrink.title = `Remove ${label}`;
+    shrink.addEventListener('click', () => changeMargin(pv, side, -1));
+    const grow = document.createElement('button');
+    grow.textContent = '+';
+    grow.title = `Add ${label} — blank space for notes`;
+    grow.addEventListener('click', () => changeMargin(pv, side, +1));
+    // Keep − nearest the page on the left so the pair reads outward.
+    box.append(...(side === 'left' ? [grow, shrink] : [shrink, grow]));
+    return box;
+  };
+  const controlsL = makeControls('left');
+  const controlsR = makeControls('right');
 
   const badge = document.createElement('div');
   badge.className = 'page-number-badge';
@@ -333,8 +398,10 @@ function createPageShell(pv) {
     pv.inkCanvas,
     pv.noteLayer,
     pv.liveCanvas,
-    pv.divider,
-    controls,
+    pv.dividerL,
+    pv.dividerR,
+    controlsL,
+    controlsR,
     badge
   );
   pagesEl.appendChild(c);
@@ -344,10 +411,43 @@ function createPageShell(pv) {
   attachPageInteraction(pv, app);
 }
 
-/** Container CSS size from scale + stretch; keeps pv.viewport current. */
+/**
+ * A viewport wrapper that shifts CSS coordinates by the page's left margin.
+ * PDF.js maps PDF points to coordinates whose origin is the page's own
+ * top-left; once a left margin exists the page sits that far into the
+ * container, so every annotation conversion must account for the offset.
+ * Wrapping it here keeps coords.js and all of annotations.js untouched —
+ * they only ever use these three members.
+ */
+function shiftViewport(vp, dx) {
+  if (!dx) return vp;
+  return {
+    scale: vp.scale,
+    width: vp.width,
+    height: vp.height,
+    convertToPdfPoint: (x, y) => vp.convertToPdfPoint(x - dx, y),
+    convertToViewportPoint: (px, py) => {
+      const [x, y] = vp.convertToViewportPoint(px, py);
+      return [x + dx, y];
+    },
+  };
+}
+
+/** Margins for a page, in page-width units, migrating the legacy `stretch`. */
+function marginsOf(pv) {
+  const pd = app.doc.pages[pv.num];
+  if (!pd) return { mL: 0, mR: 0 };
+  return {
+    mL: pd.mL ?? 0,
+    mR: pd.mR ?? Math.max(0, (pd.stretch || 1) - 1),
+  };
+}
+
+/** Container CSS size from scale + margins; keeps pv.viewport current. */
 function sizePageShell(pv) {
-  const stretch = stretchOf(pv);
-  pv.viewport = pv.page.getViewport({ scale: app.scale });
+  const { mL, mR } = marginsOf(pv);
+  const real = pv.page.getViewport({ scale: app.scale });
+  pv.pdfViewport = real; // unshifted — pdf.js TextLayer needs the real one
   // pdf.js v6 TextLayer sizes itself with CSS vars the host must provide:
   // it writes width/height as round(down, var(--total-scale-factor) * <pts>,
   // var(--scale-round-x)) onto the text-layer div.
@@ -355,30 +455,48 @@ function sizePageShell(pv) {
   pv.container.style.setProperty('--total-scale-factor', app.scale);
   pv.container.style.setProperty('--scale-round-x', '1px');
   pv.container.style.setProperty('--scale-round-y', '1px');
+
   const pageW = Math.round(pv.baseW * app.scale);
-  const w = Math.round(pv.baseW * app.scale * stretch);
   const h = Math.round(pv.baseH * app.scale);
-  pv.container.style.width = w + 'px';
+  const leftCss = Math.round(pv.baseW * app.scale * mL);
+  const rightCss = Math.round(pv.baseW * app.scale * mR);
+  pv.leftCss = leftCss;
+  pv.viewport = shiftViewport(real, leftCss);
+
+  pv.container.style.width = leftCss + pageW + rightCss + 'px';
   pv.container.style.height = h + 'px';
+  pv.container.classList.toggle('stretched', mL > 0 || mR > 0);
+
+  // The page itself — canvas and selectable text — sits after the left margin.
+  pv.pdfCanvas.style.left = leftCss + 'px';
+  pv.textLayerDiv.style.left = leftCss + 'px';
   pv.textLayerDiv.style.width = pageW + 'px';
   pv.textLayerDiv.style.height = h + 'px';
-  pv.container.classList.toggle('stretched', stretch > 1);
-  pv.divider.style.left = pageW + 'px';
-  pv.divider.style.display = stretch > 1 ? '' : 'none';
+
+  // Dashed rules marking where the original page starts and ends.
+  pv.dividerL.style.left = leftCss + 'px';
+  pv.dividerL.style.display = mL > 0 ? '' : 'none';
+  pv.dividerR.style.left = leftCss + pageW + 'px';
+  pv.dividerR.style.display = mR > 0 ? '' : 'none';
 }
 
-function stretchOf(pv) {
-  const pd = app.doc.pages[pv.num];
-  return (pd && pd.stretch) || 1;
-}
-
-function changeStretch(pv, delta) {
+/** Grow/shrink one side's margin by `delta` page widths. */
+function changeMargin(pv, side, delta) {
   const pd = app.pageData(pv.num);
-  const next = Math.min(4, Math.max(1, (pd.stretch || 1) + delta));
-  if (next === pd.stretch) return;
-  pd.stretch = next;
-  sizePageShell(pv);
-  refreshPageOverlays(pv);
+  const key = side === 'left' ? 'mL' : 'mR';
+  const next = Math.min(3, Math.max(0, (pd[key] || 0) + delta));
+  if (next === pd[key]) return;
+  pd[key] = next;
+  // Margins live on the page record, so resize every view of this page
+  // number rather than just the clicked one. There should only ever be one,
+  // but a view whose width has drifted from the record would otherwise jump
+  // several steps at once on the next click — looking like one click added
+  // two margins.
+  for (const view of app.pages) {
+    if (view.num !== pv.num) continue;
+    sizePageShell(view);
+    refreshPageOverlays(view);
+  }
   scheduleSave();
 }
 
@@ -391,18 +509,46 @@ function refreshPageOverlays(pv) {
   rebuildObjects(pv, app);
 }
 
-function sizeOverlayCanvases(pv) {
+// Cap on an overlay canvas's backing store, in device pixels. A stretched
+// page at high zoom is enormous (a 7x-wide page at 400% is ~200 megapixels
+// = 800MB per canvas), so past this budget the overlays render at reduced
+// resolution instead of allocating without limit. Ink softens slightly at
+// extreme zoom; the alternative is exhausting the tab's memory.
+const OVERLAY_PIXEL_BUDGET = 8e6; // ~32MB per canvas
+
+/** Device-pixel scale to use for a w x h CSS area, honouring the budget. */
+function overlayScale(w, h) {
   const dpr = window.devicePixelRatio || 1;
+  const area = Math.max(1, w * h);
+  return Math.min(dpr, Math.sqrt(OVERLAY_PIXEL_BUDGET / area));
+}
+
+function sizeOverlayCanvases(pv) {
   const w = pv.container.clientWidth;
   const h = pv.container.clientHeight;
-  for (const canvas of [pv.inkCanvas, pv.liveCanvas, pv.highlightCanvas]) {
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+  const s = overlayScale(w, h);
+  pv.overlayScale = s;
+  // The live canvas is only needed while a stroke is in flight, so it is
+  // left unallocated here and armed on pointerdown (see armLiveCanvas).
+  for (const canvas of [pv.inkCanvas, pv.highlightCanvas]) {
+    canvas.width = Math.round(w * s);
+    canvas.height = Math.round(h * s);
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.getContext('2d').setTransform(s, 0, 0, s, 0, 0);
   }
+  pv.liveCanvas.style.width = w + 'px';
+  pv.liveCanvas.style.height = h + 'px';
+  releaseLiveCanvas(pv);
+}
+
+/**
+ * Free the live canvas between gestures — it would otherwise idle at full
+ * page size. annotations.js re-arms it on pointerdown from pv.overlayScale.
+ */
+function releaseLiveCanvas(pv) {
+  pv.liveCanvas.width = 0;
+  pv.liveCanvas.height = 0;
 }
 
 // ------------------------------------------------------- virtualization
@@ -452,16 +598,20 @@ async function ensureRendered(pv) {
       pv.renderedScale = scale;
     } while (pv.renderedScale !== app.scale);
     pv.rendered = true;
-    pv.viewport = pv.page.getViewport({ scale: app.scale });
+    pv.pdfViewport = pv.page.getViewport({ scale: app.scale });
+    pv.viewport = shiftViewport(pv.pdfViewport, pv.leftCss || 0);
     sizeOverlayCanvases(pv);
     redrawInk(pv, app);
     redrawHighlights(pv, app);
     rebuildObjects(pv, app);
     renderTextLayer(pv);
   } catch (err) {
-    if (!/cancel/i.test(String(err && err.name))) {
-      console.error(`Render failed for page ${pv.num}:`, err);
-    }
+    // Cancellations, and pages belonging to a document that has since been
+    // replaced (its worker is gone), are expected — not failures.
+    const benign =
+      /cancel|destroy/i.test(String((err && err.name) + ' ' + (err && err.message))) ||
+      !app.pages.includes(pv);
+    if (!benign) console.error(`Render failed for page ${pv.num}:`, err);
   } finally {
     pv.rendering = false;
   }
@@ -477,7 +627,9 @@ async function renderTextLayer(pv) {
     pv.textLayer = new pdfjsLib.TextLayer({
       textContentSource: pv.page.streamTextContent(),
       container: pv.textLayerDiv,
-      viewport: pv.viewport,
+      // The real viewport: TextLayer needs a genuine PageViewport, and the
+      // div itself is already offset by the left margin.
+      viewport: pv.pdfViewport,
     });
     await pv.textLayer.render();
   } catch {
@@ -503,6 +655,13 @@ function teardownPage(pv) {
   pv.textLayerDiv.textContent = '';
   pv.imageLayer.textContent = '';
   pv.noteLayer.textContent = '';
+  // Drop pdf.js's cached operator list for this page; without this every
+  // page visited in a long document stays resident for the whole session.
+  try {
+    pv.page.cleanup();
+  } catch {
+    /* cleanup is best-effort */
+  }
 }
 
 // ------------------------------------------------------------- toolbar
@@ -565,7 +724,7 @@ function wireToolbar() {
   pageInput.addEventListener('change', jumpFromInput);
   pageInput.addEventListener('focus', () => pageInput.select());
 
-  for (const tool of ['pan', 'pen', 'arrow', 'highlight', 'text', 'eraser']) {
+  for (const tool of ['pan', 'pen', 'arrow', 'box', 'highlight', 'text', 'eraser']) {
     $(`tool-${tool}`).addEventListener('click', () => setTool(tool));
   }
   $('pen-color').addEventListener('input', (e) => {
@@ -602,6 +761,7 @@ function wireToolbar() {
     } else if (e.key === 'v') setTool('pan');
     else if (e.key === 'p') setTool('pen');
     else if (e.key === 'a') setTool('arrow');
+    else if (e.key === 'r') setTool('box');
     else if (e.key === 'h') setTool('highlight');
     else if (e.key === 't') setTool('text');
     else if (e.key === 'e') setTool('eraser');
@@ -615,7 +775,7 @@ function wireToolbar() {
 
 function setTool(tool) {
   app.tool = tool;
-  for (const t of ['pan', 'pen', 'arrow', 'highlight', 'text', 'eraser']) {
+  for (const t of ['pan', 'pen', 'arrow', 'box', 'highlight', 'text', 'eraser']) {
     $(`tool-${t}`).classList.toggle('active', t === tool);
   }
   setBodyToolClass();
@@ -699,6 +859,14 @@ function undo() {
     }
     case 'arrow-remove':
       pd.arrows.splice(Math.min(op.index, pd.arrows.length), 0, op.arrow);
+      break;
+    case 'box-add': {
+      const i = pd.boxes.findIndex((b) => b.id === op.boxId);
+      if (i >= 0) pd.boxes.splice(i, 1);
+      break;
+    }
+    case 'box-remove':
+      pd.boxes.splice(Math.min(op.index, pd.boxes.length), 0, op.box);
       break;
     case 'image-add': {
       const i = pd.images.findIndex((im) => im.id === op.imageId);
@@ -818,14 +986,16 @@ async function savePdf() {
     const pagesPayload = [];
     const transfers = [];
     for (const [numStr, pd] of Object.entries(app.doc.pages)) {
-      const stretch = pd.stretch || 1;
+      const mL = pd.mL || 0;
+      const mR = pd.mR || 0;
       const empty =
         !pd.strokes.length &&
         !pd.arrows.length &&
+        !pd.boxes.length &&
         !pd.images.length &&
         !pd.highlights.length &&
         !pd.notes.length;
-      if (stretch === 1 && empty) continue;
+      if (!mL && !mR && empty) continue;
       const images = [];
       for (const im of pd.images) {
         const blob = await store.getImageBlob(app.fingerprint, im.id);
@@ -836,9 +1006,11 @@ async function savePdf() {
       }
       pagesPayload.push({
         pageIndex: Number(numStr) - 1,
-        stretch,
+        mL,
+        mR,
         strokes: pd.strokes,
         arrows: pd.arrows,
+        boxes: pd.boxes,
         highlights: pd.highlights,
         notes: pd.notes,
         images,
@@ -865,10 +1037,18 @@ async function savePdf() {
       const writable = await handle.createWritable();
       await writable.write(blob);
       await writable.close();
-      // Commit: reload the baked file so what was just saved is now flattened
-      // page content and can no longer be edited/moved in this session.
-      await reloadBakedFile(result.bytes, handle);
+      // The file is on disk from here on, so nothing below may report the
+      // save as failed. Commit: reload the baked file so what was just saved
+      // is flattened page content and no longer editable in this session.
       $('save-state').textContent = `Saved to ${handle.name || app.fileName}`;
+      try {
+        await reloadBakedFile(result.bytes, handle);
+      } catch (err) {
+        // Saved fine; only the post-save reload failed. Say so honestly
+        // rather than claiming the save failed.
+        console.error('Saved, but reloading the baked file failed:', err);
+        $('save-state').textContent = 'Saved — reload the tab to continue';
+      }
     } else {
       // No File System Access API: classic download fallback.
       const url = URL.createObjectURL(blob);

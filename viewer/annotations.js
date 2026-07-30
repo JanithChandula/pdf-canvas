@@ -19,11 +19,39 @@ const uid = () =>
 
 const objectUrls = new Map(); // imageId -> blob object URL (session cache)
 
+/**
+ * Revoke cached blob URLs. Each one pins its whole Blob in memory for the
+ * life of the tab, so they must be released when the document changes (or
+ * when an image is deleted) rather than accumulating.
+ */
+export function releaseImageUrls(keepIds) {
+  const keep = keepIds ? new Set(keepIds) : null;
+  for (const [id, url] of objectUrls) {
+    if (keep && keep.has(id)) continue;
+    URL.revokeObjectURL(url);
+    objectUrls.delete(id);
+  }
+}
+
 const DEFAULT_NOTE_W_PT = 220; // default text-note content width, PDF points
 const MIN_NOTE_W_CSS = 44; // minimum on-screen box width
 
 function pageData(app, pv) {
   return app.pageData(pv.num);
+}
+
+/**
+ * Image files on a clipboard. Copied image DATA arrives as items; image
+ * FILES copied in the OS file manager arrive in `files` — accept both.
+ */
+function imageFilesFromClipboard(dt) {
+  if (!dt) return [];
+  const fromItems = [...(dt.items || [])]
+    .filter((i) => i.type.startsWith('image/'))
+    .map((i) => i.getAsFile())
+    .filter(Boolean);
+  if (fromItems.length) return fromItems;
+  return [...(dt.files || [])].filter((f) => f.type.startsWith('image/'));
 }
 
 // ------------------------------------------------------------------ ink
@@ -36,12 +64,34 @@ export function redrawInk(pv, app) {
   for (const s of pd.strokes) {
     paintStroke(ctx, pv, s.points, s.size, s.color, s.sim, true);
   }
-  // Arrows share the ink layer (above images, below notes).
+  // Arrows and boxes share the ink layer (above images, below notes).
   for (const a of pd.arrows || []) {
     const [x1, y1] = pdfToCss(pv.viewport, a.x1, a.y1);
     const [x2, y2] = pdfToCss(pv.viewport, a.x2, a.y2);
     paintArrow(ctx, x1, y1, x2, y2, pdfLenToCss(pv.viewport, a.size), a.color);
   }
+  for (const b of pd.boxes || []) {
+    // Stored as an axis-aligned rect in PDF space; convert opposite corners
+    // so it stays correct at any zoom and on rotated pages.
+    const [ax, ay] = pdfToCss(pv.viewport, b.x, b.y);
+    const [bx, by] = pdfToCss(pv.viewport, b.x + b.w, b.y + b.h);
+    paintBox(ctx, ax, ay, bx, by, pdfLenToCss(pv.viewport, b.size), b.color);
+  }
+}
+
+/** Draw one hollow box (outline only — the middle stays transparent). */
+function paintBox(ctx, x1, y1, x2, y2, cssSize, color) {
+  const x = Math.min(x1, x2);
+  const y = Math.min(y1, y2);
+  const w = Math.abs(x2 - x1);
+  const h = Math.abs(y2 - y1);
+  if (w < 0.5 || h < 0.5) return;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = cssSize;
+  ctx.lineJoin = 'miter';
+  ctx.strokeRect(x, y, w, h); // no fill: interior shows the page through
+  ctx.restore();
 }
 
 /** Draw one arrow (shaft + filled head) in CSS-pixel coordinates. */
@@ -65,6 +115,26 @@ function paintArrow(ctx, x1, y1, x2, y2, cssSize, color) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
+}
+
+/**
+ * The live canvas carries only the in-flight stroke, so its backing store is
+ * allocated on pointerdown and freed on release — at full page size and high
+ * zoom it would otherwise sit idle holding tens of megabytes. The scale comes
+ * from pv.overlayScale, which viewer.js caps against a pixel budget.
+ */
+function armLive(pv) {
+  const c = pv.liveCanvas;
+  if (c.width) return; // already armed
+  const s = pv.overlayScale || 1;
+  c.width = Math.round(pv.container.clientWidth * s);
+  c.height = Math.round(pv.container.clientHeight * s);
+  c.getContext('2d').setTransform(s, 0, 0, s, 0, 0);
+}
+
+function releaseLive(pv) {
+  pv.liveCanvas.width = 0;
+  pv.liveCanvas.height = 0;
 }
 
 function clearCanvas(ctx, canvas) {
@@ -225,6 +295,8 @@ export function attachPageInteraction(pv, app) {
       clearCanvas(ctx, canvas);
       if (active.arrow) {
         paintArrow(ctx, active.x1, active.y1, active.x2, active.y2, active.cssSize, active.color);
+      } else if (active.box) {
+        paintBox(ctx, active.x1, active.y1, active.x2, active.y2, active.cssSize, active.color);
       } else {
         paintStroke(ctx, pv, active.pts, active.cssSize, active.color, active.sim, false);
       }
@@ -239,6 +311,7 @@ export function attachPageInteraction(pv, app) {
     } catch {
       /* some stylus drivers report pointer ids capture rejects */
     }
+    armLive(pv); // allocate the scratch canvas for this gesture only
     // A stylus eraser end (buttons bit 32) erases regardless of active tool.
     const erase =
       app.tool === 'eraser' ||
@@ -248,11 +321,11 @@ export function attachPageInteraction(pv, app) {
       eraseAt(pv, app, e.offsetX, e.offsetY);
       return;
     }
-    if (app.tool === 'arrow') {
+    if (app.tool === 'arrow' || app.tool === 'box') {
       const x = clampX(e.offsetX);
       const y = clampY(e.offsetY);
       active = {
-        arrow: true,
+        [app.tool]: true, // `arrow` or `box`
         x1: x,
         y1: y,
         x2: x,
@@ -279,9 +352,18 @@ export function attachPageInteraction(pv, app) {
       eraseAt(pv, app, e.offsetX, e.offsetY);
       return;
     }
-    if (active.arrow) {
+    if (active.arrow || active.box) {
       active.x2 = clampX(e.offsetX);
       active.y2 = clampY(e.offsetY);
+      // Shift constrains a box to a perfect square.
+      if (active.box && e.shiftKey) {
+        const side = Math.min(
+          Math.abs(active.x2 - active.x1),
+          Math.abs(active.y2 - active.y1)
+        );
+        active.x2 = active.x1 + Math.sign(active.x2 - active.x1) * side;
+        active.y2 = active.y1 + Math.sign(active.y2 - active.y1) * side;
+      }
       renderLive();
       return;
     }
@@ -295,9 +377,10 @@ export function attachPageInteraction(pv, app) {
     const a = active;
     active = null;
     if (a.erase) return;
-    if (a.arrow) {
-      clearCanvas(canvas.getContext('2d'), canvas);
-      commitArrow(pv, app, a);
+    if (a.arrow || a.box) {
+      releaseLive(pv);
+      if (a.arrow) commitArrow(pv, app, a);
+      else commitBox(pv, app, a);
       return;
     }
     if (!a.pts.length) return;
@@ -314,7 +397,7 @@ export function attachPageInteraction(pv, app) {
     };
     pd.strokes.push(record);
     app.pushUndo({ type: 'stroke-add', num: pv.num, strokeId: record.id });
-    clearCanvas(canvas.getContext('2d'), canvas);
+    releaseLive(pv);
     redrawInk(pv, app);
     app.scheduleSave();
   };
@@ -342,6 +425,29 @@ function commitArrow(pv, app, a) {
   app.scheduleSave();
 }
 
+function commitBox(pv, app, a) {
+  // Ignore accidental taps (a real box needs a drag).
+  if (Math.abs(a.x2 - a.x1) < 6 || Math.abs(a.y2 - a.y1) < 6) return;
+  // Normalise to a bottom-left origin plus size in PDF space. Page rotation
+  // is always a multiple of 90°, so a screen-aligned box stays axis-aligned
+  // in user space and needs no rotation at export.
+  const [ax, ay] = cssToPdf(pv.viewport, a.x1, a.y1);
+  const [bx, by] = cssToPdf(pv.viewport, a.x2, a.y2);
+  const rec = {
+    id: uid(),
+    color: a.color,
+    size: app.penSize, // border width in PDF points
+    x: r2(Math.min(ax, bx)),
+    y: r2(Math.min(ay, by)),
+    w: r2(Math.abs(bx - ax)),
+    h: r2(Math.abs(by - ay)),
+  };
+  pageData(app, pv).boxes.push(rec);
+  app.pushUndo({ type: 'box-add', num: pv.num, boxId: rec.id });
+  redrawInk(pv, app);
+  app.scheduleSave();
+}
+
 /** Squared distance from point p to segment ab (all in PDF points). */
 function distSqToSegment(px, py, ax, ay, bx, by) {
   const dx = bx - ax;
@@ -361,7 +467,8 @@ function eraseAt(pv, app, cssX, cssY) {
     !pd ||
     (!pd.strokes.length &&
       !(pd.highlights || []).length &&
-      !(pd.arrows || []).length)
+      !(pd.arrows || []).length &&
+      !(pd.boxes || []).length)
   ) {
     return;
   }
@@ -422,6 +529,24 @@ function eraseAt(pv, app, cssX, cssY) {
       removed = true;
     }
   }
+  const boxes = pd.boxes || [];
+  for (let i = boxes.length - 1; i >= 0; i--) {
+    const b = boxes[i];
+    const hitSq = (radius + b.size / 2) ** 2;
+    // Only the outline is erasable — the hollow middle is not part of it.
+    const x2 = b.x + b.w;
+    const y2 = b.y + b.h;
+    const onEdge =
+      distSqToSegment(px, py, b.x, b.y, x2, b.y) <= hitSq ||
+      distSqToSegment(px, py, x2, b.y, x2, y2) <= hitSq ||
+      distSqToSegment(px, py, x2, y2, b.x, y2) <= hitSq ||
+      distSqToSegment(px, py, b.x, y2, b.x, b.y) <= hitSq;
+    if (onEdge) {
+      app.pushUndo({ type: 'box-remove', num: pv.num, box: b, index: i });
+      boxes.splice(i, 1);
+      removed = true;
+    }
+  }
   if (removed) {
     redrawInk(pv, app);
     app.scheduleSave();
@@ -452,18 +577,10 @@ export function initGlobalAnnotationListeners(app) {
   });
 
   window.addEventListener('paste', (e) => {
+    // Notes handle their own paste (see createNoteEl) so an image pasted
+    // while typing still lands on the page rather than inside the text box.
     if (!app.pdf || e.target.isContentEditable) return;
-    // Copied image DATA arrives as items; image FILES copied in the OS file
-    // manager arrive in clipboardData.files — accept both.
-    const fromItems = [...(e.clipboardData?.items || [])]
-      .filter((i) => i.type.startsWith('image/'))
-      .map((i) => i.getAsFile())
-      .filter(Boolean);
-    const files = fromItems.length
-      ? fromItems
-      : [...(e.clipboardData?.files || [])].filter((f) =>
-          f.type.startsWith('image/')
-        );
+    const files = imageFilesFromClipboard(e.clipboardData);
     if (files.length) insertImageFiles(app, files);
   });
 
@@ -580,21 +697,36 @@ async function addImage(pv, app, file, cssX, cssY) {
   objectUrls.set(im.id, URL.createObjectURL(blob));
   pd.images.push(im);
   app.pushUndo({ type: 'image-add', num: pv.num, imageId: im.id });
-  rebuildObjects(pv, app);
+  rebuildImages(pv, app); // leaves any focused note (and its caret) intact
   app.scheduleSave();
 }
 
 export function rebuildObjects(pv, app) {
-  // The note els are about to be recreated; drop the toolbar's stale target
-  // (without deleting an in-progress empty note).
-  if (activeNote && activeNote.pv === pv) clearActiveNote(false);
+  rebuildImages(pv, app);
+  rebuildNotes(pv, app);
+}
+
+/**
+ * Rebuild only the image layer. Kept separate because recreating the note
+ * elements destroys whichever one has focus — inserting an image while the
+ * user is typing would otherwise throw away their caret mid-sentence.
+ */
+export function rebuildImages(pv, app) {
   pv.imageLayer.textContent = '';
-  pv.noteLayer.textContent = '';
   const pd = app.doc.pages[pv.num];
   if (!pd) return;
   for (const im of pd.images || []) {
     pv.imageLayer.appendChild(createImageEl(pv, app, im));
   }
+}
+
+function rebuildNotes(pv, app) {
+  // The note els are about to be recreated; drop the toolbar's stale target
+  // (without deleting an in-progress empty note).
+  if (activeNote && activeNote.pv === pv) clearActiveNote(false);
+  pv.noteLayer.textContent = '';
+  const pd = app.doc.pages[pv.num];
+  if (!pd) return;
   for (const note of pd.notes || []) {
     pv.noteLayer.appendChild(createNoteEl(pv, app, note));
   }
@@ -636,7 +768,7 @@ function createImageEl(pv, app, im) {
       app.pushUndo({ type: 'image-remove', num: pv.num, image: pd.images[i] });
       pd.images.splice(i, 1);
     }
-    rebuildObjects(pv, app);
+    rebuildImages(pv, app);
     app.scheduleSave();
   });
 
@@ -669,6 +801,12 @@ function createImageEl(pv, app, im) {
   });
   el.addEventListener('pointermove', (e) => {
     if (!mode) return;
+    // See the note handler: a release we never saw would otherwise leave the
+    // image stuck to the pointer.
+    if (!(e.buttons & 1)) {
+      commit();
+      return;
+    }
     const dx = e.clientX - mode.startX;
     const dy = e.clientY - mode.startY;
     if (mode.resize) {
@@ -696,6 +834,7 @@ function createImageEl(pv, app, im) {
   };
   el.addEventListener('pointerup', commit);
   el.addEventListener('pointercancel', commit);
+  el.addEventListener('lostpointercapture', commit);
 
   el.append(img, del, handle);
   return el;
@@ -902,11 +1041,21 @@ function createNoteEl(pv, app, note) {
   // Paste as plain text: keeps the stored model to <b>/<br> only, and stops
   // pasted web markup (fonts, colours, links) leaking into the note.
   text.addEventListener('paste', (e) => {
-    if (!e.clipboardData) return;
-    const plain = e.clipboardData.getData('text/plain');
-    if (!plain) return; // let image paste fall through to the global handler
+    const dt = e.clipboardData;
+    if (!dt) return;
+    // A note stores plain text runs only, so the browser must never insert
+    // anything itself: contenteditable happily embeds a pasted image as an
+    // <img>, which the run serializer then silently drops on the next
+    // rebuild — the image looks pasted, then disappears. Always take over.
     e.preventDefault();
-    document.execCommand('insertText', false, plain);
+    const plain = dt.getData('text/plain');
+    if (plain) {
+      document.execCommand('insertText', false, plain);
+      return;
+    }
+    // Image pasted while typing: place it on the page, not in the text box.
+    const files = imageFilesFromClipboard(dt);
+    if (files.length) insertImageFiles(app, files);
   });
   text.addEventListener('focus', () => {
     el.classList.add('editing');
@@ -944,10 +1093,15 @@ function createNoteEl(pv, app, note) {
     // but the grip and width handle always take priority for move/resize.
     const onGrip = e.target.closest('.note-grip');
     const onHandle = e.target === handle;
+    // `text.contains` rather than `e.target === text`: contenteditable wraps
+    // lines after an Enter in <div>s and bold runs in <b>, so clicks land on
+    // those children. Requiring the exact element blocked caret placement on
+    // every line but the first — the caret appeared frozen and the click
+    // started a drag instead.
     if (
       !onGrip &&
       !onHandle &&
-      e.target === text &&
+      text.contains(e.target) &&
       (app.tool === 'text' || el.classList.contains('editing'))
     ) {
       return;
@@ -972,6 +1126,14 @@ function createNoteEl(pv, app, note) {
   });
   el.addEventListener('pointermove', (e) => {
     if (!mode) return;
+    // End the drag if the button is no longer held. Without this, a release
+    // we never saw — let go outside the window, focus stolen by another app,
+    // pointer capture broken — leaves the box stuck to the pointer and it
+    // keeps resizing on every later mouse move.
+    if (!(e.buttons & 1)) {
+      commit();
+      return;
+    }
     const dx = e.clientX - mode.startX;
     const dy = e.clientY - mode.startY;
     if (mode.resize) {
@@ -994,6 +1156,9 @@ function createNoteEl(pv, app, note) {
   };
   el.addEventListener('pointerup', commit);
   el.addEventListener('pointercancel', commit);
+  // Losing capture (element re-rendered, browser stole the pointer) also ends
+  // the drag — otherwise the release that follows never reaches us.
+  el.addEventListener('lostpointercapture', commit);
 
   // Double-click edits from any tool.
   el.addEventListener('dblclick', () => {
