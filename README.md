@@ -74,6 +74,13 @@ interception.
   are real selectable PDF text, wrapped to the box width using the embedded
   Helvetica's own metrics (non-Latin characters display in the viewer but
   degrade to `?` in the exported file).
+- **Notes flow across pages.** Text that no longer fits above the bottom of
+  its page continues into a note at the top of the next page, chaining as far
+  as it needs to. Shortening the text pulls it back up again. Continuations
+  are ordinary notes on ordinary pages, so they persist and export with no
+  special handling. Re-flow happens on paste, on font-size or width changes,
+  and when you stop editing — never mid-keystroke, so the caret is never
+  yanked out from under you.
 - Images can be added three ways: the **Add image…** toolbar picker (inserts
   onto the visible part of the current page), **drag-and-drop** onto any
   page, or **paste** — both copied image data and image files copied in the

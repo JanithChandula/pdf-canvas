@@ -13,6 +13,7 @@ import {
   redrawHighlights,
   rebuildObjects,
   releaseImageUrls,
+  reflowNote,
 } from './annotations.js';
 import {
   maybeStartOnboarding,
@@ -154,6 +155,7 @@ async function main() {
 
   // Replay/reset the tour on demand (no dedicated UI yet).
   window.pdfNoteTaker = {
+    marginLog, // see MARGIN_LOG — diagnostic for the "+ adds two steps" report
     startTour: startOnboarding,
     resetTour: () => {
       try {
@@ -374,11 +376,11 @@ function createPageShell(pv) {
     const shrink = document.createElement('button');
     shrink.textContent = '−';
     shrink.title = `Remove ${label}`;
-    shrink.addEventListener('click', () => changeMargin(pv, side, -1));
+    shrink.addEventListener('click', (e) => changeMargin(pv, side, -1, e));
     const grow = document.createElement('button');
     grow.textContent = '+';
     grow.title = `Add ${label} — blank space for notes`;
-    grow.addEventListener('click', () => changeMargin(pv, side, +1));
+    grow.addEventListener('click', (e) => changeMargin(pv, side, +1, e));
     // Keep − nearest the page on the left so the pair reads outward.
     box.append(...(side === 'left' ? [grow, shrink] : [shrink, grow]));
     return box;
@@ -480,11 +482,40 @@ function sizePageShell(pv) {
   pv.dividerR.style.display = mR > 0 ? '' : 'none';
 }
 
+// Diagnostic ring buffer for the "one click adds two margin steps" report,
+// which has never reproduced under scripted clicks. Every call to
+// changeMargin lands here, so `pdfNoteTaker.marginLog` after a bad click
+// says which of the three possibilities it was: two entries a few ms apart
+// (the click fired twice), one entry whose next-shown gap is >1 (the record
+// and the render had drifted), or one clean entry (only the layout jumped).
+const MARGIN_LOG = 40;
+const marginLog = [];
+
 /** Grow/shrink one side's margin by `delta` page widths. */
-function changeMargin(pv, side, delta) {
+function changeMargin(pv, side, delta, ev) {
   const pd = app.pageData(pv.num);
   const key = side === 'left' ? 'mL' : 'mR';
-  const next = Math.min(3, Math.max(0, (pd[key] || 0) + delta));
+  // Step from what the page is actually SHOWING, not from the raw record.
+  // The two are normally identical, but any drift between them (a legacy
+  // record mid-migration, a view that missed a resize) would otherwise make
+  // a single click jump straight to record+1 — several visible steps at once.
+  // Reading the rendered value makes "one click = one step" true by
+  // construction, whatever state the record is in.
+  const shown = marginsOf(pv)[key] || 0;
+  const next = Math.min(3, Math.max(0, shown + delta));
+  marginLog.push({
+    at: Math.round(performance.now()),
+    page: pv.num,
+    side,
+    delta,
+    shown, // what the page was rendering
+    stored: pd[key], // what the record held
+    next,
+    trusted: ev ? ev.isTrusted : null, // false => not a real user click
+    clicks: ev ? ev.detail : null, // 2+ => browser counted a double-click
+    views: app.pages.filter((v) => v.num === pv.num).length, // >1 => dup views
+  });
+  if (marginLog.length > MARGIN_LOG) marginLog.shift();
   if (next === pd[key]) return;
   pd[key] = next;
   // Margins live on the page record, so resize every view of this page
@@ -895,6 +926,9 @@ function undo() {
     }
     case 'note-remove':
       pd.notes.push(op.note);
+      // Undo restores a flowed note as a single record holding all of its
+      // text, so let it redistribute across pages again.
+      if (pv) reflowNote(app, pv, op.note);
       break;
   }
   if (pv && pv.rendered) {
