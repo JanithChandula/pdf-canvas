@@ -683,7 +683,11 @@ async function addImage(pv, app, file, cssX, cssY) {
   let h = bmp.height * 0.75;
   bmp.close();
   const pd = pageData(app, pv);
-  const maxW = pv.baseW * (pd.stretch || 1) * 0.5;
+  // Half the page's *current* total width, margins included — `stretch` was
+  // the old single-margin multiplier and no longer exists on the record, so
+  // reading it capped every insert at half a bare page however wide the
+  // margins were.
+  const maxW = pv.baseW * (1 + (pd.mL || 0) + (pd.mR || 0)) * 0.5;
   const maxH = pv.baseH * 0.9;
   if (w > maxW) {
     h *= maxW / w;
