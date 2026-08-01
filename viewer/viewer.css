@@ -442,7 +442,11 @@ body.tool-pan .annot-note.editing .note-text { pointer-events: auto; }
 .annot-note .note-grip {
   position: absolute;
   left: -17px;
-  top: 50%;
+  /* Centred on short notes, but pinned near the top once a note is taller
+     than ~40px. A long pasted note can be several times the page height, and
+     a centred handle would sit far below the page — where the object layer
+     clips it away and it can never be clicked. */
+  top: min(50%, 20px);
   transform: translateY(-50%);
   width: 14px;
   height: 28px;
@@ -469,7 +473,7 @@ body.tool-pan .annot-note.editing .note-text { pointer-events: auto; }
 .annot-note .note-handle {
   position: absolute;
   right: -6px;
-  top: 50%;
+  top: min(50%, 20px); /* see .note-grip — stays reachable on tall notes */
   transform: translateY(-50%);
   width: 11px; height: 11px;
   background: var(--accent);

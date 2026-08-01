@@ -13,6 +13,7 @@ import {
   redrawHighlights,
   rebuildObjects,
   releaseImageUrls,
+  reflowNote,
 } from './annotations.js';
 import {
   maybeStartOnboarding,
@@ -895,6 +896,9 @@ function undo() {
     }
     case 'note-remove':
       pd.notes.push(op.note);
+      // Undo restores a flowed note as a single record holding all of its
+      // text, so let it redistribute across pages again.
+      if (pv) reflowNote(app, pv, op.note);
       break;
   }
   if (pv && pv.rendered) {
