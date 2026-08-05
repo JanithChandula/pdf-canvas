@@ -96,6 +96,7 @@ export const app = {
 
   scheduleSave,
   refreshPageOverlays,
+  setTool: (tool) => setTool(tool),
 };
 
 /** Records saved by older versions may predate highlights/notes. */

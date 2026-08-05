@@ -89,6 +89,11 @@ interception.
 - Images are the **lowest annotation layer**: ink strokes and typed notes go
   on top of them (in text mode, clicking an image places a note right on
   it), and the export bakes the same order.
+- Inserting an image **switches to the pan tool and selects it**, whichever
+  tool was active. Every other tool swallows the pointer before it reaches
+  an image — pen/arrow/box/eraser sit under the live canvas, and text turns
+  a click into a new note — so a freshly pasted image would otherwise have
+  an unreachable drag and resize handle.
 - Annotations **draft-autosave** to this browser (the "Draft saved"
   indicator), keyed by the PDF's content fingerprint, so they reattach and
   stay editable on reopen. This is separate from the Save button and never

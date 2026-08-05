@@ -572,11 +572,13 @@ export function initGlobalAnnotationListeners(app) {
     const rect = pv.container.getBoundingClientRect();
     let x = e.clientX - rect.left;
     let y = e.clientY - rect.top;
+    let last = null;
     for (const f of files) {
-      await addImage(pv, app, f, x, y);
+      last = (await addImage(pv, app, f, x, y)) || last;
       x += 24;
       y += 24;
     }
+    if (last) armInsertedImage(app, pv, last);
   });
 
   window.addEventListener('paste', (e) => {
@@ -640,12 +642,14 @@ export async function insertImageFiles(app, files) {
   const B = Math.min(cont.bottom, view.bottom);
   let x = R > L ? (L + R) / 2 - cont.left : pv.container.clientWidth / 2;
   let y = B > T ? (T + B) / 2 - cont.top : pv.container.clientHeight / 2;
+  let last = null;
   for (const f of files) {
     if (!f.type.startsWith('image/')) continue;
-    await addImage(pv, app, f, x, y);
+    last = (await addImage(pv, app, f, x, y)) || last;
     x += 24;
     y += 24;
   }
+  if (last) armInsertedImage(app, pv, last);
 }
 
 function pageAtPoint(app, clientX, clientY) {
@@ -706,6 +710,25 @@ async function addImage(pv, app, file, cssX, cssY) {
   app.pushUndo({ type: 'image-add', num: pv.num, imageId: im.id });
   rebuildImages(pv, app); // leaves any focused note (and its caret) intact
   app.scheduleSave();
+  return im.id;
+}
+
+/**
+ * Hand the user a freshly inserted image ready to place.
+ *
+ * Every tool other than pan swallows the pointer before it reaches an image:
+ * pen/arrow/box/eraser sit under the live canvas, and text turns a click into
+ * a new note. So an image inserted in those tools can't be moved or resized —
+ * the drag and the corner handle are simply unreachable. Switching to pan and
+ * selecting the image makes its controls live immediately.
+ */
+function armInsertedImage(app, pv, imageId) {
+  if (app.tool !== 'pan') app.setTool('pan');
+  if (!imageId) return;
+  const el = pv.imageLayer.querySelector(
+    `.annot-image[data-image-id="${imageId}"]`
+  );
+  if (el) el.classList.add('selected');
 }
 
 export function rebuildObjects(pv, app) {
@@ -742,6 +765,7 @@ function rebuildNotes(pv, app) {
 function createImageEl(pv, app, im) {
   const el = document.createElement('div');
   el.className = 'annot-image';
+  el.dataset.imageId = im.id;
 
   const [ccx, ccy] = pdfToCss(pv.viewport, im.cx, im.cy);
   const w = pdfLenToCss(pv.viewport, im.w);
