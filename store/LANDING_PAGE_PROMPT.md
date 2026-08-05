@@ -125,20 +125,32 @@ Anyone who has ever printed a PDF just to scribble in the margins.
 10. Footer: privacy policy link, support email support@jotlayer.com,
     copyright.
 
-=== HERO VISUAL — build this, don't stub it ===
+=== HERO VISUAL — already built, use it as-is ===
 
-The single most important asset. Build an animated CSS/SVG mock of the
-product, NOT a screenshot placeholder:
+The hero is done. It lives at [path]/store/hero-demo.html — a complete,
+self-contained, interactive MacBook mock. Lift its markup, CSS and script
+into the page's hero section rather than rebuilding it. Do not replace it
+with a screenshot or a static image.
 
-A mock PDF page with a few lines of grey placeholder text. On load (and on
-loop, or on scroll into view), a margin slides open on the right — the page
-visibly gets wider — and handwritten-looking notes appear in the new space,
-drawn as an SVG path with a stroke-dasharray/stroke-dashoffset "writing"
-animation. Then a second margin opens on the left with a short cue-column
-word. Keep it subtle and looping slowly. Respect
-`prefers-reduced-motion: reduce` by showing the finished state statically.
+What it does, so you don't break it while integrating:
 
-That animation IS the pitch. Spend your effort there.
+- A MacBook (CSS-drawn lid, notch, chin and base) containing the extension's
+  dark toolbar and a PDF page with a cream margin on each side.
+- Red + and − controls at the page's top-left and top-right corners. They
+  are REAL buttons: pressing + widens that margin by one step (max 3),
+  pressing − closes it by one. The page visibly gets wider.
+- Handwritten SVG notes draw themselves into a margin as it opens, and
+  disappear as it closes — red cue marks and an arrow on the left, blue
+  notes on the right, plus a yellow highlight on the page.
+- On scroll into view it plays a short idle demo (right margin twice, then
+  left once) that lands on the Cornell layout, then hands control to the
+  visitor. First press on any button stops the demo permanently.
+- `prefers-reduced-motion: reduce` shows the finished state with no motion.
+- Scales by a single font-size knob; the buttons stop shrinking at a 24px
+  tap target so they stay usable on a phone.
+
+Keep the caption underneath ("Press + to open a margin, − to close it…") —
+it tells visitors the thing is interactive.
 
 === DESIGN DIRECTION ===
 
