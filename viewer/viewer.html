@@ -80,6 +80,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h11a5.5 5.5 0 0 1 0 11H9"/><path d="m7.5 4.5-4 4 4 4"/></svg>
     </button>
 
+    <button id="btn-fullscreen" class="tb-btn" aria-label="Full screen"
+            aria-pressed="false" title="Full screen (F)">
+      <svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5H3.5V9M15 3.5h5.5V9M9 20.5H3.5V15M15 20.5h5.5V15"/></svg>
+      <svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9H9V3.5M20.5 9H15V3.5M3.5 15H9v5.5M20.5 15H15v5.5"/></svg>
+    </button>
+
     <div class="tb-group tb-right">
       <span id="save-state" title="Draft autosave — your annotations are stored in this browser as you work"></span>
       <button id="btn-export" class="tb-primary" title="Bake annotations into the PDF and save it back to the same file (first save may ask where)">
@@ -110,9 +116,42 @@
 
   <main id="viewer-container">
     <div id="empty-state">
-      <h1>PDF Note Taker</h1>
-      <p>Open a PDF to get started, or navigate to any PDF link.</p>
+      <!-- Same artwork as the extension icon (tools/make-icons.html), redrawn
+           as vectors so it stays crisp at logo size: page card, cream margin
+           band, divider, body lines, handwritten mark in the margin. -->
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="sidepdf">
+          <defs>
+            <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4f8ef7"/>
+              <stop offset="1" stop-color="#2563eb"/>
+            </linearGradient>
+            <clipPath id="brand-card">
+              <rect x="17" y="15" width="66" height="70" rx="6"/>
+            </clipPath>
+          </defs>
+          <rect width="100" height="100" rx="22" fill="url(#brand-g)"/>
+          <rect x="17" y="15" width="66" height="70" rx="6" fill="#fff"/>
+          <g clip-path="url(#brand-card)">
+            <rect x="53.3" y="15" width="29.7" height="70" fill="#fdf3dc"/>
+          </g>
+          <path d="M53.3 15v70" stroke="#ded5bb" stroke-width="1.4"/>
+          <g fill="#a8b0bd">
+            <rect x="22" y="26.75" width="26.3" height="4.5" rx="2.25"/>
+            <rect x="22" y="40.75" width="26.3" height="4.5" rx="2.25"/>
+            <rect x="22" y="54.75" width="26.3" height="4.5" rx="2.25"/>
+            <rect x="22" y="68.75" width="15.8" height="4.5" rx="2.25"/>
+          </g>
+          <path d="M59.2 58 Q66.4 36.6 72.6 49.1 Q77.1 54.5 69.9 58.9"
+                fill="none" stroke="#dc3b32" stroke-width="6.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-word">side<em>pdf</em></span>
+      </div>
+      <p class="brand-sub">PDF Note Taker &amp; Editor</p>
       <button id="btn-open-empty">Open PDF…</button>
+      <p class="brand-hint">…or just navigate to any PDF link.</p>
+      <p id="empty-error" role="alert" hidden></p>
     </div>
     <div id="pages"></div>
   </main>

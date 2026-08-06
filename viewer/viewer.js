@@ -191,9 +191,10 @@ async function main() {
     if (/^file:/i.test(raw)) {
       $('file-access-banner').hidden = false;
     } else {
-      const p = document.querySelector('#empty-state p');
+      const p = $('empty-error');
       p.textContent = `Could not load ${raw} (${err.message}). ` +
-        'You can still open a local copy below.';
+        'You can still open a local copy above.';
+      p.hidden = false;
     }
   }
 }
@@ -788,6 +789,15 @@ function wireToolbar() {
     $('file-access-banner').hidden = true;
   });
 
+  if (document.fullscreenEnabled) {
+    $('btn-fullscreen').addEventListener('click', toggleFullscreen);
+    // Esc and F11 change fullscreen without going through the button, so the
+    // button's state is driven by the event rather than by the click.
+    document.addEventListener('fullscreenchange', syncFullscreen);
+  } else {
+    document.body.classList.add('no-fullscreen');
+  }
+
   viewerContainer.addEventListener('scroll', onScroll, { passive: true });
 
   document.addEventListener('keydown', (e) => {
@@ -805,6 +815,7 @@ function wireToolbar() {
     else if (e.key === 'h') setTool('highlight');
     else if (e.key === 't') setTool('text');
     else if (e.key === 'e') setTool('eraser');
+    else if (e.key === 'f') toggleFullscreen();
   });
 
   // Flush any pending save when the tab is backgrounded or closed.
@@ -822,7 +833,39 @@ function setTool(tool) {
 }
 
 function setBodyToolClass() {
+  // The tool class owns body.className, so re-apply the flags that live
+  // alongside it rather than letting a tool change wipe them.
   document.body.className = `tool-${app.tool}`;
+  if (!document.fullscreenEnabled) document.body.classList.add('no-fullscreen');
+  if (document.fullscreenElement) document.body.classList.add('is-fullscreen');
+}
+
+/**
+ * Full screen over the whole viewer, not just the page stack: the toolbar has
+ * to come along or there is no way to annotate what you are reading.
+ */
+function toggleFullscreen() {
+  if (!document.fullscreenEnabled) return;
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  } else {
+    // Rejects when not user-activated (e.g. the keydown was synthesised) —
+    // that is a no-op, not an error worth surfacing.
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+}
+
+function syncFullscreen() {
+  const on = !!document.fullscreenElement;
+  document.body.classList.toggle('is-fullscreen', on);
+  const btn = $('btn-fullscreen');
+  btn.setAttribute('aria-pressed', String(on));
+  btn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btn.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  // The viewport just changed height; re-measure so the page indicator
+  // tracks the new midpoint. (Virtualization is driven by an
+  // IntersectionObserver, which re-fires on its own after the resize.)
+  requestAnimationFrame(updatePageIndicator);
 }
 
 function setZoom(scale) {

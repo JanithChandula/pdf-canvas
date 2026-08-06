@@ -21,7 +21,10 @@ Worker, annotations persist in IndexedDB. No servers, no accounts.
 
 Then navigate to any `.pdf` URL — the viewer takes over. The toolbar icon
 opens an empty viewer with an *Open PDF…* picker, which works without any
-interception.
+interception. That opening screen carries the **sidepdf** brand lockup —
+the icon artwork redrawn as inline SVG so it stays crisp at logo size, the
+wordmark, and *PDF Note Taker & Editor* underneath. Load failures get their
+own `#empty-error` element rather than overwriting the tagline.
 
 ## Using it
 
@@ -38,6 +41,13 @@ interception.
   original page starts and ends. Margins are per page.
 - The toolbar page number is editable: type a page and press Enter (or just
   click away) to jump straight to it; it keeps tracking as you scroll.
+- **Full screen** (toolbar button or `F`, `Esc` to leave) hands the browser
+  chrome's height back to the page. It fullscreens the whole viewer rather
+  than just the page stack, so the toolbar comes along and you can still
+  annotate what you're reading. The button's icon and label follow
+  `fullscreenchange`, not the click, so pressing `Esc` or `F11` leaves it
+  showing the truth; where the API is unavailable the button is hidden
+  rather than offered and broken.
 - Tools live in a segmented control in the toolbar: **pan**, **pen**
   (pressure-sensitive with a stylus), **arrow** (drag tail→head to point at
   something), **box** (drag a hollow rectangle; hold Shift for a square),
