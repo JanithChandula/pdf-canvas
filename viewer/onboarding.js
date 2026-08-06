@@ -95,6 +95,11 @@ export function onboardingPdfOpened() {
   maybeStartOnboarding();
 }
 
+/** True while the tour is on screen, or paused on the "open a file" gate. */
+export function onboardingBusy() {
+  return active || !!pendingResume;
+}
+
 /** Force the tour (replay hook / testing). Always shows unless one is open. */
 export function startOnboarding() {
   if (active) return;

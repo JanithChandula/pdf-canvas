@@ -274,6 +274,65 @@ body.tool-eraser .tb-contextual { display: none; }
   border: none; border-radius: 4px; padding: 4px 10px; cursor: pointer;
 }
 
+/* ---------- Rating prompt ---------- */
+
+/* Deliberately a floating card, not a bar: it must never push the page
+   stack down or cover the toolbar the way the file-access banner does. */
+#rating-prompt {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 268px;
+  padding: 14px 16px 13px;
+  background: var(--toolbar-bg);
+  color: var(--toolbar-fg);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  z-index: 30;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#rating-prompt[hidden] { display: none; }
+#rating-prompt.in { opacity: 1; transform: none; }
+#rating-prompt strong { display: block; font-size: 13px; font-weight: 600; }
+#rating-prompt p {
+  margin: 4px 0 11px;
+  font-size: 12px;
+  color: var(--toolbar-muted);
+  line-height: 1.45;
+}
+.rating-actions { display: flex; gap: 6px; }
+#rating-prompt button {
+  font: inherit;
+  font-size: 12px;
+  border: none;
+  border-radius: 7px;
+  padding: 6px 12px;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--toolbar-fg);
+  transition: background-color 0.13s ease;
+}
+#rating-prompt button:hover { background: var(--surface-hover); }
+#rating-prompt button.primary { background: var(--accent); color: #fff; }
+#rating-prompt button.primary:hover { filter: brightness(1.1); }
+#rating-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px !important;
+  background: transparent !important;
+  color: var(--toolbar-muted) !important;
+  line-height: 1;
+}
+#rating-close:hover { color: var(--toolbar-fg) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #rating-prompt { transition: none; }
+}
+
 /* ---------- Viewer ---------- */
 
 #viewer-container {

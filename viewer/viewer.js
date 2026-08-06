@@ -17,9 +17,11 @@ import {
 } from './annotations.js';
 import {
   maybeStartOnboarding,
+  onboardingBusy,
   onboardingPdfOpened,
   startOnboarding,
 } from './onboarding.js';
+import { initRating, ratingDebug, recordPdfOpened } from './rating.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   '../libs/pdf.worker.min.mjs',
@@ -153,10 +155,12 @@ function nameFromUrl(url) {
 async function main() {
   wireToolbar();
   initGlobalAnnotationListeners(app);
+  initRating();
 
   // Replay/reset the tour on demand (no dedicated UI yet).
   window.pdfNoteTaker = {
     marginLog, // see MARGIN_LOG — diagnostic for the "+ adds two steps" report
+    rating: ratingDebug, // .state() / .reset() / .show()
     startTour: startOnboarding,
     resetTour: () => {
       try {
@@ -265,6 +269,10 @@ async function openPdf(arrayBuffer, name) {
   // First-run guided tour: resume from the "open a file" gate if the tour was
   // waiting, otherwise auto-start the (gate-less) tour for a PDF-first launch.
   setTimeout(onboardingPdfOpened, 500);
+
+  // Ask for a store rating once five distinct documents have been opened.
+  // Delayed past the tour's own start so a first-run user is never asked.
+  setTimeout(() => recordPdfOpened(app.fingerprint, onboardingBusy), 1200);
 }
 
 /**

@@ -94,6 +94,14 @@ interception.
   an image — pen/arrow/box/eraser sit under the live canvas, and text turns
   a click into a new note — so a freshly pasted image would otherwise have
   an unreachable drag and resize handle.
+- After **five distinct documents** have been opened, a small card in the
+  bottom-right asks for a Chrome Web Store rating. Distinct, not five loads:
+  every Save reloads the baked file, so counting opens would ask someone who
+  has read one PDF. It never interrupts the first-run tour (it waits for the
+  next document), "Not now" requires five more documents before asking again,
+  and it gives up permanently after three dismissals. State lives in
+  `localStorage` under `pdfnt.rating.v1`; inspect or reset it with
+  `pdfNoteTaker.rating.state()` / `.reset()` / `.show()`.
 - Annotations **draft-autosave** to this browser (the "Draft saved"
   indicator), keyed by the PDF's content fingerprint, so they reattach and
   stay editable on reopen. This is separate from the Save button and never
