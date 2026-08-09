@@ -240,6 +240,45 @@ The UI ships in 20 languages: `en`, `es`, `pt_BR`, `fr`, `de`, `it`, `nl`,
 > reviewed). They are idiomatic but should get a native-speaker pass before
 > being treated as final, especially the store description in each locale.
 
+### Testing a locale
+
+Three levels, fastest first. Open the viewer's DevTools console for the first
+two.
+
+```js
+pdfNoteTaker.locales            // the 20 codes that ship
+pdfNoteTaker.locale('de')       // render in German (reloads)
+pdfNoteTaker.locale('ar')       // RTL
+pdfNoteTaker.locale(null)       // back to the browser's own language
+pdfNoteTaker.localeAudit()      // layout damage in the current locale
+```
+
+`locale()` stashes the whole message table in `localStorage` and reloads, so
+the override is readable *synchronously* at module load — that is what lets it
+cover the tour, whose strings are built at import time. It overrides only what
+the viewer renders.
+
+`localeAudit()` catches the failure mode that actually bites: translated UI
+breaks through **length**, not wrong words. German and Russian labels run ~40%
+past English. It reports any element overflowing its box, whether the toolbar
+has wrapped to a second row, and whether the document scrolls horizontally.
+A clean result is `toolbarRows: 1`, `clipped: []`, `documentScrollsX: false`.
+
+Finally, verify **one** locale for real, because the override does not
+exercise Chrome's own locale negotiation (`pt_BR` vs `pt`, region fallback,
+and whether `default_locale` resolves when a language is missing):
+
+```sh
+# macOS — a throwaway profile in German, leaving your main profile alone
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \
+  --lang=de --user-data-dir=/tmp/chrome-de
+```
+
+Then load the unpacked extension there and confirm the toolbar, the tour and
+the store description all come up in German. `chrome://settings/languages`
+(move a language to the top, then restart Chrome) does the same thing to your
+main profile.
+
 ## Publishing
 
 Store copy, permission justifications, privacy policy and the packaging

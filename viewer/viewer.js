@@ -22,7 +22,13 @@ import {
   startOnboarding,
 } from './onboarding.js';
 import { initRating, ratingDebug, recordPdfOpened } from './rating.js';
-import { initI18n, t } from './i18n.js';
+import {
+  LOCALES,
+  initI18n,
+  previewLocale,
+  previewedLocale,
+  t,
+} from './i18n.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   '../libs/pdf.worker.min.mjs',
@@ -163,6 +169,14 @@ async function main() {
   window.pdfNoteTaker = {
     marginLog, // see MARGIN_LOG — diagnostic for the "+ adds two steps" report
     rating: ratingDebug, // .state() / .reset() / .show()
+
+    // Locale QA: pdfNoteTaker.locale('de') renders the viewer in German until
+    // pdfNoteTaker.locale(null). See also .locales and .localeAudit().
+    locale: previewLocale,
+    locales: LOCALES,
+    previewedLocale,
+    localeAudit,
+
     startTour: startOnboarding,
     resetTour: () => {
       try {
@@ -838,6 +852,54 @@ function setBodyToolClass() {
   document.body.className = `tool-${app.tool}`;
   if (!document.fullscreenEnabled) document.body.classList.add('no-fullscreen');
   if (document.fullscreenElement) document.body.classList.add('is-fullscreen');
+}
+
+/**
+ * Report layout damage in the current locale.
+ *
+ * The failure mode of translated UI is not a wrong word, it is a longer word:
+ * German and Russian labels run ~40% past English and can push the toolbar
+ * into wrapping or clip a button. This measures rather than eyeballs it —
+ * anything overflowing its box, plus a toolbar taller than one row.
+ */
+function localeAudit() {
+  const clipped = [];
+  for (const el of document.querySelectorAll('#toolbar button, #toolbar span, #rating-prompt button, #empty-state *')) {
+    if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
+      clipped.push({
+        el: el.id || el.className || el.tagName,
+        text: (el.textContent || '').trim().slice(0, 40),
+        scrollW: el.scrollWidth,
+        clientW: el.clientWidth,
+      });
+    }
+  }
+  // Wrapping means the flex children sit on more than one row. Neither height
+  // nor `top` identifies a row on its own: the separators are much shorter
+  // than the buttons and are centred, so items on the SAME row have different
+  // tops. Cluster their vertical centres instead, with a tolerance of half the
+  // tallest child.
+  const tb = $('toolbar');
+  const boxes = [...tb.children]
+    .map((c) => c.getBoundingClientRect())
+    .filter((r) => r.width > 0 && r.height > 0);
+  const tallest = Math.max(...boxes.map((r) => r.height), 1);
+  const centres = boxes.map((r) => r.top + r.height / 2).sort((a, b) => a - b);
+  let rowCount = centres.length ? 1 : 0;
+  for (let i = 1; i < centres.length; i++) {
+    if (centres[i] - centres[i - 1] > tallest * 0.5) rowCount++;
+  }
+  const rows = { size: rowCount };
+  return {
+    locale: previewedLocale() || (typeof chrome !== 'undefined' && chrome.i18n
+      ? chrome.i18n.getUILanguage() : navigator.language),
+    dir: document.documentElement.dir || 'ltr',
+    toolbarHeight: Math.round(tb.getBoundingClientRect().height),
+    toolbarRows: rows.size,
+    toolbarWrapped: rows.size > 1,
+    documentScrollsX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    clipped,
+  };
 }
 
 /**

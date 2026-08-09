@@ -24,33 +24,111 @@ function native() {
     : null;
 }
 
+// ---------------------------------------------------------- preview override
+//
+// QA affordance. Switching Chrome's UI language means changing a setting and
+// restarting the browser — far too slow to sweep 20 locales. `previewLocale()`
+// stashes a whole messages.json in localStorage and reloads; this module then
+// reads it SYNCHRONOUSLY at load, before onboarding.js and friends call t() at
+// module scope. An async override could not cover those.
+//
+// It only overrides what the viewer renders. Chrome's own locale negotiation
+// (pt_BR vs pt, region fallbacks) still needs one real language change to
+// verify — see the README.
+const PREVIEW_KEY = 'pdfnt.locale.preview';
+
+function readPreview() {
+  try {
+    const raw = localStorage.getItem(PREVIEW_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw);
+    return v && v.messages ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+const preview = readPreview();
+
+function substitute(s, subs) {
+  if (subs === undefined) return s;
+  const list = Array.isArray(subs) ? subs : [subs];
+  return s.replace(/\$(\d)/g, (m, d) => {
+    const v = list[Number(d) - 1];
+    return v === undefined ? m : v;
+  });
+}
+
 /**
  * Look up a message. `subs` fills $1, $2 … exactly as chrome.i18n does, so the
  * fallback path and the real one behave identically.
  */
 export function t(key, subs) {
+  if (preview) {
+    const hit = preview.messages[key];
+    if (hit) return substitute(hit, subs);
+  }
   const get = native();
   if (get) {
     const hit = get.call(chrome.i18n, key, subs);
     // getMessage returns '' for an unknown key rather than throwing.
     if (hit) return hit;
   }
-  let s = EN[key];
+  const s = EN[key];
   if (s === undefined) return key; // loud-ish: shows the key rather than blank
-  if (subs !== undefined) {
-    const list = Array.isArray(subs) ? subs : [subs];
-    s = s.replace(/\$(\d)/g, (m, d) => {
-      const v = list[Number(d) - 1];
-      return v === undefined ? m : v;
-    });
+  return substitute(s, subs);
+}
+
+/** Locale codes that ship, derived from nothing but the folder names we know. */
+export const LOCALES = [
+  'en', 'es', 'pt_BR', 'fr', 'de', 'it', 'nl', 'pl', 'tr', 'ru',
+  'uk', 'ja', 'ko', 'zh_CN', 'zh_TW', 'hi', 'ar', 'id', 'vi', 'th',
+];
+
+/**
+ * Render the viewer in `code` until cleared. Pass null to go back to the
+ * browser's own language. Reloads the page — module-scope strings (the tour)
+ * are built at import time and cannot be re-translated in place.
+ */
+export async function previewLocale(code) {
+  if (!code) {
+    localStorage.removeItem(PREVIEW_KEY);
+    location.reload();
+    return;
   }
-  return s;
+  if (!LOCALES.includes(code)) {
+    throw new Error(`Unknown locale "${code}". One of: ${LOCALES.join(', ')}`);
+  }
+  const url =
+    typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL
+      ? chrome.runtime.getURL(`_locales/${code}/messages.json`)
+      : `../_locales/${code}/messages.json`;
+  const raw = await (await fetch(url)).json();
+  // Flatten named placeholders ($url$ -> $1) so t() only deals with $n.
+  const messages = {};
+  for (const [k, entry] of Object.entries(raw)) {
+    let m = entry.message;
+    for (const [name, def] of Object.entries(entry.placeholders || {})) {
+      m = m.split(`$${name}$`).join(def.content);
+    }
+    messages[k] = m;
+  }
+  localStorage.setItem(PREVIEW_KEY, JSON.stringify({ code, messages }));
+  location.reload();
+}
+
+/** The locale currently being previewed, or null. */
+export function previewedLocale() {
+  return preview ? preview.code : null;
 }
 
 /** Locales that read right-to-left. */
 const RTL = new Set(['ar', 'he', 'fa', 'ur']);
 
 function currentLocale() {
+  // A previewed locale drives lang/dir too, otherwise previewing Arabic would
+  // show Arabic strings in a left-to-right shell.
+  if (preview) return preview.code.replace('_', '-');
   if (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getUILanguage) {
     return chrome.i18n.getUILanguage();
   }
