@@ -22,6 +22,7 @@ import {
   startOnboarding,
 } from './onboarding.js';
 import { initRating, ratingDebug, recordPdfOpened } from './rating.js';
+import { initI18n, t } from './i18n.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   '../libs/pdf.worker.min.mjs',
@@ -153,6 +154,7 @@ function nameFromUrl(url) {
 }
 
 async function main() {
+  initI18n();
   wireToolbar();
   initGlobalAnnotationListeners(app);
   initRating();
@@ -192,8 +194,7 @@ async function main() {
       $('file-access-banner').hidden = false;
     } else {
       const p = $('empty-error');
-      p.textContent = `Could not load ${raw} (${err.message}). ` +
-        'You can still open a local copy above.';
+      p.textContent = t('loadError', [raw, err.message]);
       p.hidden = false;
     }
   }
@@ -382,14 +383,13 @@ function createPageShell(pv) {
   const makeControls = (side) => {
     const box = document.createElement('div');
     box.className = `page-controls ${side}`;
-    const label = side === 'left' ? 'left margin' : 'right margin';
     const shrink = document.createElement('button');
     shrink.textContent = '−';
-    shrink.title = `Remove ${label}`;
+    shrink.title = t(side === 'left' ? 'removeLeftMargin' : 'removeRightMargin');
     shrink.addEventListener('click', (e) => changeMargin(pv, side, -1, e));
     const grow = document.createElement('button');
     grow.textContent = '+';
-    grow.title = `Add ${label} — blank space for notes`;
+    grow.title = t(side === 'left' ? 'addLeftMargin' : 'addRightMargin');
     grow.addEventListener('click', (e) => changeMargin(pv, side, +1, e));
     // Keep − nearest the page on the left so the pair reads outward.
     box.append(...(side === 'left' ? [grow, shrink] : [shrink, grow]));
@@ -860,8 +860,8 @@ function syncFullscreen() {
   document.body.classList.toggle('is-fullscreen', on);
   const btn = $('btn-fullscreen');
   btn.setAttribute('aria-pressed', String(on));
-  btn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
-  btn.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  btn.setAttribute('aria-label', t(on ? 'fullscreenExit' : 'fullscreen'));
+  btn.title = t(on ? 'fullscreenExitTitle' : 'fullscreenTitle');
   // The viewport just changed height; re-measure so the page indicator
   // tracks the new midpoint. (Virtualization is driven by an
   // IntersectionObserver, which re-fires on its own after the resize.)
@@ -998,7 +998,7 @@ let saveTimer = 0;
 function scheduleSave() {
   // "Draft" = annotations autosaved to the browser (IndexedDB), distinct
   // from the Save button which bakes a real PDF file.
-  $('save-state').textContent = 'Saving draft…';
+  $('save-state').textContent = t('savingDraft');
   clearTimeout(saveTimer);
   saveTimer = setTimeout(flushSave, 500);
 }
@@ -1008,10 +1008,10 @@ async function flushSave() {
   if (!app.doc) return;
   try {
     await store.saveDoc(app.doc);
-    $('save-state').textContent = 'Draft saved';
+    $('save-state').textContent = t('draftSaved');
   } catch (err) {
     console.error('Autosave failed:', err);
-    $('save-state').textContent = 'Draft save failed';
+    $('save-state').textContent = t('draftSaveFailed');
   }
 }
 
@@ -1126,14 +1126,14 @@ async function savePdf() {
       // The file is on disk from here on, so nothing below may report the
       // save as failed. Commit: reload the baked file so what was just saved
       // is flattened page content and no longer editable in this session.
-      $('save-state').textContent = `Saved to ${handle.name || app.fileName}`;
+      $('save-state').textContent = t('savedTo', [handle.name || app.fileName]);
       try {
         await reloadBakedFile(result.bytes, handle);
       } catch (err) {
         // Saved fine; only the post-save reload failed. Say so honestly
         // rather than claiming the save failed.
         console.error('Saved, but reloading the baked file failed:', err);
-        $('save-state').textContent = 'Saved — reload the tab to continue';
+        $('save-state').textContent = t('savedReload');
       }
     } else {
       // No File System Access API: classic download fallback.
@@ -1146,7 +1146,7 @@ async function savePdf() {
     }
   } catch (err) {
     console.error('Save failed:', err);
-    alert('Save failed: ' + err.message);
+    alert(t('saveFailed', [err.message]));
   } finally {
     overlay.hidden = true;
   }

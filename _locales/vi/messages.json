@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Ghi chú ngay bên cạnh mọi tệp PDF. Mở rộng lề trái hoặc lề phải rồi viết tay, tô sáng, gõ chữ và vẽ — tất cả đều được lưu vào PDF."
+  },
+  "openPdf": {
+    "message": "Mở PDF"
+  },
+  "openPdfTitle": {
+    "message": "Mở một tệp PDF trên máy"
+  },
+  "openPdfButton": {
+    "message": "Mở PDF…"
+  },
+  "addImage": {
+    "message": "Thêm hình ảnh"
+  },
+  "addImageTitle": {
+    "message": "Chèn tệp hình ảnh vào trang hiện tại (bạn cũng có thể kéo thả hoặc dán)"
+  },
+  "pageNumber": {
+    "message": "Số trang"
+  },
+  "pageNumberTitle": {
+    "message": "Nhập số trang rồi nhấn Enter"
+  },
+  "zoomIn": {
+    "message": "Phóng to"
+  },
+  "zoomOut": {
+    "message": "Thu nhỏ"
+  },
+  "toolPan": {
+    "message": "Di chuyển và chọn"
+  },
+  "toolPanTitle": {
+    "message": "Di chuyển / chọn (V)"
+  },
+  "toolPen": {
+    "message": "Bút"
+  },
+  "toolPenTitle": {
+    "message": "Bút (P)"
+  },
+  "toolArrow": {
+    "message": "Mũi tên"
+  },
+  "toolArrowTitle": {
+    "message": "Mũi tên — kéo để chỉ vào một chỗ (A)"
+  },
+  "toolBox": {
+    "message": "Khung"
+  },
+  "toolBoxTitle": {
+    "message": "Khung — kéo để vẽ hình chữ nhật rỗng; giữ Shift để vẽ hình vuông (R)"
+  },
+  "toolHighlight": {
+    "message": "Bút tô sáng"
+  },
+  "toolHighlightTitle": {
+    "message": "Bút tô sáng — chọn văn bản để tô sáng (H)"
+  },
+  "toolText": {
+    "message": "Ghi chú văn bản"
+  },
+  "toolTextTitle": {
+    "message": "Văn bản — nhấp để nhập ghi chú (T)"
+  },
+  "toolEraser": {
+    "message": "Tẩy"
+  },
+  "toolEraserTitle": {
+    "message": "Tẩy (E)"
+  },
+  "penColor": {
+    "message": "Màu bút và chữ"
+  },
+  "penColorTitle": {
+    "message": "Màu bút / chữ"
+  },
+  "highlightColor": {
+    "message": "Màu tô sáng"
+  },
+  "penSize": {
+    "message": "Độ dày nét bút"
+  },
+  "undo": {
+    "message": "Hoàn tác"
+  },
+  "undoTitle": {
+    "message": "Hoàn tác (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "Toàn màn hình"
+  },
+  "fullscreenTitle": {
+    "message": "Toàn màn hình (F)"
+  },
+  "fullscreenExit": {
+    "message": "Thoát toàn màn hình"
+  },
+  "fullscreenExitTitle": {
+    "message": "Thoát toàn màn hình (F hoặc Esc)"
+  },
+  "save": {
+    "message": "Lưu"
+  },
+  "saveTitle": {
+    "message": "Ghi chú thích vào chính tệp PDF và lưu lại vào cùng tệp đó (lần lưu đầu tiên có thể hỏi vị trí)"
+  },
+  "draftTitle": {
+    "message": "Tự động lưu bản nháp — chú thích của bạn được lưu trong trình duyệt này trong lúc làm việc"
+  },
+  "brandSub": {
+    "message": "Ghi chú và chỉnh sửa PDF"
+  },
+  "brandHint": {
+    "message": "…hoặc chỉ cần mở bất kỳ liên kết PDF nào."
+  },
+  "loadError": {
+    "message": "Không tải được $1 ($2). Bạn vẫn có thể mở bản sao trên máy ở phía trên."
+  },
+  "fileAccessBanner": {
+    "message": "Đây có vẻ là tệp trên máy. Để mở PDF cục bộ, hãy bật “Cho phép truy cập URL tệp” cho tiện ích này rồi tải lại trang."
+  },
+  "openSettings": {
+    "message": "Mở cài đặt tiện ích"
+  },
+  "dismiss": {
+    "message": "Đóng"
+  },
+  "ratingTitle": {
+    "message": "Bạn thấy PDF Note Taker thế nào?"
+  },
+  "ratingBody": {
+    "message": "Một đánh giá ngắn sẽ giúp người khác tìm thấy tiện ích này."
+  },
+  "ratingYes": {
+    "message": "Đánh giá"
+  },
+  "ratingLater": {
+    "message": "Để sau"
+  },
+  "savingPdf": {
+    "message": "Đang lưu PDF…"
+  },
+  "savingDraft": {
+    "message": "Đang lưu bản nháp…"
+  },
+  "draftSaved": {
+    "message": "Đã lưu bản nháp"
+  },
+  "draftSaveFailed": {
+    "message": "Không lưu được bản nháp"
+  },
+  "savedTo": {
+    "message": "Đã lưu vào $1"
+  },
+  "savedReload": {
+    "message": "Đã lưu — tải lại thẻ để tiếp tục"
+  },
+  "saveFailed": {
+    "message": "Không lưu được: $1"
+  },
+  "addLeftMargin": {
+    "message": "Thêm lề trái — khoảng trắng để ghi chú"
+  },
+  "removeLeftMargin": {
+    "message": "Bỏ lề trái"
+  },
+  "addRightMargin": {
+    "message": "Thêm lề phải — khoảng trắng để ghi chú"
+  },
+  "removeRightMargin": {
+    "message": "Bỏ lề phải"
+  },
+  "removeImage": {
+    "message": "Xóa hình ảnh"
+  },
+  "dragToMove": {
+    "message": "Kéo để di chuyển"
+  },
+  "dragToResize": {
+    "message": "Kéo để đổi chiều rộng khung"
+  },
+  "textColour": {
+    "message": "Màu chữ"
+  },
+  "decreaseFont": {
+    "message": "Giảm cỡ chữ"
+  },
+  "increaseFont": {
+    "message": "Tăng cỡ chữ"
+  },
+  "boldTitle": {
+    "message": "In đậm (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Xóa ghi chú"
+  },
+  "tourStart": {
+    "message": "Xem hướng dẫn"
+  },
+  "tourNext": {
+    "message": "Tiếp theo"
+  },
+  "tourBack": {
+    "message": "Quay lại"
+  },
+  "tourSkip": {
+    "message": "Bỏ qua"
+  },
+  "tourDone": {
+    "message": "Xong"
+  },
+  "tourClose": {
+    "message": "Đóng hướng dẫn"
+  },
+  "tourStep": {
+    "message": "Bước $1/$2"
+  },
+  "tourWelcomeTitle": {
+    "message": "Chào mừng bạn đến với PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Biến mọi tệp PDF thành một cuốn sổ tay — viết tay, tô sáng, thêm ghi chú và hình ảnh, rồi lưu tất cả trở lại vào tệp. Đây là phần giới thiệu 30 giây."
+  },
+  "tourOpenTitle": {
+    "message": "Mở một tệp PDF để bắt đầu"
+  },
+  "tourOpenBody": {
+    "message": "Đây là không gian làm việc của bạn khi đã mở tài liệu. Nhấp “Mở PDF” bên dưới để chọn tệp từ máy tính — phần hướng dẫn sẽ tự động tiếp tục ngay khi tệp được tải."
+  },
+  "tourOpenCta": {
+    "message": "Mở PDF"
+  },
+  "tourToolsTitle": {
+    "message": "Bộ công cụ chú thích"
+  },
+  "tourToolsBody": {
+    "message": "Bút để viết tay, mũi tên để chỉ dẫn, bút tô sáng, ghi chú văn bản và tẩy. Màu sắc và kích thước bên cạnh áp dụng cho công cụ đang chọn."
+  },
+  "tourMarginTitle": {
+    "message": "Mở rộng trang để ghi chú"
+  },
+  "tourMarginBody": {
+    "message": "Tính năng đặc trưng: di chuột lên bất kỳ trang nào rồi nhấn “+ lề” để mở rộng trang, tạo khoảng trắng ngay bên cạnh nội dung để bạn viết ghi chú."
+  },
+  "tourImagesTitle": {
+    "message": "Thêm hình ảnh"
+  },
+  "tourImagesBody": {
+    "message": "Chèn ảnh chụp màn hình hoặc sơ đồ bằng nút hình ảnh — hoặc chỉ cần kéo thả, dán thẳng vào trang."
+  },
+  "tourSaveTitle": {
+    "message": "Lưu vào tệp PDF"
+  },
+  "tourSaveBody": {
+    "message": "Khi hoàn tất, nút Lưu sẽ ghi mọi thứ vào chính tệp PDF để mở được trên mọi trình đọc. Trong lúc bạn chỉnh sửa, công việc cũng được tự động lưu dưới dạng bản nháp trong trình duyệt này."
+  },
+  "tourEndTitle": {
+    "message": "Xong rồi! 🎉"
+  },
+  "tourEndBody": {
+    "message": "Phần hướng dẫn kết thúc tại đây. Hãy chọn một công cụ và bắt đầu ghi chú lên tệp PDF — mọi thứ sẽ được lưu tự động. Chúc bạn ghi chép vui vẻ!"
+  },
+  "tourEndCta": {
+    "message": "Bắt đầu ghi chú"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Her PDF'in yanına not alın. Sol veya sağ kenar boşluğunu genişletin; yazın, vurgulayın ve çizin — hepsi PDF'e kaydedilir."
+  },
+  "openPdf": {
+    "message": "PDF aç"
+  },
+  "openPdfTitle": {
+    "message": "Yerel bir PDF aç"
+  },
+  "openPdfButton": {
+    "message": "PDF aç…"
+  },
+  "addImage": {
+    "message": "Görsel ekle"
+  },
+  "addImageTitle": {
+    "message": "Geçerli sayfaya görsel dosyaları ekleyin (sürükleyip bırakabilir veya yapıştırabilirsiniz)"
+  },
+  "pageNumber": {
+    "message": "Sayfa numarası"
+  },
+  "pageNumberTitle": {
+    "message": "Bir sayfa numarası yazıp Enter’a basın"
+  },
+  "zoomIn": {
+    "message": "Yakınlaştır"
+  },
+  "zoomOut": {
+    "message": "Uzaklaştır"
+  },
+  "toolPan": {
+    "message": "Kaydır ve seç"
+  },
+  "toolPanTitle": {
+    "message": "Kaydır / seç (V)"
+  },
+  "toolPen": {
+    "message": "Kalem"
+  },
+  "toolPenTitle": {
+    "message": "Kalem (P)"
+  },
+  "toolArrow": {
+    "message": "Ok"
+  },
+  "toolArrowTitle": {
+    "message": "Ok — bir şeyi göstermek için sürükleyin (A)"
+  },
+  "toolBox": {
+    "message": "Kutu"
+  },
+  "toolBoxTitle": {
+    "message": "Kutu — içi boş bir dikdörtgen çizmek için sürükleyin; kare için Shift’i basılı tutun (R)"
+  },
+  "toolHighlight": {
+    "message": "Fosforlu kalem"
+  },
+  "toolHighlightTitle": {
+    "message": "Fosforlu kalem — vurgulamak için metni seçin (H)"
+  },
+  "toolText": {
+    "message": "Metin notu"
+  },
+  "toolTextTitle": {
+    "message": "Metin — not yazmak için tıklayın (T)"
+  },
+  "toolEraser": {
+    "message": "Silgi"
+  },
+  "toolEraserTitle": {
+    "message": "Silgi (E)"
+  },
+  "penColor": {
+    "message": "Kalem ve metin rengi"
+  },
+  "penColorTitle": {
+    "message": "Kalem / metin rengi"
+  },
+  "highlightColor": {
+    "message": "Vurgu rengi"
+  },
+  "penSize": {
+    "message": "Kalem kalınlığı"
+  },
+  "undo": {
+    "message": "Geri al"
+  },
+  "undoTitle": {
+    "message": "Geri al (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "Tam ekran"
+  },
+  "fullscreenTitle": {
+    "message": "Tam ekran (F)"
+  },
+  "fullscreenExit": {
+    "message": "Tam ekrandan çık"
+  },
+  "fullscreenExitTitle": {
+    "message": "Tam ekrandan çık (F veya Esc)"
+  },
+  "save": {
+    "message": "Kaydet"
+  },
+  "saveTitle": {
+    "message": "Ek açıklamaları PDF’e işler ve aynı dosyaya kaydeder (ilk kayıtta konum sorulabilir)"
+  },
+  "draftTitle": {
+    "message": "Taslak otomatik kaydediliyor — çalışırken ek açıklamalarınız bu tarayıcıda saklanır"
+  },
+  "brandSub": {
+    "message": "PDF Not Alma ve Düzenleme"
+  },
+  "brandHint": {
+    "message": "…ya da herhangi bir PDF bağlantısını açmanız yeterli."
+  },
+  "loadError": {
+    "message": "$1 yüklenemedi ($2). Yine de yukarıdan yerel bir kopya açabilirsiniz."
+  },
+  "fileAccessBanner": {
+    "message": "Bu bir yerel dosyaya benziyor. Yerel PDF’leri açmak için bu uzantıda “Dosya URL’lerine erişime izin ver” seçeneğini etkinleştirin ve sayfayı yeniden yükleyin."
+  },
+  "openSettings": {
+    "message": "Uzantı ayarlarını aç"
+  },
+  "dismiss": {
+    "message": "Kapat"
+  },
+  "ratingTitle": {
+    "message": "PDF Note Taker’ı beğendiniz mi?"
+  },
+  "ratingBody": {
+    "message": "Kısa bir puan, başkalarının uzantıyı bulmasına yardımcı olur."
+  },
+  "ratingYes": {
+    "message": "Puan ver"
+  },
+  "ratingLater": {
+    "message": "Şimdi değil"
+  },
+  "savingPdf": {
+    "message": "PDF kaydediliyor…"
+  },
+  "savingDraft": {
+    "message": "Taslak kaydediliyor…"
+  },
+  "draftSaved": {
+    "message": "Taslak kaydedildi"
+  },
+  "draftSaveFailed": {
+    "message": "Taslak kaydedilemedi"
+  },
+  "savedTo": {
+    "message": "$1 konumuna kaydedildi"
+  },
+  "savedReload": {
+    "message": "Kaydedildi — devam etmek için sekmeyi yeniden yükleyin"
+  },
+  "saveFailed": {
+    "message": "Kaydedilemedi: $1"
+  },
+  "addLeftMargin": {
+    "message": "Sol kenar boşluğu ekle — notlar için boş alan"
+  },
+  "removeLeftMargin": {
+    "message": "Sol kenar boşluğunu kaldır"
+  },
+  "addRightMargin": {
+    "message": "Sağ kenar boşluğu ekle — notlar için boş alan"
+  },
+  "removeRightMargin": {
+    "message": "Sağ kenar boşluğunu kaldır"
+  },
+  "removeImage": {
+    "message": "Görseli kaldır"
+  },
+  "dragToMove": {
+    "message": "Taşımak için sürükleyin"
+  },
+  "dragToResize": {
+    "message": "Kutu genişliğini değiştirmek için sürükleyin"
+  },
+  "textColour": {
+    "message": "Metin rengi"
+  },
+  "decreaseFont": {
+    "message": "Yazı tipi boyutunu küçült"
+  },
+  "increaseFont": {
+    "message": "Yazı tipi boyutunu büyüt"
+  },
+  "boldTitle": {
+    "message": "Kalın (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Notu sil"
+  },
+  "tourStart": {
+    "message": "Bana göster"
+  },
+  "tourNext": {
+    "message": "İleri"
+  },
+  "tourBack": {
+    "message": "Geri"
+  },
+  "tourSkip": {
+    "message": "Atla"
+  },
+  "tourDone": {
+    "message": "Bitti"
+  },
+  "tourClose": {
+    "message": "Tanıtımı kapat"
+  },
+  "tourStep": {
+    "message": "Adım $1 / $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "PDF Note Taker’a hoş geldiniz 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Her PDF’i bir deftere dönüştürün — el yazısıyla yazın, vurgulayın, not ve görsel ekleyin, sonra hepsini dosyanın içine kaydedin. İşte 30 saniyelik tanıtım."
+  },
+  "tourOpenTitle": {
+    "message": "Başlamak için bir PDF açın"
+  },
+  "tourOpenBody": {
+    "message": "Bir belge açtığınızda çalışma alanınız böyle görünür. Bilgisayarınızdan dosya seçmek için aşağıdaki “PDF aç” düğmesine tıklayın — dosya yüklenir yüklenmez tanıtım kendiliğinden devam eder."
+  },
+  "tourOpenCta": {
+    "message": "PDF aç"
+  },
+  "tourToolsTitle": {
+    "message": "Ek açıklama araçlarınız"
+  },
+  "tourToolsBody": {
+    "message": "El yazısı için kalem, bir şeyi göstermek için oklar, fosforlu kalem, metin notları ve silgi. Yanlarındaki renk ve boyut, etkin araca uygulanır."
+  },
+  "tourMarginTitle": {
+    "message": "Notlar için sayfayı genişletin"
+  },
+  "tourMarginBody": {
+    "message": "İmza özellik: herhangi bir sayfanın üzerine gelin ve “+ kenar boşluğu” düğmesine basarak sayfayı genişletin; metnin yanında notlarınızı yazacağınız boş bir alan açılır."
+  },
+  "tourImagesTitle": {
+    "message": "Görsel ekleyin"
+  },
+  "tourImagesBody": {
+    "message": "Ekran görüntülerini veya şemaları görsel düğmesiyle ekleyin — ya da doğrudan sayfaya sürükleyip bırakın veya yapıştırın."
+  },
+  "tourSaveTitle": {
+    "message": "PDF’in içine kaydedin"
+  },
+  "tourSaveBody": {
+    "message": "İşiniz bittiğinde Kaydet, her şeyi PDF dosyasının kendisine işler; böylece dosya her okuyucuda açılır. Siz düzenlerken çalışmanız ayrıca bu tarayıcıda taslak olarak otomatik kaydedilir."
+  },
+  "tourEndTitle": {
+    "message": "Her şey hazır! 🎉"
+  },
+  "tourEndBody": {
+    "message": "Tanıtım bu kadar. Bir araç seçin ve PDF’inizi işaretlemeye başlayın — çalışmanız ilerledikçe otomatik kaydedilir. Keyifli notlar!"
+  },
+  "tourEndCta": {
+    "message": "Not almaya başla"
+  }
+}

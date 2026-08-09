@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Notizen neben jedem PDF: Rand links oder rechts verbreitern, dann schreiben, markieren und zeichnen – alles landet im PDF."
+  },
+  "openPdf": {
+    "message": "PDF öffnen"
+  },
+  "openPdfTitle": {
+    "message": "Lokales PDF öffnen"
+  },
+  "openPdfButton": {
+    "message": "PDF öffnen…"
+  },
+  "addImage": {
+    "message": "Bild hinzufügen"
+  },
+  "addImageTitle": {
+    "message": "Bilddateien auf der aktuellen Seite einfügen (oder per Drag-and-drop / Einfügen)"
+  },
+  "pageNumber": {
+    "message": "Seitenzahl"
+  },
+  "pageNumberTitle": {
+    "message": "Seitenzahl eingeben und Enter drücken"
+  },
+  "zoomIn": {
+    "message": "Vergrößern"
+  },
+  "zoomOut": {
+    "message": "Verkleinern"
+  },
+  "toolPan": {
+    "message": "Verschieben und auswählen"
+  },
+  "toolPanTitle": {
+    "message": "Verschieben / auswählen (V)"
+  },
+  "toolPen": {
+    "message": "Stift"
+  },
+  "toolPenTitle": {
+    "message": "Stift (P)"
+  },
+  "toolArrow": {
+    "message": "Pfeil"
+  },
+  "toolArrowTitle": {
+    "message": "Pfeil – ziehen, um auf etwas zu zeigen (A)"
+  },
+  "toolBox": {
+    "message": "Rahmen"
+  },
+  "toolBoxTitle": {
+    "message": "Rahmen – ziehen für ein leeres Rechteck; Umschalt für ein Quadrat (R)"
+  },
+  "toolHighlight": {
+    "message": "Textmarker"
+  },
+  "toolHighlightTitle": {
+    "message": "Textmarker – Text auswählen, um ihn zu markieren (H)"
+  },
+  "toolText": {
+    "message": "Textnotiz"
+  },
+  "toolTextTitle": {
+    "message": "Text – klicken, um eine Notiz zu schreiben (T)"
+  },
+  "toolEraser": {
+    "message": "Radierer"
+  },
+  "toolEraserTitle": {
+    "message": "Radierer (E)"
+  },
+  "penColor": {
+    "message": "Stift- und Textfarbe"
+  },
+  "penColorTitle": {
+    "message": "Stift- / Textfarbe"
+  },
+  "highlightColor": {
+    "message": "Textmarkerfarbe"
+  },
+  "penSize": {
+    "message": "Stiftstärke"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "undoTitle": {
+    "message": "Rückgängig (Strg+Z)"
+  },
+  "fullscreen": {
+    "message": "Vollbild"
+  },
+  "fullscreenTitle": {
+    "message": "Vollbild (F)"
+  },
+  "fullscreenExit": {
+    "message": "Vollbild beenden"
+  },
+  "fullscreenExitTitle": {
+    "message": "Vollbild beenden (F oder Esc)"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "saveTitle": {
+    "message": "Annotationen fest ins PDF einbetten und in dieselbe Datei speichern (beim ersten Mal wird ggf. nach dem Ort gefragt)"
+  },
+  "draftTitle": {
+    "message": "Automatischer Entwurf – deine Annotationen werden während der Arbeit in diesem Browser gespeichert"
+  },
+  "brandSub": {
+    "message": "PDF-Notizen und -Bearbeitung"
+  },
+  "brandHint": {
+    "message": "…oder öffne einfach einen beliebigen PDF-Link."
+  },
+  "loadError": {
+    "message": "$1 konnte nicht geladen werden ($2). Du kannst oben weiterhin eine lokale Kopie öffnen."
+  },
+  "fileAccessBanner": {
+    "message": "Das sieht nach einer lokalen Datei aus. Um lokale PDFs zu öffnen, aktiviere „Zugriff auf Datei-URLs zulassen“ für diese Erweiterung und lade die Seite neu."
+  },
+  "openSettings": {
+    "message": "Einstellungen der Erweiterung öffnen"
+  },
+  "dismiss": {
+    "message": "Schließen"
+  },
+  "ratingTitle": {
+    "message": "Gefällt dir PDF Note Taker?"
+  },
+  "ratingBody": {
+    "message": "Eine kurze Bewertung hilft anderen, die Erweiterung zu finden."
+  },
+  "ratingYes": {
+    "message": "Bewerten"
+  },
+  "ratingLater": {
+    "message": "Jetzt nicht"
+  },
+  "savingPdf": {
+    "message": "PDF wird gespeichert…"
+  },
+  "savingDraft": {
+    "message": "Entwurf wird gespeichert…"
+  },
+  "draftSaved": {
+    "message": "Entwurf gespeichert"
+  },
+  "draftSaveFailed": {
+    "message": "Entwurf konnte nicht gespeichert werden"
+  },
+  "savedTo": {
+    "message": "Gespeichert in $1"
+  },
+  "savedReload": {
+    "message": "Gespeichert – Tab neu laden, um weiterzuarbeiten"
+  },
+  "saveFailed": {
+    "message": "Speichern fehlgeschlagen: $1"
+  },
+  "addLeftMargin": {
+    "message": "Linken Rand hinzufügen – freier Platz für Notizen"
+  },
+  "removeLeftMargin": {
+    "message": "Linken Rand entfernen"
+  },
+  "addRightMargin": {
+    "message": "Rechten Rand hinzufügen – freier Platz für Notizen"
+  },
+  "removeRightMargin": {
+    "message": "Rechten Rand entfernen"
+  },
+  "removeImage": {
+    "message": "Bild entfernen"
+  },
+  "dragToMove": {
+    "message": "Zum Verschieben ziehen"
+  },
+  "dragToResize": {
+    "message": "Ziehen, um die Breite des Felds zu ändern"
+  },
+  "textColour": {
+    "message": "Textfarbe"
+  },
+  "decreaseFont": {
+    "message": "Schrift verkleinern"
+  },
+  "increaseFont": {
+    "message": "Schrift vergrößern"
+  },
+  "boldTitle": {
+    "message": "Fett (Strg/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Notiz löschen"
+  },
+  "tourStart": {
+    "message": "Zeig es mir"
+  },
+  "tourNext": {
+    "message": "Weiter"
+  },
+  "tourBack": {
+    "message": "Zurück"
+  },
+  "tourSkip": {
+    "message": "Überspringen"
+  },
+  "tourDone": {
+    "message": "Fertig"
+  },
+  "tourClose": {
+    "message": "Tour schließen"
+  },
+  "tourStep": {
+    "message": "Schritt $1 von $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "Willkommen bei PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Mach aus jedem PDF ein Notizbuch – handschriftlich schreiben, markieren, Notizen und Bilder hinzufügen und alles zurück in die Datei speichern. Hier ist eine 30-Sekunden-Tour."
+  },
+  "tourOpenTitle": {
+    "message": "Öffne ein PDF zum Starten"
+  },
+  "tourOpenBody": {
+    "message": "So sieht dein Arbeitsbereich aus, sobald ein Dokument geöffnet ist. Klicke unten auf „PDF öffnen“, um eine Datei von deinem Computer auszuwählen – die Tour läuft automatisch weiter, sobald sie geladen ist."
+  },
+  "tourOpenCta": {
+    "message": "PDF öffnen"
+  },
+  "tourToolsTitle": {
+    "message": "Deine Annotationswerkzeuge"
+  },
+  "tourToolsBody": {
+    "message": "Stift zum Schreiben, Pfeile zum Hinweisen, ein Textmarker, Textnotizen und ein Radierer. Farbe und Größe daneben gelten für das aktive Werkzeug."
+  },
+  "tourMarginTitle": {
+    "message": "Seite für Notizen verbreitern"
+  },
+  "tourMarginBody": {
+    "message": "Die zentrale Funktion: Fahre über eine Seite und drücke „+ Rand“, um sie zu verbreitern – so entsteht freier Platz neben dem Text für deine Notizen."
+  },
+  "tourImagesTitle": {
+    "message": "Bilder hinzufügen"
+  },
+  "tourImagesBody": {
+    "message": "Füge Screenshots oder Diagramme über die Bildschaltfläche ein – oder zieh sie einfach per Drag-and-drop bzw. füge sie direkt auf der Seite ein."
+  },
+  "tourSaveTitle": {
+    "message": "Ins PDF speichern"
+  },
+  "tourSaveBody": {
+    "message": "Wenn du fertig bist, bettet Speichern alles fest in die PDF-Datei ein, sodass sie in jedem Reader geöffnet werden kann. Während du bearbeitest, wird deine Arbeit außerdem automatisch als Entwurf in diesem Browser gesichert."
+  },
+  "tourEndTitle": {
+    "message": "Alles bereit! 🎉"
+  },
+  "tourEndBody": {
+    "message": "Das war die Tour. Wähle ein Werkzeug und leg mit deinem PDF los – deine Arbeit wird automatisch gespeichert. Viel Spaß beim Annotieren!"
+  },
+  "tourEndCta": {
+    "message": "Loslegen"
+  }
+}

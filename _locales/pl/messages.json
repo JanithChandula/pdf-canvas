@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Rób notatki obok dowolnego PDF-a. Poszerz lewy lub prawy margines, pisz odręcznie, zakreślaj i rysuj — wszystko zapisze się w PDF."
+  },
+  "openPdf": {
+    "message": "Otwórz PDF"
+  },
+  "openPdfTitle": {
+    "message": "Otwórz lokalny plik PDF"
+  },
+  "openPdfButton": {
+    "message": "Otwórz PDF…"
+  },
+  "addImage": {
+    "message": "Dodaj obraz"
+  },
+  "addImageTitle": {
+    "message": "Wstaw pliki graficzne na bieżącą stronę (możesz też je przeciągnąć lub wkleić)"
+  },
+  "pageNumber": {
+    "message": "Numer strony"
+  },
+  "pageNumberTitle": {
+    "message": "Wpisz numer strony i naciśnij Enter"
+  },
+  "zoomIn": {
+    "message": "Powiększ"
+  },
+  "zoomOut": {
+    "message": "Pomniejsz"
+  },
+  "toolPan": {
+    "message": "Przesuwanie i zaznaczanie"
+  },
+  "toolPanTitle": {
+    "message": "Przesuwanie / zaznaczanie (V)"
+  },
+  "toolPen": {
+    "message": "Pióro"
+  },
+  "toolPenTitle": {
+    "message": "Pióro (P)"
+  },
+  "toolArrow": {
+    "message": "Strzałka"
+  },
+  "toolArrowTitle": {
+    "message": "Strzałka — przeciągnij, aby coś wskazać (A)"
+  },
+  "toolBox": {
+    "message": "Ramka"
+  },
+  "toolBoxTitle": {
+    "message": "Ramka — przeciągnij, aby narysować pusty prostokąt; przytrzymaj Shift, aby uzyskać kwadrat (R)"
+  },
+  "toolHighlight": {
+    "message": "Zakreślacz"
+  },
+  "toolHighlightTitle": {
+    "message": "Zakreślacz — zaznacz tekst, aby go podświetlić (H)"
+  },
+  "toolText": {
+    "message": "Notatka tekstowa"
+  },
+  "toolTextTitle": {
+    "message": "Tekst — kliknij, aby wpisać notatkę (T)"
+  },
+  "toolEraser": {
+    "message": "Gumka"
+  },
+  "toolEraserTitle": {
+    "message": "Gumka (E)"
+  },
+  "penColor": {
+    "message": "Kolor pióra i tekstu"
+  },
+  "penColorTitle": {
+    "message": "Kolor pióra / tekstu"
+  },
+  "highlightColor": {
+    "message": "Kolor zakreślacza"
+  },
+  "penSize": {
+    "message": "Grubość pióra"
+  },
+  "undo": {
+    "message": "Cofnij"
+  },
+  "undoTitle": {
+    "message": "Cofnij (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "Pełny ekran"
+  },
+  "fullscreenTitle": {
+    "message": "Pełny ekran (F)"
+  },
+  "fullscreenExit": {
+    "message": "Zamknij pełny ekran"
+  },
+  "fullscreenExitTitle": {
+    "message": "Zamknij pełny ekran (F lub Esc)"
+  },
+  "save": {
+    "message": "Zapisz"
+  },
+  "saveTitle": {
+    "message": "Trwale zapisuje adnotacje w pliku PDF, w tym samym pliku (przy pierwszym zapisie może zapytać, gdzie)"
+  },
+  "draftTitle": {
+    "message": "Automatyczny zapis wersji roboczej — Twoje adnotacje są przechowywane w tej przeglądarce podczas pracy"
+  },
+  "brandSub": {
+    "message": "Notatki i edycja PDF"
+  },
+  "brandHint": {
+    "message": "…albo po prostu otwórz dowolny link do pliku PDF."
+  },
+  "loadError": {
+    "message": "Nie udało się wczytać $1 ($2). Nadal możesz otworzyć kopię lokalną powyżej."
+  },
+  "fileAccessBanner": {
+    "message": "To wygląda na plik lokalny. Aby otwierać lokalne pliki PDF, włącz „Zezwalaj na dostęp do adresów URL plików” dla tego rozszerzenia i odśwież stronę."
+  },
+  "openSettings": {
+    "message": "Otwórz ustawienia rozszerzenia"
+  },
+  "dismiss": {
+    "message": "Zamknij"
+  },
+  "ratingTitle": {
+    "message": "Podoba Ci się PDF Note Taker?"
+  },
+  "ratingBody": {
+    "message": "Krótka ocena pomoże innym go znaleźć."
+  },
+  "ratingYes": {
+    "message": "Oceń"
+  },
+  "ratingLater": {
+    "message": "Nie teraz"
+  },
+  "savingPdf": {
+    "message": "Zapisywanie PDF…"
+  },
+  "savingDraft": {
+    "message": "Zapisywanie wersji roboczej…"
+  },
+  "draftSaved": {
+    "message": "Zapisano wersję roboczą"
+  },
+  "draftSaveFailed": {
+    "message": "Nie udało się zapisać wersji roboczej"
+  },
+  "savedTo": {
+    "message": "Zapisano w $1"
+  },
+  "savedReload": {
+    "message": "Zapisano — odśwież kartę, aby kontynuować"
+  },
+  "saveFailed": {
+    "message": "Zapis nie powiódł się: $1"
+  },
+  "addLeftMargin": {
+    "message": "Dodaj lewy margines — puste miejsce na notatki"
+  },
+  "removeLeftMargin": {
+    "message": "Usuń lewy margines"
+  },
+  "addRightMargin": {
+    "message": "Dodaj prawy margines — puste miejsce na notatki"
+  },
+  "removeRightMargin": {
+    "message": "Usuń prawy margines"
+  },
+  "removeImage": {
+    "message": "Usuń obraz"
+  },
+  "dragToMove": {
+    "message": "Przeciągnij, aby przesunąć"
+  },
+  "dragToResize": {
+    "message": "Przeciągnij, aby zmienić szerokość pola"
+  },
+  "textColour": {
+    "message": "Kolor tekstu"
+  },
+  "decreaseFont": {
+    "message": "Zmniejsz czcionkę"
+  },
+  "increaseFont": {
+    "message": "Zwiększ czcionkę"
+  },
+  "boldTitle": {
+    "message": "Pogrubienie (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Usuń notatkę"
+  },
+  "tourStart": {
+    "message": "Pokaż mi"
+  },
+  "tourNext": {
+    "message": "Dalej"
+  },
+  "tourBack": {
+    "message": "Wstecz"
+  },
+  "tourSkip": {
+    "message": "Pomiń"
+  },
+  "tourDone": {
+    "message": "Gotowe"
+  },
+  "tourClose": {
+    "message": "Zamknij przewodnik"
+  },
+  "tourStep": {
+    "message": "Krok $1 z $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "Witamy w PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Zamień dowolny PDF w notatnik — pisz odręcznie, zakreślaj, dodawaj notatki i obrazy, a potem zapisz wszystko z powrotem do pliku. Oto 30-sekundowy przewodnik."
+  },
+  "tourOpenTitle": {
+    "message": "Otwórz PDF, aby zacząć"
+  },
+  "tourOpenBody": {
+    "message": "Tak wygląda Twój obszar roboczy po otwarciu dokumentu. Kliknij „Otwórz PDF” poniżej, aby wybrać plik z komputera — przewodnik ruszy dalej automatycznie po jego wczytaniu."
+  },
+  "tourOpenCta": {
+    "message": "Otwórz PDF"
+  },
+  "tourToolsTitle": {
+    "message": "Twoje narzędzia do adnotacji"
+  },
+  "tourToolsBody": {
+    "message": "Pióro do pisma odręcznego, strzałki do wskazywania, zakreślacz, notatki tekstowe i gumka. Kolor i rozmiar obok dotyczą aktywnego narzędzia."
+  },
+  "tourMarginTitle": {
+    "message": "Poszerz stronę na notatki"
+  },
+  "tourMarginBody": {
+    "message": "Kluczowa funkcja: najedź na dowolną stronę i naciśnij „+ margines”, aby ją poszerzyć — obok tekstu pojawi się puste miejsce na Twoje notatki."
+  },
+  "tourImagesTitle": {
+    "message": "Dodawaj obrazy"
+  },
+  "tourImagesBody": {
+    "message": "Wstawiaj zrzuty ekranu lub diagramy przyciskiem obrazu — albo po prostu przeciągnij je lub wklej bezpośrednio na stronę."
+  },
+  "tourSaveTitle": {
+    "message": "Zapisz w pliku PDF"
+  },
+  "tourSaveBody": {
+    "message": "Po zakończeniu przycisk Zapisz trwale osadza wszystko w samym pliku PDF, więc otworzy się w każdym czytniku. Podczas edycji praca jest też automatycznie zapisywana jako wersja robocza w tej przeglądarce."
+  },
+  "tourEndTitle": {
+    "message": "Wszystko gotowe! 🎉"
+  },
+  "tourEndBody": {
+    "message": "To koniec przewodnika. Wybierz narzędzie i zacznij pracę nad swoim PDF-em — postępy zapisują się automatycznie. Udanego notowania!"
+  },
+  "tourEndCta": {
+    "message": "Zacznij robić notatki"
+  }
+}

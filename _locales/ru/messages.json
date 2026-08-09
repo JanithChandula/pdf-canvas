@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Делайте заметки рядом с любым PDF. Расширьте левое или правое поле, пишите от руки, выделяйте и рисуйте — всё сохраняется в PDF."
+  },
+  "openPdf": {
+    "message": "Открыть PDF"
+  },
+  "openPdfTitle": {
+    "message": "Открыть локальный PDF"
+  },
+  "openPdfButton": {
+    "message": "Открыть PDF…"
+  },
+  "addImage": {
+    "message": "Добавить изображение"
+  },
+  "addImageTitle": {
+    "message": "Вставить изображения на текущую страницу (также можно перетащить или вставить)"
+  },
+  "pageNumber": {
+    "message": "Номер страницы"
+  },
+  "pageNumberTitle": {
+    "message": "Введите номер страницы и нажмите Enter"
+  },
+  "zoomIn": {
+    "message": "Увеличить"
+  },
+  "zoomOut": {
+    "message": "Уменьшить"
+  },
+  "toolPan": {
+    "message": "Перемещение и выделение"
+  },
+  "toolPanTitle": {
+    "message": "Перемещение / выделение (V)"
+  },
+  "toolPen": {
+    "message": "Перо"
+  },
+  "toolPenTitle": {
+    "message": "Перо (P)"
+  },
+  "toolArrow": {
+    "message": "Стрелка"
+  },
+  "toolArrowTitle": {
+    "message": "Стрелка — потяните, чтобы указать на что-то (A)"
+  },
+  "toolBox": {
+    "message": "Рамка"
+  },
+  "toolBoxTitle": {
+    "message": "Рамка — потяните, чтобы нарисовать пустой прямоугольник; удерживайте Shift для квадрата (R)"
+  },
+  "toolHighlight": {
+    "message": "Маркер"
+  },
+  "toolHighlightTitle": {
+    "message": "Маркер — выделите текст, чтобы подсветить его (H)"
+  },
+  "toolText": {
+    "message": "Текстовая заметка"
+  },
+  "toolTextTitle": {
+    "message": "Текст — нажмите, чтобы ввести заметку (T)"
+  },
+  "toolEraser": {
+    "message": "Ластик"
+  },
+  "toolEraserTitle": {
+    "message": "Ластик (E)"
+  },
+  "penColor": {
+    "message": "Цвет пера и текста"
+  },
+  "penColorTitle": {
+    "message": "Цвет пера / текста"
+  },
+  "highlightColor": {
+    "message": "Цвет маркера"
+  },
+  "penSize": {
+    "message": "Толщина пера"
+  },
+  "undo": {
+    "message": "Отменить"
+  },
+  "undoTitle": {
+    "message": "Отменить (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "Полный экран"
+  },
+  "fullscreenTitle": {
+    "message": "Полный экран (F)"
+  },
+  "fullscreenExit": {
+    "message": "Выйти из полного экрана"
+  },
+  "fullscreenExitTitle": {
+    "message": "Выйти из полного экрана (F или Esc)"
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "saveTitle": {
+    "message": "Впечатывает аннотации в PDF и сохраняет в тот же файл (при первом сохранении может спросить, куда)"
+  },
+  "draftTitle": {
+    "message": "Автосохранение черновика — ваши аннотации хранятся в этом браузере, пока вы работаете"
+  },
+  "brandSub": {
+    "message": "Заметки и редактирование PDF"
+  },
+  "brandHint": {
+    "message": "…или просто откройте любую ссылку на PDF."
+  },
+  "loadError": {
+    "message": "Не удалось загрузить $1 ($2). Вы всё ещё можете открыть локальную копию выше."
+  },
+  "fileAccessBanner": {
+    "message": "Похоже, это локальный файл. Чтобы открывать локальные PDF, включите «Разрешить доступ к URL файлов» для этого расширения и перезагрузите страницу."
+  },
+  "openSettings": {
+    "message": "Открыть настройки расширения"
+  },
+  "dismiss": {
+    "message": "Закрыть"
+  },
+  "ratingTitle": {
+    "message": "Нравится PDF Note Taker?"
+  },
+  "ratingBody": {
+    "message": "Короткая оценка поможет другим найти расширение."
+  },
+  "ratingYes": {
+    "message": "Оценить"
+  },
+  "ratingLater": {
+    "message": "Не сейчас"
+  },
+  "savingPdf": {
+    "message": "Сохранение PDF…"
+  },
+  "savingDraft": {
+    "message": "Сохранение черновика…"
+  },
+  "draftSaved": {
+    "message": "Черновик сохранён"
+  },
+  "draftSaveFailed": {
+    "message": "Не удалось сохранить черновик"
+  },
+  "savedTo": {
+    "message": "Сохранено в $1"
+  },
+  "savedReload": {
+    "message": "Сохранено — перезагрузите вкладку, чтобы продолжить"
+  },
+  "saveFailed": {
+    "message": "Не удалось сохранить: $1"
+  },
+  "addLeftMargin": {
+    "message": "Добавить левое поле — пустое место для заметок"
+  },
+  "removeLeftMargin": {
+    "message": "Убрать левое поле"
+  },
+  "addRightMargin": {
+    "message": "Добавить правое поле — пустое место для заметок"
+  },
+  "removeRightMargin": {
+    "message": "Убрать правое поле"
+  },
+  "removeImage": {
+    "message": "Удалить изображение"
+  },
+  "dragToMove": {
+    "message": "Потяните, чтобы переместить"
+  },
+  "dragToResize": {
+    "message": "Потяните, чтобы изменить ширину блока"
+  },
+  "textColour": {
+    "message": "Цвет текста"
+  },
+  "decreaseFont": {
+    "message": "Уменьшить размер шрифта"
+  },
+  "increaseFont": {
+    "message": "Увеличить размер шрифта"
+  },
+  "boldTitle": {
+    "message": "Полужирный (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Удалить заметку"
+  },
+  "tourStart": {
+    "message": "Показать"
+  },
+  "tourNext": {
+    "message": "Далее"
+  },
+  "tourBack": {
+    "message": "Назад"
+  },
+  "tourSkip": {
+    "message": "Пропустить"
+  },
+  "tourDone": {
+    "message": "Готово"
+  },
+  "tourClose": {
+    "message": "Закрыть обзор"
+  },
+  "tourStep": {
+    "message": "Шаг $1 из $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "Добро пожаловать в PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Превратите любой PDF в тетрадь: пишите от руки, выделяйте, добавляйте заметки и изображения, а затем сохраняйте всё обратно в файл. Вот обзор на 30 секунд."
+  },
+  "tourOpenTitle": {
+    "message": "Откройте PDF, чтобы начать"
+  },
+  "tourOpenBody": {
+    "message": "Так будет выглядеть рабочая область, когда документ открыт. Нажмите «Открыть PDF» ниже, чтобы выбрать файл на компьютере, — обзор продолжится автоматически, как только файл загрузится."
+  },
+  "tourOpenCta": {
+    "message": "Открыть PDF"
+  },
+  "tourToolsTitle": {
+    "message": "Инструменты аннотирования"
+  },
+  "tourToolsBody": {
+    "message": "Перо для рукописного ввода, стрелки, чтобы на что-то указать, маркер, текстовые заметки и ластик. Цвет и размер рядом применяются к активному инструменту."
+  },
+  "tourMarginTitle": {
+    "message": "Расширьте страницу для заметок"
+  },
+  "tourMarginBody": {
+    "message": "Главная функция: наведите курсор на любую страницу и нажмите «+ поле», чтобы расширить её — рядом с текстом появится пустое место для ваших заметок."
+  },
+  "tourImagesTitle": {
+    "message": "Добавляйте изображения"
+  },
+  "tourImagesBody": {
+    "message": "Вставляйте скриншоты или схемы кнопкой изображения — или просто перетащите их либо вставьте прямо на страницу."
+  },
+  "tourSaveTitle": {
+    "message": "Сохранение в PDF"
+  },
+  "tourSaveBody": {
+    "message": "Когда закончите, «Сохранить» впечатает всё в сам файл PDF, и он откроется в любой программе просмотра. Пока вы редактируете, работа также автоматически сохраняется как черновик в этом браузере."
+  },
+  "tourEndTitle": {
+    "message": "Всё готово! 🎉"
+  },
+  "tourEndBody": {
+    "message": "Обзор окончен. Выберите инструмент и начинайте размечать свой PDF — работа сохраняется автоматически. Приятных заметок!"
+  },
+  "tourEndCta": {
+    "message": "Начать работу"
+  }
+}

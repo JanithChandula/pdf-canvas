@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Prenez des notes à côté de tout PDF. Élargissez la marge gauche ou droite, puis écrivez, surlignez et dessinez — tout est gardé."
+  },
+  "openPdf": {
+    "message": "Ouvrir un PDF"
+  },
+  "openPdfTitle": {
+    "message": "Ouvrir un PDF local"
+  },
+  "openPdfButton": {
+    "message": "Ouvrir un PDF…"
+  },
+  "addImage": {
+    "message": "Ajouter une image"
+  },
+  "addImageTitle": {
+    "message": "Insérer des images dans la page actuelle (ou les glisser-déposer / coller)"
+  },
+  "pageNumber": {
+    "message": "Numéro de page"
+  },
+  "pageNumberTitle": {
+    "message": "Saisissez un numéro de page et appuyez sur Entrée"
+  },
+  "zoomIn": {
+    "message": "Zoom avant"
+  },
+  "zoomOut": {
+    "message": "Zoom arrière"
+  },
+  "toolPan": {
+    "message": "Déplacer et sélectionner"
+  },
+  "toolPanTitle": {
+    "message": "Déplacer / sélectionner (V)"
+  },
+  "toolPen": {
+    "message": "Stylo"
+  },
+  "toolPenTitle": {
+    "message": "Stylo (P)"
+  },
+  "toolArrow": {
+    "message": "Flèche"
+  },
+  "toolArrowTitle": {
+    "message": "Flèche : faites glisser pour pointer un élément (A)"
+  },
+  "toolBox": {
+    "message": "Cadre"
+  },
+  "toolBoxTitle": {
+    "message": "Cadre : faites glisser pour tracer un rectangle vide ; maintenez Maj pour un carré (R)"
+  },
+  "toolHighlight": {
+    "message": "Surligneur"
+  },
+  "toolHighlightTitle": {
+    "message": "Surligneur : sélectionnez du texte pour le surligner (H)"
+  },
+  "toolText": {
+    "message": "Note de texte"
+  },
+  "toolTextTitle": {
+    "message": "Texte : cliquez pour saisir une note (T)"
+  },
+  "toolEraser": {
+    "message": "Gomme"
+  },
+  "toolEraserTitle": {
+    "message": "Gomme (E)"
+  },
+  "penColor": {
+    "message": "Couleur du stylo et du texte"
+  },
+  "penColorTitle": {
+    "message": "Couleur du stylo / texte"
+  },
+  "highlightColor": {
+    "message": "Couleur du surligneur"
+  },
+  "penSize": {
+    "message": "Épaisseur du stylo"
+  },
+  "undo": {
+    "message": "Annuler"
+  },
+  "undoTitle": {
+    "message": "Annuler (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "Plein écran"
+  },
+  "fullscreenTitle": {
+    "message": "Plein écran (F)"
+  },
+  "fullscreenExit": {
+    "message": "Quitter le plein écran"
+  },
+  "fullscreenExitTitle": {
+    "message": "Quitter le plein écran (F ou Échap)"
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "saveTitle": {
+    "message": "Intègre les annotations dans le PDF et l’enregistre dans le même fichier (le premier enregistrement peut demander l’emplacement)"
+  },
+  "draftTitle": {
+    "message": "Enregistrement automatique du brouillon — vos annotations sont conservées dans ce navigateur pendant que vous travaillez"
+  },
+  "brandSub": {
+    "message": "Notes et édition de PDF"
+  },
+  "brandHint": {
+    "message": "…ou ouvrez simplement n’importe quel lien vers un PDF."
+  },
+  "loadError": {
+    "message": "Impossible de charger $1 ($2). Vous pouvez toujours ouvrir une copie locale ci-dessus."
+  },
+  "fileAccessBanner": {
+    "message": "Ceci semble être un fichier local. Pour ouvrir des PDF locaux, activez « Autoriser l’accès aux URL de fichier » pour cette extension, puis rechargez la page."
+  },
+  "openSettings": {
+    "message": "Ouvrir les paramètres de l’extension"
+  },
+  "dismiss": {
+    "message": "Fermer"
+  },
+  "ratingTitle": {
+    "message": "PDF Note Taker vous plaît ?"
+  },
+  "ratingBody": {
+    "message": "Une note rapide aide d’autres personnes à le découvrir."
+  },
+  "ratingYes": {
+    "message": "Donner une note"
+  },
+  "ratingLater": {
+    "message": "Plus tard"
+  },
+  "savingPdf": {
+    "message": "Enregistrement du PDF…"
+  },
+  "savingDraft": {
+    "message": "Enregistrement du brouillon…"
+  },
+  "draftSaved": {
+    "message": "Brouillon enregistré"
+  },
+  "draftSaveFailed": {
+    "message": "Échec de l’enregistrement du brouillon"
+  },
+  "savedTo": {
+    "message": "Enregistré dans $1"
+  },
+  "savedReload": {
+    "message": "Enregistré — rechargez l’onglet pour continuer"
+  },
+  "saveFailed": {
+    "message": "Échec de l’enregistrement : $1"
+  },
+  "addLeftMargin": {
+    "message": "Ajouter une marge à gauche — de l’espace vierge pour vos notes"
+  },
+  "removeLeftMargin": {
+    "message": "Supprimer la marge de gauche"
+  },
+  "addRightMargin": {
+    "message": "Ajouter une marge à droite — de l’espace vierge pour vos notes"
+  },
+  "removeRightMargin": {
+    "message": "Supprimer la marge de droite"
+  },
+  "removeImage": {
+    "message": "Supprimer l’image"
+  },
+  "dragToMove": {
+    "message": "Faites glisser pour déplacer"
+  },
+  "dragToResize": {
+    "message": "Faites glisser pour changer la largeur du cadre"
+  },
+  "textColour": {
+    "message": "Couleur du texte"
+  },
+  "decreaseFont": {
+    "message": "Réduire la taille du texte"
+  },
+  "increaseFont": {
+    "message": "Augmenter la taille du texte"
+  },
+  "boldTitle": {
+    "message": "Gras (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Supprimer la note"
+  },
+  "tourStart": {
+    "message": "Faites-moi visiter"
+  },
+  "tourNext": {
+    "message": "Suivant"
+  },
+  "tourBack": {
+    "message": "Retour"
+  },
+  "tourSkip": {
+    "message": "Passer"
+  },
+  "tourDone": {
+    "message": "Terminé"
+  },
+  "tourClose": {
+    "message": "Fermer la visite"
+  },
+  "tourStep": {
+    "message": "Étape $1 sur $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "Bienvenue dans PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Transformez n’importe quel PDF en carnet : écrivez à la main, surlignez, ajoutez des notes et des images, puis enregistrez le tout dans le fichier. Voici une visite de 30 secondes."
+  },
+  "tourOpenTitle": {
+    "message": "Ouvrez un PDF pour commencer"
+  },
+  "tourOpenBody": {
+    "message": "Voici votre espace de travail une fois un document ouvert. Cliquez sur « Ouvrir un PDF » ci-dessous pour choisir un fichier sur votre ordinateur — la visite reprend automatiquement dès qu’il est chargé."
+  },
+  "tourOpenCta": {
+    "message": "Ouvrir un PDF"
+  },
+  "tourToolsTitle": {
+    "message": "Vos outils d’annotation"
+  },
+  "tourToolsBody": {
+    "message": "Un stylo pour écrire à la main, des flèches pour pointer, un surligneur, des notes de texte et une gomme. La couleur et la taille à côté s’appliquent à l’outil actif."
+  },
+  "tourMarginTitle": {
+    "message": "Élargissez une page pour vos notes"
+  },
+  "tourMarginBody": {
+    "message": "La fonctionnalité phare : survolez une page et appuyez sur « + marge » pour l’élargir, ce qui ouvre un espace vierge à côté du texte pour y écrire vos notes."
+  },
+  "tourImagesTitle": {
+    "message": "Ajoutez des images"
+  },
+  "tourImagesBody": {
+    "message": "Insérez des captures d’écran ou des schémas avec le bouton image — ou faites-les simplement glisser ou collez-les directement sur la page."
+  },
+  "tourSaveTitle": {
+    "message": "Enregistrez dans le PDF"
+  },
+  "tourSaveBody": {
+    "message": "Une fois terminé, Enregistrer intègre tout dans le fichier PDF lui-même pour qu’il s’ouvre dans n’importe quel lecteur. Votre travail est aussi enregistré automatiquement comme brouillon dans ce navigateur pendant que vous éditez."
+  },
+  "tourEndTitle": {
+    "message": "Tout est prêt ! 🎉"
+  },
+  "tourEndBody": {
+    "message": "La visite est terminée. Choisissez un outil et commencez à annoter votre PDF — votre travail est enregistré automatiquement au fil de l’eau. Bonne annotation !"
+  },
+  "tourEndCta": {
+    "message": "Commencer à annoter"
+  }
+}

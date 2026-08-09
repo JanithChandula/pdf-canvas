@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "किसी भी PDF के बगल में नोट्स लें। बायाँ या दायाँ हाशिया चौड़ा करें, फिर लिखें, हाइलाइट करें और ड्रॉ करें — सब PDF में सेव।"
+  },
+  "openPdf": {
+    "message": "PDF खोलें"
+  },
+  "openPdfTitle": {
+    "message": "कोई लोकल PDF खोलें"
+  },
+  "openPdfButton": {
+    "message": "PDF खोलें…"
+  },
+  "addImage": {
+    "message": "इमेज जोड़ें"
+  },
+  "addImageTitle": {
+    "message": "मौजूदा पेज पर इमेज फ़ाइलें डालें (आप उन्हें खींचकर छोड़ भी सकते हैं या पेस्ट कर सकते हैं)"
+  },
+  "pageNumber": {
+    "message": "पेज नंबर"
+  },
+  "pageNumberTitle": {
+    "message": "पेज नंबर टाइप करें और Enter दबाएँ"
+  },
+  "zoomIn": {
+    "message": "ज़ूम इन"
+  },
+  "zoomOut": {
+    "message": "ज़ूम आउट"
+  },
+  "toolPan": {
+    "message": "खिसकाएँ और चुनें"
+  },
+  "toolPanTitle": {
+    "message": "खिसकाएँ / चुनें (V)"
+  },
+  "toolPen": {
+    "message": "पेन"
+  },
+  "toolPenTitle": {
+    "message": "पेन (P)"
+  },
+  "toolArrow": {
+    "message": "तीर"
+  },
+  "toolArrowTitle": {
+    "message": "तीर — किसी चीज़ की ओर इशारा करने के लिए खींचें (A)"
+  },
+  "toolBox": {
+    "message": "बॉक्स"
+  },
+  "toolBoxTitle": {
+    "message": "बॉक्स — खोखला आयत बनाने के लिए खींचें; वर्ग के लिए Shift दबाए रखें (R)"
+  },
+  "toolHighlight": {
+    "message": "हाइलाइटर"
+  },
+  "toolHighlightTitle": {
+    "message": "हाइलाइटर — हाइलाइट करने के लिए टेक्स्ट चुनें (H)"
+  },
+  "toolText": {
+    "message": "टेक्स्ट नोट"
+  },
+  "toolTextTitle": {
+    "message": "टेक्स्ट — नोट लिखने के लिए क्लिक करें (T)"
+  },
+  "toolEraser": {
+    "message": "इरेज़र"
+  },
+  "toolEraserTitle": {
+    "message": "इरेज़र (E)"
+  },
+  "penColor": {
+    "message": "पेन और टेक्स्ट का रंग"
+  },
+  "penColorTitle": {
+    "message": "पेन / टेक्स्ट का रंग"
+  },
+  "highlightColor": {
+    "message": "हाइलाइटर का रंग"
+  },
+  "penSize": {
+    "message": "पेन की मोटाई"
+  },
+  "undo": {
+    "message": "पहले जैसा करें"
+  },
+  "undoTitle": {
+    "message": "पहले जैसा करें (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "फ़ुल स्क्रीन"
+  },
+  "fullscreenTitle": {
+    "message": "फ़ुल स्क्रीन (F)"
+  },
+  "fullscreenExit": {
+    "message": "फ़ुल स्क्रीन से बाहर निकलें"
+  },
+  "fullscreenExitTitle": {
+    "message": "फ़ुल स्क्रीन से बाहर निकलें (F या Esc)"
+  },
+  "save": {
+    "message": "सेव करें"
+  },
+  "saveTitle": {
+    "message": "एनोटेशन को PDF में पक्का कर देता है और उसी फ़ाइल में सेव करता है (पहली बार जगह पूछी जा सकती है)"
+  },
+  "draftTitle": {
+    "message": "ड्राफ़्ट अपने आप सेव होता है — काम करते समय आपके एनोटेशन इसी ब्राउज़र में रखे जाते हैं"
+  },
+  "brandSub": {
+    "message": "PDF नोट्स और एडिटिंग"
+  },
+  "brandHint": {
+    "message": "…या बस किसी भी PDF लिंक को खोलें।"
+  },
+  "loadError": {
+    "message": "$1 लोड नहीं हो सका ($2)। आप ऊपर से लोकल कॉपी खोल सकते हैं।"
+  },
+  "fileAccessBanner": {
+    "message": "यह लोकल फ़ाइल लगती है। लोकल PDF खोलने के लिए इस एक्सटेंशन में “फ़ाइल URL तक पहुँच की अनुमति दें” चालू करें, फिर पेज दोबारा लोड करें।"
+  },
+  "openSettings": {
+    "message": "एक्सटेंशन सेटिंग खोलें"
+  },
+  "dismiss": {
+    "message": "बंद करें"
+  },
+  "ratingTitle": {
+    "message": "PDF Note Taker पसंद आया?"
+  },
+  "ratingBody": {
+    "message": "एक छोटी-सी रेटिंग से दूसरे लोगों को यह ढूँढने में मदद मिलती है।"
+  },
+  "ratingYes": {
+    "message": "रेटिंग दें"
+  },
+  "ratingLater": {
+    "message": "अभी नहीं"
+  },
+  "savingPdf": {
+    "message": "PDF सेव हो रहा है…"
+  },
+  "savingDraft": {
+    "message": "ड्राफ़्ट सेव हो रहा है…"
+  },
+  "draftSaved": {
+    "message": "ड्राफ़्ट सेव हो गया"
+  },
+  "draftSaveFailed": {
+    "message": "ड्राफ़्ट सेव नहीं हो सका"
+  },
+  "savedTo": {
+    "message": "$1 में सेव किया गया"
+  },
+  "savedReload": {
+    "message": "सेव हो गया — आगे बढ़ने के लिए टैब दोबारा लोड करें"
+  },
+  "saveFailed": {
+    "message": "सेव नहीं हो सका: $1"
+  },
+  "addLeftMargin": {
+    "message": "बायाँ हाशिया जोड़ें — नोट्स के लिए खाली जगह"
+  },
+  "removeLeftMargin": {
+    "message": "बायाँ हाशिया हटाएँ"
+  },
+  "addRightMargin": {
+    "message": "दायाँ हाशिया जोड़ें — नोट्स के लिए खाली जगह"
+  },
+  "removeRightMargin": {
+    "message": "दायाँ हाशिया हटाएँ"
+  },
+  "removeImage": {
+    "message": "इमेज हटाएँ"
+  },
+  "dragToMove": {
+    "message": "खिसकाने के लिए खींचें"
+  },
+  "dragToResize": {
+    "message": "बॉक्स की चौड़ाई बदलने के लिए खींचें"
+  },
+  "textColour": {
+    "message": "टेक्स्ट का रंग"
+  },
+  "decreaseFont": {
+    "message": "फ़ॉन्ट छोटा करें"
+  },
+  "increaseFont": {
+    "message": "फ़ॉन्ट बड़ा करें"
+  },
+  "boldTitle": {
+    "message": "बोल्ड (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "नोट हटाएँ"
+  },
+  "tourStart": {
+    "message": "मुझे दिखाएँ"
+  },
+  "tourNext": {
+    "message": "आगे"
+  },
+  "tourBack": {
+    "message": "पीछे"
+  },
+  "tourSkip": {
+    "message": "छोड़ें"
+  },
+  "tourDone": {
+    "message": "हो गया"
+  },
+  "tourClose": {
+    "message": "टूर बंद करें"
+  },
+  "tourStep": {
+    "message": "चरण $1 / $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "PDF Note Taker में आपका स्वागत है 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "किसी भी PDF को नोटबुक बनाएँ — हाथ से लिखें, हाइलाइट करें, नोट्स और इमेज जोड़ें, फिर सब कुछ वापस उसी फ़ाइल में सेव करें। यह रहा 30 सेकंड का टूर।"
+  },
+  "tourOpenTitle": {
+    "message": "शुरू करने के लिए PDF खोलें"
+  },
+  "tourOpenBody": {
+    "message": "दस्तावेज़ खुलने पर यही आपका वर्कस्पेस होगा। अपने कंप्यूटर से फ़ाइल चुनने के लिए नीचे “PDF खोलें” पर क्लिक करें — फ़ाइल लोड होते ही टूर अपने आप आगे बढ़ जाएगा।"
+  },
+  "tourOpenCta": {
+    "message": "PDF खोलें"
+  },
+  "tourToolsTitle": {
+    "message": "आपके एनोटेशन टूल"
+  },
+  "tourToolsBody": {
+    "message": "हाथ से लिखने के लिए पेन, इशारा करने के लिए तीर, हाइलाइटर, टेक्स्ट नोट्स और इरेज़र। बगल में दिख रहे रंग और आकार चालू टूल पर लागू होते हैं।"
+  },
+  "tourMarginTitle": {
+    "message": "नोट्स के लिए पेज चौड़ा करें"
+  },
+  "tourMarginBody": {
+    "message": "सबसे ख़ास सुविधा: किसी भी पेज पर कर्सर ले जाएँ और “+ हाशिया” दबाएँ — पेज चौड़ा हो जाएगा और टेक्स्ट के बगल में नोट्स लिखने के लिए खाली जगह बन जाएगी।"
+  },
+  "tourImagesTitle": {
+    "message": "इमेज जोड़ें"
+  },
+  "tourImagesBody": {
+    "message": "इमेज बटन से स्क्रीनशॉट या डायग्राम डालें — या उन्हें सीधे पेज पर खींचकर छोड़ दें या पेस्ट कर दें।"
+  },
+  "tourSaveTitle": {
+    "message": "PDF में सेव करें"
+  },
+  "tourSaveBody": {
+    "message": "काम पूरा होने पर सेव बटन सब कुछ PDF फ़ाइल में ही पक्का कर देता है, ताकि वह किसी भी रीडर में खुले। एडिट करते समय आपका काम इस ब्राउज़र में ड्राफ़्ट के रूप में अपने आप भी सेव होता रहता है।"
+  },
+  "tourEndTitle": {
+    "message": "सब तैयार है! 🎉"
+  },
+  "tourEndBody": {
+    "message": "टूर यहीं ख़त्म। कोई टूल चुनें और अपने PDF पर लिखना शुरू करें — आपका काम अपने आप सेव होता रहेगा। शुभकामनाएँ!"
+  },
+  "tourEndCta": {
+    "message": "एनोटेट करना शुरू करें"
+  }
+}

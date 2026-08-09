@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Faça anotações ao lado de qualquer PDF. Amplie a margem esquerda ou direita e escreva à mão, destaque e desenhe — tudo salvo no PDF."
+  },
+  "openPdf": {
+    "message": "Abrir PDF"
+  },
+  "openPdfTitle": {
+    "message": "Abrir um PDF local"
+  },
+  "openPdfButton": {
+    "message": "Abrir PDF…"
+  },
+  "addImage": {
+    "message": "Adicionar imagem"
+  },
+  "addImageTitle": {
+    "message": "Inserir imagens na página atual (ou arraste e solte / cole)"
+  },
+  "pageNumber": {
+    "message": "Número da página"
+  },
+  "pageNumberTitle": {
+    "message": "Digite o número da página e pressione Enter"
+  },
+  "zoomIn": {
+    "message": "Ampliar"
+  },
+  "zoomOut": {
+    "message": "Reduzir"
+  },
+  "toolPan": {
+    "message": "Mover e selecionar"
+  },
+  "toolPanTitle": {
+    "message": "Mover / selecionar (V)"
+  },
+  "toolPen": {
+    "message": "Caneta"
+  },
+  "toolPenTitle": {
+    "message": "Caneta (P)"
+  },
+  "toolArrow": {
+    "message": "Seta"
+  },
+  "toolArrowTitle": {
+    "message": "Seta — arraste para apontar algo (A)"
+  },
+  "toolBox": {
+    "message": "Retângulo"
+  },
+  "toolBoxTitle": {
+    "message": "Retângulo — arraste para desenhar um contorno vazado; segure Shift para um quadrado (R)"
+  },
+  "toolHighlight": {
+    "message": "Marca-texto"
+  },
+  "toolHighlightTitle": {
+    "message": "Marca-texto — selecione o texto para destacá-lo (H)"
+  },
+  "toolText": {
+    "message": "Nota de texto"
+  },
+  "toolTextTitle": {
+    "message": "Texto — clique para escrever uma nota (T)"
+  },
+  "toolEraser": {
+    "message": "Borracha"
+  },
+  "toolEraserTitle": {
+    "message": "Borracha (E)"
+  },
+  "penColor": {
+    "message": "Cor da caneta e do texto"
+  },
+  "penColorTitle": {
+    "message": "Cor da caneta / texto"
+  },
+  "highlightColor": {
+    "message": "Cor do marca-texto"
+  },
+  "penSize": {
+    "message": "Espessura da caneta"
+  },
+  "undo": {
+    "message": "Desfazer"
+  },
+  "undoTitle": {
+    "message": "Desfazer (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "Tela cheia"
+  },
+  "fullscreenTitle": {
+    "message": "Tela cheia (F)"
+  },
+  "fullscreenExit": {
+    "message": "Sair da tela cheia"
+  },
+  "fullscreenExitTitle": {
+    "message": "Sair da tela cheia (F ou Esc)"
+  },
+  "save": {
+    "message": "Salvar"
+  },
+  "saveTitle": {
+    "message": "Incorpora as anotações no PDF e salva no mesmo arquivo (na primeira vez pode perguntar onde)"
+  },
+  "draftTitle": {
+    "message": "Salvamento automático do rascunho — suas anotações ficam guardadas neste navegador enquanto você trabalha"
+  },
+  "brandSub": {
+    "message": "Notas e edição de PDF"
+  },
+  "brandHint": {
+    "message": "…ou simplesmente abra qualquer link de PDF."
+  },
+  "loadError": {
+    "message": "Não foi possível carregar $1 ($2). Você ainda pode abrir uma cópia local acima."
+  },
+  "fileAccessBanner": {
+    "message": "Isso parece ser um arquivo local. Para abrir PDFs locais, ative “Permitir acesso a URLs de arquivo” nesta extensão e recarregue a página."
+  },
+  "openSettings": {
+    "message": "Abrir as configurações da extensão"
+  },
+  "dismiss": {
+    "message": "Dispensar"
+  },
+  "ratingTitle": {
+    "message": "Curtindo o PDF Note Taker?"
+  },
+  "ratingBody": {
+    "message": "Uma avaliação rápida ajuda outras pessoas a encontrá-lo."
+  },
+  "ratingYes": {
+    "message": "Avaliar"
+  },
+  "ratingLater": {
+    "message": "Agora não"
+  },
+  "savingPdf": {
+    "message": "Salvando o PDF…"
+  },
+  "savingDraft": {
+    "message": "Salvando rascunho…"
+  },
+  "draftSaved": {
+    "message": "Rascunho salvo"
+  },
+  "draftSaveFailed": {
+    "message": "Falha ao salvar o rascunho"
+  },
+  "savedTo": {
+    "message": "Salvo em $1"
+  },
+  "savedReload": {
+    "message": "Salvo — recarregue a aba para continuar"
+  },
+  "saveFailed": {
+    "message": "Falha ao salvar: $1"
+  },
+  "addLeftMargin": {
+    "message": "Adicionar margem esquerda — espaço em branco para notas"
+  },
+  "removeLeftMargin": {
+    "message": "Remover a margem esquerda"
+  },
+  "addRightMargin": {
+    "message": "Adicionar margem direita — espaço em branco para notas"
+  },
+  "removeRightMargin": {
+    "message": "Remover a margem direita"
+  },
+  "removeImage": {
+    "message": "Remover imagem"
+  },
+  "dragToMove": {
+    "message": "Arraste para mover"
+  },
+  "dragToResize": {
+    "message": "Arraste para mudar a largura da caixa"
+  },
+  "textColour": {
+    "message": "Cor do texto"
+  },
+  "decreaseFont": {
+    "message": "Diminuir o tamanho da fonte"
+  },
+  "increaseFont": {
+    "message": "Aumentar o tamanho da fonte"
+  },
+  "boldTitle": {
+    "message": "Negrito (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Excluir nota"
+  },
+  "tourStart": {
+    "message": "Quero conhecer"
+  },
+  "tourNext": {
+    "message": "Avançar"
+  },
+  "tourBack": {
+    "message": "Voltar"
+  },
+  "tourSkip": {
+    "message": "Pular"
+  },
+  "tourDone": {
+    "message": "Concluir"
+  },
+  "tourClose": {
+    "message": "Fechar o tour"
+  },
+  "tourStep": {
+    "message": "Etapa $1 de $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "Boas-vindas ao PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Transforme qualquer PDF em um caderno — escreva à mão, destaque, adicione notas e imagens e salve tudo de volta no arquivo. Veja este tour de 30 segundos."
+  },
+  "tourOpenTitle": {
+    "message": "Abra um PDF para começar"
+  },
+  "tourOpenBody": {
+    "message": "Este é o seu espaço de trabalho quando há um documento aberto. Clique em “Abrir PDF” abaixo para escolher um arquivo do seu computador — o tour continua sozinho assim que ele carregar."
+  },
+  "tourOpenCta": {
+    "message": "Abrir PDF"
+  },
+  "tourToolsTitle": {
+    "message": "Suas ferramentas de anotação"
+  },
+  "tourToolsBody": {
+    "message": "Caneta para escrever à mão, setas para apontar, marca-texto, notas de texto e borracha. A cor e o tamanho ao lado se aplicam à ferramenta ativa."
+  },
+  "tourMarginTitle": {
+    "message": "Amplie uma página para suas notas"
+  },
+  "tourMarginBody": {
+    "message": "O recurso principal: passe o cursor sobre qualquer página e clique em “+ margem” para alargá-la, abrindo espaço em branco ao lado do texto para escrever suas notas."
+  },
+  "tourImagesTitle": {
+    "message": "Adicione imagens"
+  },
+  "tourImagesBody": {
+    "message": "Insira capturas de tela ou diagramas com o botão de imagem — ou simplesmente arraste e solte ou cole direto na página."
+  },
+  "tourSaveTitle": {
+    "message": "Salve dentro do PDF"
+  },
+  "tourSaveBody": {
+    "message": "Quando terminar, Salvar incorpora tudo no próprio arquivo PDF, para que ele abra em qualquer leitor. Seu trabalho também é salvo automaticamente como rascunho neste navegador enquanto você edita."
+  },
+  "tourEndTitle": {
+    "message": "Tudo pronto! 🎉"
+  },
+  "tourEndBody": {
+    "message": "Fim do tour. Escolha uma ferramenta e comece a marcar seu PDF — seu trabalho é salvo automaticamente. Boas anotações!"
+  },
+  "tourEndCta": {
+    "message": "Começar a anotar"
+  }
+}

@@ -164,6 +164,12 @@ viewer/
   onboarding.js          first-run guided tour (dependency-free coachmarks:
                          dimmed backdrop + spotlight + popover), shown once
                          per localStorage flag
+  i18n.js                chrome.i18n resolver + [data-i18n*] DOM pass; falls
+                         back to locale-fallback.js off the dev server, where
+                         chrome.i18n does not exist
+  locale-fallback.js     GENERATED English strings (tools/make-locales.mjs)
+  rating.js              store-rating prompt after five distinct documents
+_locales/<20 locales>/   messages.json per language; en is the source of truth
   export-worker.js       module Web Worker: pdf-lib expands MediaBox+CropBox
                          (rotation-aware), draws stroke outlines via
                          drawSvgPath, multiply-blended highlight rectangles,
@@ -203,6 +209,36 @@ Key invariants:
   `wasmUrl` and JPEG2000/JBIG2 images fail to decode ("OpenJPEG failed to
   initialize"). The manifest grants `'wasm-unsafe-eval'` so those decoders'
   WASM runs under the MV3 extension CSP.
+
+## Localisation
+
+The UI ships in 20 languages: `en`, `es`, `pt_BR`, `fr`, `de`, `it`, `nl`,
+`pl`, `tr`, `ru`, `uk`, `ja`, `ko`, `zh_CN`, `zh_TW`, `hi`, `ar`, `id`, `vi`,
+`th`. Chrome picks the locale from the browser's UI language; `en` is the
+`default_locale` fallback.
+
+- Markup opts in per attribute: `data-i18n` (textContent), `data-i18n-title`,
+  `data-i18n-label` (aria-label). JS uses `t('key')`, with `$1`/`$2`
+  substitution matching `chrome.i18n` semantics exactly.
+- `_locales/en/messages.json` is the **source of truth**.
+  `node tools/make-locales.mjs` validates every locale against it — key
+  parity, no unknown keys, no empty strings, and identical `$n` placeholders
+  (a translation that drops `$1` would silently swallow a filename at
+  runtime) — then regenerates `viewer/locale-fallback.js`.
+- `appDesc` doubles as the Chrome Web Store short description per language and
+  must stay under **132 characters** in every locale.
+- **RTL** (`ar`): the toolbar, banners and prose mirror, but `#pages` and
+  `.page-container` are pinned back to `direction: ltr`. A page's left and
+  right margins are *physical* PDF geometry and the canvas is positioned with
+  a physical `left`, so mirroring the workspace would put a "left margin" on
+  the wrong side of the paper and break every conversion in `coords.js`.
+- The extension **name is deliberately not localised** — it is a brand, and
+  translating it across 20 locales risks tripping the store's keyword-spam
+  review a second time.
+
+> Translations were produced by the author (machine-quality, not agency
+> reviewed). They are idiomatic but should get a native-speaker pass before
+> being treated as final, especially the store description in each locale.
 
 ## Publishing
 

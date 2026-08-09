@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "دوِّن ملاحظاتك بجوار أي PDF. وسِّع الهامش الأيمن أو الأيسر، ثم اكتب بخط اليد وظلِّل وارسم — ويُحفَظ ذلك في الملف."
+  },
+  "openPdf": {
+    "message": "فتح ملف PDF"
+  },
+  "openPdfTitle": {
+    "message": "فتح ملف PDF من الجهاز"
+  },
+  "openPdfButton": {
+    "message": "فتح ملف PDF…"
+  },
+  "addImage": {
+    "message": "إضافة صورة"
+  },
+  "addImageTitle": {
+    "message": "إدراج صور في الصفحة الحالية (أو اسحبها وأفلتها أو الصقها)"
+  },
+  "pageNumber": {
+    "message": "رقم الصفحة"
+  },
+  "pageNumberTitle": {
+    "message": "اكتب رقم الصفحة ثم اضغط Enter"
+  },
+  "zoomIn": {
+    "message": "تكبير"
+  },
+  "zoomOut": {
+    "message": "تصغير"
+  },
+  "toolPan": {
+    "message": "تحريك وتحديد"
+  },
+  "toolPanTitle": {
+    "message": "تحريك / تحديد (V)"
+  },
+  "toolPen": {
+    "message": "قلم"
+  },
+  "toolPenTitle": {
+    "message": "قلم (P)"
+  },
+  "toolArrow": {
+    "message": "سهم"
+  },
+  "toolArrowTitle": {
+    "message": "سهم — اسحب للإشارة إلى شيء ما (A)"
+  },
+  "toolBox": {
+    "message": "مستطيل"
+  },
+  "toolBoxTitle": {
+    "message": "مستطيل — اسحب لرسم مستطيل مفرَّغ؛ اضغط Shift للحصول على مربع (R)"
+  },
+  "toolHighlight": {
+    "message": "قلم تظليل"
+  },
+  "toolHighlightTitle": {
+    "message": "قلم تظليل — حدِّد النص لتظليله (H)"
+  },
+  "toolText": {
+    "message": "ملاحظة نصية"
+  },
+  "toolTextTitle": {
+    "message": "نص — انقر لكتابة ملاحظة (T)"
+  },
+  "toolEraser": {
+    "message": "ممحاة"
+  },
+  "toolEraserTitle": {
+    "message": "ممحاة (E)"
+  },
+  "penColor": {
+    "message": "لون القلم والنص"
+  },
+  "penColorTitle": {
+    "message": "لون القلم / النص"
+  },
+  "highlightColor": {
+    "message": "لون التظليل"
+  },
+  "penSize": {
+    "message": "سُمك القلم"
+  },
+  "undo": {
+    "message": "تراجع"
+  },
+  "undoTitle": {
+    "message": "تراجع (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "ملء الشاشة"
+  },
+  "fullscreenTitle": {
+    "message": "ملء الشاشة (F)"
+  },
+  "fullscreenExit": {
+    "message": "إنهاء ملء الشاشة"
+  },
+  "fullscreenExitTitle": {
+    "message": "إنهاء ملء الشاشة (F أو Esc)"
+  },
+  "save": {
+    "message": "حفظ"
+  },
+  "saveTitle": {
+    "message": "يدمج التعليقات داخل ملف PDF ويحفظه في الملف نفسه (قد يسألك عن المكان في أول مرة)"
+  },
+  "draftTitle": {
+    "message": "حفظ تلقائي للمسودة — تُخزَّن تعليقاتك في هذا المتصفح أثناء عملك"
+  },
+  "brandSub": {
+    "message": "ملاحظات وتحرير ملفات PDF"
+  },
+  "brandHint": {
+    "message": "…أو افتح أي رابط لملف PDF مباشرةً."
+  },
+  "loadError": {
+    "message": "تعذَّر تحميل $1 ($2). لا يزال بإمكانك فتح نسخة محلية من الأعلى."
+  },
+  "fileAccessBanner": {
+    "message": "يبدو أن هذا ملف محلي. لفتح ملفات PDF المحلية، فعِّل خيار «السماح بالوصول إلى عناوين URL للملفات» لهذه الإضافة، ثم أعد تحميل الصفحة."
+  },
+  "openSettings": {
+    "message": "فتح إعدادات الإضافة"
+  },
+  "dismiss": {
+    "message": "إغلاق"
+  },
+  "ratingTitle": {
+    "message": "هل أعجبك PDF Note Taker؟"
+  },
+  "ratingBody": {
+    "message": "تقييم سريع يساعد الآخرين على العثور عليه."
+  },
+  "ratingYes": {
+    "message": "قيِّم الإضافة"
+  },
+  "ratingLater": {
+    "message": "ليس الآن"
+  },
+  "savingPdf": {
+    "message": "جارٍ حفظ ملف PDF…"
+  },
+  "savingDraft": {
+    "message": "جارٍ حفظ المسودة…"
+  },
+  "draftSaved": {
+    "message": "تم حفظ المسودة"
+  },
+  "draftSaveFailed": {
+    "message": "تعذَّر حفظ المسودة"
+  },
+  "savedTo": {
+    "message": "تم الحفظ في $1"
+  },
+  "savedReload": {
+    "message": "تم الحفظ — أعد تحميل علامة التبويب للمتابعة"
+  },
+  "saveFailed": {
+    "message": "تعذَّر الحفظ: $1"
+  },
+  "addLeftMargin": {
+    "message": "إضافة هامش أيسر — مساحة فارغة للملاحظات"
+  },
+  "removeLeftMargin": {
+    "message": "إزالة الهامش الأيسر"
+  },
+  "addRightMargin": {
+    "message": "إضافة هامش أيمن — مساحة فارغة للملاحظات"
+  },
+  "removeRightMargin": {
+    "message": "إزالة الهامش الأيمن"
+  },
+  "removeImage": {
+    "message": "إزالة الصورة"
+  },
+  "dragToMove": {
+    "message": "اسحب للتحريك"
+  },
+  "dragToResize": {
+    "message": "اسحب لتغيير عرض المربع"
+  },
+  "textColour": {
+    "message": "لون النص"
+  },
+  "decreaseFont": {
+    "message": "تصغير حجم الخط"
+  },
+  "increaseFont": {
+    "message": "تكبير حجم الخط"
+  },
+  "boldTitle": {
+    "message": "عريض (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "حذف الملاحظة"
+  },
+  "tourStart": {
+    "message": "اعرض لي"
+  },
+  "tourNext": {
+    "message": "التالي"
+  },
+  "tourBack": {
+    "message": "رجوع"
+  },
+  "tourSkip": {
+    "message": "تخطٍّ"
+  },
+  "tourDone": {
+    "message": "تم"
+  },
+  "tourClose": {
+    "message": "إغلاق الجولة"
+  },
+  "tourStep": {
+    "message": "الخطوة $1 من $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "مرحبًا بك في PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "حوِّل أي ملف PDF إلى دفتر ملاحظات — اكتب بخط اليد، وظلِّل، وأضف ملاحظات وصورًا، ثم احفظ ذلك كله داخل الملف. إليك جولة من 30 ثانية."
+  },
+  "tourOpenTitle": {
+    "message": "افتح ملف PDF للبدء"
+  },
+  "tourOpenBody": {
+    "message": "هذه هي مساحة عملك بعد فتح مستند. انقر على «فتح ملف PDF» بالأسفل لاختيار ملف من جهازك — وستكمل الجولة تلقائيًا بمجرد تحميله."
+  },
+  "tourOpenCta": {
+    "message": "فتح ملف PDF"
+  },
+  "tourToolsTitle": {
+    "message": "أدوات التعليق لديك"
+  },
+  "tourToolsBody": {
+    "message": "قلم للكتابة بخط اليد، وأسهم للإشارة، وقلم تظليل، وملاحظات نصية، وممحاة. ينطبق اللون والحجم المجاوران على الأداة النشطة."
+  },
+  "tourMarginTitle": {
+    "message": "وسِّع الصفحة لكتابة الملاحظات"
+  },
+  "tourMarginBody": {
+    "message": "الميزة الأبرز: مرِّر المؤشر فوق أي صفحة واضغط «+ هامش» لتوسيعها، فتظهر مساحة فارغة بجوار النص لتكتب فيها ملاحظاتك."
+  },
+  "tourImagesTitle": {
+    "message": "أضف صورًا"
+  },
+  "tourImagesBody": {
+    "message": "أدرِج لقطات الشاشة أو الرسوم البيانية عبر زر الصورة — أو اسحبها وأفلتها أو الصقها مباشرةً في الصفحة."
+  },
+  "tourSaveTitle": {
+    "message": "احفظ داخل ملف PDF"
+  },
+  "tourSaveBody": {
+    "message": "عند الانتهاء، يدمج زر الحفظ كل شيء داخل ملف PDF نفسه ليُفتح في أي قارئ. كما يُحفظ عملك تلقائيًا كمسودة في هذا المتصفح أثناء التحرير."
+  },
+  "tourEndTitle": {
+    "message": "كل شيء جاهز! 🎉"
+  },
+  "tourEndBody": {
+    "message": "انتهت الجولة. اختر أداة وابدأ بالتعليق على ملف PDF — يُحفظ عملك تلقائيًا أثناء تقدُّمك. نتمنى لك تجربة ممتعة!"
+  },
+  "tourEndCta": {
+    "message": "ابدأ التعليق"
+  }
+}

@@ -274,8 +274,23 @@ at exactly 1280×800, annotate a page, and take a full-window screenshot
 project root:
 
 ```sh
-zip -r ../pdf-note-taker-1.0.0.zip . \
-  -x 'tools/*' 'store/*' 'README.md' '.claude/*' '.DS_Store' '*/.DS_Store'
+zip -r "../pdf-note-taker-$(node -p "require('./manifest.json').version").zip" . \
+  -x 'tools/*' 'store/*' 'README.md' '.claude/*' '.git/*' '.gitignore' \
+     '.DS_Store' '*/.DS_Store'
+```
+
+`_locales/` **must** be included — `manifest.json` declares
+`"default_locale": "en"` and `"description": "__MSG_appDesc__"`, so a package
+missing it is rejected at upload with an unresolved-message error. Run
+`node tools/make-locales.mjs --check` first: it fails loudly if any locale has
+gone out of sync with the English source.
+
+The store reads each locale's `appDesc` as that language's short description,
+so all 20 must stay within the 132-character limit. The check script reports
+key parity; verify lengths with:
+
+```sh
+node -e "const f=require('fs');f.readdirSync('_locales').forEach(l=>{const n=JSON.parse(f.readFileSync('_locales/'+l+'/messages.json')).appDesc.message.length;if(n>132)console.log(l,n)})"
 ```
 
 Upload the resulting ZIP. First review typically takes a few days; the

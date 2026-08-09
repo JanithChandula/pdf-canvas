@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "在任意 PDF 旁做笔记。加宽左侧或右侧页边距，然后手写、高亮、输入文字和绘图，全部保存进 PDF。"
+  },
+  "openPdf": {
+    "message": "打开 PDF"
+  },
+  "openPdfTitle": {
+    "message": "打开本地 PDF"
+  },
+  "openPdfButton": {
+    "message": "打开 PDF…"
+  },
+  "addImage": {
+    "message": "添加图片"
+  },
+  "addImageTitle": {
+    "message": "将图片文件插入当前页面（也可以拖放或粘贴）"
+  },
+  "pageNumber": {
+    "message": "页码"
+  },
+  "pageNumberTitle": {
+    "message": "输入页码后按 Enter 键"
+  },
+  "zoomIn": {
+    "message": "放大"
+  },
+  "zoomOut": {
+    "message": "缩小"
+  },
+  "toolPan": {
+    "message": "平移和选择"
+  },
+  "toolPanTitle": {
+    "message": "平移 / 选择 (V)"
+  },
+  "toolPen": {
+    "message": "画笔"
+  },
+  "toolPenTitle": {
+    "message": "画笔 (P)"
+  },
+  "toolArrow": {
+    "message": "箭头"
+  },
+  "toolArrowTitle": {
+    "message": "箭头 — 拖动以指向某处 (A)"
+  },
+  "toolBox": {
+    "message": "方框"
+  },
+  "toolBoxTitle": {
+    "message": "方框 — 拖动画出空心矩形；按住 Shift 可画正方形 (R)"
+  },
+  "toolHighlight": {
+    "message": "荧光笔"
+  },
+  "toolHighlightTitle": {
+    "message": "荧光笔 — 选中文字即可高亮 (H)"
+  },
+  "toolText": {
+    "message": "文字备注"
+  },
+  "toolTextTitle": {
+    "message": "文字 — 点击即可输入备注 (T)"
+  },
+  "toolEraser": {
+    "message": "橡皮擦"
+  },
+  "toolEraserTitle": {
+    "message": "橡皮擦 (E)"
+  },
+  "penColor": {
+    "message": "画笔和文字颜色"
+  },
+  "penColorTitle": {
+    "message": "画笔 / 文字颜色"
+  },
+  "highlightColor": {
+    "message": "荧光笔颜色"
+  },
+  "penSize": {
+    "message": "画笔粗细"
+  },
+  "undo": {
+    "message": "撤销"
+  },
+  "undoTitle": {
+    "message": "撤销 (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "全屏"
+  },
+  "fullscreenTitle": {
+    "message": "全屏 (F)"
+  },
+  "fullscreenExit": {
+    "message": "退出全屏"
+  },
+  "fullscreenExitTitle": {
+    "message": "退出全屏（F 或 Esc）"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saveTitle": {
+    "message": "将批注写入 PDF 并保存回同一个文件（首次保存可能会询问位置）"
+  },
+  "draftTitle": {
+    "message": "草稿自动保存 — 编辑时批注会保存在此浏览器中"
+  },
+  "brandSub": {
+    "message": "PDF 笔记与编辑"
+  },
+  "brandHint": {
+    "message": "…或者直接打开任意 PDF 链接。"
+  },
+  "loadError": {
+    "message": "无法加载 $1（$2）。你仍然可以在上方打开本地副本。"
+  },
+  "fileAccessBanner": {
+    "message": "这看起来是本地文件。若要打开本地 PDF，请为此扩展程序启用“允许访问文件网址”，然后重新加载页面。"
+  },
+  "openSettings": {
+    "message": "打开扩展程序设置"
+  },
+  "dismiss": {
+    "message": "关闭"
+  },
+  "ratingTitle": {
+    "message": "喜欢 PDF Note Taker 吗？"
+  },
+  "ratingBody": {
+    "message": "简单评个分，能帮助更多人找到它。"
+  },
+  "ratingYes": {
+    "message": "去评分"
+  },
+  "ratingLater": {
+    "message": "暂不"
+  },
+  "savingPdf": {
+    "message": "正在保存 PDF…"
+  },
+  "savingDraft": {
+    "message": "正在保存草稿…"
+  },
+  "draftSaved": {
+    "message": "草稿已保存"
+  },
+  "draftSaveFailed": {
+    "message": "草稿保存失败"
+  },
+  "savedTo": {
+    "message": "已保存到 $1"
+  },
+  "savedReload": {
+    "message": "已保存 — 重新加载标签页即可继续"
+  },
+  "saveFailed": {
+    "message": "保存失败：$1"
+  },
+  "addLeftMargin": {
+    "message": "添加左页边距 — 用于写笔记的空白"
+  },
+  "removeLeftMargin": {
+    "message": "移除左页边距"
+  },
+  "addRightMargin": {
+    "message": "添加右页边距 — 用于写笔记的空白"
+  },
+  "removeRightMargin": {
+    "message": "移除右页边距"
+  },
+  "removeImage": {
+    "message": "移除图片"
+  },
+  "dragToMove": {
+    "message": "拖动以移动"
+  },
+  "dragToResize": {
+    "message": "拖动以调整文本框宽度"
+  },
+  "textColour": {
+    "message": "文字颜色"
+  },
+  "decreaseFont": {
+    "message": "减小字号"
+  },
+  "increaseFont": {
+    "message": "增大字号"
+  },
+  "boldTitle": {
+    "message": "加粗 (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "删除备注"
+  },
+  "tourStart": {
+    "message": "带我看看"
+  },
+  "tourNext": {
+    "message": "下一步"
+  },
+  "tourBack": {
+    "message": "上一步"
+  },
+  "tourSkip": {
+    "message": "跳过"
+  },
+  "tourDone": {
+    "message": "完成"
+  },
+  "tourClose": {
+    "message": "关闭导览"
+  },
+  "tourStep": {
+    "message": "第 $1 步，共 $2 步"
+  },
+  "tourWelcomeTitle": {
+    "message": "欢迎使用 PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "把任意 PDF 变成笔记本 — 手写、高亮、添加备注和图片，然后把这些内容全部保存回文件。这是一个 30 秒的导览。"
+  },
+  "tourOpenTitle": {
+    "message": "打开一个 PDF 开始使用"
+  },
+  "tourOpenBody": {
+    "message": "打开文档后，这里就是你的工作区。点击下方的“打开 PDF”从电脑中选择文件 — 文件加载完成后导览会自动继续。"
+  },
+  "tourOpenCta": {
+    "message": "打开 PDF"
+  },
+  "tourToolsTitle": {
+    "message": "你的批注工具"
+  },
+  "tourToolsBody": {
+    "message": "画笔用于手写，箭头用于指示，还有荧光笔、文字备注和橡皮擦。旁边的颜色和粗细会应用到当前选中的工具。"
+  },
+  "tourMarginTitle": {
+    "message": "加宽页面来写笔记"
+  },
+  "tourMarginBody": {
+    "message": "标志性功能：将鼠标移到任意页面上，点击“+ 页边距”即可加宽页面，在正文旁边留出写笔记的空白。"
+  },
+  "tourImagesTitle": {
+    "message": "添加图片"
+  },
+  "tourImagesBody": {
+    "message": "用图片按钮插入截图或图表 — 也可以直接拖放或粘贴到页面上。"
+  },
+  "tourSaveTitle": {
+    "message": "保存进 PDF"
+  },
+  "tourSaveBody": {
+    "message": "完成后，点击保存会把所有内容写入 PDF 文件本身，在任何阅读器中都能打开。编辑期间，你的成果也会作为草稿自动保存在此浏览器中。"
+  },
+  "tourEndTitle": {
+    "message": "一切就绪！🎉"
+  },
+  "tourEndBody": {
+    "message": "导览到此结束。选择一个工具，开始标注你的 PDF 吧 — 你的成果会自动保存。祝使用愉快！"
+  },
+  "tourEndCta": {
+    "message": "开始批注"
+  }
+}

@@ -274,6 +274,27 @@ body.tool-eraser .tb-contextual { display: none; }
   border: none; border-radius: 4px; padding: 4px 10px; cursor: pointer;
 }
 
+/* ---------- Right-to-left locales ---------- */
+
+/* The toolbar, banners and prose mirror, which is what an Arabic reader
+   expects. The document workspace must NOT: a page's left and right margins
+   are physical PDF geometry, the page canvas is positioned with a physical
+   `left`, and mirroring the stack would put a "left margin" on the right of
+   the paper and break every coordinate conversion in coords.js. So the
+   workspace is pinned back to LTR while everything around it flips. */
+[dir="rtl"] #pages,
+[dir="rtl"] .page-container,
+[dir="rtl"] #viewer-container { direction: ltr; }
+
+/* Put the scroll origin back on the left so a stretched page starts where the
+   page does, not where its right margin ends. */
+[dir="rtl"] #viewer-container { text-align: left; }
+
+/* Text notes are user content, not chrome — keep them LTR by default so a
+   Latin-script note typed in an Arabic UI still reads correctly. Notes carry
+   their own dir when the user types RTL text (the browser's auto handling). */
+[dir="rtl"] .annot-note .note-text { direction: ltr; text-align: start; }
+
 /* ---------- Full screen ---------- */
 
 /* One button, two glyphs: only the one matching the current state is drawn.

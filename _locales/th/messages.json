@@ -1,0 +1,272 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "จดบันทึกข้างไฟล์ PDF ได้ทุกไฟล์ ขยายขอบซ้ายหรือขวา แล้วเขียนด้วยลายมือ ไฮไลต์ พิมพ์ และวาด ทั้งหมดถูกบันทึกลงใน PDF"
+  },
+  "openPdf": {
+    "message": "เปิด PDF"
+  },
+  "openPdfTitle": {
+    "message": "เปิดไฟล์ PDF ในเครื่อง"
+  },
+  "openPdfButton": {
+    "message": "เปิด PDF…"
+  },
+  "addImage": {
+    "message": "เพิ่มรูปภาพ"
+  },
+  "addImageTitle": {
+    "message": "แทรกไฟล์รูปภาพลงในหน้าปัจจุบัน (หรือจะลากมาวางหรือวางจากคลิปบอร์ดก็ได้)"
+  },
+  "pageNumber": {
+    "message": "หมายเลขหน้า"
+  },
+  "pageNumberTitle": {
+    "message": "พิมพ์หมายเลขหน้าแล้วกด Enter"
+  },
+  "zoomIn": {
+    "message": "ขยาย"
+  },
+  "zoomOut": {
+    "message": "ย่อ"
+  },
+  "toolPan": {
+    "message": "เลื่อนและเลือก"
+  },
+  "toolPanTitle": {
+    "message": "เลื่อน / เลือก (V)"
+  },
+  "toolPen": {
+    "message": "ปากกา"
+  },
+  "toolPenTitle": {
+    "message": "ปากกา (P)"
+  },
+  "toolArrow": {
+    "message": "ลูกศร"
+  },
+  "toolArrowTitle": {
+    "message": "ลูกศร — ลากเพื่อชี้ไปยังสิ่งที่ต้องการ (A)"
+  },
+  "toolBox": {
+    "message": "กรอบ"
+  },
+  "toolBoxTitle": {
+    "message": "กรอบ — ลากเพื่อวาดสี่เหลี่ยมโปร่ง กด Shift ค้างไว้เพื่อวาดสี่เหลี่ยมจัตุรัส (R)"
+  },
+  "toolHighlight": {
+    "message": "ปากกาเน้นข้อความ"
+  },
+  "toolHighlightTitle": {
+    "message": "ปากกาเน้นข้อความ — เลือกข้อความเพื่อไฮไลต์ (H)"
+  },
+  "toolText": {
+    "message": "โน้ตข้อความ"
+  },
+  "toolTextTitle": {
+    "message": "ข้อความ — คลิกเพื่อพิมพ์โน้ต (T)"
+  },
+  "toolEraser": {
+    "message": "ยางลบ"
+  },
+  "toolEraserTitle": {
+    "message": "ยางลบ (E)"
+  },
+  "penColor": {
+    "message": "สีปากกาและข้อความ"
+  },
+  "penColorTitle": {
+    "message": "สีปากกา / ข้อความ"
+  },
+  "highlightColor": {
+    "message": "สีปากกาเน้นข้อความ"
+  },
+  "penSize": {
+    "message": "ขนาดหัวปากกา"
+  },
+  "undo": {
+    "message": "เลิกทำ"
+  },
+  "undoTitle": {
+    "message": "เลิกทำ (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "เต็มหน้าจอ"
+  },
+  "fullscreenTitle": {
+    "message": "เต็มหน้าจอ (F)"
+  },
+  "fullscreenExit": {
+    "message": "ออกจากโหมดเต็มหน้าจอ"
+  },
+  "fullscreenExitTitle": {
+    "message": "ออกจากโหมดเต็มหน้าจอ (F หรือ Esc)"
+  },
+  "save": {
+    "message": "บันทึก"
+  },
+  "saveTitle": {
+    "message": "ผนึกคำอธิบายประกอบลงในไฟล์ PDF และบันทึกกลับไปยังไฟล์เดิม (การบันทึกครั้งแรกอาจถามตำแหน่งที่จะบันทึก)"
+  },
+  "draftTitle": {
+    "message": "บันทึกฉบับร่างอัตโนมัติ — คำอธิบายประกอบของคุณถูกเก็บไว้ในเบราว์เซอร์นี้ระหว่างที่ทำงาน"
+  },
+  "brandSub": {
+    "message": "จดโน้ตและแก้ไข PDF"
+  },
+  "brandHint": {
+    "message": "…หรือเพียงเปิดลิงก์ PDF ใดก็ได้"
+  },
+  "loadError": {
+    "message": "โหลด $1 ไม่สำเร็จ ($2) คุณยังเปิดสำเนาในเครื่องได้จากด้านบน"
+  },
+  "fileAccessBanner": {
+    "message": "ดูเหมือนว่านี่จะเป็นไฟล์ในเครื่อง หากต้องการเปิดไฟล์ PDF ในเครื่อง ให้เปิดใช้ “อนุญาตให้เข้าถึง URL ของไฟล์” สำหรับส่วนขยายนี้ แล้วโหลดหน้าเว็บใหม่"
+  },
+  "openSettings": {
+    "message": "เปิดการตั้งค่าส่วนขยาย"
+  },
+  "dismiss": {
+    "message": "ปิด"
+  },
+  "ratingTitle": {
+    "message": "ชอบ PDF Note Taker ไหม"
+  },
+  "ratingBody": {
+    "message": "การให้คะแนนสั้น ๆ ช่วยให้คนอื่นค้นพบส่วนขยายนี้"
+  },
+  "ratingYes": {
+    "message": "ให้คะแนน"
+  },
+  "ratingLater": {
+    "message": "ไว้ก่อน"
+  },
+  "savingPdf": {
+    "message": "กำลังบันทึก PDF…"
+  },
+  "savingDraft": {
+    "message": "กำลังบันทึกฉบับร่าง…"
+  },
+  "draftSaved": {
+    "message": "บันทึกฉบับร่างแล้ว"
+  },
+  "draftSaveFailed": {
+    "message": "บันทึกฉบับร่างไม่สำเร็จ"
+  },
+  "savedTo": {
+    "message": "บันทึกไปยัง $1 แล้ว"
+  },
+  "savedReload": {
+    "message": "บันทึกแล้ว — โหลดแท็บใหม่เพื่อทำงานต่อ"
+  },
+  "saveFailed": {
+    "message": "บันทึกไม่สำเร็จ: $1"
+  },
+  "addLeftMargin": {
+    "message": "เพิ่มขอบซ้าย — พื้นที่ว่างสำหรับจดโน้ต"
+  },
+  "removeLeftMargin": {
+    "message": "เอาขอบซ้ายออก"
+  },
+  "addRightMargin": {
+    "message": "เพิ่มขอบขวา — พื้นที่ว่างสำหรับจดโน้ต"
+  },
+  "removeRightMargin": {
+    "message": "เอาขอบขวาออก"
+  },
+  "removeImage": {
+    "message": "ลบรูปภาพ"
+  },
+  "dragToMove": {
+    "message": "ลากเพื่อย้าย"
+  },
+  "dragToResize": {
+    "message": "ลากเพื่อปรับความกว้างของกล่อง"
+  },
+  "textColour": {
+    "message": "สีข้อความ"
+  },
+  "decreaseFont": {
+    "message": "ลดขนาดตัวอักษร"
+  },
+  "increaseFont": {
+    "message": "เพิ่มขนาดตัวอักษร"
+  },
+  "boldTitle": {
+    "message": "ตัวหนา (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "ลบโน้ต"
+  },
+  "tourStart": {
+    "message": "พาชมหน่อย"
+  },
+  "tourNext": {
+    "message": "ถัดไป"
+  },
+  "tourBack": {
+    "message": "ย้อนกลับ"
+  },
+  "tourSkip": {
+    "message": "ข้าม"
+  },
+  "tourDone": {
+    "message": "เสร็จสิ้น"
+  },
+  "tourClose": {
+    "message": "ปิดการแนะนำ"
+  },
+  "tourStep": {
+    "message": "ขั้นที่ $1 จาก $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "ยินดีต้อนรับสู่ PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "เปลี่ยนไฟล์ PDF ใดก็ได้ให้เป็นสมุดบันทึก — เขียนด้วยลายมือ ไฮไลต์ เพิ่มโน้ตและรูปภาพ แล้วบันทึกทั้งหมดกลับลงในไฟล์ นี่คือการแนะนำสั้น ๆ 30 วินาที"
+  },
+  "tourOpenTitle": {
+    "message": "เปิดไฟล์ PDF เพื่อเริ่มต้น"
+  },
+  "tourOpenBody": {
+    "message": "นี่คือพื้นที่ทำงานของคุณเมื่อเปิดเอกสารแล้ว คลิก “เปิด PDF” ด้านล่างเพื่อเลือกไฟล์จากคอมพิวเตอร์ของคุณ — การแนะนำจะดำเนินต่อโดยอัตโนมัติเมื่อไฟล์โหลดเสร็จ"
+  },
+  "tourOpenCta": {
+    "message": "เปิด PDF"
+  },
+  "tourToolsTitle": {
+    "message": "เครื่องมือใส่คำอธิบายประกอบ"
+  },
+  "tourToolsBody": {
+    "message": "ปากกาสำหรับเขียนด้วยลายมือ ลูกศรสำหรับชี้ ปากกาเน้นข้อความ โน้ตข้อความ และยางลบ สีและขนาดที่อยู่ข้าง ๆ จะใช้กับเครื่องมือที่เลือกอยู่"
+  },
+  "tourMarginTitle": {
+    "message": "ขยายหน้ากระดาษเพื่อจดโน้ต"
+  },
+  "tourMarginBody": {
+    "message": "ฟีเจอร์เด่นที่สุด: เลื่อนเมาส์ไปที่หน้าใดก็ได้แล้วกด “+ ขอบ” เพื่อขยายหน้านั้น จะเกิดพื้นที่ว่างข้างเนื้อหาให้คุณเขียนโน้ตได้"
+  },
+  "tourImagesTitle": {
+    "message": "เพิ่มรูปภาพ"
+  },
+  "tourImagesBody": {
+    "message": "แทรกภาพหน้าจอหรือแผนภาพด้วยปุ่มรูปภาพ — หรือจะลากมาวางหรือวางลงบนหน้ากระดาษโดยตรงก็ได้"
+  },
+  "tourSaveTitle": {
+    "message": "บันทึกลงใน PDF"
+  },
+  "tourSaveBody": {
+    "message": "เมื่อทำเสร็จแล้ว ปุ่มบันทึกจะผนึกทุกอย่างลงในไฟล์ PDF เอง จึงเปิดได้ในโปรแกรมอ่านทุกตัว ระหว่างที่คุณแก้ไข งานของคุณยังถูกบันทึกเป็นฉบับร่างอัตโนมัติในเบราว์เซอร์นี้ด้วย"
+  },
+  "tourEndTitle": {
+    "message": "พร้อมใช้งานแล้ว! 🎉"
+  },
+  "tourEndBody": {
+    "message": "จบการแนะนำแล้ว เลือกเครื่องมือแล้วเริ่มทำเครื่องหมายบน PDF ของคุณได้เลย — งานของคุณจะถูกบันทึกอัตโนมัติ ขอให้สนุกกับการจดบันทึก!"
+  },
+  "tourEndCta": {
+    "message": "เริ่มใส่คำอธิบายประกอบ"
+  }
+}
