@@ -1,122 +1,321 @@
 {
-  "appName": { "message": "PDF Note Taker" },
-  "appDesc": { "message": "Take notes beside any PDF. Widen the left or right margin, then handwrite, highlight, type and draw — all saved into the PDF." },
-
-  "openPdf": { "message": "Open PDF" },
-  "openPdfTitle": { "message": "Open a local PDF" },
-  "openPdfButton": { "message": "Open PDF" },
-  "addImage": { "message": "Add image" },
-  "addImageTitle": { "message": "Insert image files onto the current page (or drag-drop / paste them)" },
-  "pageNumber": { "message": "Page number" },
-  "pageNumberTitle": { "message": "Type a page number and press Enter" },
-  "zoomIn": { "message": "Zoom in" },
-  "zoomOut": { "message": "Zoom out" },
-
-  "toolPan": { "message": "Pan and select" },
-  "toolPanTitle": { "message": "Pan / select (V)" },
-  "toolPen": { "message": "Pen" },
-  "toolPenTitle": { "message": "Pen (P)" },
-  "toolArrow": { "message": "Arrow" },
-  "toolArrowTitle": { "message": "Arrow — drag to point at something (A)" },
-  "toolBox": { "message": "Box" },
-  "toolBoxTitle": { "message": "Box — drag a hollow rectangle; hold Shift for a square (R)" },
-  "toolHighlight": { "message": "Highlighter" },
-  "toolHighlightTitle": { "message": "Highlighter — select text to highlight (H)" },
-  "toolText": { "message": "Text note" },
-  "toolTextTitle": { "message": "Text — click to type a note (T)" },
-  "toolEraser": { "message": "Eraser" },
-  "toolEraserTitle": { "message": "Eraser (E)" },
-
-  "penColor": { "message": "Pen and text colour" },
-  "penColorTitle": { "message": "Pen / text colour" },
-  "highlightColor": { "message": "Highlighter colour" },
-  "penSize": { "message": "Pen size" },
-
-  "undo": { "message": "Undo" },
-  "undoTitle": { "message": "Undo (Ctrl+Z)" },
-  "fullscreen": { "message": "Full screen" },
-  "fullscreenTitle": { "message": "Full screen (F)" },
-  "fullscreenExit": { "message": "Exit full screen" },
-  "fullscreenExitTitle": { "message": "Exit full screen (F or Esc)" },
-  "save": { "message": "Save" },
-  "saveTitle": { "message": "Bake annotations into the PDF and save it back to the same file (first save may ask where)" },
-  "draftTitle": { "message": "Draft autosave — your annotations are stored in this browser as you work" },
-
-  "brandSub": { "message": "PDF Note Taker & Editor" },
-  "brandHint": { "message": "…or just navigate to any PDF link." },
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Take notes beside any PDF. Widen the left or right margin, then handwrite, highlight, type and draw — all saved into the PDF."
+  },
+  "openPdf": {
+    "message": "Open PDF"
+  },
+  "openPdfTitle": {
+    "message": "Open a local PDF"
+  },
+  "openPdfButton": {
+    "message": "Open PDF"
+  },
+  "addImage": {
+    "message": "Add image"
+  },
+  "addImageTitle": {
+    "message": "Insert image files onto the current page (or drag-drop / paste them)"
+  },
+  "pageNumber": {
+    "message": "Page number"
+  },
+  "pageNumberTitle": {
+    "message": "Type a page number and press Enter"
+  },
+  "zoomIn": {
+    "message": "Zoom in"
+  },
+  "zoomOut": {
+    "message": "Zoom out"
+  },
+  "toolPan": {
+    "message": "Pan and select"
+  },
+  "toolPanTitle": {
+    "message": "Pan / select (V)"
+  },
+  "toolPen": {
+    "message": "Pen"
+  },
+  "toolPenTitle": {
+    "message": "Pen (P)"
+  },
+  "toolArrow": {
+    "message": "Arrow"
+  },
+  "toolArrowTitle": {
+    "message": "Arrow — drag to point at something (A)"
+  },
+  "toolBox": {
+    "message": "Box"
+  },
+  "toolBoxTitle": {
+    "message": "Box — drag a hollow rectangle; hold Shift for a square (R)"
+  },
+  "toolHighlight": {
+    "message": "Highlighter"
+  },
+  "toolHighlightTitle": {
+    "message": "Highlighter — select text to highlight (H)"
+  },
+  "toolText": {
+    "message": "Text note"
+  },
+  "toolTextTitle": {
+    "message": "Text — click to type a note (T)"
+  },
+  "toolEraser": {
+    "message": "Eraser"
+  },
+  "toolEraserTitle": {
+    "message": "Eraser (E)"
+  },
+  "penColor": {
+    "message": "Pen and text colour"
+  },
+  "penColorTitle": {
+    "message": "Pen / text colour"
+  },
+  "highlightColor": {
+    "message": "Highlighter colour"
+  },
+  "penSize": {
+    "message": "Pen size"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "undoTitle": {
+    "message": "Undo (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "Full screen"
+  },
+  "fullscreenTitle": {
+    "message": "Full screen (F)"
+  },
+  "fullscreenExit": {
+    "message": "Exit full screen"
+  },
+  "fullscreenExitTitle": {
+    "message": "Exit full screen (F or Esc)"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saveTitle": {
+    "message": "Bake annotations into the PDF and save it back to the same file (first save may ask where)"
+  },
+  "draftTitle": {
+    "message": "Draft autosave — your annotations are stored in this browser as you work"
+  },
+  "brandSub": {
+    "message": "PDF Note Taker & Editor"
+  },
+  "brandHint": {
+    "message": "…or just navigate to any PDF link."
+  },
   "loadError": {
     "message": "Could not load $url$ ($reason$). You can still open a local copy above.",
     "placeholders": {
-      "url": { "content": "$1", "example": "https://example.com/paper.pdf" },
-      "reason": { "content": "$2", "example": "HTTP 404" }
+      "url": {
+        "content": "$1",
+        "example": "https://example.com/paper.pdf"
+      },
+      "reason": {
+        "content": "$2",
+        "example": "HTTP 404"
+      }
     }
   },
-
-  "fileAccessBanner": { "message": "This looks like a local file. To open local PDFs, enable “Allow access to file URLs” for this extension, then reload." },
-  "openSettings": { "message": "Open extension settings" },
-  "dismiss": { "message": "Dismiss" },
-
-  "ratingTitle": { "message": "Enjoying PDF Note Taker?" },
-  "ratingBody": { "message": "A quick rating helps other people find it." },
-  "ratingYes": { "message": "Rate it" },
-  "ratingLater": { "message": "Not now" },
-
-  "savingPdf": { "message": "Saving PDF…" },
-  "savingDraft": { "message": "Saving draft…" },
-  "draftSaved": { "message": "Draft saved" },
-  "draftSaveFailed": { "message": "Draft save failed" },
+  "fileAccessBanner": {
+    "message": "This looks like a local file. To open local PDFs, enable “Allow access to file URLs” for this extension, then reload."
+  },
+  "openSettings": {
+    "message": "Open extension settings"
+  },
+  "dismiss": {
+    "message": "Dismiss"
+  },
+  "ratingTitle": {
+    "message": "Enjoying PDF Note Taker?"
+  },
+  "ratingBody": {
+    "message": "A quick rating helps other people find it."
+  },
+  "ratingYes": {
+    "message": "Rate it"
+  },
+  "ratingLater": {
+    "message": "Not now"
+  },
+  "savingPdf": {
+    "message": "Saving PDF…"
+  },
+  "savingDraft": {
+    "message": "Saving draft…"
+  },
+  "draftSaved": {
+    "message": "Draft saved"
+  },
+  "draftSaveFailed": {
+    "message": "Draft save failed"
+  },
   "savedTo": {
     "message": "Saved to $name$",
-    "placeholders": { "name": { "content": "$1", "example": "paper.pdf" } }
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "paper.pdf"
+      }
+    }
   },
-  "savedReload": { "message": "Saved — reload the tab to continue" },
+  "savedReload": {
+    "message": "Saved — reload the tab to continue"
+  },
   "saveFailed": {
     "message": "Save failed: $reason$",
-    "placeholders": { "reason": { "content": "$1", "example": "permission denied" } }
+    "placeholders": {
+      "reason": {
+        "content": "$1",
+        "example": "permission denied"
+      }
+    }
   },
-
-  "addLeftMargin": { "message": "Add left margin — blank space for notes" },
-  "removeLeftMargin": { "message": "Remove left margin" },
-  "addRightMargin": { "message": "Add right margin — blank space for notes" },
-  "removeRightMargin": { "message": "Remove right margin" },
-
-  "removeImage": { "message": "Remove image" },
-  "dragToMove": { "message": "Drag to move" },
-  "dragToResize": { "message": "Drag to change the box width" },
-  "textColour": { "message": "Text colour" },
-  "decreaseFont": { "message": "Decrease font size" },
-  "increaseFont": { "message": "Increase font size" },
-  "boldTitle": { "message": "Bold (Ctrl/Cmd+B)" },
-  "deleteNote": { "message": "Delete note" },
-
-  "tourStart": { "message": "Show me around" },
-  "tourNext": { "message": "Next" },
-  "tourBack": { "message": "Back" },
-  "tourSkip": { "message": "Skip" },
-  "tourDone": { "message": "Done" },
-  "tourClose": { "message": "Close tour" },
+  "exportCharWarning": {
+    "message": "$count$ note(s) contain $scripts$ characters ($sample$).\n\nThe PDF format needs an embedded font for each script, and this extension only embeds Latin, Greek and Cyrillic. Those characters will be saved as \"?\".\n\nEverything else — ink, highlights, images, and the rest of your text — is unaffected.\n\nSave anyway?",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      },
+      "scripts": {
+        "content": "$2",
+        "example": "Japanese, Thai"
+      },
+      "sample": {
+        "content": "$3",
+        "example": "日 本 語"
+      }
+    }
+  },
+  "addLeftMargin": {
+    "message": "Add left margin — blank space for notes"
+  },
+  "removeLeftMargin": {
+    "message": "Remove left margin"
+  },
+  "addRightMargin": {
+    "message": "Add right margin — blank space for notes"
+  },
+  "removeRightMargin": {
+    "message": "Remove right margin"
+  },
+  "removeImage": {
+    "message": "Remove image"
+  },
+  "dragToMove": {
+    "message": "Drag to move"
+  },
+  "dragToResize": {
+    "message": "Drag to change the box width"
+  },
+  "textColour": {
+    "message": "Text colour"
+  },
+  "decreaseFont": {
+    "message": "Decrease font size"
+  },
+  "increaseFont": {
+    "message": "Increase font size"
+  },
+  "boldTitle": {
+    "message": "Bold (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Delete note"
+  },
+  "tourStart": {
+    "message": "Show me around"
+  },
+  "tourNext": {
+    "message": "Next"
+  },
+  "tourBack": {
+    "message": "Back"
+  },
+  "tourSkip": {
+    "message": "Skip"
+  },
+  "tourDone": {
+    "message": "Done"
+  },
+  "tourClose": {
+    "message": "Close tour"
+  },
   "tourStep": {
     "message": "Step $n$ of $total$",
     "placeholders": {
-      "n": { "content": "$1", "example": "2" },
-      "total": { "content": "$2", "example": "6" }
+      "n": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "6"
+      }
     }
   },
-
-  "tourWelcomeTitle": { "message": "Welcome to PDF Note Taker 👋" },
-  "tourWelcomeBody": { "message": "Turn any PDF into a notebook — handwrite, highlight, add notes and images, then save it all back into the file. Here’s a 30-second tour." },
-  "tourOpenTitle": { "message": "Open a PDF to begin" },
-  "tourOpenBody": { "message": "This is your workspace once a document is open. Click “Open a PDF” below to pick a file from your computer — the tour continues automatically once it loads." },
-  "tourOpenCta": { "message": "Open a PDF" },
-  "tourToolsTitle": { "message": "Your annotation tools" },
-  "tourToolsBody": { "message": "Pen for handwriting, arrows to point things out, a highlighter, text notes, and an eraser. The colour and size next to them apply to the active tool." },
-  "tourMarginTitle": { "message": "Stretch a page for notes" },
-  "tourMarginBody": { "message": "The signature feature: hover any page and press “+ margin” to widen it, opening blank space beside the text to write your notes in." },
-  "tourImagesTitle": { "message": "Add images" },
-  "tourImagesBody": { "message": "Insert screenshots or diagrams with the image button — or just drag-and-drop or paste them straight onto the page." },
-  "tourSaveTitle": { "message": "Save into the PDF" },
-  "tourSaveBody": { "message": "When you’re done, Save bakes everything into the PDF file itself so it opens in any reader. Your work also auto-saves as a draft in this browser while you edit." },
-  "tourEndTitle": { "message": "You’re all set! 🎉" },
-  "tourEndBody": { "message": "That’s the tour. Pick a tool and start marking up your PDF — your work saves automatically as you go. Happy annotating!" },
-  "tourEndCta": { "message": "Start annotating" }
+  "tourWelcomeTitle": {
+    "message": "Welcome to PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Turn any PDF into a notebook — handwrite, highlight, add notes and images, then save it all back into the file. Here’s a 30-second tour."
+  },
+  "tourOpenTitle": {
+    "message": "Open a PDF to begin"
+  },
+  "tourOpenBody": {
+    "message": "This is your workspace once a document is open. Click “Open a PDF” below to pick a file from your computer — the tour continues automatically once it loads."
+  },
+  "tourOpenCta": {
+    "message": "Open a PDF"
+  },
+  "tourToolsTitle": {
+    "message": "Your annotation tools"
+  },
+  "tourToolsBody": {
+    "message": "Pen for handwriting, arrows to point things out, a highlighter, text notes, and an eraser. The colour and size next to them apply to the active tool."
+  },
+  "tourMarginTitle": {
+    "message": "Stretch a page for notes"
+  },
+  "tourMarginBody": {
+    "message": "The signature feature: hover any page and press “+ margin” to widen it, opening blank space beside the text to write your notes in."
+  },
+  "tourImagesTitle": {
+    "message": "Add images"
+  },
+  "tourImagesBody": {
+    "message": "Insert screenshots or diagrams with the image button — or just drag-and-drop or paste them straight onto the page."
+  },
+  "tourSaveTitle": {
+    "message": "Save into the PDF"
+  },
+  "tourSaveBody": {
+    "message": "When you’re done, Save bakes everything into the PDF file itself so it opens in any reader. Your work also auto-saves as a draft in this browser while you edit."
+  },
+  "tourEndTitle": {
+    "message": "You’re all set! 🎉"
+  },
+  "tourEndBody": {
+    "message": "That’s the tour. Pick a tool and start marking up your PDF — your work saves automatically as you go. Happy annotating!"
+  },
+  "tourEndCta": {
+    "message": "Start annotating"
+  }
 }

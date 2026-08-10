@@ -22,6 +22,7 @@ import {
   degrees,
   rgb,
 } from '../libs/pdf-lib.esm.min.js';
+import fontkit from '../libs/fontkit.esm.js';
 import {
   strokeOutline,
   outlineToSvgPath,
@@ -30,13 +31,65 @@ import {
   NOTE_BASELINE,
 } from './ink.js';
 
-let fontsPromise = null;
-function getFonts(doc) {
-  fontsPromise ??= Promise.all([
-    doc.embedFont(StandardFonts.Helvetica),
-    doc.embedFont(StandardFonts.HelveticaBold),
-  ]).then(([regular, bold]) => ({ regular, bold }));
-  return fontsPromise;
+// Typed notes are drawn with an embedded subset of Noto Sans rather than the
+// standard Helvetica. Helvetica is WinAnsi-encoded — Latin-1 only — so it
+// turned every Polish ł, Turkish ğ, Vietnamese ế and all Cyrillic into "?".
+// Noto Sans covers Latin (all extensions), Greek, Cyrillic and Vietnamese.
+// It does NOT cover CJK, Arabic, Devanagari or Thai; those still degrade, and
+// the viewer warns about them before saving (see viewer/text-coverage.js).
+const FONT_URLS = {
+  regular: new URL('../libs/fonts/NotoSans-Regular.ttf', import.meta.url),
+  bold: new URL('../libs/fonts/NotoSans-Bold.ttf', import.meta.url),
+};
+
+// Fetched once per worker; the worker is created and terminated per save, so
+// this is effectively per-export.
+let fontBytesPromise = null;
+function fontBytes() {
+  fontBytesPromise ??= Promise.all([
+    fetch(FONT_URLS.regular).then((r) => r.arrayBuffer()),
+    fetch(FONT_URLS.bold).then((r) => r.arrayBuffer()),
+  ]);
+  return fontBytesPromise;
+}
+
+// Keyed by document: an embedded font belongs to the doc that embedded it.
+const fontCache = new WeakMap();
+
+async function getFonts(doc) {
+  const hit = fontCache.get(doc);
+  if (hit) return hit;
+
+  let fonts;
+  try {
+    doc.registerFontkit(fontkit);
+    const [reg, bold] = await fontBytes();
+    // subset: true keeps only the glyphs actually used — a page of notes adds
+    // a few KB rather than the whole 100 KB face.
+    const [regular, boldFont] = await Promise.all([
+      doc.embedFont(reg, { subset: true }),
+      doc.embedFont(bold, { subset: true }),
+    ]);
+    const set = new Set(regular.getCharacterSet());
+    fonts = { regular, bold: boldFont, canEncode: (cp) => set.has(cp), unicode: true };
+  } catch (err) {
+    // Never fail a save over a font: fall back to the built-in Helvetica and
+    // accept the Latin-1 limitation for this run.
+    console.error('Noto embed failed, falling back to Helvetica:', err);
+    const [regular, boldFont] = await Promise.all([
+      doc.embedFont(StandardFonts.Helvetica),
+      doc.embedFont(StandardFonts.HelveticaBold),
+    ]);
+    fonts = {
+      regular,
+      bold: boldFont,
+      canEncode: (cp) =>
+        cp === 0x0a || (cp >= 0x20 && cp <= 0x7e) || (cp >= 0xa0 && cp <= 0xff),
+      unicode: false,
+    };
+  }
+  fontCache.set(doc, fonts);
+  return fonts;
 }
 
 self.onmessage = async (e) => {
@@ -173,9 +226,22 @@ async function processPage(
 // Direction that is visually "down" on screen, per /Rotate, in user space.
 const VISUAL_DOWN = { 0: [0, -1], 90: [1, 0], 180: [0, 1], 270: [-1, 0] };
 
-/** Replace characters the WinAnsi-only Helvetica can't encode (keeps \n). */
-function sanitizeWinAnsi(s) {
-  return String(s).replace(/[^\n\x20-\x7E\xA0-\xFF]/g, '?');
+/**
+  * Replace characters the embedded font has no glyph for (keeps \n).
+  *
+  * Asks the FONT rather than assuming an encoding: with Noto Sans embedded
+  * this passes Cyrillic, Greek, Vietnamese and all of Latin Extended through
+  * untouched, and only falls back to "?" for scripts we genuinely cannot
+  * draw (CJK, Arabic, Devanagari, Thai). The viewer warns about those before
+  * the save runs, so this is the last line of defence rather than the policy.
+  */
+function sanitize(s, fonts) {
+  let out = '';
+  for (const ch of String(s)) {
+    const cp = ch.codePointAt(0);
+    out += ch === '\n' || fonts.canEncode(cp) ? ch : '?';
+  }
+  return out;
 }
 
 /** Note runs, migrating records saved before rich text existed. */
@@ -185,10 +251,10 @@ function noteRuns(note) {
 }
 
 /** Runs -> one token list per paragraph; tokens keep words and spaces apart. */
-function tokenizeRuns(runs) {
+function tokenizeRuns(runs, fonts) {
   const paras = [[]];
   for (const run of runs) {
-    sanitizeWinAnsi(run.t)
+    sanitize(run.t, fonts)
       .split('\n')
       .forEach((part, i) => {
         if (i) paras.push([]);
@@ -217,7 +283,7 @@ function wrapNoteRuns(runs, fonts, size, maxWidth) {
   const fontFor = (tok) => (tok.b ? fonts.bold : fonts.regular);
   const width = (tok) => fontFor(tok).widthOfTextAtSize(tok.t, size);
   const lines = [];
-  for (const tokens of tokenizeRuns(runs)) {
+  for (const tokens of tokenizeRuns(runs, fonts)) {
     let line = [];
     let lineW = 0;
     const flush = () => {

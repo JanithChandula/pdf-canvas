@@ -164,6 +164,9 @@
   "saveFailed": {
     "message": "Zapis nie powiódł się: $1"
   },
+  "exportCharWarning": {
+    "message": "$1 notatka/notatki zawierają znaki: $2 ($3).\n\nFormat PDF wymaga osadzonego kroju pisma dla każdego pisma, a to rozszerzenie osadza tylko łacinkę, grekę i cyrylicę. Te znaki zostaną zapisane jako „?”.\n\nWszystko inne — tusz, zakreślenia, obrazy i reszta tekstu — pozostaje bez zmian.\n\nZapisać mimo to?"
+  },
   "addLeftMargin": {
     "message": "Dodaj lewy margines — puste miejsce na notatki"
   },

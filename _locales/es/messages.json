@@ -164,6 +164,9 @@
   "saveFailed": {
     "message": "Error al guardar: $1"
   },
+  "exportCharWarning": {
+    "message": "$1 nota(s) contienen caracteres de $2 ($3).\n\nEl formato PDF necesita una fuente incrustada para cada alfabeto, y esta extensión solo incrusta latino, griego y cirílico. Esos caracteres se guardarán como «?».\n\nTodo lo demás —trazos, resaltados, imágenes y el resto de tu texto— no se ve afectado.\n\n¿Guardar de todos modos?"
+  },
   "addLeftMargin": {
     "message": "Añadir margen izquierdo: espacio en blanco para notas"
   },

@@ -164,6 +164,9 @@
   "saveFailed": {
     "message": "Échec de l’enregistrement : $1"
   },
+  "exportCharWarning": {
+    "message": "$1 note(s) contiennent des caractères $2 ($3).\n\nLe format PDF exige une police intégrée pour chaque écriture, et cette extension n’intègre que le latin, le grec et le cyrillique. Ces caractères seront enregistrés sous la forme « ? ».\n\nTout le reste — encre, surlignages, images et le reste de votre texte — n’est pas affecté.\n\nEnregistrer quand même ?"
+  },
   "addLeftMargin": {
     "message": "Ajouter une marge à gauche — de l’espace vierge pour vos notes"
   },

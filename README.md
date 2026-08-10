@@ -80,10 +80,22 @@ own `#empty-error` element rather than overwriting the tagline.
   font-size buttons**, a **B (bold)** button, and delete. Select any part of
   the text and hit **B** (or `Ctrl/Cmd+B`) to bold just that range; with
   nothing selected it bolds the whole note. Bold survives export — the
-  baked PDF uses embedded Helvetica-Bold for those runs. Double-click to re-edit. Exported notes
-  are real selectable PDF text, wrapped to the box width using the embedded
-  Helvetica's own metrics (non-Latin characters display in the viewer but
-  degrade to `?` in the exported file).
+  baked PDF uses embedded Noto Sans Bold for those runs. Double-click to
+  re-edit. Exported notes are real selectable PDF text, wrapped to the box
+  width using the embedded font's own metrics.
+- **Scripts in exported notes.** You can *type* anything — the note editor is
+  a plain contenteditable, so IME composition (Japanese, Korean, Chinese),
+  Arabic, Hindi and Thai all work, display correctly and persist. What Save
+  can bake is narrower: the export embeds a subset of Noto Sans covering
+  Latin (all extensions), Greek, Cyrillic and Vietnamese, so **en, es, fr, de,
+  pt, it, nl, id, pl, tr, vi, ru, uk** survive intact. CJK needs a much larger
+  font; Arabic and Devanagari additionally need text *shaping* (joining forms,
+  conjuncts) that pdf-lib cannot do. Those characters are written as `?`, and
+  the viewer **asks for confirmation before saving** rather than corrupting
+  silently — ink, highlights, images and Latin text are never affected.
+  `viewer/text-coverage.js` holds the range list (generated from the shipped
+  fonts); `node tools/check-font-coverage.mjs` asserts the two agree, so the
+  warning can never drift from what the font really contains.
 - **Notes flow across pages.** Text that no longer fits above the bottom of
   its page continues into a note at the top of the next page, chaining as far
   as it needs to. Shortening the text pulls it back up again. Continuations
@@ -175,8 +187,12 @@ _locales/<20 locales>/   messages.json per language; en is the source of truth
                          drawSvgPath, multiply-blended highlight rectangles,
                          typed notes as real text (embedded Helvetica), and
                          embeds images/notes upright on rotated pages
-libs/                    pdf.js, pdf.js worker, pdf-lib (ESM), perfect-freehand
-                         — all packaged locally (MV3 forbids remote code)
+libs/                    pdf.js, pdf.js worker, pdf-lib (ESM), perfect-freehand,
+                         @pdf-lib/fontkit (bundled with pako) — all packaged
+                         locally (MV3 forbids remote code)
+  fonts/                 Noto Sans Regular/Bold, subset to Latin+Greek+
+                         Cyrillic+Vietnamese (~100 KB each); embedded into
+                         exported PDFs for typed notes
   wasm/                  pdf.js on-demand decoders: OpenJPEG (JPEG2000),
                          JBIG2, QCMS (ICC color), + their nowasm JS fallbacks
   standard_fonts/        the 14 standard PDF fonts (pdf.js standardFontDataUrl)

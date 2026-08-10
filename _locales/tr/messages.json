@@ -164,6 +164,9 @@
   "saveFailed": {
     "message": "Kaydedilemedi: $1"
   },
+  "exportCharWarning": {
+    "message": "$1 notta $2 karakterleri var ($3).\n\nPDF biçimi her yazı sistemi için gömülü bir yazı tipi gerektirir; bu uzantı yalnızca Latin, Yunan ve Kiril alfabelerini gömer. Bu karakterler “?” olarak kaydedilecek.\n\nDiğer her şey — mürekkep, vurgular, görseller ve metninizin geri kalanı — etkilenmez.\n\nYine de kaydedilsin mi?"
+  },
   "addLeftMargin": {
     "message": "Sol kenar boşluğu ekle — notlar için boş alan"
   },

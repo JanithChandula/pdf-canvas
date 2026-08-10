@@ -164,6 +164,9 @@
   "saveFailed": {
     "message": "Falha ao salvar: $1"
   },
+  "exportCharWarning": {
+    "message": "$1 nota(s) contêm caracteres de $2 ($3).\n\nO formato PDF precisa de uma fonte incorporada para cada escrita, e esta extensão incorpora apenas latino, grego e cirílico. Esses caracteres serão salvos como “?”.\n\nTodo o resto — traços, destaques, imagens e o restante do seu texto — não é afetado.\n\nSalvar mesmo assim?"
+  },
   "addLeftMargin": {
     "message": "Adicionar margem esquerda — espaço em branco para notas"
   },

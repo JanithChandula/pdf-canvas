@@ -164,6 +164,9 @@
   "saveFailed": {
     "message": "Gagal menyimpan: $1"
   },
+  "exportCharWarning": {
+    "message": "$1 catatan berisi karakter $2 ($3).\n\nFormat PDF memerlukan font tertanam untuk setiap aksara, dan ekstensi ini hanya menanamkan Latin, Yunani, dan Sirilik. Karakter tersebut akan disimpan sebagai “?”.\n\nSelebihnya — tinta, sorotan, gambar, dan sisa teks Anda — tidak terpengaruh.\n\nTetap simpan?"
+  },
   "addLeftMargin": {
     "message": "Tambah margin kiri — ruang kosong untuk catatan"
   },

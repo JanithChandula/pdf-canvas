@@ -56,6 +56,7 @@ export const EN = {
   "savedTo": "Saved to $1",
   "savedReload": "Saved — reload the tab to continue",
   "saveFailed": "Save failed: $1",
+  "exportCharWarning": "$1 note(s) contain $2 characters ($3).\n\nThe PDF format needs an embedded font for each script, and this extension only embeds Latin, Greek and Cyrillic. Those characters will be saved as \"?\".\n\nEverything else — ink, highlights, images, and the rest of your text — is unaffected.\n\nSave anyway?",
   "addLeftMargin": "Add left margin — blank space for notes",
   "removeLeftMargin": "Remove left margin",
   "addRightMargin": "Add right margin — blank space for notes",

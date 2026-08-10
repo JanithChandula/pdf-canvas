@@ -164,6 +164,9 @@
   "saveFailed": {
     "message": "Opslaan mislukt: $1"
   },
+  "exportCharWarning": {
+    "message": "$1 notitie(s) bevatten $2-tekens ($3).\n\nDe PDF-indeling heeft voor elk schrift een ingesloten lettertype nodig, en deze extensie sluit alleen Latijn, Grieks en Cyrillisch in. Die tekens worden opgeslagen als ‘?’.\n\nAl het andere — inkt, markeringen, afbeeldingen en de rest van je tekst — blijft ongewijzigd.\n\nToch opslaan?"
+  },
   "addLeftMargin": {
     "message": "Linkermarge toevoegen — lege ruimte voor notities"
   },

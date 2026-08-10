@@ -164,6 +164,9 @@
   "saveFailed": {
     "message": "Không lưu được: $1"
   },
+  "exportCharWarning": {
+    "message": "$1 ghi chú có chứa ký tự $2 ($3).\n\nĐịnh dạng PDF cần nhúng phông chữ cho từng hệ chữ viết, và tiện ích này chỉ nhúng chữ Latinh, Hy Lạp và Kirin. Những ký tự đó sẽ được lưu thành “?”.\n\nMọi thứ khác — nét vẽ, phần tô sáng, hình ảnh và phần văn bản còn lại — đều không bị ảnh hưởng.\n\nVẫn lưu chứ?"
+  },
   "addLeftMargin": {
     "message": "Thêm lề trái — khoảng trắng để ghi chú"
   },

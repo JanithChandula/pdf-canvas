@@ -164,6 +164,9 @@
   "saveFailed": {
     "message": "Speichern fehlgeschlagen: $1"
   },
+  "exportCharWarning": {
+    "message": "$1 Notiz(en) enthalten $2-Zeichen ($3).\n\nDas PDF-Format benötigt für jede Schrift eine eingebettete Schriftart, und diese Erweiterung bettet nur Lateinisch, Griechisch und Kyrillisch ein. Diese Zeichen werden als „?“ gespeichert.\n\nAlles andere – Tinte, Markierungen, Bilder und der Rest deines Textes – bleibt unverändert.\n\nTrotzdem speichern?"
+  },
   "addLeftMargin": {
     "message": "Linken Rand hinzufügen – freier Platz für Notizen"
   },

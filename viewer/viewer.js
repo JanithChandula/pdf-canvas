@@ -22,6 +22,7 @@ import {
   startOnboarding,
 } from './onboarding.js';
 import { initRating, ratingDebug, recordPdfOpened } from './rating.js';
+import { scanNotes } from './text-coverage.js';
 import {
   LOCALES,
   initI18n,
@@ -1118,6 +1119,25 @@ async function resolveSaveHandle() {
 
 async function savePdf() {
   if (!app.pdf) return;
+
+  // Typed notes are baked with the embedded Noto Sans subset, which covers
+  // Latin, Greek, Cyrillic and Vietnamese but not CJK, Arabic, Devanagari or
+  // Thai. Those characters become "?" in the file. Warn BEFORE writing —
+  // an in-place save overwrites the original, so telling the user afterwards
+  // would be telling them about damage already done.
+  const gap = scanNotes(app.doc.pages);
+  if (gap.noteCount) {
+    const sample = gap.chars.slice(0, 12).join(' ');
+    const ok = confirm(
+      t('exportCharWarning', [
+        String(gap.noteCount),
+        gap.scripts.join(', '),
+        sample,
+      ])
+    );
+    if (!ok) return;
+  }
+
   // Resolve the destination FIRST, while the click's user activation is
   // fresh — permission prompts and pickers refuse stale activations, and
   // the worker run below can outlive one.
