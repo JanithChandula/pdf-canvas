@@ -5,7 +5,7 @@ export const EN = {
   "appDesc": "Take notes beside any PDF. Widen the left or right margin, then handwrite, highlight, type and draw — all saved into the PDF.",
   "openPdf": "Open PDF",
   "openPdfTitle": "Open a local PDF",
-  "openPdfButton": "Open PDF…",
+  "openPdfButton": "Open PDF",
   "addImage": "Add image",
   "addImageTitle": "Insert image files onto the current page (or drag-drop / paste them)",
   "pageNumber": "Page number",

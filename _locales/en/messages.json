@@ -4,7 +4,7 @@
 
   "openPdf": { "message": "Open PDF" },
   "openPdfTitle": { "message": "Open a local PDF" },
-  "openPdfButton": { "message": "Open PDF…" },
+  "openPdfButton": { "message": "Open PDF" },
   "addImage": { "message": "Add image" },
   "addImageTitle": { "message": "Insert image files onto the current page (or drag-drop / paste them)" },
   "pageNumber": { "message": "Page number" },
