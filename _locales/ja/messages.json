@@ -1,0 +1,275 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "どんなPDFでも余白にメモ。左右の余白を広げて、手書き・ハイライト・入力・描画ができ、すべてPDFに保存されます。"
+  },
+  "openPdf": {
+    "message": "PDFを開く"
+  },
+  "openPdfTitle": {
+    "message": "ローカルのPDFを開く"
+  },
+  "openPdfButton": {
+    "message": "PDFを開く…"
+  },
+  "addImage": {
+    "message": "画像を追加"
+  },
+  "addImageTitle": {
+    "message": "現在のページに画像ファイルを挿入（ドラッグ＆ドロップや貼り付けも可能）"
+  },
+  "pageNumber": {
+    "message": "ページ番号"
+  },
+  "pageNumberTitle": {
+    "message": "ページ番号を入力してEnterキーを押します"
+  },
+  "zoomIn": {
+    "message": "拡大"
+  },
+  "zoomOut": {
+    "message": "縮小"
+  },
+  "toolPan": {
+    "message": "移動と選択"
+  },
+  "toolPanTitle": {
+    "message": "移動 / 選択 (V)"
+  },
+  "toolPen": {
+    "message": "ペン"
+  },
+  "toolPenTitle": {
+    "message": "ペン (P)"
+  },
+  "toolArrow": {
+    "message": "矢印"
+  },
+  "toolArrowTitle": {
+    "message": "矢印 — ドラッグして指し示します (A)"
+  },
+  "toolBox": {
+    "message": "枠"
+  },
+  "toolBoxTitle": {
+    "message": "枠 — ドラッグで中抜きの四角形を描きます。Shiftキーで正方形 (R)"
+  },
+  "toolHighlight": {
+    "message": "蛍光ペン"
+  },
+  "toolHighlightTitle": {
+    "message": "蛍光ペン — テキストを選択してハイライトします (H)"
+  },
+  "toolText": {
+    "message": "テキストメモ"
+  },
+  "toolTextTitle": {
+    "message": "テキスト — クリックしてメモを入力します (T)"
+  },
+  "toolEraser": {
+    "message": "消しゴム"
+  },
+  "toolEraserTitle": {
+    "message": "消しゴム (E)"
+  },
+  "penColor": {
+    "message": "ペンとテキストの色"
+  },
+  "penColorTitle": {
+    "message": "ペン / テキストの色"
+  },
+  "highlightColor": {
+    "message": "蛍光ペンの色"
+  },
+  "penSize": {
+    "message": "ペンの太さ"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "undoTitle": {
+    "message": "元に戻す (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "全画面表示"
+  },
+  "fullscreenTitle": {
+    "message": "全画面表示 (F)"
+  },
+  "fullscreenExit": {
+    "message": "全画面表示を終了"
+  },
+  "fullscreenExitTitle": {
+    "message": "全画面表示を終了 (F または Esc)"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saveTitle": {
+    "message": "注釈をPDFに焼き込み、同じファイルに保存します（初回は保存先を尋ねる場合があります）"
+  },
+  "draftTitle": {
+    "message": "下書きの自動保存 — 作業中の注釈はこのブラウザーに保存されます"
+  },
+  "brandSub": {
+    "message": "PDFのメモと編集"
+  },
+  "brandHint": {
+    "message": "…または、PDFのリンクを開くだけでも使えます。"
+  },
+  "loadError": {
+    "message": "$1 を読み込めませんでした（$2）。上のボタンからローカルのコピーを開くことができます。"
+  },
+  "fileAccessBanner": {
+    "message": "これはローカルファイルのようです。ローカルのPDFを開くには、この拡張機能で「ファイルのURLへのアクセスを許可する」を有効にしてから、ページを再読み込みしてください。"
+  },
+  "openSettings": {
+    "message": "拡張機能の設定を開く"
+  },
+  "dismiss": {
+    "message": "閉じる"
+  },
+  "ratingTitle": {
+    "message": "PDF Note Taker はいかがですか？"
+  },
+  "ratingBody": {
+    "message": "評価をいただけると、他の方が見つけやすくなります。"
+  },
+  "ratingYes": {
+    "message": "評価する"
+  },
+  "ratingLater": {
+    "message": "後で"
+  },
+  "savingPdf": {
+    "message": "PDFを保存しています…"
+  },
+  "savingDraft": {
+    "message": "下書きを保存しています…"
+  },
+  "draftSaved": {
+    "message": "下書きを保存しました"
+  },
+  "draftSaveFailed": {
+    "message": "下書きの保存に失敗しました"
+  },
+  "savedTo": {
+    "message": "$1 に保存しました"
+  },
+  "savedReload": {
+    "message": "保存しました — 続けるにはタブを再読み込みしてください"
+  },
+  "saveFailed": {
+    "message": "保存に失敗しました: $1"
+  },
+  "exportCharWarning": {
+    "message": "$1 件のメモに $2 の文字が含まれています（$3）。\n\nPDF 形式では文字体系ごとにフォントの埋め込みが必要ですが、この拡張機能はラテン文字・ギリシャ文字・キリル文字のみを埋め込みます。これらの文字は「?」として保存されます。\n\nそれ以外（手書き、ハイライト、画像、その他の文字）は影響を受けません。\n\nこのまま保存しますか？"
+  },
+  "addLeftMargin": {
+    "message": "左の余白を追加 — メモ用の空白スペース"
+  },
+  "removeLeftMargin": {
+    "message": "左の余白を削除"
+  },
+  "addRightMargin": {
+    "message": "右の余白を追加 — メモ用の空白スペース"
+  },
+  "removeRightMargin": {
+    "message": "右の余白を削除"
+  },
+  "removeImage": {
+    "message": "画像を削除"
+  },
+  "dragToMove": {
+    "message": "ドラッグして移動"
+  },
+  "dragToResize": {
+    "message": "ドラッグしてボックスの幅を変更"
+  },
+  "textColour": {
+    "message": "文字の色"
+  },
+  "decreaseFont": {
+    "message": "文字サイズを小さく"
+  },
+  "increaseFont": {
+    "message": "文字サイズを大きく"
+  },
+  "boldTitle": {
+    "message": "太字 (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "メモを削除"
+  },
+  "tourStart": {
+    "message": "案内を見る"
+  },
+  "tourNext": {
+    "message": "次へ"
+  },
+  "tourBack": {
+    "message": "戻る"
+  },
+  "tourSkip": {
+    "message": "スキップ"
+  },
+  "tourDone": {
+    "message": "完了"
+  },
+  "tourClose": {
+    "message": "ツアーを閉じる"
+  },
+  "tourStep": {
+    "message": "ステップ $1 / $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "PDF Note Taker へようこそ 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "どんなPDFもノートに変わります。手書き、ハイライト、メモや画像の追加ができ、すべてファイルに保存できます。30秒のツアーをご覧ください。"
+  },
+  "tourOpenTitle": {
+    "message": "PDFを開いて始めましょう"
+  },
+  "tourOpenBody": {
+    "message": "ドキュメントを開くと、ここが作業スペースになります。下の「PDFを開く」をクリックしてパソコンからファイルを選んでください。読み込まれると、ツアーは自動で続きます。"
+  },
+  "tourOpenCta": {
+    "message": "PDFを開く"
+  },
+  "tourToolsTitle": {
+    "message": "注釈ツール"
+  },
+  "tourToolsBody": {
+    "message": "手書き用のペン、指し示すための矢印、蛍光ペン、テキストメモ、消しゴムがあります。隣の色とサイズは、選択中のツールに適用されます。"
+  },
+  "tourMarginTitle": {
+    "message": "ページを広げてメモを書く"
+  },
+  "tourMarginBody": {
+    "message": "いちばんの特長です。ページにカーソルを合わせて「+ 余白」を押すとページが広がり、本文の横にメモを書くための空白スペースができます。"
+  },
+  "tourImagesTitle": {
+    "message": "画像を追加"
+  },
+  "tourImagesBody": {
+    "message": "画像ボタンでスクリーンショットや図を挿入できます。ページに直接ドラッグ＆ドロップしたり貼り付けたりしてもかまいません。"
+  },
+  "tourSaveTitle": {
+    "message": "PDFに保存"
+  },
+  "tourSaveBody": {
+    "message": "作業が終わったら「保存」を押すと、すべてがPDFファイル自体に焼き込まれ、どのビューアーでも開けるようになります。編集中の内容は、このブラウザーに下書きとして自動保存されます。"
+  },
+  "tourEndTitle": {
+    "message": "準備完了です！🎉"
+  },
+  "tourEndBody": {
+    "message": "ツアーは以上です。ツールを選んでPDFに書き込んでみてください。作業内容は自動で保存されます。どうぞお楽しみください！"
+  },
+  "tourEndCta": {
+    "message": "注釈を始める"
+  }
+}

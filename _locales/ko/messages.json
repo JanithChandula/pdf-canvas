@@ -1,0 +1,275 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "어떤 PDF든 옆에 메모하세요. 왼쪽이나 오른쪽 여백을 넓힌 뒤 손글씨, 형광펜, 타이핑, 그리기를 할 수 있고 모두 PDF에 저장됩니다."
+  },
+  "openPdf": {
+    "message": "PDF 열기"
+  },
+  "openPdfTitle": {
+    "message": "로컬 PDF 열기"
+  },
+  "openPdfButton": {
+    "message": "PDF 열기…"
+  },
+  "addImage": {
+    "message": "이미지 추가"
+  },
+  "addImageTitle": {
+    "message": "현재 페이지에 이미지 파일 삽입(끌어다 놓거나 붙여넣어도 됩니다)"
+  },
+  "pageNumber": {
+    "message": "페이지 번호"
+  },
+  "pageNumberTitle": {
+    "message": "페이지 번호를 입력하고 Enter 키를 누르세요"
+  },
+  "zoomIn": {
+    "message": "확대"
+  },
+  "zoomOut": {
+    "message": "축소"
+  },
+  "toolPan": {
+    "message": "이동 및 선택"
+  },
+  "toolPanTitle": {
+    "message": "이동 / 선택 (V)"
+  },
+  "toolPen": {
+    "message": "펜"
+  },
+  "toolPenTitle": {
+    "message": "펜 (P)"
+  },
+  "toolArrow": {
+    "message": "화살표"
+  },
+  "toolArrowTitle": {
+    "message": "화살표 — 끌어서 무언가를 가리킵니다 (A)"
+  },
+  "toolBox": {
+    "message": "사각형"
+  },
+  "toolBoxTitle": {
+    "message": "사각형 — 끌어서 속이 빈 사각형을 그립니다. Shift 키를 누르면 정사각형 (R)"
+  },
+  "toolHighlight": {
+    "message": "형광펜"
+  },
+  "toolHighlightTitle": {
+    "message": "형광펜 — 텍스트를 선택해 강조합니다 (H)"
+  },
+  "toolText": {
+    "message": "텍스트 메모"
+  },
+  "toolTextTitle": {
+    "message": "텍스트 — 클릭해 메모를 입력합니다 (T)"
+  },
+  "toolEraser": {
+    "message": "지우개"
+  },
+  "toolEraserTitle": {
+    "message": "지우개 (E)"
+  },
+  "penColor": {
+    "message": "펜 및 텍스트 색상"
+  },
+  "penColorTitle": {
+    "message": "펜 / 텍스트 색상"
+  },
+  "highlightColor": {
+    "message": "형광펜 색상"
+  },
+  "penSize": {
+    "message": "펜 굵기"
+  },
+  "undo": {
+    "message": "실행취소"
+  },
+  "undoTitle": {
+    "message": "실행취소 (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "전체 화면"
+  },
+  "fullscreenTitle": {
+    "message": "전체 화면 (F)"
+  },
+  "fullscreenExit": {
+    "message": "전체 화면 종료"
+  },
+  "fullscreenExitTitle": {
+    "message": "전체 화면 종료 (F 또는 Esc)"
+  },
+  "save": {
+    "message": "저장"
+  },
+  "saveTitle": {
+    "message": "주석을 PDF에 새겨 넣고 같은 파일에 저장합니다(처음 저장할 때 위치를 물을 수 있습니다)"
+  },
+  "draftTitle": {
+    "message": "임시 저장 — 작업하는 동안 주석이 이 브라우저에 보관됩니다"
+  },
+  "brandSub": {
+    "message": "PDF 메모 및 편집"
+  },
+  "brandHint": {
+    "message": "…또는 PDF 링크를 열기만 하면 됩니다."
+  },
+  "loadError": {
+    "message": "$1을(를) 불러오지 못했습니다($2). 위에서 로컬 사본을 열 수 있습니다."
+  },
+  "fileAccessBanner": {
+    "message": "로컬 파일인 것 같습니다. 로컬 PDF를 열려면 이 확장 프로그램에서 ‘파일 URL에 대한 액세스 허용’을 켠 뒤 페이지를 새로고침하세요."
+  },
+  "openSettings": {
+    "message": "확장 프로그램 설정 열기"
+  },
+  "dismiss": {
+    "message": "닫기"
+  },
+  "ratingTitle": {
+    "message": "PDF Note Taker가 마음에 드시나요?"
+  },
+  "ratingBody": {
+    "message": "간단한 별점이 다른 분들이 찾는 데 도움이 됩니다."
+  },
+  "ratingYes": {
+    "message": "평가하기"
+  },
+  "ratingLater": {
+    "message": "나중에"
+  },
+  "savingPdf": {
+    "message": "PDF 저장 중…"
+  },
+  "savingDraft": {
+    "message": "임시 저장 중…"
+  },
+  "draftSaved": {
+    "message": "임시 저장됨"
+  },
+  "draftSaveFailed": {
+    "message": "임시 저장 실패"
+  },
+  "savedTo": {
+    "message": "$1에 저장됨"
+  },
+  "savedReload": {
+    "message": "저장됨 — 계속하려면 탭을 새로고침하세요"
+  },
+  "saveFailed": {
+    "message": "저장 실패: $1"
+  },
+  "exportCharWarning": {
+    "message": "$1개의 메모에 $2 문자가 있습니다($3).\n\nPDF 형식은 문자 체계마다 글꼴을 포함해야 하는데, 이 확장 프로그램은 라틴·그리스·키릴 문자만 포함합니다. 해당 문자는 “?”로 저장됩니다.\n\n그 외 필기, 형광펜, 이미지, 나머지 텍스트는 영향을 받지 않습니다.\n\n그래도 저장할까요?"
+  },
+  "addLeftMargin": {
+    "message": "왼쪽 여백 추가 — 메모용 빈 공간"
+  },
+  "removeLeftMargin": {
+    "message": "왼쪽 여백 제거"
+  },
+  "addRightMargin": {
+    "message": "오른쪽 여백 추가 — 메모용 빈 공간"
+  },
+  "removeRightMargin": {
+    "message": "오른쪽 여백 제거"
+  },
+  "removeImage": {
+    "message": "이미지 제거"
+  },
+  "dragToMove": {
+    "message": "끌어서 이동"
+  },
+  "dragToResize": {
+    "message": "끌어서 상자 너비 변경"
+  },
+  "textColour": {
+    "message": "텍스트 색상"
+  },
+  "decreaseFont": {
+    "message": "글자 크기 줄이기"
+  },
+  "increaseFont": {
+    "message": "글자 크기 키우기"
+  },
+  "boldTitle": {
+    "message": "굵게 (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "메모 삭제"
+  },
+  "tourStart": {
+    "message": "둘러보기"
+  },
+  "tourNext": {
+    "message": "다음"
+  },
+  "tourBack": {
+    "message": "이전"
+  },
+  "tourSkip": {
+    "message": "건너뛰기"
+  },
+  "tourDone": {
+    "message": "완료"
+  },
+  "tourClose": {
+    "message": "둘러보기 닫기"
+  },
+  "tourStep": {
+    "message": "$2단계 중 $1단계"
+  },
+  "tourWelcomeTitle": {
+    "message": "PDF Note Taker에 오신 것을 환영합니다 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "어떤 PDF든 공책으로 바꿔 보세요. 손글씨를 쓰고, 형광펜으로 강조하고, 메모와 이미지를 넣은 뒤 파일에 그대로 저장할 수 있습니다. 30초짜리 둘러보기를 준비했습니다."
+  },
+  "tourOpenTitle": {
+    "message": "PDF를 열어 시작하세요"
+  },
+  "tourOpenBody": {
+    "message": "문서를 열면 이곳이 작업 공간이 됩니다. 아래 ‘PDF 열기’를 클릭해 컴퓨터에서 파일을 선택하세요. 파일이 열리면 둘러보기가 자동으로 이어집니다."
+  },
+  "tourOpenCta": {
+    "message": "PDF 열기"
+  },
+  "tourToolsTitle": {
+    "message": "주석 도구"
+  },
+  "tourToolsBody": {
+    "message": "손글씨용 펜, 가리키기용 화살표, 형광펜, 텍스트 메모, 지우개가 있습니다. 옆의 색상과 크기는 선택한 도구에 적용됩니다."
+  },
+  "tourMarginTitle": {
+    "message": "메모할 수 있게 페이지 넓히기"
+  },
+  "tourMarginBody": {
+    "message": "핵심 기능입니다. 아무 페이지에나 마우스를 올리고 ‘+ 여백’을 누르면 페이지가 넓어지면서 본문 옆에 메모를 쓸 빈 공간이 생깁니다."
+  },
+  "tourImagesTitle": {
+    "message": "이미지 추가"
+  },
+  "tourImagesBody": {
+    "message": "이미지 버튼으로 스크린샷이나 도표를 넣을 수 있습니다. 페이지에 바로 끌어다 놓거나 붙여넣어도 됩니다."
+  },
+  "tourSaveTitle": {
+    "message": "PDF에 저장"
+  },
+  "tourSaveBody": {
+    "message": "작업을 마치면 저장 버튼이 모든 내용을 PDF 파일 자체에 새겨 넣어 어떤 뷰어에서도 열립니다. 편집하는 동안에는 이 브라우저에 임시 저장도 됩니다."
+  },
+  "tourEndTitle": {
+    "message": "모두 준비됐습니다! 🎉"
+  },
+  "tourEndBody": {
+    "message": "둘러보기는 여기까지입니다. 도구를 골라 PDF에 표시해 보세요. 작업 내용은 자동으로 저장됩니다. 즐겁게 사용하세요!"
+  },
+  "tourEndCta": {
+    "message": "주석 시작하기"
+  }
+}

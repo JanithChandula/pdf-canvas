@@ -2,6 +2,8 @@
 // spotlights one target element per step, and shows a popover card with
 // Back / Next and a step counter. Runs once, then remembers via localStorage.
 
+import { t } from './i18n.js';
+
 const STORAGE_KEY = 'pdfnt.onboarded.v1';
 let autoShown = false; // auto-trigger fires at most once per session
 let active = false; // a tour is currently on screen
@@ -9,27 +11,27 @@ let pendingResume = null; // set while paused on the "open a file" gate step
 
 const STEPS = [
   {
-    title: 'Welcome to PDF Note Taker 👋',
-    body: 'Turn any PDF into a notebook — handwrite, highlight, add notes and images, then save it all back into the file. Here’s a 30-second tour.',
+    title: t('tourWelcomeTitle'),
+    body: t('tourWelcomeBody'),
     target: null, // centered welcome
   },
   {
     // Shown only when the tour starts with no PDF open (toolbar-icon launch).
     // The tour pauses here and resumes automatically once a file is opened.
-    title: 'Open a PDF to begin',
-    body: 'This is your workspace once a document is open. Click “Open a PDF” below to pick a file from your computer — the tour continues automatically once it loads.',
+    title: t('tourOpenTitle'),
+    body: t('tourOpenBody'),
     target: () => document.getElementById('btn-open'),
     gate: true,
-    cta: 'Open a PDF',
+    cta: t('tourOpenCta'),
   },
   {
-    title: 'Your annotation tools',
-    body: 'Pen for handwriting, arrows to point things out, a highlighter, text notes, and an eraser. The colour and size next to them apply to the active tool.',
+    title: t('tourToolsTitle'),
+    body: t('tourToolsBody'),
     target: () => document.getElementById('tool-group'),
   },
   {
-    title: 'Stretch a page for notes',
-    body: 'The signature feature: hover any page and press “+ margin” to widen it, opening blank space beside the text to write your notes in.',
+    title: t('tourMarginTitle'),
+    body: t('tourMarginBody'),
     target: () => {
       const c = document.querySelector('#pages .page-container');
       return c && c.querySelector('.page-controls');
@@ -44,20 +46,20 @@ const STEPS = [
         ?.classList.remove('tour-show-controls'),
   },
   {
-    title: 'Add images',
-    body: 'Insert screenshots or diagrams with the image button — or just drag-and-drop or paste them straight onto the page.',
+    title: t('tourImagesTitle'),
+    body: t('tourImagesBody'),
     target: () => document.getElementById('btn-add-image'),
   },
   {
-    title: 'Save into the PDF',
-    body: 'When you’re done, Save bakes everything into the PDF file itself so it opens in any reader. Your work also auto-saves as a draft in this browser while you edit.',
+    title: t('tourSaveTitle'),
+    body: t('tourSaveBody'),
     target: () => document.getElementById('btn-export'),
   },
   {
-    title: 'You’re all set! 🎉',
-    body: 'That’s the tour. Pick a tool and start marking up your PDF — your work saves automatically as you go. Happy annotating!',
+    title: t('tourEndTitle'),
+    body: t('tourEndBody'),
     target: null, // centered send-off, bookending the welcome
-    cta: 'Start annotating',
+    cta: t('tourEndCta'),
     confetti: true,
   },
 ];
@@ -95,6 +97,11 @@ export function onboardingPdfOpened() {
   maybeStartOnboarding();
 }
 
+/** True while the tour is on screen, or paused on the "open a file" gate. */
+export function onboardingBusy() {
+  return active || !!pendingResume;
+}
+
 /** Force the tour (replay hook / testing). Always shows unless one is open. */
 export function startOnboarding() {
   if (active) return;
@@ -110,7 +117,7 @@ export function startOnboarding() {
   const card = div('tour-card');
   const close = div('tour-close');
   close.setAttribute('role', 'button');
-  close.setAttribute('aria-label', 'Close tour');
+  close.setAttribute('aria-label', t('tourClose'));
   close.textContent = '✕';
   const h = document.createElement('h3');
   const p = document.createElement('p');
@@ -185,7 +192,7 @@ export function startOnboarding() {
     const step = steps[i];
     h.textContent = step.title;
     p.textContent = step.body;
-    count.textContent = `${i + 1} of ${steps.length}`;
+    count.textContent = t('tourStep', [String(i + 1), String(steps.length)]);
     if (step.onShow) step.onShow();
     cleanup = step.onHide || null;
 
@@ -195,14 +202,14 @@ export function startOnboarding() {
 
     const first = i === 0;
     const last = i === steps.length - 1;
-    secondary.textContent = first ? 'Skip' : 'Back';
+    secondary.textContent = t(first ? 'tourSkip' : 'tourBack');
     primary.textContent = first
-      ? 'Show me around'
+      ? t('tourStart')
       : step.gate
-        ? step.cta || 'Open a PDF'
+        ? step.cta || t('tourOpenCta')
         : last
-          ? step.cta || 'Done'
-          : 'Next';
+          ? step.cta || t('tourDone')
+          : t('tourNext');
 
     if (step.confetti) fireConfetti();
 

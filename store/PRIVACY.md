@@ -38,6 +38,7 @@ is never uploaded:
 | Images you insert | IndexedDB | Same |
 | A reference to the file you chose to save to | IndexedDB | So repeat saves overwrite the same file instead of creating copies |
 | A flag recording that you have seen the welcome tour | Local storage (`pdfnt.onboarded.v1`) | So the tour is not shown every time |
+| A count of how many different documents you have opened, and whether you have dismissed the rating prompt | Local storage (`pdfnt.rating.v1`) | So the "rate this extension" prompt appears only once you have used it a while, and stops when you dismiss it |
 
 Annotations are matched to a document by a fingerprint calculated from the
 file's own contents. The fingerprint is derived and used entirely on your

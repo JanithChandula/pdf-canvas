@@ -13,12 +13,23 @@ import {
   redrawHighlights,
   rebuildObjects,
   releaseImageUrls,
+  reflowNote,
 } from './annotations.js';
 import {
   maybeStartOnboarding,
+  onboardingBusy,
   onboardingPdfOpened,
   startOnboarding,
 } from './onboarding.js';
+import { initRating, ratingDebug, recordPdfOpened } from './rating.js';
+import { scanNotes } from './text-coverage.js';
+import {
+  LOCALES,
+  initI18n,
+  previewLocale,
+  previewedLocale,
+  t,
+} from './i18n.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   '../libs/pdf.worker.min.mjs',
@@ -95,6 +106,7 @@ export const app = {
 
   scheduleSave,
   refreshPageOverlays,
+  setTool: (tool) => setTool(tool),
 };
 
 /** Records saved by older versions may predate highlights/notes. */
@@ -149,11 +161,23 @@ function nameFromUrl(url) {
 }
 
 async function main() {
+  initI18n();
   wireToolbar();
   initGlobalAnnotationListeners(app);
+  initRating();
 
   // Replay/reset the tour on demand (no dedicated UI yet).
   window.pdfNoteTaker = {
+    marginLog, // see MARGIN_LOG — diagnostic for the "+ adds two steps" report
+    rating: ratingDebug, // .state() / .reset() / .show()
+
+    // Locale QA: pdfNoteTaker.locale('de') renders the viewer in German until
+    // pdfNoteTaker.locale(null). See also .locales and .localeAudit().
+    locale: previewLocale,
+    locales: LOCALES,
+    previewedLocale,
+    localeAudit,
+
     startTour: startOnboarding,
     resetTour: () => {
       try {
@@ -184,9 +208,9 @@ async function main() {
     if (/^file:/i.test(raw)) {
       $('file-access-banner').hidden = false;
     } else {
-      const p = document.querySelector('#empty-state p');
-      p.textContent = `Could not load ${raw} (${err.message}). ` +
-        'You can still open a local copy below.';
+      const p = $('empty-error');
+      p.textContent = t('loadError', [raw, err.message]);
+      p.hidden = false;
     }
   }
 }
@@ -262,6 +286,10 @@ async function openPdf(arrayBuffer, name) {
   // First-run guided tour: resume from the "open a file" gate if the tour was
   // waiting, otherwise auto-start the (gate-less) tour for a PDF-first launch.
   setTimeout(onboardingPdfOpened, 500);
+
+  // Ask for a store rating once five distinct documents have been opened.
+  // Delayed past the tour's own start so a first-run user is never asked.
+  setTimeout(() => recordPdfOpened(app.fingerprint, onboardingBusy), 1200);
 }
 
 /**
@@ -370,15 +398,14 @@ function createPageShell(pv) {
   const makeControls = (side) => {
     const box = document.createElement('div');
     box.className = `page-controls ${side}`;
-    const label = side === 'left' ? 'left margin' : 'right margin';
     const shrink = document.createElement('button');
     shrink.textContent = '−';
-    shrink.title = `Remove ${label}`;
-    shrink.addEventListener('click', () => changeMargin(pv, side, -1));
+    shrink.title = t(side === 'left' ? 'removeLeftMargin' : 'removeRightMargin');
+    shrink.addEventListener('click', (e) => changeMargin(pv, side, -1, e));
     const grow = document.createElement('button');
     grow.textContent = '+';
-    grow.title = `Add ${label} — blank space for notes`;
-    grow.addEventListener('click', () => changeMargin(pv, side, +1));
+    grow.title = t(side === 'left' ? 'addLeftMargin' : 'addRightMargin');
+    grow.addEventListener('click', (e) => changeMargin(pv, side, +1, e));
     // Keep − nearest the page on the left so the pair reads outward.
     box.append(...(side === 'left' ? [grow, shrink] : [shrink, grow]));
     return box;
@@ -480,11 +507,40 @@ function sizePageShell(pv) {
   pv.dividerR.style.display = mR > 0 ? '' : 'none';
 }
 
+// Diagnostic ring buffer for the "one click adds two margin steps" report,
+// which has never reproduced under scripted clicks. Every call to
+// changeMargin lands here, so `pdfNoteTaker.marginLog` after a bad click
+// says which of the three possibilities it was: two entries a few ms apart
+// (the click fired twice), one entry whose next-shown gap is >1 (the record
+// and the render had drifted), or one clean entry (only the layout jumped).
+const MARGIN_LOG = 40;
+const marginLog = [];
+
 /** Grow/shrink one side's margin by `delta` page widths. */
-function changeMargin(pv, side, delta) {
+function changeMargin(pv, side, delta, ev) {
   const pd = app.pageData(pv.num);
   const key = side === 'left' ? 'mL' : 'mR';
-  const next = Math.min(3, Math.max(0, (pd[key] || 0) + delta));
+  // Step from what the page is actually SHOWING, not from the raw record.
+  // The two are normally identical, but any drift between them (a legacy
+  // record mid-migration, a view that missed a resize) would otherwise make
+  // a single click jump straight to record+1 — several visible steps at once.
+  // Reading the rendered value makes "one click = one step" true by
+  // construction, whatever state the record is in.
+  const shown = marginsOf(pv)[key] || 0;
+  const next = Math.min(3, Math.max(0, shown + delta));
+  marginLog.push({
+    at: Math.round(performance.now()),
+    page: pv.num,
+    side,
+    delta,
+    shown, // what the page was rendering
+    stored: pd[key], // what the record held
+    next,
+    trusted: ev ? ev.isTrusted : null, // false => not a real user click
+    clicks: ev ? ev.detail : null, // 2+ => browser counted a double-click
+    views: app.pages.filter((v) => v.num === pv.num).length, // >1 => dup views
+  });
+  if (marginLog.length > MARGIN_LOG) marginLog.shift();
   if (next === pd[key]) return;
   pd[key] = next;
   // Margins live on the page record, so resize every view of this page
@@ -748,6 +804,15 @@ function wireToolbar() {
     $('file-access-banner').hidden = true;
   });
 
+  if (document.fullscreenEnabled) {
+    $('btn-fullscreen').addEventListener('click', toggleFullscreen);
+    // Esc and F11 change fullscreen without going through the button, so the
+    // button's state is driven by the event rather than by the click.
+    document.addEventListener('fullscreenchange', syncFullscreen);
+  } else {
+    document.body.classList.add('no-fullscreen');
+  }
+
   viewerContainer.addEventListener('scroll', onScroll, { passive: true });
 
   document.addEventListener('keydown', (e) => {
@@ -765,6 +830,7 @@ function wireToolbar() {
     else if (e.key === 'h') setTool('highlight');
     else if (e.key === 't') setTool('text');
     else if (e.key === 'e') setTool('eraser');
+    else if (e.key === 'f') toggleFullscreen();
   });
 
   // Flush any pending save when the tab is backgrounded or closed.
@@ -782,7 +848,87 @@ function setTool(tool) {
 }
 
 function setBodyToolClass() {
+  // The tool class owns body.className, so re-apply the flags that live
+  // alongside it rather than letting a tool change wipe them.
   document.body.className = `tool-${app.tool}`;
+  if (!document.fullscreenEnabled) document.body.classList.add('no-fullscreen');
+  if (document.fullscreenElement) document.body.classList.add('is-fullscreen');
+}
+
+/**
+ * Report layout damage in the current locale.
+ *
+ * The failure mode of translated UI is not a wrong word, it is a longer word:
+ * German and Russian labels run ~40% past English and can push the toolbar
+ * into wrapping or clip a button. This measures rather than eyeballs it —
+ * anything overflowing its box, plus a toolbar taller than one row.
+ */
+function localeAudit() {
+  const clipped = [];
+  for (const el of document.querySelectorAll('#toolbar button, #toolbar span, #rating-prompt button, #empty-state *')) {
+    if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
+      clipped.push({
+        el: el.id || el.className || el.tagName,
+        text: (el.textContent || '').trim().slice(0, 40),
+        scrollW: el.scrollWidth,
+        clientW: el.clientWidth,
+      });
+    }
+  }
+  // Wrapping means the flex children sit on more than one row. Neither height
+  // nor `top` identifies a row on its own: the separators are much shorter
+  // than the buttons and are centred, so items on the SAME row have different
+  // tops. Cluster their vertical centres instead, with a tolerance of half the
+  // tallest child.
+  const tb = $('toolbar');
+  const boxes = [...tb.children]
+    .map((c) => c.getBoundingClientRect())
+    .filter((r) => r.width > 0 && r.height > 0);
+  const tallest = Math.max(...boxes.map((r) => r.height), 1);
+  const centres = boxes.map((r) => r.top + r.height / 2).sort((a, b) => a - b);
+  let rowCount = centres.length ? 1 : 0;
+  for (let i = 1; i < centres.length; i++) {
+    if (centres[i] - centres[i - 1] > tallest * 0.5) rowCount++;
+  }
+  const rows = { size: rowCount };
+  return {
+    locale: previewedLocale() || (typeof chrome !== 'undefined' && chrome.i18n
+      ? chrome.i18n.getUILanguage() : navigator.language),
+    dir: document.documentElement.dir || 'ltr',
+    toolbarHeight: Math.round(tb.getBoundingClientRect().height),
+    toolbarRows: rows.size,
+    toolbarWrapped: rows.size > 1,
+    documentScrollsX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    clipped,
+  };
+}
+
+/**
+ * Full screen over the whole viewer, not just the page stack: the toolbar has
+ * to come along or there is no way to annotate what you are reading.
+ */
+function toggleFullscreen() {
+  if (!document.fullscreenEnabled) return;
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  } else {
+    // Rejects when not user-activated (e.g. the keydown was synthesised) —
+    // that is a no-op, not an error worth surfacing.
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+}
+
+function syncFullscreen() {
+  const on = !!document.fullscreenElement;
+  document.body.classList.toggle('is-fullscreen', on);
+  const btn = $('btn-fullscreen');
+  btn.setAttribute('aria-pressed', String(on));
+  btn.setAttribute('aria-label', t(on ? 'fullscreenExit' : 'fullscreen'));
+  btn.title = t(on ? 'fullscreenExitTitle' : 'fullscreenTitle');
+  // The viewport just changed height; re-measure so the page indicator
+  // tracks the new midpoint. (Virtualization is driven by an
+  // IntersectionObserver, which re-fires on its own after the resize.)
+  requestAnimationFrame(updatePageIndicator);
 }
 
 function setZoom(scale) {
@@ -895,6 +1041,9 @@ function undo() {
     }
     case 'note-remove':
       pd.notes.push(op.note);
+      // Undo restores a flowed note as a single record holding all of its
+      // text, so let it redistribute across pages again.
+      if (pv) reflowNote(app, pv, op.note);
       break;
   }
   if (pv && pv.rendered) {
@@ -912,7 +1061,7 @@ let saveTimer = 0;
 function scheduleSave() {
   // "Draft" = annotations autosaved to the browser (IndexedDB), distinct
   // from the Save button which bakes a real PDF file.
-  $('save-state').textContent = 'Saving draft…';
+  $('save-state').textContent = t('savingDraft');
   clearTimeout(saveTimer);
   saveTimer = setTimeout(flushSave, 500);
 }
@@ -922,10 +1071,10 @@ async function flushSave() {
   if (!app.doc) return;
   try {
     await store.saveDoc(app.doc);
-    $('save-state').textContent = 'Draft saved';
+    $('save-state').textContent = t('draftSaved');
   } catch (err) {
     console.error('Autosave failed:', err);
-    $('save-state').textContent = 'Draft save failed';
+    $('save-state').textContent = t('draftSaveFailed');
   }
 }
 
@@ -970,6 +1119,25 @@ async function resolveSaveHandle() {
 
 async function savePdf() {
   if (!app.pdf) return;
+
+  // Typed notes are baked with the embedded Noto Sans subset, which covers
+  // Latin, Greek, Cyrillic and Vietnamese but not CJK, Arabic, Devanagari or
+  // Thai. Those characters become "?" in the file. Warn BEFORE writing —
+  // an in-place save overwrites the original, so telling the user afterwards
+  // would be telling them about damage already done.
+  const gap = scanNotes(app.doc.pages);
+  if (gap.noteCount) {
+    const sample = gap.chars.slice(0, 12).join(' ');
+    const ok = confirm(
+      t('exportCharWarning', [
+        String(gap.noteCount),
+        gap.scripts.join(', '),
+        sample,
+      ])
+    );
+    if (!ok) return;
+  }
+
   // Resolve the destination FIRST, while the click's user activation is
   // fresh — permission prompts and pickers refuse stale activations, and
   // the worker run below can outlive one.
@@ -1040,14 +1208,14 @@ async function savePdf() {
       // The file is on disk from here on, so nothing below may report the
       // save as failed. Commit: reload the baked file so what was just saved
       // is flattened page content and no longer editable in this session.
-      $('save-state').textContent = `Saved to ${handle.name || app.fileName}`;
+      $('save-state').textContent = t('savedTo', [handle.name || app.fileName]);
       try {
         await reloadBakedFile(result.bytes, handle);
       } catch (err) {
         // Saved fine; only the post-save reload failed. Say so honestly
         // rather than claiming the save failed.
         console.error('Saved, but reloading the baked file failed:', err);
-        $('save-state').textContent = 'Saved — reload the tab to continue';
+        $('save-state').textContent = t('savedReload');
       }
     } else {
       // No File System Access API: classic download fallback.
@@ -1060,7 +1228,7 @@ async function savePdf() {
     }
   } catch (err) {
     console.error('Save failed:', err);
-    alert('Save failed: ' + err.message);
+    alert(t('saveFailed', [err.message]));
   } finally {
     overlay.hidden = true;
   }

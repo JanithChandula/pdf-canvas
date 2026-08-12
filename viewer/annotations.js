@@ -12,6 +12,7 @@ import {
   NOTE_FONT_CSS,
 } from './ink.js';
 import * as store from './store.js';
+import { t } from './i18n.js';
 
 const r2 = (n) => Math.round(n * 100) / 100;
 const uid = () =>
@@ -35,6 +36,9 @@ export function releaseImageUrls(keepIds) {
 
 const DEFAULT_NOTE_W_PT = 220; // default text-note content width, PDF points
 const MIN_NOTE_W_CSS = 44; // minimum on-screen box width
+const GRIP_PAD_CSS = 20; // room for the move grip, which sits left of the box
+const HANDLE_PAD_CSS = 10; // room for the width handle, right of the box
+const MIN_NOTE_ONPAGE_CSS = 34; // keep at least this much of a note on-page
 
 function pageData(app, pv) {
   return app.pageData(pv.num);
@@ -569,11 +573,13 @@ export function initGlobalAnnotationListeners(app) {
     const rect = pv.container.getBoundingClientRect();
     let x = e.clientX - rect.left;
     let y = e.clientY - rect.top;
+    let last = null;
     for (const f of files) {
-      await addImage(pv, app, f, x, y);
+      last = (await addImage(pv, app, f, x, y)) || last;
       x += 24;
       y += 24;
     }
+    if (last) armInsertedImage(app, pv, last);
   });
 
   window.addEventListener('paste', (e) => {
@@ -637,12 +643,14 @@ export async function insertImageFiles(app, files) {
   const B = Math.min(cont.bottom, view.bottom);
   let x = R > L ? (L + R) / 2 - cont.left : pv.container.clientWidth / 2;
   let y = B > T ? (T + B) / 2 - cont.top : pv.container.clientHeight / 2;
+  let last = null;
   for (const f of files) {
     if (!f.type.startsWith('image/')) continue;
-    await addImage(pv, app, f, x, y);
+    last = (await addImage(pv, app, f, x, y)) || last;
     x += 24;
     y += 24;
   }
+  if (last) armInsertedImage(app, pv, last);
 }
 
 function pageAtPoint(app, clientX, clientY) {
@@ -680,7 +688,11 @@ async function addImage(pv, app, file, cssX, cssY) {
   let h = bmp.height * 0.75;
   bmp.close();
   const pd = pageData(app, pv);
-  const maxW = pv.baseW * (pd.stretch || 1) * 0.5;
+  // Half the page's *current* total width, margins included — `stretch` was
+  // the old single-margin multiplier and no longer exists on the record, so
+  // reading it capped every insert at half a bare page however wide the
+  // margins were.
+  const maxW = pv.baseW * (1 + (pd.mL || 0) + (pd.mR || 0)) * 0.5;
   const maxH = pv.baseH * 0.9;
   if (w > maxW) {
     h *= maxW / w;
@@ -699,6 +711,25 @@ async function addImage(pv, app, file, cssX, cssY) {
   app.pushUndo({ type: 'image-add', num: pv.num, imageId: im.id });
   rebuildImages(pv, app); // leaves any focused note (and its caret) intact
   app.scheduleSave();
+  return im.id;
+}
+
+/**
+ * Hand the user a freshly inserted image ready to place.
+ *
+ * Every tool other than pan swallows the pointer before it reaches an image:
+ * pen/arrow/box/eraser sit under the live canvas, and text turns a click into
+ * a new note. So an image inserted in those tools can't be moved or resized —
+ * the drag and the corner handle are simply unreachable. Switching to pan and
+ * selecting the image makes its controls live immediately.
+ */
+function armInsertedImage(app, pv, imageId) {
+  if (app.tool !== 'pan') app.setTool('pan');
+  if (!imageId) return;
+  const el = pv.imageLayer.querySelector(
+    `.annot-image[data-image-id="${imageId}"]`
+  );
+  if (el) el.classList.add('selected');
 }
 
 export function rebuildObjects(pv, app) {
@@ -735,6 +766,7 @@ function rebuildNotes(pv, app) {
 function createImageEl(pv, app, im) {
   const el = document.createElement('div');
   el.className = 'annot-image';
+  el.dataset.imageId = im.id;
 
   const [ccx, ccy] = pdfToCss(pv.viewport, im.cx, im.cy);
   const w = pdfLenToCss(pv.viewport, im.w);
@@ -760,7 +792,7 @@ function createImageEl(pv, app, im) {
   const del = document.createElement('div');
   del.className = 'img-del';
   del.textContent = '×';
-  del.title = 'Remove image';
+  del.title = t('removeImage');
   del.addEventListener('click', () => {
     const pd = pageData(app, pv);
     const i = pd.images.findIndex((x) => x.id === im.id);
@@ -931,6 +963,222 @@ function syncNoteFromDom(note, textEl) {
   note.text = runsToText(note.runs);
 }
 
+// ---- Multi-page text flow -------------------------------------------
+//
+// A note that no longer fits above the bottom of its page continues into a
+// "continuation" note at the top of the next page, and so on. The chain is
+// linked by flowPrev/flowNext ids and is re-normalised as a whole whenever
+// anything that affects layout changes (text, width, font size, position).
+// Continuations are ordinary notes on ordinary pages, so persistence and
+// export need no special handling at all.
+
+const FLOW_TOP_PAD = 28; // where a continuation starts on the next page
+const FLOW_BOTTOM_PAD = 14; // keep clear of the page's bottom edge
+
+const runsLength = (runs) => runs.reduce((a, r) => a + r.t.length, 0);
+
+/** Split runs into [first k characters, remainder]. */
+function splitRunsAt(runs, k) {
+  const head = [];
+  const tail = [];
+  let seen = 0;
+  for (const r of runs) {
+    const len = r.t.length;
+    if (seen >= k) tail.push({ ...r });
+    else if (seen + len <= k) head.push({ ...r });
+    else {
+      const cut = k - seen;
+      if (cut > 0) head.push({ t: r.t.slice(0, cut), b: r.b });
+      tail.push({ t: r.t.slice(cut), b: r.b });
+    }
+    seen += len;
+  }
+  return [head, tail];
+}
+
+/** Offscreen element used to measure how tall a run list wraps. */
+function measureBox(pv) {
+  let el = pv._flowMeasure;
+  if (!el || !el.isConnected) {
+    el = document.createElement('div');
+    el.className = 'note-text';
+    el.style.cssText =
+      'position:absolute;left:-99999px;top:0;visibility:hidden;pointer-events:none;';
+    pv.noteLayer.appendChild(el);
+    pv._flowMeasure = el;
+  }
+  return el;
+}
+
+function heightOfRuns(pv, runs, widthCss, fontPx) {
+  const m = measureBox(pv);
+  m.style.width = widthCss + 'px';
+  m.style.font = `${fontPx}px/${NOTE_LINE_HEIGHT} ${NOTE_FONT_CSS}`;
+  setNoteContent(m, { runs });
+  return m.offsetHeight;
+}
+
+/**
+ * Largest number of leading characters of `runs` that still fits in maxH,
+ * snapped back to a word boundary so words are not cut in half.
+ */
+function fitCharCount(pv, runs, widthCss, fontPx, maxH) {
+  const total = runsLength(runs);
+  if (!total) return 0;
+  if (heightOfRuns(pv, runs, widthCss, fontPx) <= maxH) return total;
+  let lo = 0;
+  let hi = total;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    const [headRuns] = splitRunsAt(runs, mid);
+    if (heightOfRuns(pv, headRuns, widthCss, fontPx) <= maxH) lo = mid;
+    else hi = mid - 1;
+  }
+  const text = runsToText(runs);
+  const boundary = Math.max(
+    text.lastIndexOf(' ', lo - 1),
+    text.lastIndexOf('\n', lo - 1)
+  );
+  // Only snap back if the word is a reasonable length; otherwise a single
+  // very long token would push everything to the next page forever.
+  if (boundary > 0 && lo - boundary < 120) return boundary + 1;
+  return lo;
+}
+
+/** Locate a note anywhere in the document by id. */
+function findNoteById(app, id) {
+  if (!id) return null;
+  for (const pv of app.pages) {
+    const pd = app.doc.pages[pv.num];
+    const note = pd && (pd.notes || []).find((n) => n.id === id);
+    if (note) return { pv, pd, note };
+  }
+  return null;
+}
+
+/** Walk to the first note of a chain. */
+function flowHead(app, pv, note) {
+  let cur = { pv, note };
+  for (let i = 0; i < 500 && cur.note.flowPrev; i++) {
+    const prev = findNoteById(app, cur.note.flowPrev);
+    if (!prev) break;
+    cur = { pv: prev.pv, note: prev.note };
+  }
+  return cur;
+}
+
+/** Every note of a chain, head first. */
+function flowChain(app, pv, note) {
+  const head = flowHead(app, pv, note);
+  const out = [head];
+  let cur = head;
+  for (let i = 0; i < 500 && cur.note.flowNext; i++) {
+    const next = findNoteById(app, cur.note.flowNext);
+    if (!next) break;
+    out.push({ pv: next.pv, note: next.note });
+    cur = { pv: next.pv, note: next.note };
+  }
+  return out;
+}
+
+/**
+ * Re-distribute a chain's text across pages so no part is hidden below a
+ * page edge. Returns the set of page numbers whose notes changed.
+ */
+export function reflowNote(app, pv, note) {
+  const chain = flowChain(app, pv, note);
+  const head = chain[0];
+  const touched = new Set(chain.map((c) => c.pv.num));
+
+  // Take all the text, then drop every continuation and rebuild the chain.
+  let rest = chain.flatMap((c) => noteRuns(c.note).map((r) => ({ ...r })));
+  for (const c of chain.slice(1)) {
+    const pd = app.doc.pages[c.pv.num];
+    const i = (pd.notes || []).findIndex((n) => n.id === c.note.id);
+    if (i >= 0) pd.notes.splice(i, 1);
+  }
+
+  const [headXCss] = pdfToCss(head.pv.viewport, head.note.x, head.note.y);
+  let cursorPv = head.pv;
+  let cursorNote = head.note;
+  let pageIdx = app.pages.indexOf(head.pv);
+
+  for (let guard = 0; guard < app.pages.length + 2; guard++) {
+    const widthCss = pdfLenToCss(cursorPv.viewport, cursorNote.w);
+    const fontPx = pdfLenToCss(cursorPv.viewport, cursorNote.size);
+    const [, topCss] = pdfToCss(cursorPv.viewport, cursorNote.x, cursorNote.y);
+    const maxH = Math.max(
+      fontPx * NOTE_LINE_HEIGHT,
+      cursorPv.container.clientHeight - topCss - FLOW_BOTTOM_PAD
+    );
+    const k = fitCharCount(cursorPv, rest, widthCss, fontPx, maxH);
+    const [fit, over] = splitRunsAt(rest, k);
+    cursorNote.runs = fit;
+    cursorNote.text = runsToText(fit);
+    rest = over;
+
+    if (!runsLength(rest)) {
+      cursorNote.flowNext = null;
+      break;
+    }
+    const nextPv = app.pages[++pageIdx];
+    if (!nextPv) {
+      // No page left to flow onto — keep the remainder here rather than
+      // silently discarding it.
+      cursorNote.runs = fit.concat(rest);
+      cursorNote.text = runsToText(cursorNote.runs);
+      cursorNote.flowNext = null;
+      break;
+    }
+    const nextPd = app.pageData(nextPv.num);
+    const [nx, ny] = cssToPdf(
+      nextPv.viewport,
+      Math.max(GRIP_PAD_CSS, Math.min(headXCss, nextPv.container.clientWidth - 40)),
+      FLOW_TOP_PAD
+    );
+    const cont = {
+      id: uid(),
+      x: r2(nx),
+      y: r2(ny),
+      w: cursorNote.w,
+      size: cursorNote.size,
+      color: cursorNote.color,
+      text: '',
+      runs: [],
+      flowPrev: cursorNote.id,
+      flowNext: null,
+    };
+    cursorNote.flowNext = cont.id;
+    nextPd.notes.push(cont);
+    touched.add(nextPv.num);
+    cursorPv = nextPv;
+    cursorNote = cont;
+  }
+  return touched;
+}
+
+/**
+ * Reflow a chain and refresh the pages it touches. Rebuilding note elements
+ * destroys focus and the floating toolbar's target, so when the text ends up
+ * distributed exactly as before this does nothing at all — which is the
+ * common case for every note that already fits.
+ */
+function reflowAndRefresh(app, pv, note) {
+  const signature = () =>
+    flowChain(app, pv, note)
+      .map((c) => `${c.note.id}@${c.pv.num}:${c.note.text}`)
+      .join('|');
+  const before = signature();
+  const touched = reflowNote(app, pv, note);
+  if (signature() === before) return false;
+  for (const num of touched) {
+    const target = app.pages[num - 1];
+    if (target && target.rendered) rebuildNotes(target, app);
+  }
+  app.scheduleSave();
+  return true;
+}
+
 /** In text mode, clicking empty page space creates a note at that point. */
 function attachNoteCreation(pv, app) {
   pv.container.addEventListener('pointerdown', (e) => {
@@ -986,14 +1234,38 @@ function createNote(pv, app, cssX, cssY) {
 }
 
 function removeNote(pv, app, note, withUndo) {
-  const pd = pageData(app, pv);
-  const i = pd.notes.findIndex((n) => n.id === note.id);
-  if (i < 0) return;
+  // A flowed note spans several pages but is one thing to the user, so
+  // deleting any part deletes all of it. Undo restores a single note holding
+  // the whole text, which then re-flows itself across the pages again.
+  const chain = flowChain(app, pv, note);
+  const head = chain[0];
   if (withUndo) {
-    app.pushUndo({ type: 'note-remove', num: pv.num, note: pd.notes[i] });
+    const allRuns = chain.flatMap((c) => noteRuns(c.note).map((r) => ({ ...r })));
+    app.pushUndo({
+      type: 'note-remove',
+      num: head.pv.num,
+      note: {
+        ...head.note,
+        runs: allRuns,
+        text: runsToText(allRuns),
+        flowPrev: null,
+        flowNext: null,
+      },
+    });
   }
-  pd.notes.splice(i, 1);
-  rebuildObjects(pv, app);
+  const touched = new Set();
+  for (const c of chain) {
+    const pd = app.doc.pages[c.pv.num];
+    const i = (pd.notes || []).findIndex((n) => n.id === c.note.id);
+    if (i >= 0) {
+      pd.notes.splice(i, 1);
+      touched.add(c.pv.num);
+    }
+  }
+  for (const num of touched) {
+    const target = app.pages[num - 1];
+    if (target) rebuildNotes(target, app);
+  }
   app.scheduleSave();
 }
 
@@ -1051,6 +1323,10 @@ function createNoteEl(pv, app, note) {
     const plain = dt.getData('text/plain');
     if (plain) {
       document.execCommand('insertText', false, plain);
+      syncNoteFromDom(note, text);
+      // A large paste is exactly what overflows a page, so flow it now
+      // rather than waiting for blur.
+      reflowAndRefresh(app, pv, note);
       return;
     }
     // Image pasted while typing: place it on the page, not in the text box.
@@ -1066,6 +1342,9 @@ function createNoteEl(pv, app, note) {
     // is truly deselected (clearActiveNote), so clicking a toolbar button
     // that steals focus won't discard a brand-new note.
     el.classList.remove('editing');
+    // Typing is left alone so the caret is never yanked mid-sentence; the
+    // text is re-flowed across pages once editing stops.
+    reflowAndRefresh(app, pv, note);
   });
   text.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') text.blur();
@@ -1075,7 +1354,7 @@ function createNoteEl(pv, app, note) {
   // including while typing — so the text box never traps you in edit mode.
   const grip = document.createElement('div');
   grip.className = 'note-grip';
-  grip.title = 'Drag to move';
+  grip.title = t('dragToMove');
   grip.innerHTML =
     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
     '<circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/>' +
@@ -1084,7 +1363,7 @@ function createNoteEl(pv, app, note) {
 
   const handle = document.createElement('div');
   handle.className = 'note-handle';
-  handle.title = 'Drag to change the box width';
+  handle.title = t('dragToResize');
 
   let mode = null; // { resize, startX, startY, left, top, wCss }
   el.addEventListener('pointerdown', (e) => {
@@ -1140,8 +1419,15 @@ function createNoteEl(pv, app, note) {
       // Width only — text reflows, font size is untouched.
       text.style.width = Math.max(MIN_NOTE_W_CSS, mode.wCss + dx) + 'px';
     } else {
-      el.style.left = mode.left + dx + 'px';
-      el.style.top = mode.top + dy + 'px';
+      // Keep the box (and therefore its grip and width handle, which sit
+      // just outside its edges) inside the page. The object layer clips
+      // anything beyond it, and a clipped control cannot be clicked again.
+      const maxLeft = pv.container.clientWidth - el.offsetWidth - HANDLE_PAD_CSS;
+      const maxTop = pv.container.clientHeight - MIN_NOTE_ONPAGE_CSS;
+      el.style.left =
+        Math.max(GRIP_PAD_CSS, Math.min(mode.left + dx, Math.max(GRIP_PAD_CSS, maxLeft))) + 'px';
+      el.style.top =
+        Math.max(0, Math.min(mode.top + dy, Math.max(0, maxTop))) + 'px';
     }
     positionNoteToolbar();
   });
@@ -1153,6 +1439,9 @@ function createNoteEl(pv, app, note) {
     note.y = r2(y);
     note.w = r2(cssLenToPdf(pv.viewport, text.offsetWidth));
     app.scheduleSave();
+    // Both a narrower box and a lower position reduce the room left on the
+    // page, so the chain may need to redistribute.
+    reflowAndRefresh(app, pv, note);
   };
   el.addEventListener('pointerup', commit);
   el.addEventListener('pointercancel', commit);
@@ -1183,7 +1472,7 @@ function ensureNoteToolbar() {
 
   const swatch = document.createElement('label');
   swatch.className = 'nt-swatch';
-  swatch.title = 'Text colour';
+  swatch.title = t('textColour');
   const color = document.createElement('input');
   color.type = 'color';
   swatch.appendChild(color);
@@ -1200,7 +1489,7 @@ function ensureNoteToolbar() {
 
   const dec = document.createElement('button');
   dec.type = 'button';
-  dec.title = 'Decrease font size';
+  dec.title = t('decreaseFont');
   dec.innerHTML =
     '<span class="nt-a">A</span>' +
     '<svg class="nt-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
@@ -1208,7 +1497,7 @@ function ensureNoteToolbar() {
 
   const inc = document.createElement('button');
   inc.type = 'button';
-  inc.title = 'Increase font size';
+  inc.title = t('increaseFont');
   inc.innerHTML =
     '<span class="nt-a">A</span>' +
     '<svg class="nt-caret" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>';
@@ -1217,7 +1506,7 @@ function ensureNoteToolbar() {
   const bold = document.createElement('button');
   bold.type = 'button';
   bold.className = 'nt-bold';
-  bold.title = 'Bold (Ctrl/Cmd+B)';
+  bold.title = t('boldTitle');
   bold.textContent = 'B';
   bold.addEventListener('click', toggleActiveBold);
 
@@ -1227,7 +1516,7 @@ function ensureNoteToolbar() {
   const del = document.createElement('button');
   del.type = 'button';
   del.className = 'nt-del';
-  del.title = 'Delete note';
+  del.title = t('deleteNote');
   del.innerHTML =
     '<svg viewBox="0 0 24 24"><path d="M4 7h16"/>' +
     '<path d="M9 7V4.5h6V7"/><path d="M6 7l1 13h10l1-13"/></svg>';
@@ -1304,6 +1593,7 @@ function changeActiveFont(delta) {
   text.style.fontSize = pdfLenToCss(pv.viewport, note.size) + 'px';
   positionNoteToolbar();
   app.scheduleSave();
+  reflowAndRefresh(app, pv, note);
 }
 
 function setActiveNote(ctx) {

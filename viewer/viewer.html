@@ -9,11 +9,11 @@
 <body>
   <header id="toolbar">
     <div class="tb-group">
-      <button id="btn-open" class="tb-btn" aria-label="Open PDF" title="Open a local PDF">
+      <button id="btn-open" class="tb-btn" aria-label="Open PDF" data-i18n-label="openPdf" title="Open a local PDF" data-i18n-title="openPdfTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
       </button>
       <input type="file" id="file-input" accept="application/pdf,.pdf" hidden />
-      <button id="btn-add-image" class="tb-btn" aria-label="Add image" title="Insert image files onto the current page (or drag-drop / paste them)">
+      <button id="btn-add-image" class="tb-btn" aria-label="Add image" data-i18n-label="addImage" title="Insert image files onto the current page (or drag-drop / paste them)" data-i18n-title="addImageTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m20 15.5-4.5-4.5L5.5 21"/></svg>
       </button>
       <input type="file" id="image-input" accept="image/*" multiple hidden />
@@ -22,16 +22,16 @@
     <span class="tb-sep"></span>
 
     <div class="tb-group tb-field">
-      <input type="number" id="page-input" min="1" value="1" aria-label="Page number" title="Type a page number and press Enter" />
+      <input type="number" id="page-input" min="1" value="1" aria-label="Page number" data-i18n-label="pageNumber" title="Type a page number and press Enter" data-i18n-title="pageNumberTitle" />
       <span id="page-total">/ –</span>
     </div>
 
     <div class="tb-group tb-stepper" id="zoom-group">
-      <button id="btn-zoom-out" class="tb-btn tb-btn-sm" aria-label="Zoom out" title="Zoom out">
+      <button id="btn-zoom-out" class="tb-btn tb-btn-sm" aria-label="Zoom out" data-i18n-label="zoomOut" title="Zoom out" data-i18n-title="zoomOut">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
       </button>
       <span id="zoom-label">125%</span>
-      <button id="btn-zoom-in" class="tb-btn tb-btn-sm" aria-label="Zoom in" title="Zoom in">
+      <button id="btn-zoom-in" class="tb-btn tb-btn-sm" aria-label="Zoom in" data-i18n-label="zoomIn" title="Zoom in" data-i18n-title="zoomIn">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       </button>
     </div>
@@ -39,70 +39,119 @@
     <span class="tb-sep"></span>
 
     <div class="tb-group tb-segmented" id="tool-group">
-      <button id="tool-pan" class="tb-btn tool active" aria-label="Pan and select" title="Pan / select (V)">
+      <button id="tool-pan" class="tb-btn tool active" aria-label="Pan and select" data-i18n-label="toolPan" title="Pan / select (V)" data-i18n-title="toolPanTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 6.5 17 2.2-6.9 6.9-2.2z"/></svg>
       </button>
-      <button id="tool-pen" class="tb-btn tool" aria-label="Pen" title="Pen (P)">
+      <button id="tool-pen" class="tb-btn tool" aria-label="Pen" data-i18n-label="toolPen" title="Pen (P)" data-i18n-title="toolPenTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3.5a2.6 2.6 0 0 1 3.7 3.7L7.5 20 3 21.5 4.5 17z"/><path d="m15 5 4.5 4.5"/></svg>
       </button>
-      <button id="tool-arrow" class="tb-btn tool" aria-label="Arrow" title="Arrow — drag to point at something (A)">
+      <button id="tool-arrow" class="tb-btn tool" aria-label="Arrow" data-i18n-label="toolArrow" title="Arrow — drag to point at something (A)" data-i18n-title="toolArrowTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg>
       </button>
-      <button id="tool-box" class="tb-btn tool" aria-label="Box" title="Box — drag a hollow rectangle; hold Shift for a square (R)">
+      <button id="tool-box" class="tb-btn tool" aria-label="Box" data-i18n-label="toolBox" title="Box — drag a hollow rectangle; hold Shift for a square (R)" data-i18n-title="toolBoxTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="13" rx="1.5"/></svg>
       </button>
-      <button id="tool-highlight" class="tb-btn tool" aria-label="Highlighter" title="Highlighter — select text to highlight (H)">
+      <button id="tool-highlight" class="tb-btn tool" aria-label="Highlighter" data-i18n-label="toolHighlight" title="Highlighter — select text to highlight (H)" data-i18n-title="toolHighlightTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 3.5 6 6-8 8H7l-1.5-4z"/><path d="M4 21h16"/></svg>
       </button>
-      <button id="tool-text" class="tb-btn tool" aria-label="Text note" title="Text — click to type a note (T)">
+      <button id="tool-text" class="tb-btn tool" aria-label="Text note" data-i18n-label="toolText" title="Text — click to type a note (T)" data-i18n-title="toolTextTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4.5h16V7M12 4.5V20M9 20h6"/></svg>
       </button>
-      <button id="tool-eraser" class="tb-btn tool" aria-label="Eraser" title="Eraser (E)">
+      <button id="tool-eraser" class="tb-btn tool" aria-label="Eraser" data-i18n-label="toolEraser" title="Eraser (E)" data-i18n-title="toolEraserTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9l-5.2-5.2a1.6 1.6 0 0 1 0-2.3l8-8a1.6 1.6 0 0 1 2.3 0l5.7 5.7a1.6 1.6 0 0 1 0 2.3L12.5 20"/><path d="m8.5 8.5 6.5 6.5"/></svg>
       </button>
     </div>
 
     <div class="tb-group tb-contextual">
-      <label class="tb-swatch" id="pen-color-wrap" title="Pen / text color">
-        <input type="color" id="pen-color" value="#d22f2f" aria-label="Pen and text color" />
+      <label class="tb-swatch" id="pen-color-wrap" title="Pen / text color" data-i18n-title="penColorTitle">
+        <input type="color" id="pen-color" value="#d22f2f" aria-label="Pen and text color" data-i18n-label="penColor" />
       </label>
-      <label class="tb-swatch" id="highlight-color-wrap" title="Highlighter color">
-        <input type="color" id="highlight-color" value="#ffe234" aria-label="Highlighter color" />
+      <label class="tb-swatch" id="highlight-color-wrap" title="Highlighter color" data-i18n-title="highlightColor">
+        <input type="color" id="highlight-color" value="#ffe234" aria-label="Highlighter color" data-i18n-label="highlightColor" />
       </label>
-      <label class="tb-range" id="pen-size-wrap" title="Pen size">
-        <input type="range" id="pen-size" min="1" max="14" step="0.5" value="3" aria-label="Pen size" />
+      <label class="tb-range" id="pen-size-wrap" title="Pen size" data-i18n-title="penSize">
+        <input type="range" id="pen-size" min="1" max="14" step="0.5" value="3" aria-label="Pen size" data-i18n-label="penSize" />
       </label>
     </div>
 
     <span class="tb-sep"></span>
 
-    <button id="btn-undo" class="tb-btn" aria-label="Undo" title="Undo (Ctrl+Z)">
+    <button id="btn-undo" class="tb-btn" aria-label="Undo" data-i18n-label="undo" title="Undo (Ctrl+Z)" data-i18n-title="undoTitle">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h11a5.5 5.5 0 0 1 0 11H9"/><path d="m7.5 4.5-4 4 4 4"/></svg>
     </button>
 
+    <button id="btn-fullscreen" class="tb-btn" aria-label="Full screen" data-i18n-label="fullscreen"
+            aria-pressed="false" title="Full screen (F)" data-i18n-title="fullscreenTitle">
+      <svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5H3.5V9M15 3.5h5.5V9M9 20.5H3.5V15M15 20.5h5.5V15"/></svg>
+      <svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9H9V3.5M20.5 9H15V3.5M3.5 15H9v5.5M20.5 15H15v5.5"/></svg>
+    </button>
+
     <div class="tb-group tb-right">
-      <span id="save-state" title="Draft autosave — your annotations are stored in this browser as you work"></span>
-      <button id="btn-export" class="tb-primary" title="Bake annotations into the PDF and save it back to the same file (first save may ask where)">
+      <span id="save-state" title="Draft autosave — your annotations are stored in this browser as you work" data-i18n-title="draftTitle"></span>
+      <button id="btn-export" class="tb-primary" title="Bake annotations into the PDF and save it back to the same file (first save may ask where)" data-i18n-title="saveTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M8 3v5h6"/></svg>
-        <span>Save</span>
+        <span data-i18n="save">Save</span>
       </button>
     </div>
   </header>
 
   <div id="file-access-banner" hidden>
-    <span>
+    <span data-i18n="fileAccessBanner">
       This looks like a local file. To open local PDFs, enable
       <strong>“Allow access to file URLs”</strong> for this extension, then reload.
     </span>
-    <button id="btn-open-settings">Open extension settings</button>
-    <button id="btn-banner-close">✕</button>
+    <button id="btn-open-settings" data-i18n="openSettings">Open extension settings</button>
+    <button id="btn-banner-close" aria-label="Dismiss" data-i18n-label="dismiss">✕</button>
+  </div>
+
+  <div id="rating-prompt" role="dialog" aria-labelledby="rating-title" hidden>
+    <button id="rating-close" aria-label="Dismiss" data-i18n-label="dismiss">✕</button>
+    <strong id="rating-title" data-i18n="ratingTitle">Enjoying PDF Note Taker?</strong>
+    <p data-i18n="ratingBody">A quick rating helps other people find it.</p>
+    <div class="rating-actions">
+      <button id="rating-yes" class="primary" data-i18n="ratingYes">Rate it</button>
+      <button id="rating-later" data-i18n="ratingLater">Not now</button>
+    </div>
   </div>
 
   <main id="viewer-container">
     <div id="empty-state">
-      <h1>PDF Note Taker</h1>
-      <p>Open a PDF to get started, or navigate to any PDF link.</p>
-      <button id="btn-open-empty">Open PDF…</button>
+      <!-- Same artwork as the extension icon (tools/make-icons.html), redrawn
+           as vectors so it stays crisp at logo size: page card, cream margin
+           band, divider, body lines, handwritten mark in the margin. -->
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="sidepdf">
+          <defs>
+            <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4f8ef7"/>
+              <stop offset="1" stop-color="#2563eb"/>
+            </linearGradient>
+            <clipPath id="brand-card">
+              <rect x="17" y="15" width="66" height="70" rx="6"/>
+            </clipPath>
+          </defs>
+          <rect width="100" height="100" rx="22" fill="url(#brand-g)"/>
+          <rect x="17" y="15" width="66" height="70" rx="6" fill="#fff"/>
+          <g clip-path="url(#brand-card)">
+            <rect x="53.3" y="15" width="29.7" height="70" fill="#fdf3dc"/>
+          </g>
+          <path d="M53.3 15v70" stroke="#ded5bb" stroke-width="1.4"/>
+          <g fill="#a8b0bd">
+            <rect x="22" y="26.75" width="26.3" height="4.5" rx="2.25"/>
+            <rect x="22" y="40.75" width="26.3" height="4.5" rx="2.25"/>
+            <rect x="22" y="54.75" width="26.3" height="4.5" rx="2.25"/>
+            <rect x="22" y="68.75" width="15.8" height="4.5" rx="2.25"/>
+          </g>
+          <path d="M59.2 58 Q66.4 36.6 72.6 49.1 Q77.1 54.5 69.9 58.9"
+                fill="none" stroke="#dc3b32" stroke-width="6.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-word">side<em>pdf</em></span>
+      </div>
+      <p class="brand-sub" data-i18n="brandSub">PDF Note Taker &amp; Editor</p>
+      <button id="btn-open-empty" data-i18n="openPdfButton">Open PDF…</button>
+      <p class="brand-hint" data-i18n="brandHint">…or just navigate to any PDF link.</p>
+      <p id="empty-error" role="alert" hidden></p>
     </div>
     <div id="pages"></div>
   </main>
@@ -110,7 +159,7 @@
   <div id="export-overlay" hidden>
     <div class="export-box">
       <div class="spinner"></div>
-      <span id="export-status">Saving PDF…</span>
+      <span id="export-status" data-i18n="savingPdf">Saving PDF…</span>
     </div>
   </div>
 
