@@ -1,0 +1,275 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Aantekeningen naast elke PDF. Verbreed de linker- of rechtermarge en schrijf, markeer, typ en teken — alles wordt in de PDF bewaard."
+  },
+  "openPdf": {
+    "message": "PDF openen"
+  },
+  "openPdfTitle": {
+    "message": "Een lokale PDF openen"
+  },
+  "openPdfButton": {
+    "message": "PDF openen…"
+  },
+  "addImage": {
+    "message": "Afbeelding toevoegen"
+  },
+  "addImageTitle": {
+    "message": "Afbeeldingen invoegen op de huidige pagina (of slepen en neerzetten / plakken)"
+  },
+  "pageNumber": {
+    "message": "Paginanummer"
+  },
+  "pageNumberTitle": {
+    "message": "Typ een paginanummer en druk op Enter"
+  },
+  "zoomIn": {
+    "message": "Inzoomen"
+  },
+  "zoomOut": {
+    "message": "Uitzoomen"
+  },
+  "toolPan": {
+    "message": "Verplaatsen en selecteren"
+  },
+  "toolPanTitle": {
+    "message": "Verplaatsen / selecteren (V)"
+  },
+  "toolPen": {
+    "message": "Pen"
+  },
+  "toolPenTitle": {
+    "message": "Pen (P)"
+  },
+  "toolArrow": {
+    "message": "Pijl"
+  },
+  "toolArrowTitle": {
+    "message": "Pijl — sleep om iets aan te wijzen (A)"
+  },
+  "toolBox": {
+    "message": "Kader"
+  },
+  "toolBoxTitle": {
+    "message": "Kader — sleep een leeg rechthoekje; houd Shift ingedrukt voor een vierkant (R)"
+  },
+  "toolHighlight": {
+    "message": "Markeerstift"
+  },
+  "toolHighlightTitle": {
+    "message": "Markeerstift — selecteer tekst om te markeren (H)"
+  },
+  "toolText": {
+    "message": "Tekstnotitie"
+  },
+  "toolTextTitle": {
+    "message": "Tekst — klik om een notitie te typen (T)"
+  },
+  "toolEraser": {
+    "message": "Gum"
+  },
+  "toolEraserTitle": {
+    "message": "Gum (E)"
+  },
+  "penColor": {
+    "message": "Pen- en tekstkleur"
+  },
+  "penColorTitle": {
+    "message": "Pen- / tekstkleur"
+  },
+  "highlightColor": {
+    "message": "Markeerkleur"
+  },
+  "penSize": {
+    "message": "Pendikte"
+  },
+  "undo": {
+    "message": "Ongedaan maken"
+  },
+  "undoTitle": {
+    "message": "Ongedaan maken (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "Volledig scherm"
+  },
+  "fullscreenTitle": {
+    "message": "Volledig scherm (F)"
+  },
+  "fullscreenExit": {
+    "message": "Volledig scherm sluiten"
+  },
+  "fullscreenExitTitle": {
+    "message": "Volledig scherm sluiten (F of Esc)"
+  },
+  "save": {
+    "message": "Opslaan"
+  },
+  "saveTitle": {
+    "message": "Zet de annotaties vast in de PDF en slaat op in hetzelfde bestand (de eerste keer wordt mogelijk gevraagd waar)"
+  },
+  "draftTitle": {
+    "message": "Concept wordt automatisch opgeslagen — je annotaties blijven in deze browser bewaard terwijl je werkt"
+  },
+  "brandSub": {
+    "message": "PDF-notities en -bewerking"
+  },
+  "brandHint": {
+    "message": "…of open gewoon een willekeurige PDF-link."
+  },
+  "loadError": {
+    "message": "Kan $1 niet laden ($2). Je kunt hierboven nog steeds een lokale kopie openen."
+  },
+  "fileAccessBanner": {
+    "message": "Dit lijkt een lokaal bestand. Schakel ‘Toegang tot bestands-URL’s toestaan’ in voor deze extensie om lokale PDF’s te openen en laad de pagina opnieuw."
+  },
+  "openSettings": {
+    "message": "Extensie-instellingen openen"
+  },
+  "dismiss": {
+    "message": "Sluiten"
+  },
+  "ratingTitle": {
+    "message": "Bevalt PDF Note Taker?"
+  },
+  "ratingBody": {
+    "message": "Een korte beoordeling helpt anderen om het te vinden."
+  },
+  "ratingYes": {
+    "message": "Beoordelen"
+  },
+  "ratingLater": {
+    "message": "Niet nu"
+  },
+  "savingPdf": {
+    "message": "PDF opslaan…"
+  },
+  "savingDraft": {
+    "message": "Concept opslaan…"
+  },
+  "draftSaved": {
+    "message": "Concept opgeslagen"
+  },
+  "draftSaveFailed": {
+    "message": "Concept opslaan mislukt"
+  },
+  "savedTo": {
+    "message": "Opgeslagen in $1"
+  },
+  "savedReload": {
+    "message": "Opgeslagen — laad het tabblad opnieuw om verder te gaan"
+  },
+  "saveFailed": {
+    "message": "Opslaan mislukt: $1"
+  },
+  "exportCharWarning": {
+    "message": "$1 notitie(s) bevatten $2-tekens ($3).\n\nDe PDF-indeling heeft voor elk schrift een ingesloten lettertype nodig, en deze extensie sluit alleen Latijn, Grieks en Cyrillisch in. Die tekens worden opgeslagen als ‘?’.\n\nAl het andere — inkt, markeringen, afbeeldingen en de rest van je tekst — blijft ongewijzigd.\n\nToch opslaan?"
+  },
+  "addLeftMargin": {
+    "message": "Linkermarge toevoegen — lege ruimte voor notities"
+  },
+  "removeLeftMargin": {
+    "message": "Linkermarge verwijderen"
+  },
+  "addRightMargin": {
+    "message": "Rechtermarge toevoegen — lege ruimte voor notities"
+  },
+  "removeRightMargin": {
+    "message": "Rechtermarge verwijderen"
+  },
+  "removeImage": {
+    "message": "Afbeelding verwijderen"
+  },
+  "dragToMove": {
+    "message": "Sleep om te verplaatsen"
+  },
+  "dragToResize": {
+    "message": "Sleep om de breedte van het vak te wijzigen"
+  },
+  "textColour": {
+    "message": "Tekstkleur"
+  },
+  "decreaseFont": {
+    "message": "Tekst verkleinen"
+  },
+  "increaseFont": {
+    "message": "Tekst vergroten"
+  },
+  "boldTitle": {
+    "message": "Vet (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Notitie verwijderen"
+  },
+  "tourStart": {
+    "message": "Laat maar zien"
+  },
+  "tourNext": {
+    "message": "Volgende"
+  },
+  "tourBack": {
+    "message": "Terug"
+  },
+  "tourSkip": {
+    "message": "Overslaan"
+  },
+  "tourDone": {
+    "message": "Klaar"
+  },
+  "tourClose": {
+    "message": "Rondleiding sluiten"
+  },
+  "tourStep": {
+    "message": "Stap $1 van $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "Welkom bij PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Maak van elke PDF een notitieboek — schrijf met de hand, markeer, voeg notities en afbeeldingen toe en sla alles op in het bestand zelf. Hier is een rondleiding van 30 seconden."
+  },
+  "tourOpenTitle": {
+    "message": "Open een PDF om te beginnen"
+  },
+  "tourOpenBody": {
+    "message": "Dit is je werkruimte zodra er een document open is. Klik hieronder op ‘PDF openen’ om een bestand van je computer te kiezen — de rondleiding gaat vanzelf verder zodra het geladen is."
+  },
+  "tourOpenCta": {
+    "message": "PDF openen"
+  },
+  "tourToolsTitle": {
+    "message": "Je annotatiegereedschap"
+  },
+  "tourToolsBody": {
+    "message": "Een pen om te schrijven, pijlen om iets aan te wijzen, een markeerstift, tekstnotities en een gum. De kleur en grootte ernaast gelden voor het actieve gereedschap."
+  },
+  "tourMarginTitle": {
+    "message": "Maak een pagina breder voor notities"
+  },
+  "tourMarginBody": {
+    "message": "De kernfunctie: beweeg over een pagina en druk op ‘+ marge’ om die te verbreden. Zo ontstaat lege ruimte naast de tekst om je notities in te schrijven."
+  },
+  "tourImagesTitle": {
+    "message": "Afbeeldingen toevoegen"
+  },
+  "tourImagesBody": {
+    "message": "Voeg schermafbeeldingen of diagrammen toe met de afbeeldingsknop — of sleep ze er gewoon in of plak ze direct op de pagina."
+  },
+  "tourSaveTitle": {
+    "message": "Opslaan in de PDF"
+  },
+  "tourSaveBody": {
+    "message": "Als je klaar bent, zet Opslaan alles vast in het PDF-bestand zelf, zodat het in elke lezer opent. Tijdens het bewerken wordt je werk ook automatisch als concept in deze browser bewaard."
+  },
+  "tourEndTitle": {
+    "message": "Je bent er klaar voor! 🎉"
+  },
+  "tourEndBody": {
+    "message": "Dat was de rondleiding. Kies een gereedschap en begin met annoteren — je werk wordt automatisch opgeslagen. Veel plezier!"
+  },
+  "tourEndCta": {
+    "message": "Beginnen met annoteren"
+  }
+}

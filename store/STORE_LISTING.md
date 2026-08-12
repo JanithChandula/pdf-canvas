@@ -119,14 +119,29 @@ A short guided tour walks you through it the first time you open the extension.
 • Handles real-world documents: scanned pages, JPEG 2000 images, rotated pages, and PDFs whose crop area differs from the page size.
 • Saved files are flattened into the page content, exactly like printing to PDF — so they open identically in every reader.
 • Typed notes export using the standard PDF font, which covers Latin characters.
-
-Keywords: pdf note taker, pdf annotator, annotate pdf, highlight pdf, pdf highlighter, pdf notes, write on pdf, pdf markup, pdf editor, take notes on pdf, pdf reader with notes, margin notes, notes in margin, cornell notes, cornell notes pdf, study notes pdf, handwriting pdf, stylus pdf, pdf study tool, draw on pdf, pdf arrow tool, box text in pdf, circle text in pdf, annotate lecture slides, annotate research papers.
 ```
 
-**~4,000 characters** — comfortably inside the 16,000 limit while staying
-scannable. The trailing keyword line is a common, accepted CWS practice; if
-you'd rather not have it visible, delete that last paragraph (the terms
-already appear naturally throughout the copy above).
+**4,161 characters** — comfortably inside the 16,000 limit while staying
+scannable.
+
+> ### ⚠️ Never add a trailing keyword list
+>
+> An earlier version of this file ended the description with a
+> `Keywords: pdf note taker, pdf annotator, …` line, on the reasoning that
+> it's common practice on the store. **That got the submission rejected**
+> (violation "Keyword spam" / reference *Yellow Argon*, item
+> `hjkcjckbfhnmanmlepghgpgcnnnblofl`). Google's spam policy treats a bare
+> list of search terms as excessive metadata no matter how many other
+> listings do it, and it's caught by internal review, not just on appeal.
+>
+> The terms are not lost. Every one that actually describes this extension
+> already appears naturally in the copy above — "note", "annotate",
+> "highlight", "handwrite", "margin", "Cornell notes", "stylus", "draw",
+> "arrow", "lecture slides", "research papers". Prose placement is what the
+> store's search indexes anyway; the appended list added nothing but risk.
+>
+> If a term you want to rank for isn't in the copy, earn it with a real
+> sentence that a user would recognise — never with a comma-separated tail.
 
 Why this version converts better than the old one:
 
@@ -259,8 +274,23 @@ at exactly 1280×800, annotate a page, and take a full-window screenshot
 project root:
 
 ```sh
-zip -r ../pdf-note-taker-1.0.0.zip . \
-  -x 'tools/*' 'store/*' 'README.md' '.claude/*' '.DS_Store' '*/.DS_Store'
+zip -r "../pdf-note-taker-$(node -p "require('./manifest.json').version").zip" . \
+  -x 'tools/*' 'store/*' 'README.md' '.claude/*' '.git/*' '.gitignore' \
+     '.DS_Store' '*/.DS_Store'
+```
+
+`_locales/` **must** be included — `manifest.json` declares
+`"default_locale": "en"` and `"description": "__MSG_appDesc__"`, so a package
+missing it is rejected at upload with an unresolved-message error. Run
+`node tools/make-locales.mjs --check` first: it fails loudly if any locale has
+gone out of sync with the English source.
+
+The store reads each locale's `appDesc` as that language's short description,
+so all 20 must stay within the 132-character limit. The check script reports
+key parity; verify lengths with:
+
+```sh
+node -e "const f=require('fs');f.readdirSync('_locales').forEach(l=>{const n=JSON.parse(f.readFileSync('_locales/'+l+'/messages.json')).appDesc.message.length;if(n>132)console.log(l,n)})"
 ```
 
 Upload the resulting ZIP. First review typically takes a few days; the

@@ -12,6 +12,7 @@ import {
   NOTE_FONT_CSS,
 } from './ink.js';
 import * as store from './store.js';
+import { t } from './i18n.js';
 
 const r2 = (n) => Math.round(n * 100) / 100;
 const uid = () =>
@@ -572,11 +573,13 @@ export function initGlobalAnnotationListeners(app) {
     const rect = pv.container.getBoundingClientRect();
     let x = e.clientX - rect.left;
     let y = e.clientY - rect.top;
+    let last = null;
     for (const f of files) {
-      await addImage(pv, app, f, x, y);
+      last = (await addImage(pv, app, f, x, y)) || last;
       x += 24;
       y += 24;
     }
+    if (last) armInsertedImage(app, pv, last);
   });
 
   window.addEventListener('paste', (e) => {
@@ -640,12 +643,14 @@ export async function insertImageFiles(app, files) {
   const B = Math.min(cont.bottom, view.bottom);
   let x = R > L ? (L + R) / 2 - cont.left : pv.container.clientWidth / 2;
   let y = B > T ? (T + B) / 2 - cont.top : pv.container.clientHeight / 2;
+  let last = null;
   for (const f of files) {
     if (!f.type.startsWith('image/')) continue;
-    await addImage(pv, app, f, x, y);
+    last = (await addImage(pv, app, f, x, y)) || last;
     x += 24;
     y += 24;
   }
+  if (last) armInsertedImage(app, pv, last);
 }
 
 function pageAtPoint(app, clientX, clientY) {
@@ -706,6 +711,25 @@ async function addImage(pv, app, file, cssX, cssY) {
   app.pushUndo({ type: 'image-add', num: pv.num, imageId: im.id });
   rebuildImages(pv, app); // leaves any focused note (and its caret) intact
   app.scheduleSave();
+  return im.id;
+}
+
+/**
+ * Hand the user a freshly inserted image ready to place.
+ *
+ * Every tool other than pan swallows the pointer before it reaches an image:
+ * pen/arrow/box/eraser sit under the live canvas, and text turns a click into
+ * a new note. So an image inserted in those tools can't be moved or resized —
+ * the drag and the corner handle are simply unreachable. Switching to pan and
+ * selecting the image makes its controls live immediately.
+ */
+function armInsertedImage(app, pv, imageId) {
+  if (app.tool !== 'pan') app.setTool('pan');
+  if (!imageId) return;
+  const el = pv.imageLayer.querySelector(
+    `.annot-image[data-image-id="${imageId}"]`
+  );
+  if (el) el.classList.add('selected');
 }
 
 export function rebuildObjects(pv, app) {
@@ -742,6 +766,7 @@ function rebuildNotes(pv, app) {
 function createImageEl(pv, app, im) {
   const el = document.createElement('div');
   el.className = 'annot-image';
+  el.dataset.imageId = im.id;
 
   const [ccx, ccy] = pdfToCss(pv.viewport, im.cx, im.cy);
   const w = pdfLenToCss(pv.viewport, im.w);
@@ -767,7 +792,7 @@ function createImageEl(pv, app, im) {
   const del = document.createElement('div');
   del.className = 'img-del';
   del.textContent = '×';
-  del.title = 'Remove image';
+  del.title = t('removeImage');
   del.addEventListener('click', () => {
     const pd = pageData(app, pv);
     const i = pd.images.findIndex((x) => x.id === im.id);
@@ -1329,7 +1354,7 @@ function createNoteEl(pv, app, note) {
   // including while typing — so the text box never traps you in edit mode.
   const grip = document.createElement('div');
   grip.className = 'note-grip';
-  grip.title = 'Drag to move';
+  grip.title = t('dragToMove');
   grip.innerHTML =
     '<svg viewBox="0 0 24 24" aria-hidden="true">' +
     '<circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/>' +
@@ -1338,7 +1363,7 @@ function createNoteEl(pv, app, note) {
 
   const handle = document.createElement('div');
   handle.className = 'note-handle';
-  handle.title = 'Drag to change the box width';
+  handle.title = t('dragToResize');
 
   let mode = null; // { resize, startX, startY, left, top, wCss }
   el.addEventListener('pointerdown', (e) => {
@@ -1447,7 +1472,7 @@ function ensureNoteToolbar() {
 
   const swatch = document.createElement('label');
   swatch.className = 'nt-swatch';
-  swatch.title = 'Text colour';
+  swatch.title = t('textColour');
   const color = document.createElement('input');
   color.type = 'color';
   swatch.appendChild(color);
@@ -1464,7 +1489,7 @@ function ensureNoteToolbar() {
 
   const dec = document.createElement('button');
   dec.type = 'button';
-  dec.title = 'Decrease font size';
+  dec.title = t('decreaseFont');
   dec.innerHTML =
     '<span class="nt-a">A</span>' +
     '<svg class="nt-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
@@ -1472,7 +1497,7 @@ function ensureNoteToolbar() {
 
   const inc = document.createElement('button');
   inc.type = 'button';
-  inc.title = 'Increase font size';
+  inc.title = t('increaseFont');
   inc.innerHTML =
     '<span class="nt-a">A</span>' +
     '<svg class="nt-caret" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>';
@@ -1481,7 +1506,7 @@ function ensureNoteToolbar() {
   const bold = document.createElement('button');
   bold.type = 'button';
   bold.className = 'nt-bold';
-  bold.title = 'Bold (Ctrl/Cmd+B)';
+  bold.title = t('boldTitle');
   bold.textContent = 'B';
   bold.addEventListener('click', toggleActiveBold);
 
@@ -1491,7 +1516,7 @@ function ensureNoteToolbar() {
   const del = document.createElement('button');
   del.type = 'button';
   del.className = 'nt-del';
-  del.title = 'Delete note';
+  del.title = t('deleteNote');
   del.innerHTML =
     '<svg viewBox="0 0 24 24"><path d="M4 7h16"/>' +
     '<path d="M9 7V4.5h6V7"/><path d="M6 7l1 13h10l1-13"/></svg>';

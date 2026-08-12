@@ -1,0 +1,507 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PDF Note Taker — hero demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* ------------------------------------------------------------------
+     Hero for the landing page: a MacBook showing the extension, where
+     the + / - margin controls really work. Everything is inline and
+     self-contained — no fonts, no images, no libraries.
+
+     Scaling: every dimension is in `em`, and the root font-size below
+     is the single knob. One clamp() and the whole machine resizes.
+     ------------------------------------------------------------------ */
+
+  :root {
+    --ink-red:    #e0393e;
+    --ink-blue:   #1f6fd0;
+    --hl-yellow:  #ffe234;
+    --chip:       #f5c518;
+    --toolbar:    #1b1b1f;
+    --workspace:  #2c2c32;
+    --paper:      #ffffff;
+    --margin:     #f7f7f0;
+    --rule:       #d9d9cf;
+    --line:       #dcdcdc;
+    --line-dark:  #a9a9a9;
+    --page-fg:    #16161a;
+    --page-bg:    #ffffff;
+    --page-muted: #5c5c66;
+    --dot:        rgba(0, 0, 0, 0.10);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root { --page-fg: #ececf1; --page-bg: #141417; --page-muted: #9b9ba6;
+            --dot: rgba(255, 255, 255, 0.10); }
+  }
+  :root[data-theme="light"] { --page-fg: #16161a; --page-bg: #ffffff;
+            --page-muted: #5c5c66; --dot: rgba(0, 0, 0, 0.10); }
+  :root[data-theme="dark"]  { --page-fg: #ececf1; --page-bg: #141417;
+            --page-muted: #9b9ba6; --dot: rgba(255, 255, 255, 0.10); }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--page-fg);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 4vh 4vw;
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .hero { width: 100%; max-width: 62rem; text-align: center; }
+
+  /* The one scaling knob. The whole machine is 93.5em wide once the lid
+     padding and the base's overhang are counted, and body padding leaves
+     92vw of room — so 0.95vw can never overflow, at any viewport. No
+     minimum: on a narrow phone it is supposed to shrink to fit. */
+  .mac { font-size: min(0.95vw, 10.5px); display: inline-block; }
+
+  /* ---------------- MacBook shell ---------------- */
+
+  .mac-lid {
+    background: linear-gradient(#3a3a41, #24242a);
+    border-radius: 1.8em;
+    padding: 1.1em 1.1em 1.6em;
+    box-shadow:
+      0 0 0 0.12em #4a4a53,
+      0 2.4em 4em -1.2em rgba(0, 0, 0, 0.55);
+    position: relative;
+  }
+  .mac-screen {
+    position: relative;
+    width: 86em;
+    height: 53em;
+    background: var(--workspace);
+    border-radius: 0.7em;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  /* A sliver of menu bar for the notch to live in — without it the notch
+     hangs over the window's title bar, which never happens on a real Mac. */
+  .mac-menubar {
+    flex: none;
+    height: 1.7em;
+    background: #17171b;
+  }
+  /* Notch, so it reads as a modern MacBook rather than a generic slab. */
+  .mac-notch {
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 14em; height: 1.1em;
+    background: #0d0d10;
+    border-radius: 0 0 0.55em 0.55em;
+    z-index: 6;
+  }
+  .mac-chin {
+    text-align: center;
+    font-size: 0.85em;
+    letter-spacing: 0.14em;
+    color: #6f6f7a;
+    padding-top: 0.5em;
+  }
+  .mac-base {
+    width: 106%;
+    margin-left: -3%;
+    height: 1.1em;
+    background: linear-gradient(#b9bcc4, #85899220);
+    background-color: #9ba0a9;
+    border-radius: 0 0 0.9em 0.9em;
+    position: relative;
+    box-shadow: 0 0.5em 1.4em -0.4em rgba(0, 0, 0, 0.5);
+  }
+  /* The finger groove on the front lip. */
+  .mac-base::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 11em; height: 0.42em;
+    background: #7d828b;
+    border-radius: 0 0 0.4em 0.4em;
+  }
+
+  /* ---------------- App chrome ---------------- */
+
+  /* macOS window bar. Sits above the extension's own toolbar, so the stack
+     reads window > browser > document the way it does on a real Mac. */
+  .titlebar {
+    flex: none;
+    height: 3.2em;
+    background: #2f2f35;
+    display: flex;
+    align-items: center;
+    gap: 0.72em;
+    padding: 0 1.5em;
+    border-bottom: 0.1em solid #17171a;
+  }
+  .light {
+    width: 1.35em;
+    height: 1.35em;
+    border-radius: 50%;
+    /* Slight inner darkening at the bottom, as the real ones have. */
+    box-shadow: inset 0 -0.12em 0.12em rgba(0, 0, 0, 0.18);
+  }
+  .light.close    { background: #ff5f57; }
+  .light.minimise { background: #febc2e; }
+  .light.zoom     { background: #28c840; }
+
+  .toolbar {
+    flex: none;
+    height: 4.4em;
+    background: var(--toolbar);
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    padding: 0 1.5em;
+  }
+  .chip { width: 2.2em; height: 2.2em; border-radius: 0.5em; background: #3a3a41; }
+  .chip.active { background: var(--chip); }
+  .save {
+    margin-left: auto;
+    width: 7.2em; height: 2.5em;
+    border-radius: 0.6em;
+    background: var(--chip);
+  }
+
+  .workspace {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 2.2em 1.5em;
+    overflow: hidden;
+  }
+
+  /* ---------------- The document ---------------- */
+
+  .doc {
+    --step: 7.6em;          /* one margin step */
+    --ml: 0;                /* left margin, in steps */
+    --mr: 0;                /* right margin, in steps */
+    display: flex;
+    align-items: stretch;
+    box-shadow: 0 0.6em 2.2em rgba(0, 0, 0, 0.45);
+    height: 100%;
+    max-height: 38em;
+  }
+
+  .gutter {
+    width: calc(var(--ml) * var(--step));
+    background: var(--margin);
+    position: relative;
+    flex: none;
+    overflow: visible;
+    transition: width 0.5s cubic-bezier(0.22, 0.8, 0.28, 1);
+  }
+  .gutter.right { width: calc(var(--mr) * var(--step)); }
+
+  /* The dashed rules marking where the original page starts and ends. */
+  .gutter.left::after, .gutter.right::before {
+    content: "";
+    position: absolute; top: 0; bottom: 0;
+    border-left: 0.12em dashed var(--rule);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gutter.left::after { right: 0; }
+  .gutter.right::before { left: 0; }
+  .gutter.open::after, .gutter.open::before { opacity: 1; }
+
+  .page {
+    width: 30em;
+    flex: none;
+    background: var(--paper);
+    position: relative;
+    /* max() keeps room for the controls once they stop shrinking (below). */
+    padding: max(3.4em, 30px) 2.4em 2em;
+  }
+
+  /* Text placeholder lines. */
+  .lines { display: flex; flex-direction: column; gap: 0.95em; }
+  .lines i { display: block; height: 0.62em; border-radius: 0.31em; background: var(--line); }
+  .lines i.title { height: 0.85em; border-radius: 0.43em; background: var(--line-dark); width: 62%; }
+  .lines i.hl { background: var(--hl-yellow); }
+
+  /* ---------------- Margin controls ---------------- */
+
+  .ctl {
+    position: absolute;
+    top: max(0.9em, 3px);
+    display: flex;
+    gap: max(0.15em, 2px);
+    z-index: 4;
+  }
+  .ctl.tl { left: max(0.7em, 3px); }
+  .ctl.tr { right: max(0.7em, 3px); }
+
+  /* These are the one thing on the page a visitor is meant to press, so
+     they stop scaling down with the rest of the machine at 21px — 1.15em
+     of that clears the 24px minimum target size on a phone. */
+  .ctl button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-red);
+    font: 700 max(2em, 21px)/1 system-ui, sans-serif;
+    position: relative;
+    width: 1.15em;
+    height: 1.15em;
+    display: grid;
+    place-items: center;
+    border-radius: 0.22em;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.15s, transform 0.12s, opacity 0.15s;
+  }
+  .ctl button:hover { background: rgba(224, 57, 62, 0.13); }
+  .ctl button:active { transform: scale(0.86); }
+  .ctl button:focus-visible { outline: 0.1em solid var(--ink-red); outline-offset: 0.1em; }
+  .ctl button[disabled] { opacity: 0.28; cursor: default; }
+  .ctl button[disabled]:hover { background: transparent; }
+
+  /* A pulse on the + buttons until the visitor touches one. */
+  .doc.untouched .ctl button.plus::before {
+    content: "";
+    position: absolute;
+    inset: -0.12em;
+    border-radius: 50%;
+    border: 0.1em solid var(--ink-red);
+    animation: pulse 2s ease-out infinite;
+  }
+  @keyframes pulse {
+    0%   { transform: scale(0.7); opacity: 0.9; }
+    70%  { transform: scale(1.7); opacity: 0; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+
+  /* ---------------- Handwriting ---------------- */
+
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  svg.ink { pointer-events: none; z-index: 3; }
+
+  /* pathLength="1" normalises every path, so one rule draws them all. */
+  .mark {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset 0.75s ease, opacity 0.2s;
+  }
+  .mark.on { stroke-dashoffset: 0; opacity: 1; }
+  .mark.red  { stroke: var(--ink-red); }
+  .mark.blue { stroke: var(--ink-blue); }
+  .mark.grey { stroke: #b9b9ae; }
+
+  /* ---------------- Caption ---------------- */
+
+  .caption {
+    margin: 1.6rem auto 0;
+    max-width: 34rem;
+    color: var(--page-muted);
+    font-size: 0.95rem;
+  }
+  .caption b { color: var(--ink-red); font-weight: 700; }
+  .readout {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gutter, .mark, .arrowhead { transition: none; }
+    .doc.untouched .ctl button.plus::before { animation: none; }
+  }
+</style>
+
+<div class="hero">
+  <div class="mac">
+    <div class="mac-lid">
+      <div class="mac-screen">
+        <div class="mac-notch"></div>
+        <div class="mac-menubar" aria-hidden="true"></div>
+
+        <div class="titlebar" aria-hidden="true">
+          <span class="light close"></span>
+          <span class="light minimise"></span>
+          <span class="light zoom"></span>
+        </div>
+
+        <div class="toolbar" aria-hidden="true">
+          <span class="chip active"></span>
+          <span class="chip"></span>
+          <span class="chip"></span>
+          <span class="chip"></span>
+          <span class="chip"></span>
+          <span class="save"></span>
+        </div>
+
+        <div class="workspace">
+          <div class="doc untouched" id="doc">
+
+            <!-- LEFT MARGIN -->
+            <div class="gutter left" id="gutterL">
+              <svg class="ink" viewBox="0 0 100 300" preserveAspectRatio="none">
+                <path class="mark red"  data-at="1" pathLength="1" stroke-width="3"
+                      d="M18 42 q7 -18 14 0 t14 0 t14 0 t14 0" />
+                <path class="mark red"  data-at="1" pathLength="1" stroke-width="2.6"
+                      d="M18 56 h56" />
+                <path class="mark grey" data-at="1" pathLength="1" stroke-width="2.6"
+                      d="M18 92 q10 -6 20 0 t20 0" />
+                <path class="mark grey" data-at="1" pathLength="1" stroke-width="2.6"
+                      d="M18 112 q10 -6 20 0 t20 0" />
+                <path class="mark red"  data-at="2" pathLength="1" stroke-width="2.6"
+                      d="M18 152 q9 -14 18 0 t18 0" />
+                <path class="mark grey" data-at="2" pathLength="1" stroke-width="2.6"
+                      d="M18 176 h44" />
+              </svg>
+            </div>
+
+            <!-- PAGE -->
+            <div class="page">
+              <div class="ctl tl">
+                <button class="plus"  id="lPlus"  aria-label="Widen the left margin">+</button>
+                <button class="minus" id="lMinus" aria-label="Narrow the left margin">−</button>
+              </div>
+              <div class="ctl tr">
+                <button class="plus"  id="rPlus"  aria-label="Widen the right margin">+</button>
+                <button class="minus" id="rMinus" aria-label="Narrow the right margin">−</button>
+              </div>
+
+              <div class="lines">
+                <i class="title"></i>
+                <i style="width:96%"></i>
+                <i style="width:72%"></i>
+                <i class="hl" style="width:84%"></i>
+                <i style="width:90%"></i>
+                <i style="width:66%"></i>
+                <i style="width:93%"></i>
+                <i style="width:58%"></i>
+                <i style="width:88%"></i>
+                <i style="width:47%"></i>
+              </div>
+
+              <!-- No ink on the page itself: the whole point is that the
+                   notes live BESIDE the text, not scribbled over it. -->
+            </div>
+
+            <!-- RIGHT MARGIN -->
+            <div class="gutter right" id="gutterR">
+              <svg class="ink" viewBox="0 0 100 300" preserveAspectRatio="none">
+                <path class="mark blue" data-at="1" pathLength="1" stroke-width="4"
+                      d="M14 40 q8 -20 16 0 t16 0 t16 0" />
+                <path class="mark blue" data-at="1" pathLength="1" stroke-width="3"
+                      d="M14 74 q11 -8 22 0 t22 0 t22 0" />
+                <path class="mark blue" data-at="1" pathLength="1" stroke-width="3"
+                      d="M14 98 q11 -8 22 0 t22 0 t22 0" />
+                <path class="mark blue" data-at="2" pathLength="1" stroke-width="3"
+                      d="M14 122 q11 -8 22 0 t22 0 t11 0" />
+                <path class="mark blue" data-at="2" pathLength="1" stroke-width="3"
+                      d="M14 146 q11 -8 22 0 t22 0" />
+                <path class="mark blue" data-at="3" pathLength="1" stroke-width="3"
+                      d="M14 180 q11 -8 22 0 t22 0 t22 0" />
+                <path class="mark blue" data-at="3" pathLength="1" stroke-width="3"
+                      d="M14 204 q11 -8 22 0 t11 0" />
+              </svg>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="mac-chin">MacBook Pro</div>
+    </div>
+    <div class="mac-base"></div>
+  </div>
+
+  <p class="caption">
+    Press <b>+</b> to open a margin, <b>−</b> to close it. That blank space
+    becomes real page geometry — it's part of the PDF when you save.
+    <br><span class="readout" id="readout"></span>
+  </p>
+</div>
+
+<script>
+(() => {
+  const MAX = 3;
+  const doc      = document.getElementById('doc');
+  const gutterL  = document.getElementById('gutterL');
+  const gutterR  = document.getElementById('gutterR');
+  const readout  = document.getElementById('readout');
+  const btn = {
+    lPlus:  document.getElementById('lPlus'),
+    lMinus: document.getElementById('lMinus'),
+    rPlus:  document.getElementById('rPlus'),
+    rMinus: document.getElementById('rMinus'),
+  };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const state = { L: 0, R: 0 };
+
+  function render() {
+    doc.style.setProperty('--ml', state.L);
+    doc.style.setProperty('--mr', state.R);
+    gutterL.classList.toggle('open', state.L > 0);
+    gutterR.classList.toggle('open', state.R > 0);
+
+    const show = (el, step) => el.classList.toggle('on', step > 0);
+    gutterL.querySelectorAll('.mark').forEach(m => show(m, state.L - (+m.dataset.at - 1)));
+    gutterR.querySelectorAll('.mark').forEach(m => show(m, state.R - (+m.dataset.at - 1)));
+
+    btn.lMinus.disabled = state.L === 0;
+    btn.rMinus.disabled = state.R === 0;
+    btn.lPlus.disabled  = state.L === MAX;
+    btn.rPlus.disabled  = state.R === MAX;
+
+    const total = 1 + state.L + state.R;
+    readout.textContent =
+      `left margin ${state.L} · right margin ${state.R}` +
+      (total > 1 ? ` — the saved page is ${total}× the original width` : '');
+  }
+
+  // One press moves exactly one step, same invariant as the extension.
+  function step(side, delta, byUser) {
+    const next = Math.min(MAX, Math.max(0, state[side] + delta));
+    if (next === state[side]) return;
+    state[side] = next;
+    if (byUser) { stopDemo(); doc.classList.remove('untouched'); }
+    render();
+  }
+
+  btn.lPlus .addEventListener('click', () => step('L', +1, true));
+  btn.lMinus.addEventListener('click', () => step('L', -1, true));
+  btn.rPlus .addEventListener('click', () => step('R', +1, true));
+  btn.rMinus.addEventListener('click', () => step('R', -1, true));
+
+  // ---- Idle demo: shows the mechanic once, then hands over to the user ----
+  let timers = [];
+  function stopDemo() { timers.forEach(clearTimeout); timers = []; }
+  function runDemo() {
+    // Ends on the Cornell layout: narrow cue column left, wide notes right.
+    const script = [
+      [700, 'R', +1], [2200, 'R', +1], [3900, 'L', +1],
+    ];
+    script.forEach(([t, side, d]) => timers.push(setTimeout(() => step(side, d, false), t)));
+  }
+
+  if (reduced) {
+    state.L = 1; state.R = 2;              // finished state, no motion
+    doc.classList.remove('untouched');
+    render();
+  } else {
+    render();
+    // Only start once the hero is actually on screen.
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) { io.disconnect(); runDemo(); }
+    }, { threshold: 0.4 });
+    io.observe(doc);
+  }
+})();
+</script>

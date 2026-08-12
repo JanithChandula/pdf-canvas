@@ -274,6 +274,102 @@ body.tool-eraser .tb-contextual { display: none; }
   border: none; border-radius: 4px; padding: 4px 10px; cursor: pointer;
 }
 
+/* ---------- Right-to-left locales ---------- */
+
+/* The toolbar, banners and prose mirror, which is what an Arabic reader
+   expects. The document workspace must NOT: a page's left and right margins
+   are physical PDF geometry, the page canvas is positioned with a physical
+   `left`, and mirroring the stack would put a "left margin" on the right of
+   the paper and break every coordinate conversion in coords.js. So the
+   workspace is pinned back to LTR while everything around it flips. */
+[dir="rtl"] #pages,
+[dir="rtl"] .page-container,
+[dir="rtl"] #viewer-container { direction: ltr; }
+
+/* Put the scroll origin back on the left so a stretched page starts where the
+   page does, not where its right margin ends. */
+[dir="rtl"] #viewer-container { text-align: left; }
+
+/* Text notes are user content, not chrome — keep them LTR by default so a
+   Latin-script note typed in an Arabic UI still reads correctly. Notes carry
+   their own dir when the user types RTL text (the browser's auto handling). */
+[dir="rtl"] .annot-note .note-text { direction: ltr; text-align: start; }
+
+/* ---------- Full screen ---------- */
+
+/* One button, two glyphs: only the one matching the current state is drawn.
+   `body.is-fullscreen` is set from the fullscreenchange event, not from the
+   click, so pressing Esc or F11 keeps the button honest. */
+#btn-fullscreen .fs-exit { display: none; }
+body.is-fullscreen #btn-fullscreen .fs-enter { display: none; }
+body.is-fullscreen #btn-fullscreen .fs-exit { display: block; }
+
+/* The Fullscreen API paints the element's own background behind it; without
+   this the letterboxing around the page stack comes out black. */
+:fullscreen { background: var(--bg); }
+
+/* No API (or it was blocked) — don't offer a button that can't work. */
+body.no-fullscreen #btn-fullscreen { display: none; }
+
+/* ---------- Rating prompt ---------- */
+
+/* Deliberately a floating card, not a bar: it must never push the page
+   stack down or cover the toolbar the way the file-access banner does. */
+#rating-prompt {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 268px;
+  padding: 14px 16px 13px;
+  background: var(--toolbar-bg);
+  color: var(--toolbar-fg);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  z-index: 30;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#rating-prompt[hidden] { display: none; }
+#rating-prompt.in { opacity: 1; transform: none; }
+#rating-prompt strong { display: block; font-size: 13px; font-weight: 600; }
+#rating-prompt p {
+  margin: 4px 0 11px;
+  font-size: 12px;
+  color: var(--toolbar-muted);
+  line-height: 1.45;
+}
+.rating-actions { display: flex; gap: 6px; }
+#rating-prompt button {
+  font: inherit;
+  font-size: 12px;
+  border: none;
+  border-radius: 7px;
+  padding: 6px 12px;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--toolbar-fg);
+  transition: background-color 0.13s ease;
+}
+#rating-prompt button:hover { background: var(--surface-hover); }
+#rating-prompt button.primary { background: var(--accent); color: #fff; }
+#rating-prompt button.primary:hover { filter: brightness(1.1); }
+#rating-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px !important;
+  background: transparent !important;
+  color: var(--toolbar-muted) !important;
+  line-height: 1;
+}
+#rating-close:hover { color: var(--toolbar-fg) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #rating-prompt { transition: none; }
+}
+
 /* ---------- Viewer ---------- */
 
 #viewer-container {
@@ -285,14 +381,69 @@ body.tool-eraser .tb-contextual { display: none; }
 #empty-state {
   color: #d4d4d8;
   text-align: center;
-  padding-top: 18vh;
+  padding: 16vh 24px 24px;
 }
-#empty-state h1 { font-weight: 500; font-size: 22px; }
+
+/* Mark + wordmark on one baseline. */
+#empty-state .brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+#empty-state .brand-mark {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+}
+#empty-state .brand-word {
+  font-size: 38px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #f4f4f6;
+}
+/* Two-tone wordmark: the "pdf" half picks up the icon's accent. */
+#empty-state .brand-word em {
+  font-style: normal;
+  color: #6ea2f9;
+}
+#empty-state .brand-sub {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9b9ba6;
+}
 #empty-state button {
-  margin-top: 12px;
+  margin-top: 26px;
   background: var(--accent); color: white;
   border: none; border-radius: 6px;
   padding: 10px 22px; font-size: 15px; cursor: pointer;
+}
+#empty-state .brand-hint {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: #8b8b95;
+}
+#empty-state #empty-error {
+  margin: 18px auto 0;
+  max-width: 34em;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: rgba(133, 77, 14, 0.5);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  color: #fde68a;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+#empty-state #empty-error[hidden] { display: none; }
+
+@media (max-width: 420px) {
+  #empty-state .brand-mark { width: 44px; height: 44px; }
+  #empty-state .brand-word { font-size: 30px; }
 }
 
 #pages {

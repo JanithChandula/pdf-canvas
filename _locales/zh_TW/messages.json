@@ -1,0 +1,275 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "在任何 PDF 旁做筆記。加寬左側或右側頁邊距，然後手寫、螢光標示、輸入文字與繪圖，全部存進 PDF。"
+  },
+  "openPdf": {
+    "message": "開啟 PDF"
+  },
+  "openPdfTitle": {
+    "message": "開啟本機 PDF"
+  },
+  "openPdfButton": {
+    "message": "開啟 PDF…"
+  },
+  "addImage": {
+    "message": "新增圖片"
+  },
+  "addImageTitle": {
+    "message": "將圖片檔插入目前頁面（也可以拖放或貼上）"
+  },
+  "pageNumber": {
+    "message": "頁碼"
+  },
+  "pageNumberTitle": {
+    "message": "輸入頁碼後按 Enter 鍵"
+  },
+  "zoomIn": {
+    "message": "放大"
+  },
+  "zoomOut": {
+    "message": "縮小"
+  },
+  "toolPan": {
+    "message": "平移與選取"
+  },
+  "toolPanTitle": {
+    "message": "平移 / 選取 (V)"
+  },
+  "toolPen": {
+    "message": "筆"
+  },
+  "toolPenTitle": {
+    "message": "筆 (P)"
+  },
+  "toolArrow": {
+    "message": "箭頭"
+  },
+  "toolArrowTitle": {
+    "message": "箭頭 — 拖曳以指向某處 (A)"
+  },
+  "toolBox": {
+    "message": "方框"
+  },
+  "toolBoxTitle": {
+    "message": "方框 — 拖曳畫出空心矩形；按住 Shift 可畫正方形 (R)"
+  },
+  "toolHighlight": {
+    "message": "螢光筆"
+  },
+  "toolHighlightTitle": {
+    "message": "螢光筆 — 選取文字即可標示 (H)"
+  },
+  "toolText": {
+    "message": "文字註記"
+  },
+  "toolTextTitle": {
+    "message": "文字 — 點一下即可輸入註記 (T)"
+  },
+  "toolEraser": {
+    "message": "橡皮擦"
+  },
+  "toolEraserTitle": {
+    "message": "橡皮擦 (E)"
+  },
+  "penColor": {
+    "message": "筆與文字顏色"
+  },
+  "penColorTitle": {
+    "message": "筆 / 文字顏色"
+  },
+  "highlightColor": {
+    "message": "螢光筆顏色"
+  },
+  "penSize": {
+    "message": "筆的粗細"
+  },
+  "undo": {
+    "message": "復原"
+  },
+  "undoTitle": {
+    "message": "復原 (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "全螢幕"
+  },
+  "fullscreenTitle": {
+    "message": "全螢幕 (F)"
+  },
+  "fullscreenExit": {
+    "message": "結束全螢幕"
+  },
+  "fullscreenExitTitle": {
+    "message": "結束全螢幕（F 或 Esc）"
+  },
+  "save": {
+    "message": "儲存"
+  },
+  "saveTitle": {
+    "message": "將註解寫入 PDF 並存回同一個檔案（第一次儲存可能會詢問位置）"
+  },
+  "draftTitle": {
+    "message": "草稿自動儲存 — 編輯時註解會保存在這個瀏覽器中"
+  },
+  "brandSub": {
+    "message": "PDF 筆記與編輯"
+  },
+  "brandHint": {
+    "message": "…或者直接開啟任何 PDF 連結。"
+  },
+  "loadError": {
+    "message": "無法載入 $1（$2）。你仍然可以在上方開啟本機副本。"
+  },
+  "fileAccessBanner": {
+    "message": "這看起來是本機檔案。若要開啟本機 PDF，請為這個擴充功能啟用「允許存取檔案網址」，然後重新載入頁面。"
+  },
+  "openSettings": {
+    "message": "開啟擴充功能設定"
+  },
+  "dismiss": {
+    "message": "關閉"
+  },
+  "ratingTitle": {
+    "message": "喜歡 PDF Note Taker 嗎？"
+  },
+  "ratingBody": {
+    "message": "簡單評個分，能幫助更多人找到它。"
+  },
+  "ratingYes": {
+    "message": "去評分"
+  },
+  "ratingLater": {
+    "message": "暫時不要"
+  },
+  "savingPdf": {
+    "message": "正在儲存 PDF…"
+  },
+  "savingDraft": {
+    "message": "正在儲存草稿…"
+  },
+  "draftSaved": {
+    "message": "草稿已儲存"
+  },
+  "draftSaveFailed": {
+    "message": "草稿儲存失敗"
+  },
+  "savedTo": {
+    "message": "已儲存至 $1"
+  },
+  "savedReload": {
+    "message": "已儲存 — 重新載入分頁即可繼續"
+  },
+  "saveFailed": {
+    "message": "儲存失敗：$1"
+  },
+  "exportCharWarning": {
+    "message": "有 $1 則註記包含 $2 字元（$3）。\n\nPDF 格式需要為每種文字嵌入字型，而本擴充功能只嵌入拉丁文、希臘文和西里爾文。這些字元將被儲存為「?」。\n\n其他內容（筆跡、螢光標示、圖片以及其餘文字）不受影響。\n\n仍要儲存嗎？"
+  },
+  "addLeftMargin": {
+    "message": "新增左頁邊距 — 寫筆記用的空白"
+  },
+  "removeLeftMargin": {
+    "message": "移除左頁邊距"
+  },
+  "addRightMargin": {
+    "message": "新增右頁邊距 — 寫筆記用的空白"
+  },
+  "removeRightMargin": {
+    "message": "移除右頁邊距"
+  },
+  "removeImage": {
+    "message": "移除圖片"
+  },
+  "dragToMove": {
+    "message": "拖曳以移動"
+  },
+  "dragToResize": {
+    "message": "拖曳以調整文字方塊寬度"
+  },
+  "textColour": {
+    "message": "文字顏色"
+  },
+  "decreaseFont": {
+    "message": "縮小字級"
+  },
+  "increaseFont": {
+    "message": "放大字級"
+  },
+  "boldTitle": {
+    "message": "粗體 (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "刪除註記"
+  },
+  "tourStart": {
+    "message": "帶我看看"
+  },
+  "tourNext": {
+    "message": "下一步"
+  },
+  "tourBack": {
+    "message": "上一步"
+  },
+  "tourSkip": {
+    "message": "略過"
+  },
+  "tourDone": {
+    "message": "完成"
+  },
+  "tourClose": {
+    "message": "關閉導覽"
+  },
+  "tourStep": {
+    "message": "第 $1 步，共 $2 步"
+  },
+  "tourWelcomeTitle": {
+    "message": "歡迎使用 PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "把任何 PDF 變成筆記本 — 手寫、螢光標示、加入註記和圖片，然後把這些內容全部存回檔案。這是一段 30 秒的導覽。"
+  },
+  "tourOpenTitle": {
+    "message": "開啟一個 PDF 開始使用"
+  },
+  "tourOpenBody": {
+    "message": "開啟文件後，這裡就是你的工作區。點一下下方的「開啟 PDF」從電腦中選擇檔案 — 檔案載入後導覽會自動繼續。"
+  },
+  "tourOpenCta": {
+    "message": "開啟 PDF"
+  },
+  "tourToolsTitle": {
+    "message": "你的註解工具"
+  },
+  "tourToolsBody": {
+    "message": "筆用來手寫、箭頭用來指示，還有螢光筆、文字註記和橡皮擦。旁邊的顏色和粗細會套用到目前選取的工具。"
+  },
+  "tourMarginTitle": {
+    "message": "加寬頁面來寫筆記"
+  },
+  "tourMarginBody": {
+    "message": "招牌功能：將滑鼠移到任何頁面上，按下「+ 頁邊距」即可加寬頁面，在內文旁邊留出寫筆記的空白。"
+  },
+  "tourImagesTitle": {
+    "message": "新增圖片"
+  },
+  "tourImagesBody": {
+    "message": "用圖片按鈕插入螢幕截圖或圖表 — 也可以直接拖放或貼到頁面上。"
+  },
+  "tourSaveTitle": {
+    "message": "儲存進 PDF"
+  },
+  "tourSaveBody": {
+    "message": "完成後，按下儲存會把所有內容寫入 PDF 檔案本身，在任何閱讀器中都能開啟。編輯期間，你的成果也會以草稿形式自動儲存在這個瀏覽器中。"
+  },
+  "tourEndTitle": {
+    "message": "一切就緒！🎉"
+  },
+  "tourEndBody": {
+    "message": "導覽到此結束。選一個工具，開始標註你的 PDF 吧 — 你的成果會自動儲存。祝使用愉快！"
+  },
+  "tourEndCta": {
+    "message": "開始註解"
+  }
+}

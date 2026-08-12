@@ -1,0 +1,275 @@
+{
+  "appName": {
+    "message": "PDF Note Taker"
+  },
+  "appDesc": {
+    "message": "Prendi appunti accanto a qualsiasi PDF. Allarga il margine sinistro o destro, poi scrivi a mano, evidenzia e disegna: tutto nel PDF."
+  },
+  "openPdf": {
+    "message": "Apri PDF"
+  },
+  "openPdfTitle": {
+    "message": "Apri un PDF locale"
+  },
+  "openPdfButton": {
+    "message": "Apri PDF…"
+  },
+  "addImage": {
+    "message": "Aggiungi immagine"
+  },
+  "addImageTitle": {
+    "message": "Inserisci immagini nella pagina corrente (oppure trascinale o incollale)"
+  },
+  "pageNumber": {
+    "message": "Numero di pagina"
+  },
+  "pageNumberTitle": {
+    "message": "Digita un numero di pagina e premi Invio"
+  },
+  "zoomIn": {
+    "message": "Ingrandisci"
+  },
+  "zoomOut": {
+    "message": "Riduci"
+  },
+  "toolPan": {
+    "message": "Sposta e seleziona"
+  },
+  "toolPanTitle": {
+    "message": "Sposta / seleziona (V)"
+  },
+  "toolPen": {
+    "message": "Penna"
+  },
+  "toolPenTitle": {
+    "message": "Penna (P)"
+  },
+  "toolArrow": {
+    "message": "Freccia"
+  },
+  "toolArrowTitle": {
+    "message": "Freccia: trascina per indicare qualcosa (A)"
+  },
+  "toolBox": {
+    "message": "Rettangolo"
+  },
+  "toolBoxTitle": {
+    "message": "Rettangolo: trascina per disegnarlo vuoto; tieni premuto Maiusc per un quadrato (R)"
+  },
+  "toolHighlight": {
+    "message": "Evidenziatore"
+  },
+  "toolHighlightTitle": {
+    "message": "Evidenziatore: seleziona il testo per evidenziarlo (H)"
+  },
+  "toolText": {
+    "message": "Nota di testo"
+  },
+  "toolTextTitle": {
+    "message": "Testo: fai clic per scrivere una nota (T)"
+  },
+  "toolEraser": {
+    "message": "Gomma"
+  },
+  "toolEraserTitle": {
+    "message": "Gomma (E)"
+  },
+  "penColor": {
+    "message": "Colore di penna e testo"
+  },
+  "penColorTitle": {
+    "message": "Colore penna / testo"
+  },
+  "highlightColor": {
+    "message": "Colore evidenziatore"
+  },
+  "penSize": {
+    "message": "Spessore della penna"
+  },
+  "undo": {
+    "message": "Annulla"
+  },
+  "undoTitle": {
+    "message": "Annulla (Ctrl+Z)"
+  },
+  "fullscreen": {
+    "message": "Schermo intero"
+  },
+  "fullscreenTitle": {
+    "message": "Schermo intero (F)"
+  },
+  "fullscreenExit": {
+    "message": "Esci da schermo intero"
+  },
+  "fullscreenExitTitle": {
+    "message": "Esci da schermo intero (F o Esc)"
+  },
+  "save": {
+    "message": "Salva"
+  },
+  "saveTitle": {
+    "message": "Integra le annotazioni nel PDF e lo salva nello stesso file (la prima volta potrebbe chiederti dove)"
+  },
+  "draftTitle": {
+    "message": "Salvataggio automatico della bozza: le tue annotazioni restano in questo browser mentre lavori"
+  },
+  "brandSub": {
+    "message": "Note e modifica PDF"
+  },
+  "brandHint": {
+    "message": "…oppure apri semplicemente un link a un PDF."
+  },
+  "loadError": {
+    "message": "Impossibile caricare $1 ($2). Puoi comunque aprire una copia locale qui sopra."
+  },
+  "fileAccessBanner": {
+    "message": "Sembra un file locale. Per aprire i PDF locali, attiva «Consenti accesso agli URL dei file» per questa estensione, poi ricarica la pagina."
+  },
+  "openSettings": {
+    "message": "Apri le impostazioni dell’estensione"
+  },
+  "dismiss": {
+    "message": "Chiudi"
+  },
+  "ratingTitle": {
+    "message": "Ti piace PDF Note Taker?"
+  },
+  "ratingBody": {
+    "message": "Una recensione veloce aiuta altre persone a scoprirlo."
+  },
+  "ratingYes": {
+    "message": "Valuta"
+  },
+  "ratingLater": {
+    "message": "Non ora"
+  },
+  "savingPdf": {
+    "message": "Salvataggio del PDF…"
+  },
+  "savingDraft": {
+    "message": "Salvataggio bozza…"
+  },
+  "draftSaved": {
+    "message": "Bozza salvata"
+  },
+  "draftSaveFailed": {
+    "message": "Salvataggio della bozza non riuscito"
+  },
+  "savedTo": {
+    "message": "Salvato in $1"
+  },
+  "savedReload": {
+    "message": "Salvato: ricarica la scheda per continuare"
+  },
+  "saveFailed": {
+    "message": "Salvataggio non riuscito: $1"
+  },
+  "exportCharWarning": {
+    "message": "$1 nota/e contengono caratteri $2 ($3).\n\nIl formato PDF richiede un font incorporato per ogni scrittura e questa estensione incorpora solo latino, greco e cirillico. Quei caratteri verranno salvati come «?».\n\nTutto il resto — inchiostro, evidenziazioni, immagini e il resto del testo — non viene toccato.\n\nSalvare comunque?"
+  },
+  "addLeftMargin": {
+    "message": "Aggiungi margine sinistro: spazio bianco per le note"
+  },
+  "removeLeftMargin": {
+    "message": "Rimuovi il margine sinistro"
+  },
+  "addRightMargin": {
+    "message": "Aggiungi margine destro: spazio bianco per le note"
+  },
+  "removeRightMargin": {
+    "message": "Rimuovi il margine destro"
+  },
+  "removeImage": {
+    "message": "Rimuovi immagine"
+  },
+  "dragToMove": {
+    "message": "Trascina per spostare"
+  },
+  "dragToResize": {
+    "message": "Trascina per cambiare la larghezza del riquadro"
+  },
+  "textColour": {
+    "message": "Colore del testo"
+  },
+  "decreaseFont": {
+    "message": "Riduci la dimensione del carattere"
+  },
+  "increaseFont": {
+    "message": "Aumenta la dimensione del carattere"
+  },
+  "boldTitle": {
+    "message": "Grassetto (Ctrl/Cmd+B)"
+  },
+  "deleteNote": {
+    "message": "Elimina nota"
+  },
+  "tourStart": {
+    "message": "Mostrami"
+  },
+  "tourNext": {
+    "message": "Avanti"
+  },
+  "tourBack": {
+    "message": "Indietro"
+  },
+  "tourSkip": {
+    "message": "Salta"
+  },
+  "tourDone": {
+    "message": "Fine"
+  },
+  "tourClose": {
+    "message": "Chiudi il tour"
+  },
+  "tourStep": {
+    "message": "Passaggio $1 di $2"
+  },
+  "tourWelcomeTitle": {
+    "message": "Benvenuto in PDF Note Taker 👋"
+  },
+  "tourWelcomeBody": {
+    "message": "Trasforma qualsiasi PDF in un quaderno: scrivi a mano, evidenzia, aggiungi note e immagini, poi salva tutto nel file. Ecco un tour di 30 secondi."
+  },
+  "tourOpenTitle": {
+    "message": "Apri un PDF per iniziare"
+  },
+  "tourOpenBody": {
+    "message": "Questo sarà il tuo spazio di lavoro con un documento aperto. Fai clic su «Apri PDF» qui sotto per scegliere un file dal computer: il tour riprende da solo appena viene caricato."
+  },
+  "tourOpenCta": {
+    "message": "Apri PDF"
+  },
+  "tourToolsTitle": {
+    "message": "I tuoi strumenti di annotazione"
+  },
+  "tourToolsBody": {
+    "message": "Penna per scrivere a mano, frecce per indicare, evidenziatore, note di testo e gomma. Il colore e la dimensione accanto si applicano allo strumento attivo."
+  },
+  "tourMarginTitle": {
+    "message": "Allarga una pagina per le note"
+  },
+  "tourMarginBody": {
+    "message": "La funzione simbolo: passa il cursore su una pagina e premi «+ margine» per allargarla, creando spazio bianco accanto al testo dove scrivere le tue note."
+  },
+  "tourImagesTitle": {
+    "message": "Aggiungi immagini"
+  },
+  "tourImagesBody": {
+    "message": "Inserisci screenshot o diagrammi con il pulsante immagine, oppure trascinali o incollali direttamente sulla pagina."
+  },
+  "tourSaveTitle": {
+    "message": "Salva nel PDF"
+  },
+  "tourSaveBody": {
+    "message": "Quando hai finito, Salva integra tutto nel file PDF stesso, così si apre in qualsiasi lettore. Mentre modifichi, il lavoro viene salvato automaticamente come bozza in questo browser."
+  },
+  "tourEndTitle": {
+    "message": "Tutto pronto! 🎉"
+  },
+  "tourEndBody": {
+    "message": "Il tour è finito. Scegli uno strumento e inizia ad annotare il tuo PDF: il lavoro si salva automaticamente. Buone annotazioni!"
+  },
+  "tourEndCta": {
+    "message": "Inizia ad annotare"
+  }
+}

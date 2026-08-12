@@ -21,7 +21,10 @@ Worker, annotations persist in IndexedDB. No servers, no accounts.
 
 Then navigate to any `.pdf` URL — the viewer takes over. The toolbar icon
 opens an empty viewer with an *Open PDF…* picker, which works without any
-interception.
+interception. That opening screen carries the **sidepdf** brand lockup —
+the icon artwork redrawn as inline SVG so it stays crisp at logo size, the
+wordmark, and *PDF Note Taker & Editor* underneath. Load failures get their
+own `#empty-error` element rather than overwriting the tagline.
 
 ## Using it
 
@@ -38,6 +41,13 @@ interception.
   original page starts and ends. Margins are per page.
 - The toolbar page number is editable: type a page and press Enter (or just
   click away) to jump straight to it; it keeps tracking as you scroll.
+- **Full screen** (toolbar button or `F`, `Esc` to leave) hands the browser
+  chrome's height back to the page. It fullscreens the whole viewer rather
+  than just the page stack, so the toolbar comes along and you can still
+  annotate what you're reading. The button's icon and label follow
+  `fullscreenchange`, not the click, so pressing `Esc` or `F11` leaves it
+  showing the truth; where the API is unavailable the button is hidden
+  rather than offered and broken.
 - Tools live in a segmented control in the toolbar: **pan**, **pen**
   (pressure-sensitive with a stylus), **arrow** (drag tail→head to point at
   something), **box** (drag a hollow rectangle; hold Shift for a square),
@@ -70,10 +80,22 @@ interception.
   font-size buttons**, a **B (bold)** button, and delete. Select any part of
   the text and hit **B** (or `Ctrl/Cmd+B`) to bold just that range; with
   nothing selected it bolds the whole note. Bold survives export — the
-  baked PDF uses embedded Helvetica-Bold for those runs. Double-click to re-edit. Exported notes
-  are real selectable PDF text, wrapped to the box width using the embedded
-  Helvetica's own metrics (non-Latin characters display in the viewer but
-  degrade to `?` in the exported file).
+  baked PDF uses embedded Noto Sans Bold for those runs. Double-click to
+  re-edit. Exported notes are real selectable PDF text, wrapped to the box
+  width using the embedded font's own metrics.
+- **Scripts in exported notes.** You can *type* anything — the note editor is
+  a plain contenteditable, so IME composition (Japanese, Korean, Chinese),
+  Arabic, Hindi and Thai all work, display correctly and persist. What Save
+  can bake is narrower: the export embeds a subset of Noto Sans covering
+  Latin (all extensions), Greek, Cyrillic and Vietnamese, so **en, es, fr, de,
+  pt, it, nl, id, pl, tr, vi, ru, uk** survive intact. CJK needs a much larger
+  font; Arabic and Devanagari additionally need text *shaping* (joining forms,
+  conjuncts) that pdf-lib cannot do. Those characters are written as `?`, and
+  the viewer **asks for confirmation before saving** rather than corrupting
+  silently — ink, highlights, images and Latin text are never affected.
+  `viewer/text-coverage.js` holds the range list (generated from the shipped
+  fonts); `node tools/check-font-coverage.mjs` asserts the two agree, so the
+  warning can never drift from what the font really contains.
 - **Notes flow across pages.** Text that no longer fits above the bottom of
   its page continues into a note at the top of the next page, chaining as far
   as it needs to. Shortening the text pulls it back up again. Continuations
@@ -89,6 +111,19 @@ interception.
 - Images are the **lowest annotation layer**: ink strokes and typed notes go
   on top of them (in text mode, clicking an image places a note right on
   it), and the export bakes the same order.
+- Inserting an image **switches to the pan tool and selects it**, whichever
+  tool was active. Every other tool swallows the pointer before it reaches
+  an image — pen/arrow/box/eraser sit under the live canvas, and text turns
+  a click into a new note — so a freshly pasted image would otherwise have
+  an unreachable drag and resize handle.
+- After **five distinct documents** have been opened, a small card in the
+  bottom-right asks for a Chrome Web Store rating. Distinct, not five loads:
+  every Save reloads the baked file, so counting opens would ask someone who
+  has read one PDF. It never interrupts the first-run tour (it waits for the
+  next document), "Not now" requires five more documents before asking again,
+  and it gives up permanently after three dismissals. State lives in
+  `localStorage` under `pdfnt.rating.v1`; inspect or reset it with
+  `pdfNoteTaker.rating.state()` / `.reset()` / `.show()`.
 - Annotations **draft-autosave** to this browser (the "Draft saved"
   indicator), keyed by the PDF's content fingerprint, so they reattach and
   stay editable on reopen. This is separate from the Save button and never
@@ -141,13 +176,23 @@ viewer/
   onboarding.js          first-run guided tour (dependency-free coachmarks:
                          dimmed backdrop + spotlight + popover), shown once
                          per localStorage flag
+  i18n.js                chrome.i18n resolver + [data-i18n*] DOM pass; falls
+                         back to locale-fallback.js off the dev server, where
+                         chrome.i18n does not exist
+  locale-fallback.js     GENERATED English strings (tools/make-locales.mjs)
+  rating.js              store-rating prompt after five distinct documents
+_locales/<20 locales>/   messages.json per language; en is the source of truth
   export-worker.js       module Web Worker: pdf-lib expands MediaBox+CropBox
                          (rotation-aware), draws stroke outlines via
                          drawSvgPath, multiply-blended highlight rectangles,
                          typed notes as real text (embedded Helvetica), and
                          embeds images/notes upright on rotated pages
-libs/                    pdf.js, pdf.js worker, pdf-lib (ESM), perfect-freehand
-                         — all packaged locally (MV3 forbids remote code)
+libs/                    pdf.js, pdf.js worker, pdf-lib (ESM), perfect-freehand,
+                         @pdf-lib/fontkit (bundled with pako) — all packaged
+                         locally (MV3 forbids remote code)
+  fonts/                 Noto Sans Regular/Bold, subset to Latin+Greek+
+                         Cyrillic+Vietnamese (~100 KB each); embedded into
+                         exported PDFs for typed notes
   wasm/                  pdf.js on-demand decoders: OpenJPEG (JPEG2000),
                          JBIG2, QCMS (ICC color), + their nowasm JS fallbacks
   standard_fonts/        the 14 standard PDF fonts (pdf.js standardFontDataUrl)
@@ -180,6 +225,75 @@ Key invariants:
   `wasmUrl` and JPEG2000/JBIG2 images fail to decode ("OpenJPEG failed to
   initialize"). The manifest grants `'wasm-unsafe-eval'` so those decoders'
   WASM runs under the MV3 extension CSP.
+
+## Localisation
+
+The UI ships in 20 languages: `en`, `es`, `pt_BR`, `fr`, `de`, `it`, `nl`,
+`pl`, `tr`, `ru`, `uk`, `ja`, `ko`, `zh_CN`, `zh_TW`, `hi`, `ar`, `id`, `vi`,
+`th`. Chrome picks the locale from the browser's UI language; `en` is the
+`default_locale` fallback.
+
+- Markup opts in per attribute: `data-i18n` (textContent), `data-i18n-title`,
+  `data-i18n-label` (aria-label). JS uses `t('key')`, with `$1`/`$2`
+  substitution matching `chrome.i18n` semantics exactly.
+- `_locales/en/messages.json` is the **source of truth**.
+  `node tools/make-locales.mjs` validates every locale against it — key
+  parity, no unknown keys, no empty strings, and identical `$n` placeholders
+  (a translation that drops `$1` would silently swallow a filename at
+  runtime) — then regenerates `viewer/locale-fallback.js`.
+- `appDesc` doubles as the Chrome Web Store short description per language and
+  must stay under **132 characters** in every locale.
+- **RTL** (`ar`): the toolbar, banners and prose mirror, but `#pages` and
+  `.page-container` are pinned back to `direction: ltr`. A page's left and
+  right margins are *physical* PDF geometry and the canvas is positioned with
+  a physical `left`, so mirroring the workspace would put a "left margin" on
+  the wrong side of the paper and break every conversion in `coords.js`.
+- The extension **name is deliberately not localised** — it is a brand, and
+  translating it across 20 locales risks tripping the store's keyword-spam
+  review a second time.
+
+> Translations were produced by the author (machine-quality, not agency
+> reviewed). They are idiomatic but should get a native-speaker pass before
+> being treated as final, especially the store description in each locale.
+
+### Testing a locale
+
+Three levels, fastest first. Open the viewer's DevTools console for the first
+two.
+
+```js
+pdfNoteTaker.locales            // the 20 codes that ship
+pdfNoteTaker.locale('de')       // render in German (reloads)
+pdfNoteTaker.locale('ar')       // RTL
+pdfNoteTaker.locale(null)       // back to the browser's own language
+pdfNoteTaker.localeAudit()      // layout damage in the current locale
+```
+
+`locale()` stashes the whole message table in `localStorage` and reloads, so
+the override is readable *synchronously* at module load — that is what lets it
+cover the tour, whose strings are built at import time. It overrides only what
+the viewer renders.
+
+`localeAudit()` catches the failure mode that actually bites: translated UI
+breaks through **length**, not wrong words. German and Russian labels run ~40%
+past English. It reports any element overflowing its box, whether the toolbar
+has wrapped to a second row, and whether the document scrolls horizontally.
+A clean result is `toolbarRows: 1`, `clipped: []`, `documentScrollsX: false`.
+
+Finally, verify **one** locale for real, because the override does not
+exercise Chrome's own locale negotiation (`pt_BR` vs `pt`, region fallback,
+and whether `default_locale` resolves when a language is missing):
+
+```sh
+# macOS — a throwaway profile in German, leaving your main profile alone
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \
+  --lang=de --user-data-dir=/tmp/chrome-de
+```
+
+Then load the unpacked extension there and confirm the toolbar, the tour and
+the store description all come up in German. `chrome://settings/languages`
+(move a language to the top, then restart Chrome) does the same thing to your
+main profile.
 
 ## Publishing
 
