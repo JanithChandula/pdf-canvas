@@ -352,6 +352,21 @@ node tools/dev-server.mjs
 # open http://localhost:8321/viewer/viewer.html?file=/tools/fixtures/sample.pdf
 ```
 
+There is no compile step — plain ES modules with vendored libraries, so
+editing a file and reloading is the whole loop. To produce the Web Store
+upload:
+
+```sh
+./tools/package.sh     # validate + zip -> ../pdf-note-taker-build/
+```
+
+Checks that run on their own, and inside the packaging script:
+
+```sh
+node tools/make-locales.mjs          # validate 20 locales, regenerate the fallback
+node tools/check-font-coverage.mjs   # export fonts vs declared ranges
+```
+
 The viewer is plain web tech, so everything except URL interception can be
 exercised without loading the extension. Generate test PDFs (plain,
 CropBox≠MediaBox, rotated pages) with `tools/make-fixtures.mjs` (needs
