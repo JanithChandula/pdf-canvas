@@ -131,17 +131,23 @@
   "dismiss": {
     "message": "닫기"
   },
-  "ratingTitle": {
-    "message": "PDF Note Taker가 마음에 드시나요?"
+  "rateTitle": {
+    "message": "SidePDF를 평가해 주세요"
   },
-  "ratingBody": {
-    "message": "간단한 별점이 다른 분들이 찾는 데 도움이 됩니다."
+  "rateBody": {
+    "message": "여러분의 리뷰는 저희에게 소중합니다. SidePDF는 무료입니다. 광고도, 계정도, 유료 결제도 없습니다. 리뷰는 다른 사람들이 이 확장 프로그램을 찾는 가장 중요한 방법입니다."
   },
-  "ratingYes": {
-    "message": "평가하기"
+  "rateSubmit": {
+    "message": "제출"
   },
-  "ratingLater": {
-    "message": "나중에"
+  "rateNoThanks": {
+    "message": "아니요, 괜찮습니다"
+  },
+  "rateStarsLabel": {
+    "message": "평점"
+  },
+  "rateStarN": {
+    "message": "별 $1개"
   },
   "savingPdf": {
     "message": "PDF 저장 중…"
@@ -234,16 +240,16 @@
     "message": "$2단계 중 $1단계"
   },
   "tourWelcomeTitle": {
-    "message": "PDF Note Taker에 오신 것을 환영합니다 👋"
+    "message": "SidePDF에 오신 것을 환영합니다"
   },
   "tourWelcomeBody": {
-    "message": "어떤 PDF든 공책으로 바꿔 보세요. 손글씨를 쓰고, 형광펜으로 강조하고, 메모와 이미지를 넣은 뒤 파일에 그대로 저장할 수 있습니다. 30초짜리 둘러보기를 준비했습니다."
+    "message": "어떤 PDF에도 손글씨, 형광펜, 타이핑을 하고 파일에 그대로 저장하세요. 30초짜리 둘러보기입니다."
   },
   "tourOpenTitle": {
     "message": "PDF를 열어 시작하세요"
   },
   "tourOpenBody": {
-    "message": "문서를 열면 이곳이 작업 공간이 됩니다. 아래 ‘PDF 열기’를 클릭해 컴퓨터에서 파일을 선택하세요. 파일이 열리면 둘러보기가 자동으로 이어집니다."
+    "message": "아래 ‘PDF 열기’를 눌러 파일을 선택하세요. 파일이 열리면 둘러보기가 이어집니다."
   },
   "tourOpenCta": {
     "message": "PDF 열기"
@@ -252,37 +258,37 @@
     "message": "주석 도구"
   },
   "tourToolsBody": {
-    "message": "손글씨용 펜, 가리키기용 화살표, 형광펜, 텍스트 메모, 지우개가 있습니다. 옆의 색상과 크기는 선택한 도구에 적용됩니다."
+    "message": "펜, 화살표, 사각형, 형광펜, 텍스트, 지우개. 옆의 색상과 크기는 선택한 도구에 적용됩니다."
   },
   "tourMarginTitle": {
     "message": "메모할 수 있게 페이지 넓히기"
   },
   "tourMarginBody": {
-    "message": "핵심 기능입니다. 아무 페이지에나 마우스를 올리고 ‘+ 여백’을 누르면 페이지가 넓어지면서 본문 옆에 메모를 쓸 빈 공간이 생깁니다."
+    "message": "핵심 기능입니다. 페이지에 마우스를 올리고 + 를 누르면 넓어지면서 본문 옆에 메모 공간이 생깁니다."
   },
   "tourInsertTitle": {
     "message": "나만의 페이지 추가"
   },
   "tourInsertBody": {
-    "message": "여백만으로 부족하신가요? 페이지 아래쪽 가장자리의 + 를 누르면 그 아래에 빈 페이지가 삽입됩니다. 다른 페이지처럼 쓰고 그리고 붙여넣을 수 있으며, 저장한 PDF에서는 실제 페이지가 됩니다."
+    "message": "여백만으로 부족한가요? 페이지 아래쪽 + 로 그 아래에 빈 페이지를 통째로 추가할 수 있습니다."
   },
   "tourImagesTitle": {
     "message": "이미지 추가"
   },
   "tourImagesBody": {
-    "message": "이미지 버튼으로 스크린샷이나 도표를 넣을 수 있습니다. 페이지에 바로 끌어다 놓거나 붙여넣어도 됩니다."
+    "message": "이미지 버튼으로 스크린샷이나 도표를 넣거나, 페이지에 바로 끌어다 놓으세요."
   },
   "tourSaveTitle": {
     "message": "PDF에 저장"
   },
   "tourSaveBody": {
-    "message": "작업을 마치면 저장 버튼이 모든 내용을 PDF 파일 자체에 새겨 넣어 어떤 뷰어에서도 열립니다. 편집하는 동안에는 이 브라우저에 임시 저장도 됩니다."
+    "message": "저장하면 모든 것이 PDF 자체에 새겨져 어디서나 열립니다. 작업 중에는 임시 저장됩니다."
   },
   "tourEndTitle": {
-    "message": "모두 준비됐습니다! 🎉"
+    "message": "모두 준비됐습니다!"
   },
   "tourEndBody": {
-    "message": "둘러보기는 여기까지입니다. 도구를 골라 PDF에 표시해 보세요. 작업 내용은 자동으로 저장됩니다. 즐겁게 사용하세요!"
+    "message": "도구를 골라 PDF에 표시해 보세요. 작업 내용은 자동으로 저장됩니다. 즐겁게 사용하세요!"
   },
   "tourEndCta": {
     "message": "주석 시작하기"

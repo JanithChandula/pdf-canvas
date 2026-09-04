@@ -131,17 +131,23 @@
   "dismiss": {
     "message": "Zamknij"
   },
-  "ratingTitle": {
-    "message": "Podoba Ci się PDF Note Taker?"
+  "rateTitle": {
+    "message": "Jak oceniasz SidePDF?"
   },
-  "ratingBody": {
-    "message": "Krótka ocena pomoże innym go znaleźć."
+  "rateBody": {
+    "message": "Twoja recenzja jest dla nas cenna. SidePDF jest darmowy — bez reklam, bez konta, bez opłat. Recenzja to główny sposób, w jaki inni go znajdują."
   },
-  "ratingYes": {
-    "message": "Oceń"
+  "rateSubmit": {
+    "message": "Wyślij"
   },
-  "ratingLater": {
-    "message": "Nie teraz"
+  "rateNoThanks": {
+    "message": "Nie, dziękuję"
+  },
+  "rateStarsLabel": {
+    "message": "Ocena"
+  },
+  "rateStarN": {
+    "message": "$1 gwiazdek"
   },
   "savingPdf": {
     "message": "Zapisywanie PDF…"
@@ -234,16 +240,16 @@
     "message": "Krok $1 z $2"
   },
   "tourWelcomeTitle": {
-    "message": "Witamy w PDF Note Taker 👋"
+    "message": "Witamy w SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Zamień dowolny PDF w notatnik — pisz odręcznie, zakreślaj, dodawaj notatki i obrazy, a potem zapisz wszystko z powrotem do pliku. Oto 30-sekundowy przewodnik."
+    "message": "Pisz odręcznie, zakreślaj i wpisuj tekst na dowolnym PDF-ie, a potem zapisz wszystko w pliku. Oto 30-sekundowy przewodnik."
   },
   "tourOpenTitle": {
     "message": "Otwórz PDF, aby zacząć"
   },
   "tourOpenBody": {
-    "message": "Tak wygląda Twój obszar roboczy po otwarciu dokumentu. Kliknij „Otwórz PDF” poniżej, aby wybrać plik z komputera — przewodnik ruszy dalej automatycznie po jego wczytaniu."
+    "message": "Kliknij „Otwórz PDF”, aby wybrać plik. Przewodnik ruszy dalej, gdy tylko się wczyta."
   },
   "tourOpenCta": {
     "message": "Otwórz PDF"
@@ -252,37 +258,37 @@
     "message": "Twoje narzędzia do adnotacji"
   },
   "tourToolsBody": {
-    "message": "Pióro do pisma odręcznego, strzałki do wskazywania, zakreślacz, notatki tekstowe i gumka. Kolor i rozmiar obok dotyczą aktywnego narzędzia."
+    "message": "Pióro, strzałka, ramka, zakreślacz, tekst i gumka. Kolor i rozmiar obok dotyczą aktywnego narzędzia."
   },
   "tourMarginTitle": {
     "message": "Poszerz stronę na notatki"
   },
   "tourMarginBody": {
-    "message": "Kluczowa funkcja: najedź na dowolną stronę i naciśnij „+ margines”, aby ją poszerzyć — obok tekstu pojawi się puste miejsce na Twoje notatki."
+    "message": "Kluczowa funkcja: najedź na stronę i naciśnij +, aby ją poszerzyć — obok tekstu pojawi się miejsce na notatki."
   },
   "tourInsertTitle": {
     "message": "Dodaj własną stronę"
   },
   "tourInsertBody": {
-    "message": "Potrzebujesz więcej miejsca niż daje margines? + na dolnej krawędzi strony wstawia poniżej pustą stronę — pisz, rysuj i wklejaj na niej jak na każdej innej. Stanie się prawdziwą stroną w zapisanym PDF-ie."
+    "message": "Potrzebujesz więcej niż margines? + na dolnej krawędzi dodaje poniżej całą pustą stronę."
   },
   "tourImagesTitle": {
     "message": "Dodawaj obrazy"
   },
   "tourImagesBody": {
-    "message": "Wstawiaj zrzuty ekranu lub diagramy przyciskiem obrazu — albo po prostu przeciągnij je lub wklej bezpośrednio na stronę."
+    "message": "Wstaw zrzuty ekranu lub diagramy przyciskiem obrazu albo przeciągnij je na stronę."
   },
   "tourSaveTitle": {
     "message": "Zapisz w pliku PDF"
   },
   "tourSaveBody": {
-    "message": "Po zakończeniu przycisk Zapisz trwale osadza wszystko w samym pliku PDF, więc otworzy się w każdym czytniku. Podczas edycji praca jest też automatycznie zapisywana jako wersja robocza w tej przeglądarce."
+    "message": "Zapisz osadza wszystko w samym PDF-ie, więc otworzy się wszędzie. Wersja robocza zapisuje się na bieżąco."
   },
   "tourEndTitle": {
-    "message": "Wszystko gotowe! 🎉"
+    "message": "Wszystko gotowe!"
   },
   "tourEndBody": {
-    "message": "To koniec przewodnika. Wybierz narzędzie i zacznij pracę nad swoim PDF-em — postępy zapisują się automatycznie. Udanego notowania!"
+    "message": "Wybierz narzędzie i zacznij pracę nad PDF-em. Postępy zapisują się automatycznie. Udanego notowania!"
   },
   "tourEndCta": {
     "message": "Zacznij robić notatki"

@@ -131,17 +131,23 @@
   "dismiss": {
     "message": "Sluiten"
   },
-  "ratingTitle": {
-    "message": "Bevalt PDF Note Taker?"
+  "rateTitle": {
+    "message": "Hoe zou je SidePDF beoordelen?"
   },
-  "ratingBody": {
-    "message": "Een korte beoordeling helpt anderen om het te vinden."
+  "rateBody": {
+    "message": "Jouw beoordeling is waardevol voor ons. SidePDF is gratis — geen advertenties, geen account, geen betaalmuur. Een beoordeling is de belangrijkste manier waarop anderen het vinden."
   },
-  "ratingYes": {
-    "message": "Beoordelen"
+  "rateSubmit": {
+    "message": "Verzenden"
   },
-  "ratingLater": {
-    "message": "Niet nu"
+  "rateNoThanks": {
+    "message": "Nee, bedankt"
+  },
+  "rateStarsLabel": {
+    "message": "Beoordeling"
+  },
+  "rateStarN": {
+    "message": "$1 sterren"
   },
   "savingPdf": {
     "message": "PDF opslaan…"
@@ -234,16 +240,16 @@
     "message": "Stap $1 van $2"
   },
   "tourWelcomeTitle": {
-    "message": "Welkom bij PDF Note Taker 👋"
+    "message": "Welkom bij SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Maak van elke PDF een notitieboek — schrijf met de hand, markeer, voeg notities en afbeeldingen toe en sla alles op in het bestand zelf. Hier is een rondleiding van 30 seconden."
+    "message": "Schrijf, markeer en typ op elke PDF — en sla alles op in het bestand zelf. Hier is een rondleiding van 30 seconden."
   },
   "tourOpenTitle": {
     "message": "Open een PDF om te beginnen"
   },
   "tourOpenBody": {
-    "message": "Dit is je werkruimte zodra er een document open is. Klik hieronder op ‘PDF openen’ om een bestand van je computer te kiezen — de rondleiding gaat vanzelf verder zodra het geladen is."
+    "message": "Klik op ‘PDF openen’ om een bestand te kiezen. De rondleiding gaat verder zodra het geladen is."
   },
   "tourOpenCta": {
     "message": "PDF openen"
@@ -252,37 +258,37 @@
     "message": "Je annotatiegereedschap"
   },
   "tourToolsBody": {
-    "message": "Een pen om te schrijven, pijlen om iets aan te wijzen, een markeerstift, tekstnotities en een gum. De kleur en grootte ernaast gelden voor het actieve gereedschap."
+    "message": "Pen, pijl, kader, markeerstift, tekst en gum. De kleur en grootte ernaast gelden voor het actieve gereedschap."
   },
   "tourMarginTitle": {
     "message": "Maak een pagina breder voor notities"
   },
   "tourMarginBody": {
-    "message": "De kernfunctie: beweeg over een pagina en druk op ‘+ marge’ om die te verbreden. Zo ontstaat lege ruimte naast de tekst om je notities in te schrijven."
+    "message": "De kernfunctie: beweeg over een pagina en druk op + om die te verbreden, met lege ruimte naast de tekst."
   },
   "tourInsertTitle": {
     "message": "Voeg een eigen pagina toe"
   },
   "tourInsertBody": {
-    "message": "Meer ruimte nodig dan een marge biedt? De + op de onderrand van een pagina voegt er een lege pagina onder in — schrijf, teken en plak erop als op elke andere pagina. Het wordt een echte pagina in de opgeslagen PDF."
+    "message": "Meer nodig dan een marge? De + op de onderrand voegt er een hele lege pagina onder in."
   },
   "tourImagesTitle": {
     "message": "Afbeeldingen toevoegen"
   },
   "tourImagesBody": {
-    "message": "Voeg schermafbeeldingen of diagrammen toe met de afbeeldingsknop — of sleep ze er gewoon in of plak ze direct op de pagina."
+    "message": "Voeg schermafbeeldingen of diagrammen toe met de afbeeldingsknop, of sleep ze op de pagina."
   },
   "tourSaveTitle": {
     "message": "Opslaan in de PDF"
   },
   "tourSaveBody": {
-    "message": "Als je klaar bent, zet Opslaan alles vast in het PDF-bestand zelf, zodat het in elke lezer opent. Tijdens het bewerken wordt je werk ook automatisch als concept in deze browser bewaard."
+    "message": "Opslaan zet alles vast in de PDF zelf, dus die opent overal. Concepten worden tijdens het werken bewaard."
   },
   "tourEndTitle": {
-    "message": "Je bent er klaar voor! 🎉"
+    "message": "Je bent er klaar voor!"
   },
   "tourEndBody": {
-    "message": "Dat was de rondleiding. Kies een gereedschap en begin met annoteren — je werk wordt automatisch opgeslagen. Veel plezier!"
+    "message": "Kies een gereedschap en begin met annoteren. Je werk wordt automatisch opgeslagen. Veel plezier!"
   },
   "tourEndCta": {
     "message": "Beginnen met annoteren"

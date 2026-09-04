@@ -29,7 +29,10 @@ own `#empty-error` element rather than overwriting the tagline.
 ## Using it
 
 - **First-run tour**: a short guided tour spotlights the tools, page
-  stretching, inserting a blank page, images, and Save. Opening straight into a PDF runs the full
+  stretching, inserting a blank page, images, and Save. The opening step is a
+  wide two-column modal (illustration drawn inline as SVG, `welcomeArt()`);
+  every later step is a compact coachmark with a pointer aimed at whatever it
+  describes. Opening straight into a PDF runs the full
   tour continuously; launching the empty viewer (toolbar icon, no PDF) starts
   the tour too but with an extra **“Open a PDF”** gate step — it pauses there
   and auto-continues into the rest once you open a file. It shows once
@@ -129,14 +132,22 @@ own `#empty-error` element rather than overwriting the tagline.
   an image — pen/arrow/box/eraser sit under the live canvas, and text turns
   a click into a new note — so a freshly pasted image would otherwise have
   an unreachable drag and resize handle.
-- After **five distinct documents** have been opened, a small card in the
-  bottom-right asks for a Chrome Web Store rating. Distinct, not five loads:
-  every Save reloads the baked file, so counting opens would ask someone who
-  has read one PDF. It never interrupts the first-run tour (it waits for the
-  next document), "Not now" requires five more documents before asking again,
-  and it gives up permanently after three dismissals. State lives in
-  `localStorage` under `pdfnt.rating.v1`; inspect or reset it with
-  `pdfNoteTaker.rating.state()` / `.reset()` / `.show()`.
+- **Rating ask.** A wide two-column modal in the same language as the tour's
+  opening step: navy illustration panel, azure copy, white pill for the
+  primary action. Title, a line explaining that the extension is free and a
+  review is how people find it, five stars pre-filled at 5, and Submit. Two
+  triggers feed one
+  state machine (`pdfnt.rating.v1`) so nobody is ever asked twice:
+  **5 seconds after the first successful save** (the primary one — the user
+  has just produced a file they can keep), or after **five distinct
+  documents** for people who annotate but never save. Distinct, not five
+  loads: every Save reloads the baked file, so counting opens would ask
+  someone who has read one PDF. It never interrupts the first-run tour.
+  There is no visible decline button — **Escape or a click on the backdrop**
+  dismisses it, each counting as one ask, and it gives up permanently after
+  three. Submit opens the store's review page in a new tab
+  and never asks again — *any* score goes to the store, so this is not review
+  gating. Reset it with `pdfNoteTaker.rating.reset()`.
 - Annotations **draft-autosave** to this browser (the "Draft saved"
   indicator), keyed by the PDF's content fingerprint, so they reattach and
   stay editable on reopen. This is separate from the Save button and never
@@ -188,6 +199,7 @@ viewer/
                          on-screen and exported ink match exactly
   store.js               IndexedDB (docs + image blobs), keyed by PDF.js
                          fingerprint
+  confetti.js            one-shot celebration on the first successful save
   onboarding.js          first-run guided tour (dependency-free coachmarks:
                          dimmed backdrop + spotlight + popover), shown once
                          per localStorage flag

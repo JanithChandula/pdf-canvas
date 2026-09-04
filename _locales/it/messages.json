@@ -131,17 +131,23 @@
   "dismiss": {
     "message": "Chiudi"
   },
-  "ratingTitle": {
-    "message": "Ti piace PDF Note Taker?"
+  "rateTitle": {
+    "message": "Come valuteresti SidePDF?"
   },
-  "ratingBody": {
-    "message": "Una recensione veloce aiuta altre persone a scoprirlo."
+  "rateBody": {
+    "message": "La tua recensione è preziosa per noi. SidePDF è gratuito: niente pubblicità, niente account, niente paywall. Una recensione è il modo principale in cui gli altri lo scoprono."
   },
-  "ratingYes": {
-    "message": "Valuta"
+  "rateSubmit": {
+    "message": "Invia"
   },
-  "ratingLater": {
-    "message": "Non ora"
+  "rateNoThanks": {
+    "message": "No, grazie"
+  },
+  "rateStarsLabel": {
+    "message": "Valutazione"
+  },
+  "rateStarN": {
+    "message": "$1 stelle"
   },
   "savingPdf": {
     "message": "Salvataggio del PDF…"
@@ -234,16 +240,16 @@
     "message": "Passaggio $1 di $2"
   },
   "tourWelcomeTitle": {
-    "message": "Benvenuto in PDF Note Taker 👋"
+    "message": "Benvenuto in SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Trasforma qualsiasi PDF in un quaderno: scrivi a mano, evidenzia, aggiungi note e immagini, poi salva tutto nel file. Ecco un tour di 30 secondi."
+    "message": "Scrivi a mano, evidenzia e digita su qualsiasi PDF, poi salva tutto nel file. Ecco un tour di 30 secondi."
   },
   "tourOpenTitle": {
     "message": "Apri un PDF per iniziare"
   },
   "tourOpenBody": {
-    "message": "Questo sarà il tuo spazio di lavoro con un documento aperto. Fai clic su «Apri PDF» qui sotto per scegliere un file dal computer: il tour riprende da solo appena viene caricato."
+    "message": "Fai clic su «Apri PDF» per scegliere un file. Il tour riprende appena viene caricato."
   },
   "tourOpenCta": {
     "message": "Apri PDF"
@@ -252,37 +258,37 @@
     "message": "I tuoi strumenti di annotazione"
   },
   "tourToolsBody": {
-    "message": "Penna per scrivere a mano, frecce per indicare, evidenziatore, note di testo e gomma. Il colore e la dimensione accanto si applicano allo strumento attivo."
+    "message": "Penna, freccia, rettangolo, evidenziatore, testo e gomma. Colore e dimensione accanto valgono per lo strumento attivo."
   },
   "tourMarginTitle": {
     "message": "Allarga una pagina per le note"
   },
   "tourMarginBody": {
-    "message": "La funzione simbolo: passa il cursore su una pagina e premi «+ margine» per allargarla, creando spazio bianco accanto al testo dove scrivere le tue note."
+    "message": "La funzione simbolo: passa su una pagina e premi + per allargarla, creando spazio accanto al testo per le note."
   },
   "tourInsertTitle": {
     "message": "Aggiungi una pagina tua"
   },
   "tourInsertBody": {
-    "message": "Ti serve più spazio di un margine? Il + sul bordo inferiore di una pagina ne inserisce una vuota sotto: scrivici, disegna e incolla come su qualsiasi altra. Diventa una pagina vera nel PDF salvato."
+    "message": "Ti serve più di un margine? Il + sul bordo inferiore aggiunge sotto un'intera pagina vuota."
   },
   "tourImagesTitle": {
     "message": "Aggiungi immagini"
   },
   "tourImagesBody": {
-    "message": "Inserisci screenshot o diagrammi con il pulsante immagine, oppure trascinali o incollali direttamente sulla pagina."
+    "message": "Inserisci screenshot o diagrammi con il pulsante immagine, o trascinali direttamente sulla pagina."
   },
   "tourSaveTitle": {
     "message": "Salva nel PDF"
   },
   "tourSaveBody": {
-    "message": "Quando hai finito, Salva integra tutto nel file PDF stesso, così si apre in qualsiasi lettore. Mentre modifichi, il lavoro viene salvato automaticamente come bozza in questo browser."
+    "message": "Salva integra tutto nel PDF stesso, così si apre ovunque. La bozza si salva mentre lavori."
   },
   "tourEndTitle": {
-    "message": "Tutto pronto! 🎉"
+    "message": "Tutto pronto!"
   },
   "tourEndBody": {
-    "message": "Il tour è finito. Scegli uno strumento e inizia ad annotare il tuo PDF: il lavoro si salva automaticamente. Buone annotazioni!"
+    "message": "Scegli uno strumento e inizia ad annotare il PDF. Il lavoro si salva da solo. Buone annotazioni!"
   },
   "tourEndCta": {
     "message": "Inizia ad annotare"

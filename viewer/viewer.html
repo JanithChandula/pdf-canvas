@@ -104,14 +104,64 @@
     <button id="btn-banner-close" aria-label="Dismiss" data-i18n-label="dismiss">✕</button>
   </div>
 
-  <div id="rating-prompt" role="dialog" aria-labelledby="rating-title" hidden>
-    <button id="rating-close" aria-label="Dismiss" data-i18n-label="dismiss">✕</button>
-    <strong id="rating-title" data-i18n="ratingTitle">Enjoying PDF Note Taker?</strong>
-    <p data-i18n="ratingBody">A quick rating helps other people find it.</p>
-    <div class="rating-actions">
-      <button id="rating-yes" class="primary" data-i18n="ratingYes">Rate it</button>
-      <button id="rating-later" data-i18n="ratingLater">Not now</button>
+  <!-- Rating ask. One modal, two triggers (first save, or five documents);
+       rating.js keeps a single "already asked" state so nobody sees both. -->
+  <div id="rate-backdrop" hidden></div>
+  <div id="rate-modal" role="dialog" aria-modal="true"
+       aria-labelledby="rate-title" hidden>
+    <!-- Same shape as the tour's opening step: navy art panel, azure copy. -->
+    <div class="rate-art">
+      <svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice"
+           aria-hidden="true">
+        <rect width="300" height="340" fill="#152663"/>
+        <g fill="none" stroke="#0d1c4d" stroke-width="1.2">
+          <ellipse cx="150" cy="168" rx="66" ry="64"/>
+          <ellipse cx="150" cy="168" rx="112" ry="108"/>
+          <ellipse cx="150" cy="168" rx="152" ry="147"/>
+        </g>
+        <g stroke="#0f1f52" stroke-width="2.4" stroke-linejoin="round">
+          <path d="M150 106l16.8 34.9 37.4 5.1-27.1 26.9 6.4 37.9L150 193l-33.5 17.8 6.4-37.9-27.1-26.9 37.4-5.1z"
+                fill="#f6c945"/>
+          <path d="M136 152c2.4-3.4 6.6-3.4 9 0M155 152c2.4-3.4 6.6-3.4 9 0"
+                fill="none" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M141 166a9.5 9.5 0 0 0 19 0z" fill="#7a3b2e" stroke="none"/>
+          <circle cx="128" cy="166" r="5.4" fill="#f2907e" stroke="none" opacity="0.9"/>
+          <circle cx="173" cy="166" r="5.4" fill="#f2907e" stroke="none" opacity="0.9"/>
+        </g>
+        <g fill="#8b5cf6">
+          <path d="M74 78l3.4 9 9 3.4-9 3.4-3.4 9-3.4-9-9-3.4 9-3.4z"/>
+          <path d="M232 246l2.8 7.6 7.6 2.8-7.6 2.8-2.8 7.6-2.8-7.6-7.6-2.8 7.6-2.8z"/>
+        </g>
+        <path d="M60 258l2.8 7.6 7.6 2.8-7.6 2.8-2.8 7.6-2.8-7.6-7.6-2.8 7.6-2.8z" fill="#fff"/>
+        <path d="M226 74l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z" fill="#f6c945"/>
+        <circle cx="52" cy="164" r="5" fill="#4f8ef7"/>
+        <circle cx="252" cy="160" r="5" fill="#fff"/>
+        <circle cx="150" cy="34" r="4.5" fill="#43b581"/>
+        <circle cx="150" cy="304" r="4.5" fill="#43b581"/>
+        <circle cx="96" cy="292" r="5" fill="#4f8ef7"/>
+      </svg>
     </div>
+    <div class="rate-main">
+      <h2 id="rate-title" data-i18n="rateTitle">How would you rate SidePDF?</h2>
+      <p id="rate-body" data-i18n="rateBody">Your review is valuable to us. SidePDF is free — no ads, no account, no paywall. A review is the main way other people find it.</p>
+      <!-- Gradient ids are document-global, so one defs block serves every
+           star SVG below. The hard 50% stop is what makes a half star. -->
+      <svg width="0" height="0" aria-hidden="true" class="rate-defs">
+        <defs>
+          <linearGradient id="star-half" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="50%" stop-color="#ffd45e"/>
+            <stop offset="50%" stop-color="rgba(255,255,255,0.34)"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div id="rate-stars" class="rate-stars" role="radiogroup"
+           aria-label="Rating" data-i18n-label="rateStarsLabel"></div>
+      <div class="rate-foot">
+        <button id="rate-submit" class="rate-primary" data-i18n="rateSubmit">Submit</button>
+      </div>
+    </div>
+  </div>
+  </div>
   </div>
 
   <main id="viewer-container">

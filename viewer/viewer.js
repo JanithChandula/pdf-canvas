@@ -22,8 +22,14 @@ import {
   onboardingPdfOpened,
   startOnboarding,
 } from './onboarding.js';
-import { initRating, ratingDebug, recordPdfOpened } from './rating.js';
+import {
+  askAfterFirstSave,
+  initRating,
+  ratingDebug,
+  recordPdfOpened,
+} from './rating.js';
 import { scanNotes } from './text-coverage.js';
+import { celebrateFirstSave, resetCelebration } from './confetti.js';
 import {
   LOCALES,
   initI18n,
@@ -182,6 +188,7 @@ async function main() {
     previewedLocale,
     localeAudit,
 
+    resetCelebration, // re-arm the first-save confetti
     startTour: startOnboarding,
     resetTour: () => {
       try {
@@ -1080,7 +1087,7 @@ function setBodyToolClass() {
  */
 function localeAudit() {
   const clipped = [];
-  for (const el of document.querySelectorAll('#toolbar button, #toolbar span, #rating-prompt button, #empty-state *')) {
+  for (const el of document.querySelectorAll('#toolbar button, #toolbar span, #rate-modal button, #empty-state *')) {
     if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
       clipped.push({
         el: el.id || el.className || el.tagName,
@@ -1470,6 +1477,11 @@ async function savePdf() {
       // save as failed. Commit: reload the baked file so what was just saved
       // is flattened page content and no longer editable in this session.
       $('save-state').textContent = t('savedTo', [handle.name || app.fileName]);
+      // The file exists on disk from here. Celebrate before the commit
+      // reload: reloadBakedFile() only rebuilds the page list, so the
+      // canvas (appended to <body>) survives and keeps animating.
+      celebrateFirstSave();
+      askAfterFirstSave(); // 5s later, once the confetti has had its moment
       try {
         await reloadBakedFile(result.bytes, handle);
       } catch (err) {
@@ -1485,6 +1497,8 @@ async function savePdf() {
       a.href = url;
       a.download = app.fileName.replace(/\.pdf$/i, '') + '-annotated.pdf';
       a.click();
+      celebrateFirstSave();
+      askAfterFirstSave();
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
     }
   } catch (err) {

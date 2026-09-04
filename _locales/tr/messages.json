@@ -131,17 +131,23 @@
   "dismiss": {
     "message": "Kapat"
   },
-  "ratingTitle": {
-    "message": "PDF Note Taker’ı beğendiniz mi?"
+  "rateTitle": {
+    "message": "SidePDF'i nasıl değerlendirirsiniz?"
   },
-  "ratingBody": {
-    "message": "Kısa bir puan, başkalarının uzantıyı bulmasına yardımcı olur."
+  "rateBody": {
+    "message": "Değerlendirmeniz bizim için değerli. SidePDF ücretsizdir: reklam yok, hesap yok, ödeme duvarı yok. Bir değerlendirme, başkalarının onu bulmasının başlıca yoludur."
   },
-  "ratingYes": {
-    "message": "Puan ver"
+  "rateSubmit": {
+    "message": "Gönder"
   },
-  "ratingLater": {
-    "message": "Şimdi değil"
+  "rateNoThanks": {
+    "message": "Hayır, teşekkürler"
+  },
+  "rateStarsLabel": {
+    "message": "Puan"
+  },
+  "rateStarN": {
+    "message": "$1 yıldız"
   },
   "savingPdf": {
     "message": "PDF kaydediliyor…"
@@ -234,16 +240,16 @@
     "message": "Adım $1 / $2"
   },
   "tourWelcomeTitle": {
-    "message": "PDF Note Taker’a hoş geldiniz 👋"
+    "message": "SidePDF’a hoş geldiniz"
   },
   "tourWelcomeBody": {
-    "message": "Her PDF’i bir deftere dönüştürün — el yazısıyla yazın, vurgulayın, not ve görsel ekleyin, sonra hepsini dosyanın içine kaydedin. İşte 30 saniyelik tanıtım."
+    "message": "Her PDF'in üzerine el yazısıyla yazın, vurgulayın ve metin girin; sonra hepsini dosyaya kaydedin. İşte 30 saniyelik tanıtım."
   },
   "tourOpenTitle": {
     "message": "Başlamak için bir PDF açın"
   },
   "tourOpenBody": {
-    "message": "Bir belge açtığınızda çalışma alanınız böyle görünür. Bilgisayarınızdan dosya seçmek için aşağıdaki “PDF aç” düğmesine tıklayın — dosya yüklenir yüklenmez tanıtım kendiliğinden devam eder."
+    "message": "Dosya seçmek için aşağıdaki “PDF aç” düğmesine tıklayın. Dosya yüklenince tanıtım devam eder."
   },
   "tourOpenCta": {
     "message": "PDF aç"
@@ -252,37 +258,37 @@
     "message": "Ek açıklama araçlarınız"
   },
   "tourToolsBody": {
-    "message": "El yazısı için kalem, bir şeyi göstermek için oklar, fosforlu kalem, metin notları ve silgi. Yanlarındaki renk ve boyut, etkin araca uygulanır."
+    "message": "Kalem, ok, kutu, fosforlu kalem, metin ve silgi. Yanlarındaki renk ve boyut etkin araca uygulanır."
   },
   "tourMarginTitle": {
     "message": "Notlar için sayfayı genişletin"
   },
   "tourMarginBody": {
-    "message": "İmza özellik: herhangi bir sayfanın üzerine gelin ve “+ kenar boşluğu” düğmesine basarak sayfayı genişletin; metnin yanında notlarınızı yazacağınız boş bir alan açılır."
+    "message": "İmza özellik: bir sayfanın üzerine gelin ve + ile genişletin; metnin yanında notlarınız için boşluk açılır."
   },
   "tourInsertTitle": {
     "message": "Kendi sayfanızı ekleyin"
   },
   "tourInsertBody": {
-    "message": "Kenar boşluğundan daha fazla yer mi gerekiyor? Sayfanın alt kenarındaki + işareti altına boş bir sayfa ekler; üzerine diğer sayfalar gibi yazın, çizin ve yapıştırın. Kaydedilen PDF'te gerçek bir sayfa olur."
+    "message": "Kenar boşluğundan fazlası mı lazım? Sayfanın alt kenarındaki + altına bütün bir boş sayfa ekler."
   },
   "tourImagesTitle": {
     "message": "Görsel ekleyin"
   },
   "tourImagesBody": {
-    "message": "Ekran görüntülerini veya şemaları görsel düğmesiyle ekleyin — ya da doğrudan sayfaya sürükleyip bırakın veya yapıştırın."
+    "message": "Ekran görüntülerini veya şemaları görsel düğmesiyle ekleyin ya da doğrudan sayfaya sürükleyin."
   },
   "tourSaveTitle": {
     "message": "PDF’in içine kaydedin"
   },
   "tourSaveBody": {
-    "message": "İşiniz bittiğinde Kaydet, her şeyi PDF dosyasının kendisine işler; böylece dosya her okuyucuda açılır. Siz düzenlerken çalışmanız ayrıca bu tarayıcıda taslak olarak otomatik kaydedilir."
+    "message": "Kaydet, her şeyi PDF'in kendisine işler; dosya her yerde açılır. Siz çalışırken taslak kaydedilir."
   },
   "tourEndTitle": {
-    "message": "Her şey hazır! 🎉"
+    "message": "Her şey hazır!"
   },
   "tourEndBody": {
-    "message": "Tanıtım bu kadar. Bir araç seçin ve PDF’inizi işaretlemeye başlayın — çalışmanız ilerledikçe otomatik kaydedilir. Keyifli notlar!"
+    "message": "Bir araç seçin ve PDF'inizi işaretlemeye başlayın. Çalışmanız otomatik kaydedilir. Keyifli notlar!"
   },
   "tourEndCta": {
     "message": "Not almaya başla"

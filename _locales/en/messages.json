@@ -141,17 +141,29 @@
   "dismiss": {
     "message": "Dismiss"
   },
-  "ratingTitle": {
-    "message": "Enjoying PDF Note Taker?"
+  "rateTitle": {
+    "message": "How would you rate SidePDF?"
   },
-  "ratingBody": {
-    "message": "A quick rating helps other people find it."
+  "rateBody": {
+    "message": "Your review is valuable to us. SidePDF is free — no ads, no account, no paywall. A review is the main way other people find it."
   },
-  "ratingYes": {
-    "message": "Rate it"
+  "rateSubmit": {
+    "message": "Submit"
   },
-  "ratingLater": {
-    "message": "Not now"
+  "rateNoThanks": {
+    "message": "No, thanks"
+  },
+  "rateStarsLabel": {
+    "message": "Rating"
+  },
+  "rateStarN": {
+    "message": "$n$ stars",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "4"
+      }
+    }
   },
   "savingPdf": {
     "message": "Saving PDF…"
@@ -280,16 +292,16 @@
     }
   },
   "tourWelcomeTitle": {
-    "message": "Welcome to PDF Note Taker 👋"
+    "message": "Welcome to SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Turn any PDF into a notebook — handwrite, highlight, add notes and images, then save it all back into the file. Here’s a 30-second tour."
+    "message": "Handwrite, highlight and type on any PDF — then save it all back into the file. Here's a 30-second tour."
   },
   "tourOpenTitle": {
     "message": "Open a PDF to begin"
   },
   "tourOpenBody": {
-    "message": "This is your workspace once a document is open. Click “Open a PDF” below to pick a file from your computer — the tour continues automatically once it loads."
+    "message": "Click “Open a PDF” below to pick a file. The tour carries on as soon as it loads."
   },
   "tourOpenCta": {
     "message": "Open a PDF"
@@ -298,37 +310,37 @@
     "message": "Your annotation tools"
   },
   "tourToolsBody": {
-    "message": "Pen for handwriting, arrows to point things out, a highlighter, text notes, and an eraser. The colour and size next to them apply to the active tool."
+    "message": "Pen, arrow, box, highlighter, text and eraser. The colour and size beside them apply to the active tool."
   },
   "tourMarginTitle": {
     "message": "Stretch a page for notes"
   },
   "tourMarginBody": {
-    "message": "The signature feature: hover any page and press “+ margin” to widen it, opening blank space beside the text to write your notes in."
+    "message": "The signature feature: hover any page and press + to widen it, opening blank space beside the text for your notes."
   },
   "tourInsertTitle": {
     "message": "Add a page of your own"
   },
   "tourInsertBody": {
-    "message": "Need more room than a margin gives you? The + on a page's bottom edge inserts a whole blank page below it — write, draw and paste on it like any other page. It becomes a real page in the saved PDF."
+    "message": "Need more than a margin? The + on a page's bottom edge adds a whole blank page below it."
   },
   "tourImagesTitle": {
     "message": "Add images"
   },
   "tourImagesBody": {
-    "message": "Insert screenshots or diagrams with the image button — or just drag-and-drop or paste them straight onto the page."
+    "message": "Insert screenshots or diagrams with the image button — or just drag and drop them onto the page."
   },
   "tourSaveTitle": {
     "message": "Save into the PDF"
   },
   "tourSaveBody": {
-    "message": "When you’re done, Save bakes everything into the PDF file itself so it opens in any reader. Your work also auto-saves as a draft in this browser while you edit."
+    "message": "Save bakes everything into the PDF itself, so it opens in any reader. Drafts autosave while you work."
   },
   "tourEndTitle": {
-    "message": "You’re all set! 🎉"
+    "message": "You’re all set!"
   },
   "tourEndBody": {
-    "message": "That’s the tour. Pick a tool and start marking up your PDF — your work saves automatically as you go. Happy annotating!"
+    "message": "Pick a tool and start marking up your PDF. Your work saves automatically as you go. Happy annotating!"
   },
   "tourEndCta": {
     "message": "Start annotating"
