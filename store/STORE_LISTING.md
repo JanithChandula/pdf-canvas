@@ -274,10 +274,17 @@ at exactly 1280×800, annotate a page, and take a full-window screenshot
 project root:
 
 ```sh
-zip -r "../pdf-note-taker-$(node -p "require('./manifest.json').version").zip" . \
-  -x 'tools/*' 'store/*' 'README.md' '.claude/*' '.git/*' '.gitignore' \
-     '.DS_Store' '*/.DS_Store'
+./tools/package.sh
 ```
+
+It validates first (locale parity, font coverage, JS syntax), copies only the
+files that ship into `../pdf-note-taker-build/`, zips them, and then checks
+the archive itself: manifest at the root, `_locales/` present, and no
+development files. It refuses to produce a zip that would fail at upload.
+
+Exclusions are named individually rather than globbed, so a new stray
+top-level folder can't silently ride along — `Images/` (20 MB of store
+screenshots) was doing exactly that.
 
 `_locales/` **must** be included — `manifest.json` declares
 `"default_locale": "en"` and `"description": "__MSG_appDesc__"`, so a package

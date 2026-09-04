@@ -8,6 +8,7 @@ import * as store from './store.js';
 import {
   initGlobalAnnotationListeners,
   attachPageInteraction,
+  commitActiveNote,
   insertImageFiles,
   redrawInk,
   redrawHighlights,
@@ -21,8 +22,16 @@ import {
   onboardingPdfOpened,
   startOnboarding,
 } from './onboarding.js';
-import { initRating, ratingDebug, recordPdfOpened } from './rating.js';
+import {
+  askAfterFirstSave,
+  initRating,
+  openRatingManually,
+  ratingDebug,
+  recordPdfOpened,
+  recordSession,
+} from './rating.js';
 import { scanNotes } from './text-coverage.js';
+import { celebrateFirstSave, resetCelebration } from './confetti.js';
 import {
   LOCALES,
   initI18n,
@@ -83,9 +92,12 @@ export const app = {
   currentPageNum: 1,
   undoStack: [],
 
-  pageData(num) {
-    if (!this.doc.pages[num]) {
-      this.doc.pages[num] = {
+  // Keyed by pv.key — the page number for original PDF pages (so records
+  // written before blank-page insertion existed still load), or "b<id>" for
+  // an inserted blank. Never the view position, which shifts on insert.
+  pageData(key) {
+    if (!this.doc.pages[key]) {
+      this.doc.pages[key] = {
         mL: 0, // left margin, in page-width units
         mR: 0, // right margin, in page-width units
         strokes: [],
@@ -96,7 +108,7 @@ export const app = {
         notes: [],
       };
     }
-    return normalizePageData(this.doc.pages[num]);
+    return normalizePageData(this.doc.pages[key]);
   },
 
   pushUndo(op) {
@@ -165,6 +177,9 @@ async function main() {
   wireToolbar();
   initGlobalAnnotationListeners(app);
   initRating();
+  // Counts today towards the days-of-use trigger; may ask later in the
+  // session, never on load, and never over the tour.
+  recordSession(onboardingBusy);
 
   // Replay/reset the tour on demand (no dedicated UI yet).
   window.pdfNoteTaker = {
@@ -178,6 +193,7 @@ async function main() {
     previewedLocale,
     localeAudit,
 
+    resetCelebration, // re-arm the first-save confetti
     startTour: startOnboarding,
     resetTour: () => {
       try {
@@ -262,6 +278,7 @@ async function openPdf(arrayBuffer, name) {
   const rec = await store.loadDoc(app.fingerprint);
   if (token !== loadToken) return;
   app.doc = rec || { fingerprint: app.fingerprint, pages: {} };
+  app.doc.inserts ??= []; // blank pages the user added between existing ones
   Object.values(app.doc.pages).forEach(normalizePageData);
   // A previously chosen save destination survives reloads via the record
   // (FileSystemFileHandle is structured-cloneable into IndexedDB).
@@ -325,24 +342,58 @@ async function reloadBakedFile(bakedBytes, handle) {
 
 // ---------------------------------------------------------------- pages
 
+/**
+ * The document as the user sees it: every original PDF page, with any
+ * inserted blank pages woven in.
+ *
+ * `app.doc.inserts` is an ordered list of { id, after, w, h } where `after`
+ * is the PDF page number the blank follows (0 = before page 1). Blanks
+ * sharing an `after` keep their array order. Original pages keep their PDF
+ * page numbers as annotation keys, so inserting never renumbers stored work.
+ */
+function viewOrder() {
+  const inserts = app.doc?.inserts || [];
+  const out = [];
+  const emitBlanks = (after) => {
+    for (const b of inserts) {
+      if (b.after === after) out.push({ blank: b });
+    }
+  };
+  emitBlanks(0);
+  for (const page of app.pageProxies) {
+    out.push({ page });
+    emitBlanks(page.pageNumber);
+  }
+  return out;
+}
+
 async function buildPages(token) {
-  const proxies = await Promise.all(
+  app.pageProxies = await Promise.all(
     Array.from({ length: app.pdf.numPages }, (_, i) => app.pdf.getPage(i + 1))
   );
   if (token !== undefined && token !== loadToken) return; // superseded
+  layoutPages();
+}
+
+/** (Re)build the page views from app.pageProxies + app.doc.inserts. */
+function layoutPages() {
 
   // Clear and repopulate with no await in between, so overlapping loads can
   // never both append into the same list.
   pagesEl.textContent = '';
   app.pages = [];
 
-  for (const page of proxies) {
-    const vp1 = page.getViewport({ scale: 1 });
+  const order = viewOrder();
+  order.forEach((slot, i) => {
+    const page = slot.page || null;
+    const vp1 = page ? page.getViewport({ scale: 1 }) : null;
     const pv = {
-      num: page.pageNumber,
+      num: i + 1, // VIEW position: what the badge shows, shifts on insert
+      key: page ? String(page.pageNumber) : 'b' + slot.blank.id,
+      blank: page ? null : slot.blank,
       page,
-      baseW: vp1.width, // visual page size in PDF points (rotation applied)
-      baseH: vp1.height,
+      baseW: vp1 ? vp1.width : slot.blank.w,
+      baseH: vp1 ? vp1.height : slot.blank.h,
       viewport: null,
       container: null,
       pdfCanvas: null,
@@ -364,9 +415,10 @@ async function buildPages(token) {
     };
     createPageShell(pv);
     app.pages.push(pv);
-  }
+  });
 
   setupObserver();
+  updatePageIndicator();
 }
 
 function createPageShell(pv) {
@@ -417,6 +469,41 @@ function createPageShell(pv) {
   badge.className = 'page-number-badge';
   badge.textContent = pv.num;
 
+  // "Insert a blank page below this one", on every page's bottom edge. Living
+  // inside the page container rather than between containers keeps the flex
+  // layout, the IntersectionObserver and pageAtPoint() untouched.
+  const insertBelow = document.createElement('button');
+  insertBelow.className = 'page-insert below';
+  insertBelow.title = t('insertPageBelow');
+  insertBelow.setAttribute('aria-label', t('insertPageBelow'));
+  insertBelow.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M12 5v14M5 12h14"/></svg>';
+  insertBelow.addEventListener('click', () => insertBlankPage(pv.num));
+
+  // Only the first page needs one above it; every other gap is some page's
+  // "below".
+  let insertAbove = null;
+  if (pv.num === 1) {
+    insertAbove = insertBelow.cloneNode(true);
+    insertAbove.className = 'page-insert above';
+    insertAbove.title = t('insertPageAbove');
+    insertAbove.setAttribute('aria-label', t('insertPageAbove'));
+    insertAbove.addEventListener('click', () => insertBlankPage(0));
+  }
+
+  // Inserted pages can be removed again; original PDF pages cannot.
+  let removeBtn = null;
+  if (pv.blank) {
+    c.classList.add('blank-page');
+    removeBtn = document.createElement('button');
+    removeBtn.className = 'page-remove';
+    removeBtn.title = t('deletePage');
+    removeBtn.setAttribute('aria-label', t('deletePage'));
+    removeBtn.textContent = '\u00d7';
+    removeBtn.addEventListener('click', () => deleteBlankPage(pv));
+  }
+
   c.append(
     pv.pdfCanvas,
     pv.highlightCanvas,
@@ -429,8 +516,11 @@ function createPageShell(pv) {
     pv.dividerR,
     controlsL,
     controlsR,
-    badge
+    badge,
+    insertBelow
   );
+  if (insertAbove) c.append(insertAbove);
+  if (removeBtn) c.append(removeBtn);
   pagesEl.appendChild(c);
   pv.container = c;
 
@@ -460,9 +550,123 @@ function shiftViewport(vp, dx) {
   };
 }
 
+/**
+ * A pdf.js-shaped viewport for a blank page. Only the three members
+ * shiftViewport and coords.js use are needed; the mapping is the unrotated
+ * y-flip pdf.js would produce for a page of this size.
+ */
+function blankViewport(wPts, hPts, scale) {
+  return {
+    scale,
+    width: wPts * scale,
+    height: hPts * scale,
+    convertToPdfPoint: (x, y) => [x / scale, hPts - y / scale],
+    convertToViewportPoint: (px, py) => [px * scale, (hPts - py) * scale],
+  };
+}
+
+// ------------------------------------------------------- inserted pages
+
+let insertSeq = 0;
+function newInsertId() {
+  const used = new Set((app.doc?.inserts || []).map((b) => b.id));
+  let id;
+  do {
+    id = Date.now().toString(36) + (insertSeq++).toString(36);
+  } while (used.has(id));
+  return id;
+}
+
+/**
+ * Insert a blank page at view gap `gapIndex` (0 = above the first page,
+ * n = below view page n). Size copies the page it follows so the document
+ * stays visually consistent; falling back to the first page for a leading
+ * insert, or US Letter for an empty document.
+ */
+function insertBlankPage(gapIndex, record) {
+  commitActiveNote(); // its PageView is about to be replaced
+  const before = app.pages[gapIndex - 1] || null; // page above the gap
+  const size = before || app.pages[0];
+  const blank = record || {
+    id: newInsertId(),
+    // `after` is the PDF page number this blank follows, which is what
+    // survives renumbering; blanks sharing it keep their array order.
+    after: lastPdfPageAt(gapIndex),
+    w: size ? size.baseW : 612,
+    h: size ? size.baseH : 792,
+  };
+  app.doc.inserts ??= [];
+  app.doc.inserts.splice(insertArrayIndex(gapIndex), 0, blank);
+  relayoutPreservingScroll(gapIndex);
+  app.pushUndo({ type: 'page-insert', id: blank.id });
+  scheduleSave();
+  return blank;
+}
+
+/** The PDF page number immediately above view gap `gapIndex` (0 if none). */
+function lastPdfPageAt(gapIndex) {
+  for (let i = gapIndex - 1; i >= 0; i--) {
+    if (app.pages[i].page) return app.pages[i].page.pageNumber;
+  }
+  return 0;
+}
+
+/** Where in app.doc.inserts a blank at this gap belongs. */
+function insertArrayIndex(gapIndex) {
+  let n = 0;
+  for (let i = 0; i < gapIndex && i < app.pages.length; i++) {
+    if (app.pages[i].blank) n++;
+  }
+  return n;
+}
+
+/** Remove an inserted blank page, with its annotations. */
+function deleteBlankPage(pv) {
+  if (!pv.blank) return;
+  // Must run before the record is deleted below: committing an empty note
+  // touches its page, and a note left active would keep a reference to a
+  // page that no longer exists.
+  commitActiveNote();
+  const idx = (app.doc.inserts || []).findIndex((b) => b.id === pv.blank.id);
+  if (idx < 0) return;
+  const removed = app.doc.inserts[idx];
+  const data = app.doc.pages[pv.key];
+  app.doc.inserts.splice(idx, 1);
+  delete app.doc.pages[pv.key];
+  releaseImageUrls(liveImageIds());
+  const at = pv.num - 1;
+  relayoutPreservingScroll(at);
+  app.pushUndo({ type: 'page-delete', blank: removed, at: idx, data });
+  scheduleSave();
+}
+
+/** Every image id still referenced by any page — the rest can be released. */
+function liveImageIds() {
+  return new Set(
+    Object.values(app.doc.pages).flatMap((pd) =>
+      (pd.images || []).map((im) => im.id)
+    )
+  );
+}
+
+/**
+ * Rebuild the page list after an insert or delete, keeping the page the user
+ * was looking at under the cursor rather than jumping to the top.
+ */
+function relayoutPreservingScroll(anchorIndex) {
+  const anchor = app.pages[Math.min(anchorIndex, app.pages.length - 1)];
+  const before = anchor ? anchor.container.offsetTop : 0;
+  const scrollTop = viewerContainer.scrollTop;
+  layoutPages();
+  const after = app.pages[Math.min(anchorIndex, app.pages.length - 1)];
+  if (after) {
+    viewerContainer.scrollTop = scrollTop + (after.container.offsetTop - before);
+  }
+}
+
 /** Margins for a page, in page-width units, migrating the legacy `stretch`. */
 function marginsOf(pv) {
-  const pd = app.doc.pages[pv.num];
+  const pd = app.doc.pages[pv.key];
   if (!pd) return { mL: 0, mR: 0 };
   return {
     mL: pd.mL ?? 0,
@@ -473,7 +677,10 @@ function marginsOf(pv) {
 /** Container CSS size from scale + margins; keeps pv.viewport current. */
 function sizePageShell(pv) {
   const { mL, mR } = marginsOf(pv);
-  const real = pv.page.getViewport({ scale: app.scale });
+  // An inserted blank page has no pdf.js proxy; synthesise the same mapping.
+  const real = pv.page
+    ? pv.page.getViewport({ scale: app.scale })
+    : blankViewport(pv.baseW, pv.baseH, app.scale);
   pv.pdfViewport = real; // unshifted — pdf.js TextLayer needs the real one
   // pdf.js v6 TextLayer sizes itself with CSS vars the host must provide:
   // it writes width/height as round(down, var(--total-scale-factor) * <pts>,
@@ -518,7 +725,7 @@ const marginLog = [];
 
 /** Grow/shrink one side's margin by `delta` page widths. */
 function changeMargin(pv, side, delta, ev) {
-  const pd = app.pageData(pv.num);
+  const pd = app.pageData(pv.key);
   const key = side === 'left' ? 'mL' : 'mR';
   // Step from what the page is actually SHOWING, not from the raw record.
   // The two are normally identical, but any drift between them (a legacy
@@ -538,7 +745,7 @@ function changeMargin(pv, side, delta, ev) {
     next,
     trusted: ev ? ev.isTrusted : null, // false => not a real user click
     clicks: ev ? ev.detail : null, // 2+ => browser counted a double-click
-    views: app.pages.filter((v) => v.num === pv.num).length, // >1 => dup views
+    views: app.pages.filter((v) => v.key === pv.key).length, // >1 => dup views
   });
   if (marginLog.length > MARGIN_LOG) marginLog.shift();
   if (next === pd[key]) return;
@@ -549,7 +756,7 @@ function changeMargin(pv, side, delta, ev) {
   // several steps at once on the next click — looking like one click added
   // two margins.
   for (const view of app.pages) {
-    if (view.num !== pv.num) continue;
+    if (view.key !== pv.key) continue;
     sizePageShell(view);
     refreshPageOverlays(view);
   }
@@ -633,6 +840,26 @@ function setupObserver() {
 async function ensureRendered(pv) {
   if (pv.rendering) return;
   if (pv.rendered && pv.renderedScale === app.scale) return;
+
+  // An inserted blank page has no pdf.js proxy to render or extract text
+  // from — it is just paper. Everything downstream (ink, notes, images,
+  // coordinate conversion) only needs a viewport, so synthesise one.
+  if (!pv.page) {
+    pv.pdfViewport = blankViewport(pv.baseW, pv.baseH, app.scale);
+    pv.viewport = shiftViewport(pv.pdfViewport, pv.leftCss || 0);
+    pv.pdfCanvas.width = 0;
+    pv.pdfCanvas.height = 0;
+    pv.pdfCanvas.style.width = Math.round(pv.baseW * app.scale) + 'px';
+    pv.pdfCanvas.style.height = Math.round(pv.baseH * app.scale) + 'px';
+    pv.renderedScale = app.scale;
+    pv.rendered = true;
+    sizeOverlayCanvases(pv);
+    redrawInk(pv, app);
+    redrawHighlights(pv, app);
+    rebuildObjects(pv, app);
+    return;
+  }
+
   pv.rendering = true;
   try {
     // Loop: if the zoom changed while a render was in flight, render again
@@ -793,6 +1020,7 @@ function wireToolbar() {
     app.penSize = parseFloat(e.target.value);
   });
   $('btn-undo').addEventListener('click', undo);
+  $('btn-rate').addEventListener('click', openRatingManually);
   $('btn-export').addEventListener('click', savePdf);
 
   $('btn-open-settings').addEventListener('click', () => {
@@ -865,7 +1093,7 @@ function setBodyToolClass() {
  */
 function localeAudit() {
   const clipped = [];
-  for (const el of document.querySelectorAll('#toolbar button, #toolbar span, #rating-prompt button, #empty-state *')) {
+  for (const el of document.querySelectorAll('#toolbar button, #toolbar span, #rate-modal button, #empty-state *')) {
     if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
       clipped.push({
         el: el.id || el.className || el.tagName,
@@ -978,8 +1206,8 @@ function updatePageIndicator() {
   const input = $('page-input');
   // Don't overwrite a page number the user is in the middle of typing.
   if (document.activeElement !== input) input.value = current;
-  input.max = app.pdf.numPages;
-  $('page-total').textContent = `/ ${app.pdf.numPages}`;
+  input.max = app.pages.length;
+  $('page-total').textContent = `/ ${app.pages.length}`;
 }
 
 // ---------------------------------------------------------------- undo
@@ -987,8 +1215,35 @@ function updatePageIndicator() {
 function undo() {
   const op = app.undoStack.pop();
   if (!op) return;
-  const pd = app.pageData(op.num);
-  const pv = app.pages[op.num - 1];
+
+  // Page structure changes have no page data of their own, and undoing them
+  // relayouts the list — handle before any page lookup.
+  if (op.type === 'page-insert') {
+    const pv = app.pages.find((v) => v.blank && v.blank.id === op.id);
+    if (pv) {
+      const i = app.doc.inserts.findIndex((b) => b.id === op.id);
+      if (i >= 0) app.doc.inserts.splice(i, 1);
+      delete app.doc.pages['b' + op.id];
+      relayoutPreservingScroll(Math.max(0, pv.num - 1));
+      scheduleSave();
+    }
+    return;
+  }
+  if (op.type === 'page-delete') {
+    app.doc.inserts ??= [];
+    app.doc.inserts.splice(Math.min(op.at, app.doc.inserts.length), 0, op.blank);
+    if (op.data) app.doc.pages['b' + op.blank.id] = op.data;
+    const at = app.pages.findIndex((v) => v.blank && v.blank.id === op.blank.id);
+    relayoutPreservingScroll(Math.max(0, at));
+    scheduleSave();
+    return;
+  }
+
+  // Ops carry the page's stable key, not its view position: inserting a page
+  // renumbers the view but must never redirect an undo to a different page.
+  const key = op.key;
+  const pd = app.pageData(key);
+  const pv = app.pages.find((v) => v.key === key);
   switch (op.type) {
     case 'stroke-add': {
       const i = pd.strokes.findIndex((s) => s.id === op.strokeId);
@@ -1151,9 +1406,28 @@ async function savePdf() {
   const overlay = $('export-overlay');
   overlay.hidden = false;
   try {
+    // Where each page ends up in the SAVED document. Inserted blanks shift
+    // everything after them, so map annotation key -> final 0-based index
+    // from the view order rather than assuming key N is index N-1.
+    const order = viewOrder();
+    const finalIndex = new Map();
+    const blanks = [];
+    order.forEach((slot, i) => {
+      if (slot.page) {
+        finalIndex.set(String(slot.page.pageNumber), i);
+      } else {
+        finalIndex.set('b' + slot.blank.id, i);
+        blanks.push({ index: i, w: slot.blank.w, h: slot.blank.h });
+      }
+    });
+
     const pagesPayload = [];
     const transfers = [];
     for (const [numStr, pd] of Object.entries(app.doc.pages)) {
+      const pageIndex = finalIndex.get(numStr);
+      // A record whose page no longer exists — a blank the user deleted, or
+      // a key from a document with more pages — has nowhere to be drawn.
+      if (pageIndex === undefined) continue;
       const mL = pd.mL || 0;
       const mR = pd.mR || 0;
       const empty =
@@ -1173,7 +1447,7 @@ async function savePdf() {
         images.push({ bytes, mime: blob.type, cx: im.cx, cy: im.cy, w: im.w, h: im.h });
       }
       pagesPayload.push({
-        pageIndex: Number(numStr) - 1,
+        pageIndex,
         mL,
         mR,
         strokes: pd.strokes,
@@ -1194,7 +1468,7 @@ async function savePdf() {
     const result = await new Promise((resolve, reject) => {
       worker.onmessage = (e) => resolve(e.data);
       worker.onerror = (e) => reject(new Error(e.message || 'Worker error'));
-      worker.postMessage({ bytes, pages: pagesPayload }, transfers);
+      worker.postMessage({ bytes, pages: pagesPayload, blanks }, transfers);
     });
     worker.terminate();
     if (!result.ok) throw new Error(result.error);
@@ -1209,6 +1483,11 @@ async function savePdf() {
       // save as failed. Commit: reload the baked file so what was just saved
       // is flattened page content and no longer editable in this session.
       $('save-state').textContent = t('savedTo', [handle.name || app.fileName]);
+      // The file exists on disk from here. Celebrate before the commit
+      // reload: reloadBakedFile() only rebuilds the page list, so the
+      // canvas (appended to <body>) survives and keeps animating.
+      celebrateFirstSave();
+      askAfterFirstSave(); // 5s later, once the confetti has had its moment
       try {
         await reloadBakedFile(result.bytes, handle);
       } catch (err) {
@@ -1224,6 +1503,8 @@ async function savePdf() {
       a.href = url;
       a.download = app.fileName.replace(/\.pdf$/i, '') + '-annotated.pdf';
       a.click();
+      celebrateFirstSave();
+      askAfterFirstSave();
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
     }
   } catch (err) {

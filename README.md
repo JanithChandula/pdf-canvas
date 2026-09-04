@@ -29,7 +29,10 @@ own `#empty-error` element rather than overwriting the tagline.
 ## Using it
 
 - **First-run tour**: a short guided tour spotlights the tools, page
-  stretching, images, and Save. Opening straight into a PDF runs the full
+  stretching, inserting a blank page, images, and Save. The opening step is a
+  wide two-column modal (illustration drawn inline as SVG, `welcomeArt()`);
+  every later step is a compact coachmark with a pointer aimed at whatever it
+  describes. Opening straight into a PDF runs the full
   tour continuously; launching the empty viewer (toolbar icon, no PDF) starts
   the tour too but with an extra **“Open a PDF”** gate step — it pauses there
   and auto-continues into the rest once you open a file. It shows once
@@ -41,6 +44,9 @@ own `#empty-error` element rather than overwriting the tagline.
   original page starts and ends. Margins are per page.
 - The toolbar page number is editable: type a page and press Enter (or just
   click away) to jump straight to it; it keeps tracking as you scroll.
+- Pages are **centred** in the workspace rather than pinned left. The stack is
+  `max-content` wide, so a page stretched past the viewport still scrolls
+  horizontally to both edges; narrower pages centre within it.
 - **Full screen** (toolbar button or `F`, `Esc` to leave) hands the browser
   chrome's height back to the page. It fullscreens the whole viewer rather
   than just the page stack, so the toolbar comes along and you can still
@@ -96,6 +102,19 @@ own `#empty-error` element rather than overwriting the tagline.
   `viewer/text-coverage.js` holds the range list (generated from the shipped
   fonts); `node tools/check-font-coverage.mjs` asserts the two agree, so the
   warning can never drift from what the font really contains.
+- **Insert blank pages.** Hover a page and press the **+** on its bottom edge
+  to add a blank page below it (the first page also gets one above). Inserted
+  pages are ordinary pages — margins, ink, highlights, text and images all
+  work — and a **×** removes one again, with undo. They inherit the size of
+  the page they follow, and the export physically inserts them into the saved
+  PDF, so the page count and order in the file match what you see.
+
+  Inserting never renumbers stored work. Annotations are keyed by a *stable*
+  key — the original PDF page number for real pages, `b<id>` for an inserted
+  blank — while `pv.num` is only the on-screen position. Adding a page in
+  front of your notes shifts the badges, not the data. Undo records carry the
+  same key, so an undo can never be redirected to a different page by an
+  insert that happened after it.
 - **Notes flow across pages.** Text that no longer fits above the bottom of
   its page continues into a note at the top of the next page, chaining as far
   as it needs to. Shortening the text pulls it back up again. Continuations
@@ -116,14 +135,34 @@ own `#empty-error` element rather than overwriting the tagline.
   an image — pen/arrow/box/eraser sit under the live canvas, and text turns
   a click into a new note — so a freshly pasted image would otherwise have
   an unreachable drag and resize handle.
-- After **five distinct documents** have been opened, a small card in the
-  bottom-right asks for a Chrome Web Store rating. Distinct, not five loads:
-  every Save reloads the baked file, so counting opens would ask someone who
-  has read one PDF. It never interrupts the first-run tour (it waits for the
-  next document), "Not now" requires five more documents before asking again,
-  and it gives up permanently after three dismissals. State lives in
-  `localStorage` under `pdfnt.rating.v1`; inspect or reset it with
-  `pdfNoteTaker.rating.state()` / `.reset()` / `.show()`.
+- **Rating ask.** A wide two-column modal in the same language as the tour's
+  opening step: navy illustration panel, azure copy, white pill for the
+  primary action. Title, a line explaining that the extension is free and a
+  review is how people find it, five stars pre-filled at **4.5**, and Submit.
+
+  **Three automatic triggers feed one state machine** (`pdfnt.rating.v1`), so
+  nobody is ever asked twice:
+  - **Three distinct days of use** — the widest reach and the main one.
+    Annotations draft-autosave, so Save is optional and plenty of happy users
+    never press it. Distinct *days*, not sessions: three visits in one evening
+    is one evening, not a habit. It waits 45 s into the session rather than
+    firing on load.
+  - **5 s after the first successful save** — the strongest moment, but it
+    only reaches people who actually export.
+  - **Five distinct documents** — heavy readers who do neither of the above.
+    Distinct documents, not loads: every Save reloads the baked file, so
+    counting opens would ask someone who has read one PDF.
+
+  Nothing ever interrupts the first-run tour. There is no visible decline
+  button — **Escape or a click on the backdrop** dismisses it, each counting
+  as one ask, and it gives up permanently after three. Submit opens the
+  store's review page in a new tab and never asks again; *any* score goes to
+  the store, so this is not review gating.
+
+  A **★ in the toolbar** opens the same modal at any time. That route always
+  works regardless of state, and dismissing it spends none of the automatic
+  budget — declining something you asked for isn't a rejection. Reset
+  everything with `pdfNoteTaker.rating.reset()`.
 - Annotations **draft-autosave** to this browser (the "Draft saved"
   indicator), keyed by the PDF's content fingerprint, so they reattach and
   stay editable on reopen. This is separate from the Save button and never
@@ -153,7 +192,9 @@ background.js            declarativeNetRequest redirect for http(s) *.pdf
                          file:// PDFs (DNR cannot match the file: scheme)
 viewer/
   viewer.html/.css       toolbar + vertical page stack
-  viewer.js              PDF.js orchestration; IntersectionObserver-based
+  viewer.js              PDF.js orchestration; view order (original pages +
+                         inserted blanks, see viewOrder/layoutPages);
+                         IntersectionObserver-based
                          virtualization (visible page ± 1 viewport rendered,
                          the rest torn down); zoom, stretch, undo, autosave,
                          export driver; pdf.js TextLayer per page (selectable
@@ -173,6 +214,7 @@ viewer/
                          on-screen and exported ink match exactly
   store.js               IndexedDB (docs + image blobs), keyed by PDF.js
                          fingerprint
+  confetti.js            one-shot celebration on the first successful save
   onboarding.js          first-run guided tour (dependency-free coachmarks:
                          dimmed backdrop + spotlight + popover), shown once
                          per localStorage flag
@@ -308,6 +350,21 @@ are excluded from the published ZIP.
 ```sh
 node tools/dev-server.mjs
 # open http://localhost:8321/viewer/viewer.html?file=/tools/fixtures/sample.pdf
+```
+
+There is no compile step — plain ES modules with vendored libraries, so
+editing a file and reloading is the whole loop. To produce the Web Store
+upload:
+
+```sh
+./tools/package.sh     # validate + zip -> ../pdf-note-taker-build/
+```
+
+Checks that run on their own, and inside the packaging script:
+
+```sh
+node tools/make-locales.mjs          # validate 20 locales, regenerate the fallback
+node tools/check-font-coverage.mjs   # export fonts vs declared ranges
 ```
 
 The viewer is plain web tech, so everything except URL interception can be

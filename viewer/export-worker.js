@@ -4,7 +4,9 @@
 // while a worker receives the ArrayBuffer as a zero-copy transferable and
 // keeps the UI thread free.
 //
-// Input :  { bytes, pages: [{ pageIndex, mL, mR, strokes, arrows, images, ... }] }
+// Input :  { bytes, blanks, pages: [{ pageIndex, mL, mR, strokes, ... }] }
+//   blanks : [{ index, w, h }] blank pages to insert, ascending by FINAL index
+//   pageIndex: index in the FINISHED document (after blanks are inserted)
 //   mL/mR : left & right margins in page-width units (legacy: `stretch`)
 //   strokes: [{ color, size, sim, points: [[x, y, pressure]] }]  (PDF points)
 //   arrows : [{ color, size, x1, y1, x2, y2 }]  (tail -> head, PDF points)
@@ -93,11 +95,20 @@ async function getFonts(doc) {
 }
 
 self.onmessage = async (e) => {
-  const { bytes, pages } = e.data;
+  const { bytes, pages, blanks = [] } = e.data;
   try {
     // ignoreEncryption: tolerate the common owner-password-only PDFs that
     // PDF.js happily renders.
     const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+
+    // Blank pages the user inserted, FIRST — `pages[].pageIndex` below is
+    // each page's index in the finished document, so the blanks have to be
+    // in place before anything is drawn. The indices arrive ascending, and
+    // inserting in that order leaves every later index still correct.
+    for (const b of blanks) {
+      doc.insertPage(b.index, [b.w, b.h]);
+    }
+
     for (const p of pages) {
       await processPage(doc, p);
     }

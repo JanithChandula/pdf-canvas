@@ -41,7 +41,7 @@ const HANDLE_PAD_CSS = 10; // room for the width handle, right of the box
 const MIN_NOTE_ONPAGE_CSS = 34; // keep at least this much of a note on-page
 
 function pageData(app, pv) {
-  return app.pageData(pv.num);
+  return app.pageData(pv.key);
 }
 
 /**
@@ -63,7 +63,7 @@ function imageFilesFromClipboard(dt) {
 export function redrawInk(pv, app) {
   const ctx = pv.inkCanvas.getContext('2d');
   clearCanvas(ctx, pv.inkCanvas);
-  const pd = app.doc.pages[pv.num];
+  const pd = app.doc.pages[pv.key];
   if (!pd) return;
   for (const s of pd.strokes) {
     paintStroke(ctx, pv, s.points, s.size, s.color, s.sim, true);
@@ -173,7 +173,7 @@ function paintStroke(ctx, pv, points, size, color, sim, fromPdf) {
 export function redrawHighlights(pv, app) {
   const ctx = pv.highlightCanvas.getContext('2d');
   clearCanvas(ctx, pv.highlightCanvas);
-  const pd = app.doc.pages[pv.num];
+  const pd = app.doc.pages[pv.key];
   if (!pd || !pd.highlights) return;
   for (const hl of pd.highlights) {
     // One fill per highlight: rects of the same highlight never darken each
@@ -265,7 +265,7 @@ function captureHighlight(app) {
     });
     const hl = { id: uid(), color: app.highlightColor, rects };
     app.pageData(pv.num).highlights.push(hl);
-    app.pushUndo({ type: 'highlight-add', num: pv.num, highlightId: hl.id });
+    app.pushUndo({ type: 'highlight-add', key: pv.key, highlightId: hl.id });
     redrawHighlights(pv, app);
     captured = true;
   }
@@ -400,7 +400,7 @@ export function attachPageInteraction(pv, app) {
       }),
     };
     pd.strokes.push(record);
-    app.pushUndo({ type: 'stroke-add', num: pv.num, strokeId: record.id });
+    app.pushUndo({ type: 'stroke-add', key: pv.key, strokeId: record.id });
     releaseLive(pv);
     redrawInk(pv, app);
     app.scheduleSave();
@@ -424,7 +424,7 @@ function commitArrow(pv, app, a) {
     y2: r2(y2),
   };
   pageData(app, pv).arrows.push(rec);
-  app.pushUndo({ type: 'arrow-add', num: pv.num, arrowId: rec.id });
+  app.pushUndo({ type: 'arrow-add', key: pv.key, arrowId: rec.id });
   redrawInk(pv, app);
   app.scheduleSave();
 }
@@ -447,7 +447,7 @@ function commitBox(pv, app, a) {
     h: r2(Math.abs(by - ay)),
   };
   pageData(app, pv).boxes.push(rec);
-  app.pushUndo({ type: 'box-add', num: pv.num, boxId: rec.id });
+  app.pushUndo({ type: 'box-add', key: pv.key, boxId: rec.id });
   redrawInk(pv, app);
   app.scheduleSave();
 }
@@ -466,7 +466,7 @@ function distSqToSegment(px, py, ax, ay, bx, by) {
 }
 
 function eraseAt(pv, app, cssX, cssY) {
-  const pd = app.doc.pages[pv.num];
+  const pd = app.doc.pages[pv.key];
   if (
     !pd ||
     (!pd.strokes.length &&
@@ -493,7 +493,7 @@ function eraseAt(pv, app, cssX, cssY) {
     if (hit) {
       app.pushUndo({
         type: 'highlight-remove',
-        num: pv.num,
+        key: pv.key,
         highlight: hls[i],
         index: i,
       });
@@ -518,7 +518,7 @@ function eraseAt(pv, app, cssX, cssY) {
       return distSqToSegment(px, py, x0, y0, x, y) <= hitSq;
     });
     if (hit) {
-      app.pushUndo({ type: 'stroke-remove', num: pv.num, stroke: s, index: i });
+      app.pushUndo({ type: 'stroke-remove', key: pv.key, stroke: s, index: i });
       pd.strokes.splice(i, 1);
       removed = true;
     }
@@ -528,7 +528,7 @@ function eraseAt(pv, app, cssX, cssY) {
     const a = arrows[i];
     const hitSq = (radius + a.size / 2) ** 2;
     if (distSqToSegment(px, py, a.x1, a.y1, a.x2, a.y2) <= hitSq) {
-      app.pushUndo({ type: 'arrow-remove', num: pv.num, arrow: a, index: i });
+      app.pushUndo({ type: 'arrow-remove', key: pv.key, arrow: a, index: i });
       arrows.splice(i, 1);
       removed = true;
     }
@@ -546,7 +546,7 @@ function eraseAt(pv, app, cssX, cssY) {
       distSqToSegment(px, py, x2, y2, b.x, y2) <= hitSq ||
       distSqToSegment(px, py, b.x, y2, b.x, b.y) <= hitSq;
     if (onEdge) {
-      app.pushUndo({ type: 'box-remove', num: pv.num, box: b, index: i });
+      app.pushUndo({ type: 'box-remove', key: pv.key, box: b, index: i });
       boxes.splice(i, 1);
       removed = true;
     }
@@ -708,7 +708,7 @@ async function addImage(pv, app, file, cssX, cssY) {
   await store.saveImageBlob(app.fingerprint, im.id, blob);
   objectUrls.set(im.id, URL.createObjectURL(blob));
   pd.images.push(im);
-  app.pushUndo({ type: 'image-add', num: pv.num, imageId: im.id });
+  app.pushUndo({ type: 'image-add', key: pv.key, imageId: im.id });
   rebuildImages(pv, app); // leaves any focused note (and its caret) intact
   app.scheduleSave();
   return im.id;
@@ -744,7 +744,7 @@ export function rebuildObjects(pv, app) {
  */
 export function rebuildImages(pv, app) {
   pv.imageLayer.textContent = '';
-  const pd = app.doc.pages[pv.num];
+  const pd = app.doc.pages[pv.key];
   if (!pd) return;
   for (const im of pd.images || []) {
     pv.imageLayer.appendChild(createImageEl(pv, app, im));
@@ -756,7 +756,7 @@ function rebuildNotes(pv, app) {
   // (without deleting an in-progress empty note).
   if (activeNote && activeNote.pv === pv) clearActiveNote(false);
   pv.noteLayer.textContent = '';
-  const pd = app.doc.pages[pv.num];
+  const pd = app.doc.pages[pv.key];
   if (!pd) return;
   for (const note of pd.notes || []) {
     pv.noteLayer.appendChild(createNoteEl(pv, app, note));
@@ -797,7 +797,7 @@ function createImageEl(pv, app, im) {
     const pd = pageData(app, pv);
     const i = pd.images.findIndex((x) => x.id === im.id);
     if (i >= 0) {
-      app.pushUndo({ type: 'image-remove', num: pv.num, image: pd.images[i] });
+      app.pushUndo({ type: 'image-remove', key: pv.key, image: pd.images[i] });
       pd.images.splice(i, 1);
     }
     rebuildImages(pv, app);
@@ -1049,7 +1049,7 @@ function fitCharCount(pv, runs, widthCss, fontPx, maxH) {
 function findNoteById(app, id) {
   if (!id) return null;
   for (const pv of app.pages) {
-    const pd = app.doc.pages[pv.num];
+    const pd = app.doc.pages[pv.key];
     const note = pd && (pd.notes || []).find((n) => n.id === id);
     if (note) return { pv, pd, note };
   }
@@ -1085,6 +1085,18 @@ function flowChain(app, pv, note) {
  * Re-distribute a chain's text across pages so no part is hidden below a
  * page edge. Returns the set of page numbers whose notes changed.
  */
+/**
+ * Finish whatever note is being edited and drop the reference to its page.
+ *
+ * layoutPages() replaces every PageView, so an activeNote captured before a
+ * rebuild points at a discarded object. Committing first — while the page
+ * record still exists — keeps an empty note from being stranded and stops
+ * a later blur from running removeNote against a page that is gone.
+ */
+export function commitActiveNote() {
+  clearActiveNote(true);
+}
+
 export function reflowNote(app, pv, note) {
   const chain = flowChain(app, pv, note);
   const head = chain[0];
@@ -1093,7 +1105,10 @@ export function reflowNote(app, pv, note) {
   // Take all the text, then drop every continuation and rebuild the chain.
   let rest = chain.flatMap((c) => noteRuns(c.note).map((r) => ({ ...r })));
   for (const c of chain.slice(1)) {
-    const pd = app.doc.pages[c.pv.num];
+    // The page record is created lazily and deleted with an inserted page, so
+    // a chain can outlive one of its pages. Skip rather than dereference.
+    const pd = app.doc.pages[c.pv.key];
+    if (!pd) continue;
     const i = (pd.notes || []).findIndex((n) => n.id === c.note.id);
     if (i >= 0) pd.notes.splice(i, 1);
   }
@@ -1222,7 +1237,7 @@ function createNote(pv, app, cssX, cssY) {
   };
   const pd = pageData(app, pv);
   pd.notes.push(note);
-  app.pushUndo({ type: 'note-add', num: pv.num, noteId: note.id });
+  app.pushUndo({ type: 'note-add', key: pv.key, noteId: note.id });
   rebuildObjects(pv, app);
   const el = pv.noteLayer.querySelector(`[data-note-id="${note.id}"]`);
   if (el) {
@@ -1243,7 +1258,7 @@ function removeNote(pv, app, note, withUndo) {
     const allRuns = chain.flatMap((c) => noteRuns(c.note).map((r) => ({ ...r })));
     app.pushUndo({
       type: 'note-remove',
-      num: head.pv.num,
+      key: head.pv.key,
       note: {
         ...head.note,
         runs: allRuns,
@@ -1255,7 +1270,10 @@ function removeNote(pv, app, note, withUndo) {
   }
   const touched = new Set();
   for (const c of chain) {
-    const pd = app.doc.pages[c.pv.num];
+    // Same as above: a page whose record has gone (an inserted page the user
+    // deleted) has nothing left to remove.
+    const pd = app.doc.pages[c.pv.key];
+    if (!pd) continue;
     const i = (pd.notes || []).findIndex((n) => n.id === c.note.id);
     if (i >= 0) {
       pd.notes.splice(i, 1);

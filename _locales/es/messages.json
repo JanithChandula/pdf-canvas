@@ -131,17 +131,26 @@
   "dismiss": {
     "message": "Descartar"
   },
-  "ratingTitle": {
-    "message": "¿Te gusta PDF Note Taker?"
+  "rateTitle": {
+    "message": "¿Cómo valorarías SidePDF?"
   },
-  "ratingBody": {
-    "message": "Una valoración rápida ayuda a que otras personas lo encuentren."
+  "rateBody": {
+    "message": "Tu reseña es valiosa para nosotros. SidePDF es gratis: sin anuncios, sin cuenta y sin muros de pago. Una reseña es la principal forma de que otras personas lo encuentren."
   },
-  "ratingYes": {
-    "message": "Valorar"
+  "rateSubmit": {
+    "message": "Enviar"
   },
-  "ratingLater": {
-    "message": "Ahora no"
+  "rateNoThanks": {
+    "message": "No, gracias"
+  },
+  "rateStarsLabel": {
+    "message": "Valoración"
+  },
+  "rateStarN": {
+    "message": "$1 estrellas"
+  },
+  "rateToolbar": {
+    "message": "Valorar SidePDF"
   },
   "savingPdf": {
     "message": "Guardando el PDF…"
@@ -178,6 +187,15 @@
   },
   "removeRightMargin": {
     "message": "Quitar el margen derecho"
+  },
+  "insertPageBelow": {
+    "message": "Insertar una página en blanco debajo"
+  },
+  "insertPageAbove": {
+    "message": "Insertar una página en blanco encima"
+  },
+  "deletePage": {
+    "message": "Eliminar esta página insertada"
   },
   "removeImage": {
     "message": "Quitar imagen"
@@ -225,16 +243,16 @@
     "message": "Paso $1 de $2"
   },
   "tourWelcomeTitle": {
-    "message": "Te damos la bienvenida a PDF Note Taker 👋"
+    "message": "Te damos la bienvenida a SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Convierte cualquier PDF en un cuaderno: escribe a mano, resalta, añade notas e imágenes y guárdalo todo en el propio archivo. Aquí tienes un tutorial de 30 segundos."
+    "message": "Escribe a mano, resalta y teclea sobre cualquier PDF, y guárdalo todo en el archivo. Aquí tienes un tutorial de 30 segundos."
   },
   "tourOpenTitle": {
     "message": "Abre un PDF para empezar"
   },
   "tourOpenBody": {
-    "message": "Este será tu espacio de trabajo cuando tengas un documento abierto. Haz clic en «Abrir un PDF» para elegir un archivo de tu ordenador; el tutorial continuará solo en cuanto se cargue."
+    "message": "Haz clic en «Abrir un PDF» para elegir un archivo. El tutorial sigue en cuanto se cargue."
   },
   "tourOpenCta": {
     "message": "Abrir un PDF"
@@ -243,31 +261,37 @@
     "message": "Tus herramientas de anotación"
   },
   "tourToolsBody": {
-    "message": "Lápiz para escribir a mano, flechas para señalar, marcador, notas de texto y borrador. El color y el grosor que hay al lado se aplican a la herramienta activa."
+    "message": "Lápiz, flecha, rectángulo, marcador, texto y borrador. El color y el grosor de al lado se aplican a la herramienta activa."
   },
   "tourMarginTitle": {
     "message": "Amplía una página para tus notas"
   },
   "tourMarginBody": {
-    "message": "La función estrella: pasa el cursor sobre cualquier página y pulsa «+ margen» para ensancharla, creando espacio en blanco junto al texto para escribir tus notas."
+    "message": "La función estrella: pasa el cursor sobre una página y pulsa + para ensancharla, creando espacio junto al texto para tus notas."
+  },
+  "tourInsertTitle": {
+    "message": "Añade una página propia"
+  },
+  "tourInsertBody": {
+    "message": "¿Necesitas más que un margen? El + del borde inferior añade una página en blanco entera debajo."
   },
   "tourImagesTitle": {
     "message": "Añade imágenes"
   },
   "tourImagesBody": {
-    "message": "Inserta capturas o diagramas con el botón de imagen, o simplemente arrástralos y suéltalos o pégalos directamente en la página."
+    "message": "Inserta capturas o diagramas con el botón de imagen, o arrástralos directamente a la página."
   },
   "tourSaveTitle": {
     "message": "Guarda dentro del PDF"
   },
   "tourSaveBody": {
-    "message": "Cuando termines, Guardar incrusta todo en el propio archivo PDF para que se abra en cualquier lector. Además, tu trabajo se guarda automáticamente como borrador en este navegador mientras editas."
+    "message": "Guardar incrusta todo en el propio PDF, así se abre en cualquier lector. El borrador se guarda solo mientras trabajas."
   },
   "tourEndTitle": {
-    "message": "¡Todo listo! 🎉"
+    "message": "¡Todo listo!"
   },
   "tourEndBody": {
-    "message": "Fin del tutorial. Elige una herramienta y empieza a anotar tu PDF; tu trabajo se guarda automáticamente sobre la marcha. ¡Que lo disfrutes!"
+    "message": "Elige una herramienta y empieza a anotar tu PDF. Tu trabajo se guarda automáticamente. ¡Que lo disfrutes!"
   },
   "tourEndCta": {
     "message": "Empezar a anotar"

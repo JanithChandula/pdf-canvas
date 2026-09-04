@@ -131,17 +131,26 @@
   "dismiss": {
     "message": "Đóng"
   },
-  "ratingTitle": {
-    "message": "Bạn thấy PDF Note Taker thế nào?"
+  "rateTitle": {
+    "message": "Bạn đánh giá SidePDF thế nào?"
   },
-  "ratingBody": {
-    "message": "Một đánh giá ngắn sẽ giúp người khác tìm thấy tiện ích này."
+  "rateBody": {
+    "message": "Đánh giá của bạn rất có giá trị với chúng tôi. SidePDF miễn phí — không quảng cáo, không tài khoản, không trả phí. Đánh giá là cách chính để người khác tìm thấy nó."
   },
-  "ratingYes": {
+  "rateSubmit": {
+    "message": "Gửi"
+  },
+  "rateNoThanks": {
+    "message": "Không, cảm ơn"
+  },
+  "rateStarsLabel": {
     "message": "Đánh giá"
   },
-  "ratingLater": {
-    "message": "Để sau"
+  "rateStarN": {
+    "message": "$1 sao"
+  },
+  "rateToolbar": {
+    "message": "Đánh giá SidePDF"
   },
   "savingPdf": {
     "message": "Đang lưu PDF…"
@@ -178,6 +187,15 @@
   },
   "removeRightMargin": {
     "message": "Bỏ lề phải"
+  },
+  "insertPageBelow": {
+    "message": "Chèn một trang trắng bên dưới"
+  },
+  "insertPageAbove": {
+    "message": "Chèn một trang trắng bên trên"
+  },
+  "deletePage": {
+    "message": "Xóa trang đã chèn này"
   },
   "removeImage": {
     "message": "Xóa hình ảnh"
@@ -225,16 +243,16 @@
     "message": "Bước $1/$2"
   },
   "tourWelcomeTitle": {
-    "message": "Chào mừng bạn đến với PDF Note Taker 👋"
+    "message": "Chào mừng bạn đến với SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Biến mọi tệp PDF thành một cuốn sổ tay — viết tay, tô sáng, thêm ghi chú và hình ảnh, rồi lưu tất cả trở lại vào tệp. Đây là phần giới thiệu 30 giây."
+    "message": "Viết tay, tô sáng và gõ chữ trên mọi tệp PDF — rồi lưu tất cả vào chính tệp đó. Đây là phần giới thiệu 30 giây."
   },
   "tourOpenTitle": {
     "message": "Mở một tệp PDF để bắt đầu"
   },
   "tourOpenBody": {
-    "message": "Đây là không gian làm việc của bạn khi đã mở tài liệu. Nhấp “Mở PDF” bên dưới để chọn tệp từ máy tính — phần hướng dẫn sẽ tự động tiếp tục ngay khi tệp được tải."
+    "message": "Nhấp “Mở PDF” bên dưới để chọn tệp. Phần hướng dẫn tiếp tục ngay khi tệp được tải."
   },
   "tourOpenCta": {
     "message": "Mở PDF"
@@ -243,31 +261,37 @@
     "message": "Bộ công cụ chú thích"
   },
   "tourToolsBody": {
-    "message": "Bút để viết tay, mũi tên để chỉ dẫn, bút tô sáng, ghi chú văn bản và tẩy. Màu sắc và kích thước bên cạnh áp dụng cho công cụ đang chọn."
+    "message": "Bút, mũi tên, khung, bút tô sáng, văn bản và tẩy. Màu và kích thước bên cạnh áp dụng cho công cụ đang chọn."
   },
   "tourMarginTitle": {
     "message": "Mở rộng trang để ghi chú"
   },
   "tourMarginBody": {
-    "message": "Tính năng đặc trưng: di chuột lên bất kỳ trang nào rồi nhấn “+ lề” để mở rộng trang, tạo khoảng trắng ngay bên cạnh nội dung để bạn viết ghi chú."
+    "message": "Tính năng đặc trưng: di chuột lên một trang rồi nhấn + để mở rộng, tạo khoảng trắng ngay cạnh nội dung."
+  },
+  "tourInsertTitle": {
+    "message": "Thêm trang của riêng bạn"
+  },
+  "tourInsertBody": {
+    "message": "Cần nhiều hơn phần lề? Dấu + ở mép dưới trang sẽ thêm hẳn một trang trắng bên dưới."
   },
   "tourImagesTitle": {
     "message": "Thêm hình ảnh"
   },
   "tourImagesBody": {
-    "message": "Chèn ảnh chụp màn hình hoặc sơ đồ bằng nút hình ảnh — hoặc chỉ cần kéo thả, dán thẳng vào trang."
+    "message": "Chèn ảnh chụp màn hình hoặc sơ đồ bằng nút hình ảnh, hoặc kéo thả thẳng vào trang."
   },
   "tourSaveTitle": {
     "message": "Lưu vào tệp PDF"
   },
   "tourSaveBody": {
-    "message": "Khi hoàn tất, nút Lưu sẽ ghi mọi thứ vào chính tệp PDF để mở được trên mọi trình đọc. Trong lúc bạn chỉnh sửa, công việc cũng được tự động lưu dưới dạng bản nháp trong trình duyệt này."
+    "message": "Lưu sẽ ghi mọi thứ vào chính tệp PDF nên mở được ở bất cứ đâu. Bản nháp được lưu trong lúc bạn làm việc."
   },
   "tourEndTitle": {
-    "message": "Xong rồi! 🎉"
+    "message": "Xong rồi!"
   },
   "tourEndBody": {
-    "message": "Phần hướng dẫn kết thúc tại đây. Hãy chọn một công cụ và bắt đầu ghi chú lên tệp PDF — mọi thứ sẽ được lưu tự động. Chúc bạn ghi chép vui vẻ!"
+    "message": "Hãy chọn một công cụ và bắt đầu ghi chú lên PDF. Mọi thứ được lưu tự động. Chúc bạn vui vẻ!"
   },
   "tourEndCta": {
     "message": "Bắt đầu ghi chú"

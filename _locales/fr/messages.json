@@ -131,17 +131,26 @@
   "dismiss": {
     "message": "Fermer"
   },
-  "ratingTitle": {
-    "message": "PDF Note Taker vous plaît ?"
+  "rateTitle": {
+    "message": "Comment noteriez-vous SidePDF ?"
   },
-  "ratingBody": {
-    "message": "Une note rapide aide d’autres personnes à le découvrir."
+  "rateBody": {
+    "message": "Votre avis compte beaucoup pour nous. SidePDF est gratuit : sans publicité, sans compte, sans abonnement. Un avis est le principal moyen pour que d'autres le découvrent."
   },
-  "ratingYes": {
-    "message": "Donner une note"
+  "rateSubmit": {
+    "message": "Envoyer"
   },
-  "ratingLater": {
-    "message": "Plus tard"
+  "rateNoThanks": {
+    "message": "Non, merci"
+  },
+  "rateStarsLabel": {
+    "message": "Note"
+  },
+  "rateStarN": {
+    "message": "$1 étoiles"
+  },
+  "rateToolbar": {
+    "message": "Noter SidePDF"
   },
   "savingPdf": {
     "message": "Enregistrement du PDF…"
@@ -178,6 +187,15 @@
   },
   "removeRightMargin": {
     "message": "Supprimer la marge de droite"
+  },
+  "insertPageBelow": {
+    "message": "Insérer une page vierge en dessous"
+  },
+  "insertPageAbove": {
+    "message": "Insérer une page vierge au-dessus"
+  },
+  "deletePage": {
+    "message": "Supprimer cette page insérée"
   },
   "removeImage": {
     "message": "Supprimer l’image"
@@ -225,16 +243,16 @@
     "message": "Étape $1 sur $2"
   },
   "tourWelcomeTitle": {
-    "message": "Bienvenue dans PDF Note Taker 👋"
+    "message": "Bienvenue dans SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Transformez n’importe quel PDF en carnet : écrivez à la main, surlignez, ajoutez des notes et des images, puis enregistrez le tout dans le fichier. Voici une visite de 30 secondes."
+    "message": "Écrivez, surlignez et tapez sur n'importe quel PDF, puis enregistrez le tout dans le fichier. Voici une visite de 30 secondes."
   },
   "tourOpenTitle": {
     "message": "Ouvrez un PDF pour commencer"
   },
   "tourOpenBody": {
-    "message": "Voici votre espace de travail une fois un document ouvert. Cliquez sur « Ouvrir un PDF » ci-dessous pour choisir un fichier sur votre ordinateur — la visite reprend automatiquement dès qu’il est chargé."
+    "message": "Cliquez sur « Ouvrir un PDF » pour choisir un fichier. La visite reprend dès qu'il est chargé."
   },
   "tourOpenCta": {
     "message": "Ouvrir un PDF"
@@ -243,31 +261,37 @@
     "message": "Vos outils d’annotation"
   },
   "tourToolsBody": {
-    "message": "Un stylo pour écrire à la main, des flèches pour pointer, un surligneur, des notes de texte et une gomme. La couleur et la taille à côté s’appliquent à l’outil actif."
+    "message": "Stylo, flèche, cadre, surligneur, texte et gomme. La couleur et la taille à côté s'appliquent à l'outil actif."
   },
   "tourMarginTitle": {
     "message": "Élargissez une page pour vos notes"
   },
   "tourMarginBody": {
-    "message": "La fonctionnalité phare : survolez une page et appuyez sur « + marge » pour l’élargir, ce qui ouvre un espace vierge à côté du texte pour y écrire vos notes."
+    "message": "La fonctionnalité phare : survolez une page et appuyez sur + pour l'élargir, ouvrant un espace vierge à côté du texte."
+  },
+  "tourInsertTitle": {
+    "message": "Ajoutez votre propre page"
+  },
+  "tourInsertBody": {
+    "message": "Besoin de plus qu'une marge ? Le + au bas d'une page ajoute une page vierge entière en dessous."
   },
   "tourImagesTitle": {
     "message": "Ajoutez des images"
   },
   "tourImagesBody": {
-    "message": "Insérez des captures d’écran ou des schémas avec le bouton image — ou faites-les simplement glisser ou collez-les directement sur la page."
+    "message": "Insérez des captures ou des schémas avec le bouton image, ou glissez-les directement sur la page."
   },
   "tourSaveTitle": {
     "message": "Enregistrez dans le PDF"
   },
   "tourSaveBody": {
-    "message": "Une fois terminé, Enregistrer intègre tout dans le fichier PDF lui-même pour qu’il s’ouvre dans n’importe quel lecteur. Votre travail est aussi enregistré automatiquement comme brouillon dans ce navigateur pendant que vous éditez."
+    "message": "Enregistrer intègre tout dans le PDF lui-même, il s'ouvre donc partout. Le brouillon est sauvegardé pendant que vous travaillez."
   },
   "tourEndTitle": {
-    "message": "Tout est prêt ! 🎉"
+    "message": "Tout est prêt !"
   },
   "tourEndBody": {
-    "message": "La visite est terminée. Choisissez un outil et commencez à annoter votre PDF — votre travail est enregistré automatiquement au fil de l’eau. Bonne annotation !"
+    "message": "Choisissez un outil et annotez votre PDF. Votre travail est enregistré automatiquement. Bonne annotation !"
   },
   "tourEndCta": {
     "message": "Commencer à annoter"

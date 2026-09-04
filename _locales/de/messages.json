@@ -131,17 +131,26 @@
   "dismiss": {
     "message": "Schließen"
   },
-  "ratingTitle": {
-    "message": "Gefällt dir PDF Note Taker?"
+  "rateTitle": {
+    "message": "Wie würdest du SidePDF bewerten?"
   },
-  "ratingBody": {
-    "message": "Eine kurze Bewertung hilft anderen, die Erweiterung zu finden."
+  "rateBody": {
+    "message": "Deine Bewertung ist uns wertvoll. SidePDF ist kostenlos – keine Werbung, kein Konto, keine Paywall. Eine Bewertung ist der wichtigste Weg, wie andere es finden."
   },
-  "ratingYes": {
-    "message": "Bewerten"
+  "rateSubmit": {
+    "message": "Absenden"
   },
-  "ratingLater": {
-    "message": "Jetzt nicht"
+  "rateNoThanks": {
+    "message": "Nein, danke"
+  },
+  "rateStarsLabel": {
+    "message": "Bewertung"
+  },
+  "rateStarN": {
+    "message": "$1 Sterne"
+  },
+  "rateToolbar": {
+    "message": "SidePDF bewerten"
   },
   "savingPdf": {
     "message": "PDF wird gespeichert…"
@@ -178,6 +187,15 @@
   },
   "removeRightMargin": {
     "message": "Rechten Rand entfernen"
+  },
+  "insertPageBelow": {
+    "message": "Leere Seite darunter einfügen"
+  },
+  "insertPageAbove": {
+    "message": "Leere Seite darüber einfügen"
+  },
+  "deletePage": {
+    "message": "Diese eingefügte Seite löschen"
   },
   "removeImage": {
     "message": "Bild entfernen"
@@ -225,16 +243,16 @@
     "message": "Schritt $1 von $2"
   },
   "tourWelcomeTitle": {
-    "message": "Willkommen bei PDF Note Taker 👋"
+    "message": "Willkommen bei SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Mach aus jedem PDF ein Notizbuch – handschriftlich schreiben, markieren, Notizen und Bilder hinzufügen und alles zurück in die Datei speichern. Hier ist eine 30-Sekunden-Tour."
+    "message": "Schreibe, markiere und tippe auf jedem PDF – und speichere alles zurück in die Datei. Hier ist eine 30-Sekunden-Tour."
   },
   "tourOpenTitle": {
     "message": "Öffne ein PDF zum Starten"
   },
   "tourOpenBody": {
-    "message": "So sieht dein Arbeitsbereich aus, sobald ein Dokument geöffnet ist. Klicke unten auf „PDF öffnen“, um eine Datei von deinem Computer auszuwählen – die Tour läuft automatisch weiter, sobald sie geladen ist."
+    "message": "Klicke unten auf „PDF öffnen“, um eine Datei zu wählen. Die Tour läuft weiter, sobald sie geladen ist."
   },
   "tourOpenCta": {
     "message": "PDF öffnen"
@@ -243,31 +261,37 @@
     "message": "Deine Annotationswerkzeuge"
   },
   "tourToolsBody": {
-    "message": "Stift zum Schreiben, Pfeile zum Hinweisen, ein Textmarker, Textnotizen und ein Radierer. Farbe und Größe daneben gelten für das aktive Werkzeug."
+    "message": "Stift, Pfeil, Rahmen, Textmarker, Text und Radierer. Farbe und Größe daneben gelten für das aktive Werkzeug."
   },
   "tourMarginTitle": {
     "message": "Seite für Notizen verbreitern"
   },
   "tourMarginBody": {
-    "message": "Die zentrale Funktion: Fahre über eine Seite und drücke „+ Rand“, um sie zu verbreitern – so entsteht freier Platz neben dem Text für deine Notizen."
+    "message": "Die zentrale Funktion: Fahre über eine Seite und drücke +, um sie zu verbreitern – freier Platz neben dem Text."
+  },
+  "tourInsertTitle": {
+    "message": "Eigene Seite hinzufügen"
+  },
+  "tourInsertBody": {
+    "message": "Mehr als ein Rand nötig? Das + an der Unterkante fügt darunter eine ganze leere Seite ein."
   },
   "tourImagesTitle": {
     "message": "Bilder hinzufügen"
   },
   "tourImagesBody": {
-    "message": "Füge Screenshots oder Diagramme über die Bildschaltfläche ein – oder zieh sie einfach per Drag-and-drop bzw. füge sie direkt auf der Seite ein."
+    "message": "Füge Screenshots oder Diagramme über die Bildschaltfläche ein – oder zieh sie einfach auf die Seite."
   },
   "tourSaveTitle": {
     "message": "Ins PDF speichern"
   },
   "tourSaveBody": {
-    "message": "Wenn du fertig bist, bettet Speichern alles fest in die PDF-Datei ein, sodass sie in jedem Reader geöffnet werden kann. Während du bearbeitest, wird deine Arbeit außerdem automatisch als Entwurf in diesem Browser gesichert."
+    "message": "Speichern bettet alles fest ins PDF ein, es öffnet sich also überall. Entwürfe werden beim Arbeiten gesichert."
   },
   "tourEndTitle": {
-    "message": "Alles bereit! 🎉"
+    "message": "Alles bereit!"
   },
   "tourEndBody": {
-    "message": "Das war die Tour. Wähle ein Werkzeug und leg mit deinem PDF los – deine Arbeit wird automatisch gespeichert. Viel Spaß beim Annotieren!"
+    "message": "Wähle ein Werkzeug und leg mit deinem PDF los. Deine Arbeit wird automatisch gespeichert. Viel Spaß!"
   },
   "tourEndCta": {
     "message": "Loslegen"
