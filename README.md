@@ -44,6 +44,9 @@ own `#empty-error` element rather than overwriting the tagline.
   original page starts and ends. Margins are per page.
 - The toolbar page number is editable: type a page and press Enter (or just
   click away) to jump straight to it; it keeps tracking as you scroll.
+- Pages are **centred** in the workspace rather than pinned left. The stack is
+  `max-content` wide, so a page stretched past the viewport still scrolls
+  horizontally to both edges; narrower pages centre within it.
 - **Full screen** (toolbar button or `F`, `Esc` to leave) hands the browser
   chrome's height back to the page. It fullscreens the whole viewer rather
   than just the page stack, so the toolbar comes along and you can still

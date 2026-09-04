@@ -514,7 +514,12 @@ body.no-fullscreen #btn-fullscreen { display: none; }
 #pages {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  /* Centred, not pinned left: an unstretched page in a wide window would
+     otherwise sit against the left edge with dead space beside it. The
+     stack is `max-content` wide so a page stretched past the viewport still
+     scrolls horizontally, and `min-width: 100%` keeps the drop target
+     covering the whole area when the pages are narrower. */
+  align-items: center;
   gap: 18px;
   padding: 24px;
   width: max-content;
