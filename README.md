@@ -163,6 +163,15 @@ own `#empty-error` element rather than overwriting the tagline.
   works regardless of state, and dismissing it spends none of the automatic
   budget — declining something you asked for isn't a rejection. Reset
   everything with `pdfNoteTaker.rating.reset()`.
+
+  **Submit goes to the right store.** Chrome, Edge and Opera are all Chromium
+  and take the same package, so `storeFlavour()` picks the review URL from the
+  user-agent at runtime (`Edg/` → Edge, `OPR/` → Opera, otherwise Chrome) —
+  both tested before the generic `Chrome/` token they all carry.
+  `chrome.runtime.id` already returns the id issued by whichever store the
+  copy came from, so the same zip is correct everywhere and there is no
+  per-browser branch, build flag or variant. Inspect with
+  `pdfNoteTaker.rating.storeFlavour()` / `.reviewUrl()`.
 - Annotations **draft-autosave** to this browser (the "Draft saved"
   indicator), keyed by the PDF's content fingerprint, so they reattach and
   stay editable on reopen. This is separate from the Save button and never
@@ -353,8 +362,14 @@ node tools/dev-server.mjs
 ```
 
 There is no compile step — plain ES modules with vendored libraries, so
-editing a file and reloading is the whole loop. To produce the Web Store
-upload:
+editing a file and reloading is the whole loop.
+
+**One branch, one zip, three stores.** Chrome, Edge and Opera are all
+Chromium and accept the same MV3 package; the only per-store difference is
+the review URL, resolved at runtime (see the rating ask above). Release from
+`main` with a tag per version rather than a branch per browser.
+
+To produce the upload:
 
 ```sh
 ./tools/package.sh     # validate + zip -> ../pdf-note-taker-build/
