@@ -39,6 +39,8 @@ import {
   previewedLocale,
   t,
 } from './i18n.js';
+import { ASSET_MODE } from './build-config.js';
+import { bundledFactory } from './asset-bundle.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   '../libs/pdf.worker.min.mjs',
@@ -54,10 +56,26 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
 const asset = (dir) => new URL(`../libs/${dir}/`, import.meta.url).toString();
 const PDF_DOC_OPTIONS = {
   wasmUrl: asset('wasm'),
-  iccUrl: asset('iccs'),
-  standardFontDataUrl: asset('standard_fonts'),
-  cMapUrl: asset('cmaps'),
   cMapPacked: true,
+
+  // Opera's uploader rejects .bcmap, .pfb and .icc by extension, so that
+  // package carries the CMaps and standard fonts base64-encoded in
+  // libs/bundles/*.json and hands them to pdf.js through a factory instead.
+  // Doing so moves asset fetching off the worker, which disables ICC colour
+  // management — hence the split: only the store that forces it pays for it.
+  ...(ASSET_MODE === 'bundle'
+    ? {
+        useWorkerFetch: false,
+        BinaryDataFactory: bundledFactory({
+          bundleUrl: asset('bundles'),
+          wasmUrl: asset('wasm'),
+        }),
+      }
+    : {
+        iccUrl: asset('iccs'),
+        standardFontDataUrl: asset('standard_fonts'),
+        cMapUrl: asset('cmaps'),
+      }),
 
   // Errors only. Real-world PDFs routinely contain harmless defects that
   // pdf.js reports at WARNINGS (its default) — e.g. "TT: undefined function:

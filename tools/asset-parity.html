@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><title>asset mode parity</title>
+<!--
+  Chrome and Edge let the pdf.js worker fetch its on-demand assets as loose
+  files; Opera rejects .bcmap/.pfb/.icc by extension, so that package serves
+  them from libs/bundles/*.json through a BinaryDataFactory instead. This
+  compares the two paths on the fixtures that exercise each asset.
+
+    node tools/make-asset-fixtures.mjs
+    node tools/dev-server.mjs
+    open http://localhost:8321/tools/asset-parity.html
+
+  Expected: every row's px hash matches between files/ and bundle/ EXCEPT
+  cmyk, where the bundle path loses ICC colour management (#ea028c ->
+  #fb3199) because pdf.js hard-disables QCMS whenever asset fetching leaves
+  the worker. Any other mismatch is a regression — most likely a pdf.js
+  upgrade that changed the filenames it asks a factory for.
+-->
+<pre id="out">running…</pre>
+<script type="module">
+import * as pdfjs from '/libs/pdf.min.mjs';
+import { bundledFactory } from '/viewer/asset-bundle.js';
+pdfjs.GlobalWorkerOptions.workerSrc = '/libs/pdf.worker.min.mjs';
+const log = (s) => { document.getElementById('out').textContent += '\n' + s; };
+const load = async (p) => new Uint8Array(await (await fetch(p)).arrayBuffer());
+const PDFS = {
+  cjk: await load('/tools/fixtures/cjk.pdf'),
+  cmyk: await load('/tools/fixtures/cmyk.pdf'),
+  ding: await load('/tools/fixtures/ding.pdf'),
+  sample: await load('/tools/fixtures/sample.pdf'),
+};
+
+async function render(data, opts) {
+  const doc = await pdfjs.getDocument({ data: data.slice(), ...opts }).promise;
+  const page = await doc.getPage(1);
+  const tc = await page.getTextContent();
+  const vp = page.getViewport({ scale: 1 });
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+  await page.render({ canvasContext: cx, viewport: vp }).promise;
+  const px = cx.getImageData(0, 0, cv.width, cv.height).data;
+  let ink = 0, hash = 2166136261;
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i] < 200 || px[i+1] < 200 || px[i+2] < 200) ink++;
+    hash = Math.imul(hash ^ px[i], 16777619) ^ px[i+1] ^ px[i+2];
+  }
+  const hex = (x, y) => { const i = (y * cv.width + x) * 4;
+    return '#' + [px[i], px[i+1], px[i+2]].map(v => v.toString(16).padStart(2,'0')).join(''); };
+  return { text: tc.items.map(i => i.str).join('').slice(0, 40), ink,
+           px: (hash >>> 0).toString(16), swatch: hex(50, 50) };
+}
+
+const FILES = { wasmUrl: '/libs/wasm/', cMapPacked: true, iccUrl: '/libs/iccs/',
+                standardFontDataUrl: '/libs/standard_fonts/', cMapUrl: '/libs/cmaps/' };
+const BUNDLE = { wasmUrl: '/libs/wasm/', cMapPacked: true, useWorkerFetch: false,
+                 BinaryDataFactory: bundledFactory({ bundleUrl: '/libs/bundles/', wasmUrl: '/libs/wasm/' }) };
+
+const R = {};
+for (const [name, data] of Object.entries(PDFS)) {
+  for (const [mode, opts] of [['files', FILES], ['bundle', BUNDLE]]) {
+    const k = `${name}/${mode}`;
+    try { R[k] = await render(data, opts); } catch (e) { R[k] = { error: e.name + ': ' + e.message }; }
+    log(`${k.padEnd(16)} ${JSON.stringify(R[k])}`);
+  }
+}
+window.__results = R; window.__done = true;
+</script>
