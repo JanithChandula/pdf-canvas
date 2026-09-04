@@ -90,7 +90,20 @@ No printing. No templates. No copying the reading into a separate notebook — t
 
 • Jump to any page — Type a page number in the toolbar and go straight there.
 
+• Insert a blank page — Need more space than a margin gives you? Add a whole blank page anywhere in the document: between any two pages, or ahead of the first. Write, draw, highlight and paste images on it exactly like a printed page, and it becomes a real page in the saved PDF, so the page count and page order in the file match what you see on screen.
+
+• Notes that flow onto the next page — Keep typing past the bottom of the page and your note continues at the top of the following one, chaining as far as your writing needs. Shorten it and the text pulls back up on its own. No more squeezing a long thought into a text box that ran out of room.
+
+• Distraction-free full screen — Press F and the document takes over the whole screen, with the browser's tabs and address bar out of the way. The toolbar comes along, so you can keep highlighting and writing while you read.
+
+• Write notes in your own alphabet — Typed notes cover Latin, Greek, Cyrillic and Vietnamese, so Polish, Czech, Turkish, Russian, Ukrainian and Vietnamese text is embedded in the saved PDF exactly as you typed it, accents and all.
+
 • Save into the same file — Saving writes back to the file you opened, so you don't collect a folder of "document-annotated-final-v2.pdf" copies.
+
+
+★ USE IT IN YOUR OWN LANGUAGE
+
+Every tool, tooltip and the guided tour are translated into 20 languages, and Chrome picks yours automatically. Spanish, Portuguese, French, German, Italian and Dutch are covered, along with Polish, Turkish, Russian and Ukrainian. So are Japanese, Korean and both Chinese scripts, plus Hindi, Arabic, Indonesian, Vietnamese and Thai. Arabic reads right-to-left throughout, while the document itself stays the way the page was written.
 
 
 ★ BUILT FOR
@@ -118,7 +131,8 @@ A short guided tour walks you through it the first time you open the extension.
 • Works with online PDFs and, once you enable "Allow access to file URLs" on the extension's details page, with local files too.
 • Handles real-world documents: scanned pages, JPEG 2000 images, rotated pages, and PDFs whose crop area differs from the page size.
 • Saved files are flattened into the page content, exactly like printing to PDF — so they open identically in every reader.
-• Typed notes export using the standard PDF font, which covers Latin characters.
+• Typed notes are embedded with a real Unicode font covering Latin, Greek, Cyrillic and Vietnamese. Chinese, Japanese, Korean, Arabic, Hindi and Thai are not yet embeddable — you can type and keep them, but the extension tells you plainly before saving rather than silently changing them.
+• Inserted blank pages, page margins and every annotation become genuine page content in the saved file — nothing depends on the extension being installed to read it back.
 ```
 
 **4,161 characters** — comfortably inside the 16,000 limit while staying
