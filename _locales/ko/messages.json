@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "오른쪽 여백 제거"
   },
+  "insertPageBelow": {
+    "message": "아래에 빈 페이지 삽입"
+  },
+  "insertPageAbove": {
+    "message": "위에 빈 페이지 삽입"
+  },
+  "deletePage": {
+    "message": "삽입한 이 페이지 삭제"
+  },
   "removeImage": {
     "message": "이미지 제거"
   },

@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "右の余白を削除"
   },
+  "insertPageBelow": {
+    "message": "下に空白ページを挿入"
+  },
+  "insertPageAbove": {
+    "message": "上に空白ページを挿入"
+  },
+  "deletePage": {
+    "message": "この挿入したページを削除"
+  },
   "removeImage": {
     "message": "画像を削除"
   },

@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "移除右页边距"
   },
+  "insertPageBelow": {
+    "message": "在下方插入空白页"
+  },
+  "insertPageAbove": {
+    "message": "在上方插入空白页"
+  },
+  "deletePage": {
+    "message": "删除此插入的页面"
+  },
   "removeImage": {
     "message": "移除图片"
   },

@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "Rimuovi il margine destro"
   },
+  "insertPageBelow": {
+    "message": "Inserisci una pagina vuota sotto"
+  },
+  "insertPageAbove": {
+    "message": "Inserisci una pagina vuota sopra"
+  },
+  "deletePage": {
+    "message": "Elimina questa pagina inserita"
+  },
   "removeImage": {
     "message": "Rimuovi immagine"
   },

@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "Rechten Rand entfernen"
   },
+  "insertPageBelow": {
+    "message": "Leere Seite darunter einfügen"
+  },
+  "insertPageAbove": {
+    "message": "Leere Seite darüber einfügen"
+  },
+  "deletePage": {
+    "message": "Diese eingefügte Seite löschen"
+  },
   "removeImage": {
     "message": "Bild entfernen"
   },

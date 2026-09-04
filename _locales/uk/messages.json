@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "Прибрати праве поле"
   },
+  "insertPageBelow": {
+    "message": "Вставити порожню сторінку нижче"
+  },
+  "insertPageAbove": {
+    "message": "Вставити порожню сторінку вище"
+  },
+  "deletePage": {
+    "message": "Видалити цю вставлену сторінку"
+  },
   "removeImage": {
     "message": "Видалити зображення"
   },

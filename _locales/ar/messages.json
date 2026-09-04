@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "إزالة الهامش الأيمن"
   },
+  "insertPageBelow": {
+    "message": "إدراج صفحة فارغة بالأسفل"
+  },
+  "insertPageAbove": {
+    "message": "إدراج صفحة فارغة بالأعلى"
+  },
+  "deletePage": {
+    "message": "حذف هذه الصفحة المُدرَجة"
+  },
   "removeImage": {
     "message": "إزالة الصورة"
   },

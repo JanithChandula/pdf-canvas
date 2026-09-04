@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "दायाँ हाशिया हटाएँ"
   },
+  "insertPageBelow": {
+    "message": "नीचे एक खाली पेज जोड़ें"
+  },
+  "insertPageAbove": {
+    "message": "ऊपर एक खाली पेज जोड़ें"
+  },
+  "deletePage": {
+    "message": "यह जोड़ा गया पेज हटाएँ"
+  },
   "removeImage": {
     "message": "इमेज हटाएँ"
   },

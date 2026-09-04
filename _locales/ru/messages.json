@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "Убрать правое поле"
   },
+  "insertPageBelow": {
+    "message": "Вставить пустую страницу ниже"
+  },
+  "insertPageAbove": {
+    "message": "Вставить пустую страницу выше"
+  },
+  "deletePage": {
+    "message": "Удалить эту вставленную страницу"
+  },
   "removeImage": {
     "message": "Удалить изображение"
   },

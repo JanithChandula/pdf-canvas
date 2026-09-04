@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "Bỏ lề phải"
   },
+  "insertPageBelow": {
+    "message": "Chèn một trang trắng bên dưới"
+  },
+  "insertPageAbove": {
+    "message": "Chèn một trang trắng bên trên"
+  },
+  "deletePage": {
+    "message": "Xóa trang đã chèn này"
+  },
   "removeImage": {
     "message": "Xóa hình ảnh"
   },

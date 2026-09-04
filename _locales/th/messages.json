@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "เอาขอบขวาออก"
   },
+  "insertPageBelow": {
+    "message": "แทรกหน้าว่างด้านล่าง"
+  },
+  "insertPageAbove": {
+    "message": "แทรกหน้าว่างด้านบน"
+  },
+  "deletePage": {
+    "message": "ลบหน้าที่แทรกนี้"
+  },
   "removeImage": {
     "message": "ลบรูปภาพ"
   },

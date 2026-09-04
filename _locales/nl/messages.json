@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "Rechtermarge verwijderen"
   },
+  "insertPageBelow": {
+    "message": "Lege pagina hieronder invoegen"
+  },
+  "insertPageAbove": {
+    "message": "Lege pagina hierboven invoegen"
+  },
+  "deletePage": {
+    "message": "Deze ingevoegde pagina verwijderen"
+  },
   "removeImage": {
     "message": "Afbeelding verwijderen"
   },

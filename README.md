@@ -96,6 +96,19 @@ own `#empty-error` element rather than overwriting the tagline.
   `viewer/text-coverage.js` holds the range list (generated from the shipped
   fonts); `node tools/check-font-coverage.mjs` asserts the two agree, so the
   warning can never drift from what the font really contains.
+- **Insert blank pages.** Hover a page and press the **+** on its bottom edge
+  to add a blank page below it (the first page also gets one above). Inserted
+  pages are ordinary pages — margins, ink, highlights, text and images all
+  work — and a **×** removes one again, with undo. They inherit the size of
+  the page they follow, and the export physically inserts them into the saved
+  PDF, so the page count and order in the file match what you see.
+
+  Inserting never renumbers stored work. Annotations are keyed by a *stable*
+  key — the original PDF page number for real pages, `b<id>` for an inserted
+  blank — while `pv.num` is only the on-screen position. Adding a page in
+  front of your notes shifts the badges, not the data. Undo records carry the
+  same key, so an undo can never be redirected to a different page by an
+  insert that happened after it.
 - **Notes flow across pages.** Text that no longer fits above the bottom of
   its page continues into a note at the top of the next page, chaining as far
   as it needs to. Shortening the text pulls it back up again. Continuations
@@ -153,7 +166,9 @@ background.js            declarativeNetRequest redirect for http(s) *.pdf
                          file:// PDFs (DNR cannot match the file: scheme)
 viewer/
   viewer.html/.css       toolbar + vertical page stack
-  viewer.js              PDF.js orchestration; IntersectionObserver-based
+  viewer.js              PDF.js orchestration; view order (original pages +
+                         inserted blanks, see viewOrder/layoutPages);
+                         IntersectionObserver-based
                          virtualization (visible page ± 1 viewport rendered,
                          the rest torn down); zoom, stretch, undo, autosave,
                          export driver; pdf.js TextLayer per page (selectable

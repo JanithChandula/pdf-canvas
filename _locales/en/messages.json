@@ -215,6 +215,15 @@
   "removeRightMargin": {
     "message": "Remove right margin"
   },
+  "insertPageBelow": {
+    "message": "Insert a blank page below"
+  },
+  "insertPageAbove": {
+    "message": "Insert a blank page above"
+  },
+  "deletePage": {
+    "message": "Delete this inserted page"
+  },
   "removeImage": {
     "message": "Remove image"
   },

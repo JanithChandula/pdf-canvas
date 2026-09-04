@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "Hapus margin kanan"
   },
+  "insertPageBelow": {
+    "message": "Sisipkan halaman kosong di bawah"
+  },
+  "insertPageAbove": {
+    "message": "Sisipkan halaman kosong di atas"
+  },
+  "deletePage": {
+    "message": "Hapus halaman sisipan ini"
+  },
   "removeImage": {
     "message": "Hapus gambar"
   },

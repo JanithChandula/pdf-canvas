@@ -179,6 +179,15 @@
   "removeRightMargin": {
     "message": "Sağ kenar boşluğunu kaldır"
   },
+  "insertPageBelow": {
+    "message": "Aşağıya boş sayfa ekle"
+  },
+  "insertPageAbove": {
+    "message": "Yukarıya boş sayfa ekle"
+  },
+  "deletePage": {
+    "message": "Bu eklenen sayfayı sil"
+  },
   "removeImage": {
     "message": "Görseli kaldır"
   },
