@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "$1 ดาว"
   },
+  "rateToolbar": {
+    "message": "ให้คะแนน SidePDF"
+  },
   "savingPdf": {
     "message": "กำลังบันทึก PDF…"
   },

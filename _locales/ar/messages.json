@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "$1 نجوم"
   },
+  "rateToolbar": {
+    "message": "قيّم SidePDF"
+  },
   "savingPdf": {
     "message": "جارٍ حفظ ملف PDF…"
   },

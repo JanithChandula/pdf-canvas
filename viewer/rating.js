@@ -1,17 +1,30 @@
 // Asks for a Chrome Web Store rating once the extension has proved useful.
 //
-// The trigger is FIVE DISTINCT DOCUMENTS, not five loads: every Save reloads
-// the baked file and reopening yesterday's paper is common, so counting raw
-// opens would fire the prompt at someone who has read one PDF. Documents are
-// identified by the same content fingerprint annotations are keyed to, and
-// only the count survives — the list is dropped the moment it hits five.
+// Three triggers, one state machine, so nobody is ever asked twice:
 //
-// Everything is local. No network call is made; "Rate it" just opens a tab.
+//   1. Three distinct DAYS of use (recordSession)  — the widest reach, and
+//      the main one. Annotations draft-autosave, so Save is optional and
+//      plenty of happy users never press it; days catch them anyway.
+//      Distinct days, not sessions: three visits in an evening is one
+//      evening, not a habit.
+//   2. The first successful save (askAfterFirstSave) — the strongest moment,
+//      but it only reaches people who actually export.
+//   3. Five distinct DOCUMENTS (recordPdfOpened) — for heavy readers who
+//      neither save nor come back on separate days. Distinct documents, not
+//      loads: every Save reloads the baked file, so counting opens would
+//      fire at someone who has read one PDF.
+//
+// Plus the toolbar star (openRatingManually), which is always available and
+// spends none of the automatic budget.
+//
+// Everything is local. No network call is made; Submit just opens a tab.
 
 import { t } from './i18n.js';
 
 const KEY = 'pdfnt.rating.v1';
 const THRESHOLD = 5; // distinct documents before the first ask
+const DAY_THRESHOLD = 3; // distinct DAYS of use before the first ask
+const DAY_DELAY = 45_000; // let the session settle before asking
 const MAX_ASKS = 3; // then stop, permanently
 
 // Fallback for the published item; chrome.runtime.id is preferred so the
@@ -20,6 +33,7 @@ const STORE_ID = 'hjkcjckbfhnmanmlepghgpgcnnnblofl';
 const STORE_SLUG = 'pdf-note-taker-annotator';
 
 let shownThisSession = false;
+let openedManually = false; // set while a toolbar-initiated ask is open
 
 /** { state: 'pending' | 'done', asks: number, seen: string[] } */
 function read() {
@@ -31,9 +45,13 @@ function read() {
       state: v.state === 'done' ? 'done' : 'pending',
       asks: Number(v.asks) || 0,
       seen: Array.isArray(v.seen) ? v.seen.filter((s) => typeof s === 'string') : [],
+      // Distinct calendar days the extension has been opened, and the last
+      // one counted. Two numbers, not a list of dates — nothing to grow.
+      days: Number(v.days) || 0,
+      lastDay: typeof v.lastDay === 'string' ? v.lastDay : '',
     };
   } catch {
-    return { state: 'pending', asks: 0, seen: [] };
+    return { state: 'pending', asks: 0, seen: [], days: 0, lastDay: '' };
   }
 }
 
@@ -47,16 +65,23 @@ function write(v) {
 
 /** Stop asking, for good. */
 function settle() {
-  write({ state: 'done', asks: MAX_ASKS, seen: [] });
+  const v = read();
+  write({ state: 'done', asks: MAX_ASKS, seen: [], days: v.days, lastDay: v.lastDay });
   hide();
 }
 
 /** Dismissed without rating: clear the tally so the next ask needs 5 more. */
 function snooze() {
+  // A prompt the user opened themselves must not spend the automatic-ask
+  // budget — declining something you asked for isn't a rejection.
+  if (openedManually) {
+    hide();
+    return;
+  }
   const v = read();
   const asks = v.asks + 1;
   if (asks >= MAX_ASKS) settle();
-  else write({ state: 'pending', asks, seen: [] });
+  else write({ state: 'pending', asks, seen: [], days: v.days, lastDay: v.lastDay });
   hide();
 }
 
@@ -149,7 +174,8 @@ function hide() {
   }, 240);
 }
 
-function show() {
+function show(manual = false) {
+  openedManually = manual;
   const box = el('rate-modal');
   const back = el('rate-backdrop');
   if (!box) return;
@@ -186,7 +212,7 @@ export function recordPdfOpened(fingerprint, busy) {
   }
   // Reached the threshold. Never interrupt the onboarding tour — leave the
   // tally at five so the very next document opened asks instead.
-  write({ state: 'pending', asks: v.asks, seen: v.seen.slice(0, THRESHOLD) });
+  write({ ...v, asks: v.asks, seen: v.seen.slice(0, THRESHOLD) });
   if (busy && busy()) return;
   show();
 }
@@ -215,6 +241,48 @@ export function askAfterFirstSave(delayMs = 5000) {
     if (shownThisSession || read().state === 'done') return;
     show();
   }, delayMs);
+}
+
+
+/** Local calendar day, as YYYY-MM-DD. */
+function today() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/**
+ * Count this session's day and, on the third distinct day, ask.
+ *
+ * Days beat saves for reach: annotations draft-autosave, so Save is optional
+ * and plenty of happy users never press it. Someone opening the extension on
+ * three separate days has shown a habit. Distinct DAYS, not sessions — three
+ * visits in one evening is one evening, not a habit.
+ */
+export function recordSession(busy, delayMs = DAY_DELAY) {
+  const v = read();
+  const day = today();
+  if (v.lastDay === day) return; // already counted today
+  const days = v.days + 1;
+  write({ ...v, days, lastDay: day });
+  if (v.state === 'done' || shownThisSession) return;
+  if (days < DAY_THRESHOLD) return;
+  // Never on load: let the session settle so the ask lands on someone who is
+  // actually using the thing, not someone who just opened a tab.
+  setTimeout(() => {
+    if (shownThisSession || read().state === 'done') return;
+    if (busy && busy()) return;
+    show();
+  }, delayMs);
+}
+
+/**
+ * Opened from the toolbar star. Always shows — someone who clicks this wants
+ * to say something, whatever the automatic state says — and dismissing it
+ * costs none of the automatic-ask budget.
+ */
+export function openRatingManually() {
+  show(true);
 }
 
 /** Test/debug hooks, surfaced on window.pdfNoteTaker. */

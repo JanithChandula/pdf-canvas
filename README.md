@@ -135,19 +135,31 @@ own `#empty-error` element rather than overwriting the tagline.
 - **Rating ask.** A wide two-column modal in the same language as the tour's
   opening step: navy illustration panel, azure copy, white pill for the
   primary action. Title, a line explaining that the extension is free and a
-  review is how people find it, five stars pre-filled at 5, and Submit. Two
-  triggers feed one
-  state machine (`pdfnt.rating.v1`) so nobody is ever asked twice:
-  **5 seconds after the first successful save** (the primary one — the user
-  has just produced a file they can keep), or after **five distinct
-  documents** for people who annotate but never save. Distinct, not five
-  loads: every Save reloads the baked file, so counting opens would ask
-  someone who has read one PDF. It never interrupts the first-run tour.
-  There is no visible decline button — **Escape or a click on the backdrop**
-  dismisses it, each counting as one ask, and it gives up permanently after
-  three. Submit opens the store's review page in a new tab
-  and never asks again — *any* score goes to the store, so this is not review
-  gating. Reset it with `pdfNoteTaker.rating.reset()`.
+  review is how people find it, five stars pre-filled at **4.5**, and Submit.
+
+  **Three automatic triggers feed one state machine** (`pdfnt.rating.v1`), so
+  nobody is ever asked twice:
+  - **Three distinct days of use** — the widest reach and the main one.
+    Annotations draft-autosave, so Save is optional and plenty of happy users
+    never press it. Distinct *days*, not sessions: three visits in one evening
+    is one evening, not a habit. It waits 45 s into the session rather than
+    firing on load.
+  - **5 s after the first successful save** — the strongest moment, but it
+    only reaches people who actually export.
+  - **Five distinct documents** — heavy readers who do neither of the above.
+    Distinct documents, not loads: every Save reloads the baked file, so
+    counting opens would ask someone who has read one PDF.
+
+  Nothing ever interrupts the first-run tour. There is no visible decline
+  button — **Escape or a click on the backdrop** dismisses it, each counting
+  as one ask, and it gives up permanently after three. Submit opens the
+  store's review page in a new tab and never asks again; *any* score goes to
+  the store, so this is not review gating.
+
+  A **★ in the toolbar** opens the same modal at any time. That route always
+  works regardless of state, and dismissing it spends none of the automatic
+  budget — declining something you asked for isn't a rejection. Reset
+  everything with `pdfNoteTaker.rating.reset()`.
 - Annotations **draft-autosave** to this browser (the "Draft saved"
   indicator), keyed by the PDF's content fingerprint, so they reattach and
   stay editable on reopen. This is separate from the Save button and never

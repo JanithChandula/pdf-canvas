@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "$1 estrellas"
   },
+  "rateToolbar": {
+    "message": "Valorar SidePDF"
+  },
   "savingPdf": {
     "message": "Guardando el PDF…"
   },

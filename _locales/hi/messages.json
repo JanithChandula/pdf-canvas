@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "$1 सितारे"
   },
+  "rateToolbar": {
+    "message": "SidePDF को रेट करें"
+  },
   "savingPdf": {
     "message": "PDF सेव हो रहा है…"
   },

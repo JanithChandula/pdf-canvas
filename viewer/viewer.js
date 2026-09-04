@@ -25,8 +25,10 @@ import {
 import {
   askAfterFirstSave,
   initRating,
+  openRatingManually,
   ratingDebug,
   recordPdfOpened,
+  recordSession,
 } from './rating.js';
 import { scanNotes } from './text-coverage.js';
 import { celebrateFirstSave, resetCelebration } from './confetti.js';
@@ -175,6 +177,9 @@ async function main() {
   wireToolbar();
   initGlobalAnnotationListeners(app);
   initRating();
+  // Counts today towards the days-of-use trigger; may ask later in the
+  // session, never on load, and never over the tour.
+  recordSession(onboardingBusy);
 
   // Replay/reset the tour on demand (no dedicated UI yet).
   window.pdfNoteTaker = {
@@ -1015,6 +1020,7 @@ function wireToolbar() {
     app.penSize = parseFloat(e.target.value);
   });
   $('btn-undo').addEventListener('click', undo);
+  $('btn-rate').addEventListener('click', openRatingManually);
   $('btn-export').addEventListener('click', savePdf);
 
   $('btn-open-settings').addEventListener('click', () => {

@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "$1 yıldız"
   },
+  "rateToolbar": {
+    "message": "SidePDF'i değerlendir"
+  },
   "savingPdf": {
     "message": "PDF kaydediliyor…"
   },

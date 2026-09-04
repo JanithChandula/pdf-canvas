@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "$1 bintang"
   },
+  "rateToolbar": {
+    "message": "Beri nilai SidePDF"
+  },
   "savingPdf": {
     "message": "Menyimpan PDF…"
   },

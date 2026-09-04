@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "$1 sao"
   },
+  "rateToolbar": {
+    "message": "Đánh giá SidePDF"
+  },
   "savingPdf": {
     "message": "Đang lưu PDF…"
   },

@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "별 $1개"
   },
+  "rateToolbar": {
+    "message": "SidePDF 평가하기"
+  },
   "savingPdf": {
     "message": "PDF 저장 중…"
   },

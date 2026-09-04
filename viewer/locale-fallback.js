@@ -51,6 +51,7 @@ export const EN = {
   "rateNoThanks": "No, thanks",
   "rateStarsLabel": "Rating",
   "rateStarN": "$1 stars",
+  "rateToolbar": "Rate SidePDF",
   "savingPdf": "Saving PDF…",
   "savingDraft": "Saving draft…",
   "draftSaved": "Draft saved",

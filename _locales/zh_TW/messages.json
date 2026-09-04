@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "$1 星"
   },
+  "rateToolbar": {
+    "message": "為 SidePDF 評分"
+  },
   "savingPdf": {
     "message": "正在儲存 PDF…"
   },

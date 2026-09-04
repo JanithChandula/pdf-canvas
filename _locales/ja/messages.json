@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "星 $1 つ"
   },
+  "rateToolbar": {
+    "message": "SidePDF を評価"
+  },
   "savingPdf": {
     "message": "PDFを保存しています…"
   },

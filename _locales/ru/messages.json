@@ -149,6 +149,9 @@
   "rateStarN": {
     "message": "$1 звёзд"
   },
+  "rateToolbar": {
+    "message": "Оценить SidePDF"
+  },
   "savingPdf": {
     "message": "Сохранение PDF…"
   },
