@@ -5,34 +5,42 @@ Character counts are given against the field limits Google enforces.
 
 ---
 
-## 1. Extension name  (limit 75)
+## 1. Extension name
 
 ```
-PDF Note Taker & Annotator – Margin Notes, Highlight
+SidePDF - PDF Note Taker & Annotator
 ```
-**52 characters.** Two changes that matter for search:
+**36 characters, ASCII only.**
 
-1. **It now carries both query families.** People search either “pdf note
-   taker” *or* “pdf annotator” — these are largely separate audiences, and
-   the old title only matched the first. Carrying both roughly doubles the
-   queries this can rank for, at no cost to readability.
-2. **“Margin Notes” stays as the differentiator.** It's the one phrase no
-   competitor ranks for, and it's now literally true on *both* sides.
+Length is set by the *strictest* store, not Chrome:
 
-Only ~40 characters show in store search results, which truncates to
-*“PDF Note Taker & Annotator – Margin Note…”* — brand, category and
-differentiator all still visible.
+| Store | Name limit |
+|---|---|
+| Chrome Web Store | 75 |
+| Edge Add-ons | 45 |
+| **Opera addons** | **45** |
 
-Alternates, if you want a different emphasis:
+An earlier 62-character name (`SidePDF - PDF Note Taker & Annotator – Margin
+Notes, Highlight`) was rejected by Opera. It also contained an en dash
+(U+2013); the name is now plain ASCII, since validators differ on non-ASCII
+and it buys nothing.
+
+Almost nothing was lost. Chrome only shows about 40 characters in search
+results, so everything past `…Annotator` was already invisible there. What
+survives is the brand plus **both query families** — people search either
+"pdf note taker" *or* "pdf annotator", and these are largely separate
+audiences.
+
+Alternates, all ASCII and under 45:
 
 | Name | Chars | Leans toward |
 |---|---|---|
-| `PDF Note Taker – Cornell Margins, Highlight & Draw` | 50 | Students; owns “cornell notes”, a taught method with real search demand and no competition |
-| `PDF Annotator & Note Taker – Highlight, Draw, Notes` | 51 | Puts the higher-volume “pdf annotator” first |
-| `PDF Note Taker – Annotate, Highlight & Write on PDFs` | 52 | Handwriting / stylus users |
+| `SidePDF - PDF Note Taker, Margin Notes` | 38 | The differentiator, at the cost of "annotator" |
+| `SidePDF - PDF Annotator & Margin Notes` | 38 | Higher-volume "annotator" first |
+| `SidePDF - PDF Notes, Annotate & Highlight` | 41 | Three verbs, no brand-category anchor |
 
 > Don't stuff more keywords in. Google rejects listings for keyword spam in
-> the title, and every extra word shrinks what's visible in results.
+> the title, and every extra word shrinks what is visible in results.
 
 ---
 
@@ -288,13 +296,21 @@ at exactly 1280×800, annotate a page, and take a full-window screenshot
 project root:
 
 ```sh
-./tools/package.sh
+./tools/package.sh            # Chrome Web Store + Edge Add-ons
+./tools/package.sh --opera    # Opera addons
 ```
 
 It validates first (locale parity, font coverage, JS syntax), copies only the
 files that ship into `../pdf-note-taker-build/`, zips them, and then checks
 the archive itself: manifest at the root, `_locales/` present, and no
 development files. It refuses to produce a zip that would fail at upload.
+
+The two artefacts are `pdf-note-taker-<version>.zip` (Chrome + Edge) and
+`pdf-note-taker-<version>-opera.zip`. They are built from the same code and
+differ only in how pdf.js's on-demand assets are packaged, because Opera
+rejects `.bcmap`, `.pfb` and `.icc` by file extension — see
+[Why the Opera package differs](../README.md#why-the-opera-package-differs)
+in the README before changing anything under `libs/`.
 
 Exclusions are named individually rather than globbed, so a new stray
 top-level folder can't silently ride along — `Images/` (20 MB of store
