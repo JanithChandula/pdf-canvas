@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "标志性功能：将鼠标移到任意页面上，点击“+ 页边距”即可加宽页面，在正文旁边留出写笔记的空白。"
   },
+  "tourInsertTitle": {
+    "message": "添加你自己的页面"
+  },
+  "tourInsertBody": {
+    "message": "页边距不够用？点击页面下边缘的 + 即可在其下方插入一整页空白页——像其他页面一样书写、绘图和粘贴。它会成为已保存 PDF 中真正的一页。"
+  },
   "tourImagesTitle": {
     "message": "添加图片"
   },

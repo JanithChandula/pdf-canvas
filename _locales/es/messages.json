@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "La función estrella: pasa el cursor sobre cualquier página y pulsa «+ margen» para ensancharla, creando espacio en blanco junto al texto para escribir tus notas."
   },
+  "tourInsertTitle": {
+    "message": "Añade una página propia"
+  },
+  "tourInsertBody": {
+    "message": "¿Necesitas más espacio del que da un margen? El + del borde inferior de una página inserta una página en blanco debajo: escribe, dibuja y pega en ella como en cualquier otra. Se convierte en una página real del PDF guardado."
+  },
   "tourImagesTitle": {
     "message": "Añade imágenes"
   },

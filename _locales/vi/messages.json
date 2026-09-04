@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "Tính năng đặc trưng: di chuột lên bất kỳ trang nào rồi nhấn “+ lề” để mở rộng trang, tạo khoảng trắng ngay bên cạnh nội dung để bạn viết ghi chú."
   },
+  "tourInsertTitle": {
+    "message": "Thêm trang của riêng bạn"
+  },
+  "tourInsertBody": {
+    "message": "Cần nhiều chỗ hơn phần lề? Dấu + ở mép dưới của trang sẽ chèn hẳn một trang trắng bên dưới — hãy viết, vẽ và dán lên đó như mọi trang khác. Nó trở thành một trang thật trong tệp PDF đã lưu."
+  },
   "tourImagesTitle": {
     "message": "Thêm hình ảnh"
   },

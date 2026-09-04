@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "Fitur andalannya: arahkan kursor ke halaman mana pun lalu tekan “+ margin” untuk melebarkannya, sehingga muncul ruang kosong di samping teks untuk menulis catatan."
   },
+  "tourInsertTitle": {
+    "message": "Tambahkan halaman Anda sendiri"
+  },
+  "tourInsertBody": {
+    "message": "Butuh ruang lebih dari yang diberikan margin? Tombol + di tepi bawah halaman menyisipkan satu halaman kosong di bawahnya — tulis, gambar, dan tempel di situ seperti halaman lain. Ia menjadi halaman sungguhan di PDF yang disimpan."
+  },
   "tourImagesTitle": {
     "message": "Tambahkan gambar"
   },

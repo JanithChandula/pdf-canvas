@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "La funzione simbolo: passa il cursore su una pagina e premi «+ margine» per allargarla, creando spazio bianco accanto al testo dove scrivere le tue note."
   },
+  "tourInsertTitle": {
+    "message": "Aggiungi una pagina tua"
+  },
+  "tourInsertBody": {
+    "message": "Ti serve più spazio di un margine? Il + sul bordo inferiore di una pagina ne inserisce una vuota sotto: scrivici, disegna e incolla come su qualsiasi altra. Diventa una pagina vera nel PDF salvato."
+  },
   "tourImagesTitle": {
     "message": "Aggiungi immagini"
   },

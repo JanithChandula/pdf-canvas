@@ -306,6 +306,12 @@
   "tourMarginBody": {
     "message": "The signature feature: hover any page and press “+ margin” to widen it, opening blank space beside the text to write your notes in."
   },
+  "tourInsertTitle": {
+    "message": "Add a page of your own"
+  },
+  "tourInsertBody": {
+    "message": "Need more room than a margin gives you? The + on a page's bottom edge inserts a whole blank page below it — write, draw and paste on it like any other page. It becomes a real page in the saved PDF."
+  },
   "tourImagesTitle": {
     "message": "Add images"
   },

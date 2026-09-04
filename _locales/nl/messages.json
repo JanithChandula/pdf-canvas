@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "De kernfunctie: beweeg over een pagina en druk op ‘+ marge’ om die te verbreden. Zo ontstaat lege ruimte naast de tekst om je notities in te schrijven."
   },
+  "tourInsertTitle": {
+    "message": "Voeg een eigen pagina toe"
+  },
+  "tourInsertBody": {
+    "message": "Meer ruimte nodig dan een marge biedt? De + op de onderrand van een pagina voegt er een lege pagina onder in — schrijf, teken en plak erop als op elke andere pagina. Het wordt een echte pagina in de opgeslagen PDF."
+  },
   "tourImagesTitle": {
     "message": "Afbeeldingen toevoegen"
   },

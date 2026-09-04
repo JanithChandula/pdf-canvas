@@ -8,6 +8,7 @@ import * as store from './store.js';
 import {
   initGlobalAnnotationListeners,
   attachPageInteraction,
+  commitActiveNote,
   insertImageFiles,
   redrawInk,
   redrawHighlights,
@@ -571,6 +572,7 @@ function newInsertId() {
  * insert, or US Letter for an empty document.
  */
 function insertBlankPage(gapIndex, record) {
+  commitActiveNote(); // its PageView is about to be replaced
   const before = app.pages[gapIndex - 1] || null; // page above the gap
   const size = before || app.pages[0];
   const blank = record || {
@@ -609,6 +611,10 @@ function insertArrayIndex(gapIndex) {
 /** Remove an inserted blank page, with its annotations. */
 function deleteBlankPage(pv) {
   if (!pv.blank) return;
+  // Must run before the record is deleted below: committing an empty note
+  // touches its page, and a note left active would keep a reference to a
+  // page that no longer exists.
+  commitActiveNote();
   const idx = (app.doc.inserts || []).findIndex((b) => b.id === pv.blank.id);
   if (idx < 0) return;
   const removed = app.doc.inserts[idx];

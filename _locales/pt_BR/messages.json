@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "O recurso principal: passe o cursor sobre qualquer página e clique em “+ margem” para alargá-la, abrindo espaço em branco ao lado do texto para escrever suas notas."
   },
+  "tourInsertTitle": {
+    "message": "Adicione uma página sua"
+  },
+  "tourInsertBody": {
+    "message": "Precisa de mais espaço do que uma margem oferece? O + na borda inferior de uma página insere uma página em branco abaixo: escreva, desenhe e cole nela como em qualquer outra. Ela vira uma página real no PDF salvo."
+  },
   "tourImagesTitle": {
     "message": "Adicione imagens"
   },

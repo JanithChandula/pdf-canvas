@@ -46,6 +46,24 @@ const STEPS = [
         ?.classList.remove('tour-show-controls'),
   },
   {
+    // Sits next to the margin step: both are about reshaping the document
+    // rather than marking it up.
+    title: t('tourInsertTitle'),
+    body: t('tourInsertBody'),
+    target: () => {
+      const c = document.querySelector('#pages .page-container');
+      return c && c.querySelector('.page-insert.below');
+    },
+    onShow: () =>
+      document
+        .querySelector('#pages .page-container')
+        ?.classList.add('tour-show-controls'),
+    onHide: () =>
+      document
+        .querySelector('#pages .page-container')
+        ?.classList.remove('tour-show-controls'),
+  },
+  {
     title: t('tourImagesTitle'),
     body: t('tourImagesBody'),
     target: () => document.getElementById('btn-add-image'),

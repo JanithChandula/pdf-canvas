@@ -29,7 +29,7 @@ own `#empty-error` element rather than overwriting the tagline.
 ## Using it
 
 - **First-run tour**: a short guided tour spotlights the tools, page
-  stretching, images, and Save. Opening straight into a PDF runs the full
+  stretching, inserting a blank page, images, and Save. Opening straight into a PDF runs the full
   tour continuously; launching the empty viewer (toolbar icon, no PDF) starts
   the tour too but with an extra **“Open a PDF”** gate step — it pauses there
   and auto-continues into the rest once you open a file. It shows once

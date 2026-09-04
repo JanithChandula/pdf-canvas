@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "İmza özellik: herhangi bir sayfanın üzerine gelin ve “+ kenar boşluğu” düğmesine basarak sayfayı genişletin; metnin yanında notlarınızı yazacağınız boş bir alan açılır."
   },
+  "tourInsertTitle": {
+    "message": "Kendi sayfanızı ekleyin"
+  },
+  "tourInsertBody": {
+    "message": "Kenar boşluğundan daha fazla yer mi gerekiyor? Sayfanın alt kenarındaki + işareti altına boş bir sayfa ekler; üzerine diğer sayfalar gibi yazın, çizin ve yapıştırın. Kaydedilen PDF'te gerçek bir sayfa olur."
+  },
   "tourImagesTitle": {
     "message": "Görsel ekleyin"
   },

@@ -863,12 +863,43 @@ body.tool-pan .annot-note.editing .note-text { pointer-events: auto; }
   position: fixed;
   z-index: 1001;
   border-radius: 10px;
+  /* Layered outward: the page dimmer, a crisp ring, then two spreading
+     halos. The dimmer is darker than the ring is bright, so the highlighted
+     control reads as lit rather than merely outlined. */
   box-shadow:
-    0 0 0 9999px rgba(12, 12, 16, 0.55),
-    0 0 0 2px var(--accent),
-    0 0 0 6px rgba(59, 130, 246, 0.35);
+    0 0 0 9999px rgba(10, 10, 14, 0.68),
+    0 0 0 2px #fff,
+    0 0 0 5px var(--accent),
+    0 0 18px 5px rgba(59, 130, 246, 0.75),
+    0 0 42px 14px rgba(59, 130, 246, 0.45);
   pointer-events: none;
   transition: top 0.22s ease, left 0.22s ease, width 0.22s ease, height 0.22s ease;
+  animation: tour-glow 2s ease-in-out infinite;
+}
+
+/* Breathing halo. Only the two outer shadows change, so the ring itself
+   stays put and the target never appears to move. */
+@keyframes tour-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 9999px rgba(10, 10, 14, 0.68),
+      0 0 0 2px #fff,
+      0 0 0 5px var(--accent),
+      0 0 18px 5px rgba(59, 130, 246, 0.75),
+      0 0 42px 14px rgba(59, 130, 246, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 9999px rgba(10, 10, 14, 0.68),
+      0 0 0 2px #fff,
+      0 0 0 5px var(--accent),
+      0 0 26px 9px rgba(59, 130, 246, 0.95),
+      0 0 60px 22px rgba(59, 130, 246, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-spotlight { animation: none; }
 }
 
 .tour-card {
@@ -927,7 +958,8 @@ body.tool-pan .annot-note.editing .note-text { pointer-events: auto; }
 .tour-btn.primary:hover { filter: brightness(1.08); }
 
 /* Force a page's hover controls visible during the "stretch" step. */
-.page-container.tour-show-controls .page-controls { opacity: 1; }
+.page-container.tour-show-controls .page-controls,
+.page-container.tour-show-controls .page-insert { opacity: 1; }
 
 .tour-confetti {
   position: fixed;

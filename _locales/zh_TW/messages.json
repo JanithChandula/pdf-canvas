@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "招牌功能：將滑鼠移到任何頁面上，按下「+ 頁邊距」即可加寬頁面，在內文旁邊留出寫筆記的空白。"
   },
+  "tourInsertTitle": {
+    "message": "新增你自己的頁面"
+  },
+  "tourInsertBody": {
+    "message": "頁邊距不夠用嗎？點一下頁面下緣的 + 即可在其下方插入一整頁空白頁——像其他頁面一樣書寫、繪圖和貼上。它會成為已儲存 PDF 中真正的一頁。"
+  },
   "tourImagesTitle": {
     "message": "新增圖片"
   },

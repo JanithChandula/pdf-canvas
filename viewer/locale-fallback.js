@@ -88,6 +88,8 @@ export const EN = {
   "tourToolsBody": "Pen for handwriting, arrows to point things out, a highlighter, text notes, and an eraser. The colour and size next to them apply to the active tool.",
   "tourMarginTitle": "Stretch a page for notes",
   "tourMarginBody": "The signature feature: hover any page and press “+ margin” to widen it, opening blank space beside the text to write your notes in.",
+  "tourInsertTitle": "Add a page of your own",
+  "tourInsertBody": "Need more room than a margin gives you? The + on a page's bottom edge inserts a whole blank page below it — write, draw and paste on it like any other page. It becomes a real page in the saved PDF.",
   "tourImagesTitle": "Add images",
   "tourImagesBody": "Insert screenshots or diagrams with the image button — or just drag-and-drop or paste them straight onto the page.",
   "tourSaveTitle": "Save into the PDF",

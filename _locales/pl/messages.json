@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "Kluczowa funkcja: najedź na dowolną stronę i naciśnij „+ margines”, aby ją poszerzyć — obok tekstu pojawi się puste miejsce na Twoje notatki."
   },
+  "tourInsertTitle": {
+    "message": "Dodaj własną stronę"
+  },
+  "tourInsertBody": {
+    "message": "Potrzebujesz więcej miejsca niż daje margines? + na dolnej krawędzi strony wstawia poniżej pustą stronę — pisz, rysuj i wklejaj na niej jak na każdej innej. Stanie się prawdziwą stroną w zapisanym PDF-ie."
+  },
   "tourImagesTitle": {
     "message": "Dodawaj obrazy"
   },

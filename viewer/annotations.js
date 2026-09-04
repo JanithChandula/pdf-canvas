@@ -1085,6 +1085,18 @@ function flowChain(app, pv, note) {
  * Re-distribute a chain's text across pages so no part is hidden below a
  * page edge. Returns the set of page numbers whose notes changed.
  */
+/**
+ * Finish whatever note is being edited and drop the reference to its page.
+ *
+ * layoutPages() replaces every PageView, so an activeNote captured before a
+ * rebuild points at a discarded object. Committing first — while the page
+ * record still exists — keeps an empty note from being stranded and stops
+ * a later blur from running removeNote against a page that is gone.
+ */
+export function commitActiveNote() {
+  clearActiveNote(true);
+}
+
 export function reflowNote(app, pv, note) {
   const chain = flowChain(app, pv, note);
   const head = chain[0];
@@ -1093,7 +1105,10 @@ export function reflowNote(app, pv, note) {
   // Take all the text, then drop every continuation and rebuild the chain.
   let rest = chain.flatMap((c) => noteRuns(c.note).map((r) => ({ ...r })));
   for (const c of chain.slice(1)) {
+    // The page record is created lazily and deleted with an inserted page, so
+    // a chain can outlive one of its pages. Skip rather than dereference.
     const pd = app.doc.pages[c.pv.key];
+    if (!pd) continue;
     const i = (pd.notes || []).findIndex((n) => n.id === c.note.id);
     if (i >= 0) pd.notes.splice(i, 1);
   }
@@ -1255,7 +1270,10 @@ function removeNote(pv, app, note, withUndo) {
   }
   const touched = new Set();
   for (const c of chain) {
+    // Same as above: a page whose record has gone (an inserted page the user
+    // deleted) has nothing left to remove.
     const pd = app.doc.pages[c.pv.key];
+    if (!pd) continue;
     const i = (pd.notes || []).findIndex((n) => n.id === c.note.id);
     if (i >= 0) {
       pd.notes.splice(i, 1);

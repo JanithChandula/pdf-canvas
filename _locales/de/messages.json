@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "Die zentrale Funktion: Fahre über eine Seite und drücke „+ Rand“, um sie zu verbreitern – so entsteht freier Platz neben dem Text für deine Notizen."
   },
+  "tourInsertTitle": {
+    "message": "Eigene Seite hinzufügen"
+  },
+  "tourInsertBody": {
+    "message": "Mehr Platz nötig, als ein Rand bietet? Das + an der Unterkante einer Seite fügt darunter eine leere Seite ein — schreibe, zeichne und füge dort ein wie auf jeder anderen Seite. Sie wird eine echte Seite im gespeicherten PDF."
+  },
   "tourImagesTitle": {
     "message": "Bilder hinzufügen"
   },

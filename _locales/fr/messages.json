@@ -260,6 +260,12 @@
   "tourMarginBody": {
     "message": "La fonctionnalité phare : survolez une page et appuyez sur « + marge » pour l’élargir, ce qui ouvre un espace vierge à côté du texte pour y écrire vos notes."
   },
+  "tourInsertTitle": {
+    "message": "Ajoutez votre propre page"
+  },
+  "tourInsertBody": {
+    "message": "Besoin de plus de place qu'une marge ? Le + sur le bord inférieur d'une page insère une page vierge en dessous : écrivez, dessinez et collez-y comme sur n'importe quelle page. Elle devient une vraie page du PDF enregistré."
+  },
   "tourImagesTitle": {
     "message": "Ajoutez des images"
   },
