@@ -131,17 +131,26 @@
   "dismiss": {
     "message": "关闭"
   },
-  "ratingTitle": {
-    "message": "喜欢 PDF Note Taker 吗？"
+  "rateTitle": {
+    "message": "你会给 SidePDF 打几分？"
   },
-  "ratingBody": {
-    "message": "简单评个分，能帮助更多人找到它。"
+  "rateBody": {
+    "message": "你的评价对我们很重要。 SidePDF 是免费的：没有广告、无需账号、也没有付费墙。评价是别人发现它的主要途径。"
   },
-  "ratingYes": {
-    "message": "去评分"
+  "rateSubmit": {
+    "message": "提交"
   },
-  "ratingLater": {
-    "message": "暂不"
+  "rateNoThanks": {
+    "message": "不用了，谢谢"
+  },
+  "rateStarsLabel": {
+    "message": "评分"
+  },
+  "rateStarN": {
+    "message": "$1 星"
+  },
+  "rateToolbar": {
+    "message": "给 SidePDF 评分"
   },
   "savingPdf": {
     "message": "正在保存 PDF…"
@@ -178,6 +187,15 @@
   },
   "removeRightMargin": {
     "message": "移除右页边距"
+  },
+  "insertPageBelow": {
+    "message": "在下方插入空白页"
+  },
+  "insertPageAbove": {
+    "message": "在上方插入空白页"
+  },
+  "deletePage": {
+    "message": "删除此插入的页面"
   },
   "removeImage": {
     "message": "移除图片"
@@ -225,16 +243,16 @@
     "message": "第 $1 步，共 $2 步"
   },
   "tourWelcomeTitle": {
-    "message": "欢迎使用 PDF Note Taker 👋"
+    "message": "欢迎使用 SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "把任意 PDF 变成笔记本 — 手写、高亮、添加备注和图片，然后把这些内容全部保存回文件。这是一个 30 秒的导览。"
+    "message": "在任意 PDF 上手写、高亮和输入文字，然后把这些内容全部保存回文件。这是一个 30 秒的导览。"
   },
   "tourOpenTitle": {
     "message": "打开一个 PDF 开始使用"
   },
   "tourOpenBody": {
-    "message": "打开文档后，这里就是你的工作区。点击下方的“打开 PDF”从电脑中选择文件 — 文件加载完成后导览会自动继续。"
+    "message": "点击下方的“打开 PDF”选择文件。文件加载后导览会自动继续。"
   },
   "tourOpenCta": {
     "message": "打开 PDF"
@@ -243,31 +261,37 @@
     "message": "你的批注工具"
   },
   "tourToolsBody": {
-    "message": "画笔用于手写，箭头用于指示，还有荧光笔、文字备注和橡皮擦。旁边的颜色和粗细会应用到当前选中的工具。"
+    "message": "画笔、箭头、方框、荧光笔、文字和橡皮擦。旁边的颜色和粗细会应用到当前工具。"
   },
   "tourMarginTitle": {
     "message": "加宽页面来写笔记"
   },
   "tourMarginBody": {
-    "message": "标志性功能：将鼠标移到任意页面上，点击“+ 页边距”即可加宽页面，在正文旁边留出写笔记的空白。"
+    "message": "标志性功能：将鼠标移到页面上并点击 +，页面就会变宽，在正文旁边留出写笔记的空白。"
+  },
+  "tourInsertTitle": {
+    "message": "添加你自己的页面"
+  },
+  "tourInsertBody": {
+    "message": "页边距还不够？页面下边缘的 + 可以在其下方添加一整页空白页。"
   },
   "tourImagesTitle": {
     "message": "添加图片"
   },
   "tourImagesBody": {
-    "message": "用图片按钮插入截图或图表 — 也可以直接拖放或粘贴到页面上。"
+    "message": "用图片按钮插入截图或图表，也可以直接拖放到页面上。"
   },
   "tourSaveTitle": {
     "message": "保存进 PDF"
   },
   "tourSaveBody": {
-    "message": "完成后，点击保存会把所有内容写入 PDF 文件本身，在任何阅读器中都能打开。编辑期间，你的成果也会作为草稿自动保存在此浏览器中。"
+    "message": "保存会把所有内容写入 PDF 本身，在任何阅读器中都能打开。编辑时草稿会自动保存。"
   },
   "tourEndTitle": {
-    "message": "一切就绪！🎉"
+    "message": "一切就绪！"
   },
   "tourEndBody": {
-    "message": "导览到此结束。选择一个工具，开始标注你的 PDF 吧 — 你的成果会自动保存。祝使用愉快！"
+    "message": "选择一个工具，开始标注你的 PDF 吧。成果会自动保存。祝使用愉快！"
   },
   "tourEndCta": {
     "message": "开始批注"

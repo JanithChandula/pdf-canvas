@@ -51,3 +51,5 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
 chrome.action.onClicked.addListener(() => {
   chrome.tabs.create({ url: VIEWER_URL });
 });
+
+chrome.runtime.setUninstallURL('https://jotlayer.com/sidepdf/uninstall-feedback');

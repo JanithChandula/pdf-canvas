@@ -131,17 +131,26 @@
   "dismiss": {
     "message": "Tutup"
   },
-  "ratingTitle": {
-    "message": "Suka dengan PDF Note Taker?"
+  "rateTitle": {
+    "message": "Bagaimana penilaian Anda untuk SidePDF?"
   },
-  "ratingBody": {
-    "message": "Penilaian singkat membantu orang lain menemukannya."
+  "rateBody": {
+    "message": "Ulasan Anda sangat berarti bagi kami. SidePDF gratis — tanpa iklan, tanpa akun, tanpa paywall. Ulasan adalah cara utama orang lain menemukannya."
   },
-  "ratingYes": {
-    "message": "Beri nilai"
+  "rateSubmit": {
+    "message": "Kirim"
   },
-  "ratingLater": {
-    "message": "Nanti saja"
+  "rateNoThanks": {
+    "message": "Tidak, terima kasih"
+  },
+  "rateStarsLabel": {
+    "message": "Penilaian"
+  },
+  "rateStarN": {
+    "message": "$1 bintang"
+  },
+  "rateToolbar": {
+    "message": "Beri nilai SidePDF"
   },
   "savingPdf": {
     "message": "Menyimpan PDF…"
@@ -178,6 +187,15 @@
   },
   "removeRightMargin": {
     "message": "Hapus margin kanan"
+  },
+  "insertPageBelow": {
+    "message": "Sisipkan halaman kosong di bawah"
+  },
+  "insertPageAbove": {
+    "message": "Sisipkan halaman kosong di atas"
+  },
+  "deletePage": {
+    "message": "Hapus halaman sisipan ini"
   },
   "removeImage": {
     "message": "Hapus gambar"
@@ -225,16 +243,16 @@
     "message": "Langkah $1 dari $2"
   },
   "tourWelcomeTitle": {
-    "message": "Selamat datang di PDF Note Taker 👋"
+    "message": "Selamat datang di SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Ubah PDF apa pun menjadi buku catatan — tulis tangan, sorot, tambahkan catatan dan gambar, lalu simpan semuanya kembali ke dalam berkas. Ini tur 30 detiknya."
+    "message": "Tulis tangan, sorot, dan ketik di PDF apa pun — lalu simpan semuanya ke dalam berkas. Ini tur 30 detiknya."
   },
   "tourOpenTitle": {
     "message": "Buka PDF untuk memulai"
   },
   "tourOpenBody": {
-    "message": "Inilah ruang kerja Anda setelah sebuah dokumen terbuka. Klik “Buka PDF” di bawah untuk memilih berkas dari komputer — tur akan berlanjut otomatis begitu berkas dimuat."
+    "message": "Klik “Buka PDF” di bawah untuk memilih berkas. Tur berlanjut begitu berkas dimuat."
   },
   "tourOpenCta": {
     "message": "Buka PDF"
@@ -243,31 +261,37 @@
     "message": "Peralatan anotasi Anda"
   },
   "tourToolsBody": {
-    "message": "Pena untuk tulisan tangan, panah untuk menunjuk, stabilo, catatan teks, dan penghapus. Warna dan ukuran di sebelahnya berlaku untuk alat yang sedang aktif."
+    "message": "Pena, panah, kotak, stabilo, teks, dan penghapus. Warna dan ukuran di sebelahnya berlaku untuk alat aktif."
   },
   "tourMarginTitle": {
     "message": "Lebarkan halaman untuk catatan"
   },
   "tourMarginBody": {
-    "message": "Fitur andalannya: arahkan kursor ke halaman mana pun lalu tekan “+ margin” untuk melebarkannya, sehingga muncul ruang kosong di samping teks untuk menulis catatan."
+    "message": "Fitur andalannya: arahkan kursor ke halaman lalu tekan + untuk melebarkannya, membuka ruang di samping teks."
+  },
+  "tourInsertTitle": {
+    "message": "Tambahkan halaman Anda sendiri"
+  },
+  "tourInsertBody": {
+    "message": "Butuh lebih dari margin? Tombol + di tepi bawah menambahkan satu halaman kosong penuh di bawahnya."
   },
   "tourImagesTitle": {
     "message": "Tambahkan gambar"
   },
   "tourImagesBody": {
-    "message": "Sisipkan tangkapan layar atau diagram lewat tombol gambar — atau cukup seret dan lepas, atau tempel langsung ke halaman."
+    "message": "Sisipkan tangkapan layar atau diagram lewat tombol gambar, atau seret langsung ke halaman."
   },
   "tourSaveTitle": {
     "message": "Simpan ke dalam PDF"
   },
   "tourSaveBody": {
-    "message": "Setelah selesai, Simpan akan menyatukan semuanya ke dalam berkas PDF itu sendiri sehingga bisa dibuka di pembaca mana pun. Pekerjaan Anda juga tersimpan otomatis sebagai draf di peramban ini selama mengedit."
+    "message": "Simpan menyatukan semuanya ke dalam PDF itu sendiri, jadi bisa dibuka di mana saja. Draf tersimpan sambil Anda bekerja."
   },
   "tourEndTitle": {
-    "message": "Semua siap! 🎉"
+    "message": "Semua siap!"
   },
   "tourEndBody": {
-    "message": "Turnya selesai. Pilih alat dan mulailah menandai PDF Anda — pekerjaan Anda tersimpan otomatis. Selamat mencatat!"
+    "message": "Pilih alat dan mulailah menandai PDF Anda. Pekerjaan tersimpan otomatis. Selamat mencatat!"
   },
   "tourEndCta": {
     "message": "Mulai menganotasi"
