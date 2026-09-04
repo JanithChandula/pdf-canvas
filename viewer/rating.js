@@ -17,7 +17,9 @@
 // Plus the toolbar star (openRatingManually), which is always available and
 // spends none of the automatic budget.
 //
-// Everything is local. No network call is made; Submit just opens a tab.
+// Everything is local. No network call is made; Submit just opens a tab —
+// on whichever store this copy was installed from, detected at runtime so
+// Chrome, Edge and Opera all ship from one branch and one zip.
 
 import { t } from './i18n.js';
 
@@ -27,8 +29,10 @@ const DAY_THRESHOLD = 3; // distinct DAYS of use before the first ask
 const DAY_DELAY = 45_000; // let the session settle before asking
 const MAX_ASKS = 3; // then stop, permanently
 
-// Fallback for the published item; chrome.runtime.id is preferred so the
-// link stays correct if the extension is ever re-listed.
+// The Chrome Web Store id, used only when chrome.runtime is absent (the dev
+// server). Inside any real install chrome.runtime.id returns the id issued by
+// whichever store the user installed from, so this is never the Edge or Opera
+// id and never needs to be.
 const STORE_ID = 'hjkcjckbfhnmanmlepghgpgcnnnblofl';
 const STORE_SLUG = 'pdf-note-taker-annotator';
 
@@ -85,19 +89,50 @@ function snooze() {
   hide();
 }
 
+/**
+ * Which store this copy came from.
+ *
+ * Chrome, Edge and Opera are all Chromium and take the same MV3 package, so
+ * one build ships to all three — but each store issues its own extension id
+ * and hosts its own review page. Detecting at runtime keeps that a single
+ * branch, a single zip and a single tag.
+ *
+ * Order matters: Edge and Opera both put "Chrome/" in their user-agent, so
+ * the specific tokens have to be tested first.
+ */
+function storeFlavour() {
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+  if (/\bEdg[A-Z]?\//.test(ua)) return 'edge'; // Edg/ , EdgA/ , EdgiOS/
+  if (/\bOPR\//.test(ua)) return 'opera';
+  return 'chrome';
+}
+
 function reviewUrl() {
+  // chrome.runtime.id is the id of THIS install, so it is already correct for
+  // whichever store it came from. The constant is only the dev-server fallback.
   const id =
     (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) ||
     STORE_ID;
-  // Slug + id + /reviews, and nothing else. Two parameters are deliberately
-  // NOT carried over from the dashboard URL:
-  //   hl=en-GB   would pin the store page to British English for everyone,
-  //              including the 19 other languages this extension ships in.
-  //   authuser=0 is an account *index*, meaningful only on the machine it was
-  //              copied from; on a multi-account browser it can land someone
-  //              in the wrong profile.
-  // Omitting both lets Google use the visitor's own language and session.
-  return `https://chromewebstore.google.com/detail/${STORE_SLUG}/${id}/reviews`;
+
+  switch (storeFlavour()) {
+    case 'edge':
+      // Edge Add-ons has no separate reviews path; the detail page carries
+      // the review form.
+      return `https://microsoftedge.microsoft.com/addons/detail/${id}`;
+    case 'opera':
+      // Opera addresses extensions by slug, not by id.
+      return `https://addons.opera.com/extensions/details/${STORE_SLUG}/`;
+    default:
+      // Slug + id + /reviews, and nothing else. Two parameters are
+      // deliberately NOT carried over from the dashboard URL:
+      //   hl=en-GB   would pin the page to British English for everyone,
+      //              including the 19 other languages this extension ships in.
+      //   authuser=0 is an account *index*, meaningful only on the machine it
+      //              was copied from; on a multi-account browser it can land
+      //              someone in the wrong profile.
+      // Omitting both lets the store use the visitor's own language and session.
+      return `https://chromewebstore.google.com/detail/${STORE_SLUG}/${id}/reviews`;
+  }
 }
 
 function openStore() {
@@ -288,6 +323,8 @@ export function openRatingManually() {
 /** Test/debug hooks, surfaced on window.pdfNoteTaker. */
 export const ratingDebug = {
   state: read,
+  storeFlavour,
+  reviewUrl,
   reset: () => {
     try {
       localStorage.removeItem(KEY);
