@@ -314,6 +314,7 @@ async function openPdf(arrayBuffer, name) {
   $('file-access-banner').hidden = true;
   await buildPages(token);
   if (token !== loadToken) return;
+  scrollToFirstPageContent();
   if (prevTask && prevTask !== loadingTask) releaseDocument(prevTask);
   setBodyToolClass();
   updatePageIndicator();
@@ -391,6 +392,48 @@ async function buildPages(token) {
   );
   if (token !== undefined && token !== loadToken) return; // superseded
   layoutPages();
+}
+
+// Breathing room left of a page too wide to fit, so its edge is not flush
+// against the window. Mirrors the padding on #pages.
+const PAGE_GUTTER = 24;
+
+/**
+ * Put the horizontal scroll on the first page's ORIGINAL page box, not on the
+ * left edge of the stack.
+ *
+ * `#pages` is `width: max-content`, so the stack is as wide as the widest page
+ * in the whole document, and `align-items: center` then centres every page
+ * inside that width. In a document where one page carries a large left margin,
+ * that has two effects at scrollLeft 0: a narrower page is pushed right, far
+ * enough to be off-screen entirely, and a page that IS stretched shows its
+ * blank note margin rather than the page. Either way the reader opens the file
+ * looking at nothing. Scrolling to the content sidesteps both, whatever the
+ * mix of margins happens to be.
+ *
+ * Only for opening a document. Zoom keeps its own scroll ratio, insert/delete
+ * go through relayoutPreservingScroll, and saving restores the exact position
+ * via reloadBakedFile — none of them should jump the view.
+ */
+function scrollToFirstPageContent() {
+  const pv = app.pages[0];
+  if (!pv || !pv.container) return;
+
+  // offsetParent is #viewer-container (the scroller, `position: relative`),
+  // and it has no padding, so offsetLeft is already in scrollLeft's units.
+  const contentLeft = pv.container.offsetLeft + pv.leftCss;
+  const contentW = Math.round(pv.baseW * app.scale);
+  const view = viewerContainer.clientWidth;
+
+  // Centre the page when it fits; otherwise show where its text starts, since
+  // centring a page wider than the window would cut off the left edge.
+  const target =
+    contentW <= view
+      ? contentLeft + contentW / 2 - view / 2
+      : contentLeft - PAGE_GUTTER;
+
+  const max = viewerContainer.scrollWidth - view;
+  viewerContainer.scrollLeft = Math.max(0, Math.min(target, max));
 }
 
 /** (Re)build the page views from app.pageProxies + app.doc.inserts. */
