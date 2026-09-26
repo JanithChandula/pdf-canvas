@@ -130,14 +130,32 @@ own `#empty-error` element rather than overwriting the tagline.
   inserting a page never moves one to a different page. A bookmark on an
   inserted blank disappears with it and returns if the delete is undone.
 
-  **Save writes them into the PDF's real outline**, appended after the
-  document's own entries, which are never rewritten (a rebuild would drop
-  whatever we do not model: nesting depth, colours, non-page actions). So
-  they work in Acrobat, Preview and Chrome, not only here. It also has to
-  happen: Save reloads the baked file under a new fingerprint, so a bookmark
-  kept only in IndexedDB would vanish on the first save. After saving, they
-  appear under *Document outline* and are no longer editable here — the same
-  lifecycle as annotations, which Save flattens into the page.
+  **Save writes them into the PDF's real outline**, after the document's own
+  entries, which are never rewritten (a rebuild would drop whatever we do not
+  model: nesting depth, colours, non-page actions). So they work in Acrobat,
+  Preview and Chrome, not only here. It also has to happen: Save reloads the
+  baked file under a new fingerprint, so a bookmark kept only in IndexedDB
+  would vanish on the first save.
+
+  **They stay editable after saving** — unlike annotations, which Save
+  flattens. Save records which outline entries are ours in a private Info
+  key, `/SidePDFBookmarks` (their titles, in order, plus which were unnamed);
+  other readers ignore it, and pdf.js exposes it as `info.Custom`. Reopening
+  the saved file reclaims those entries as *Your bookmarks* instead of listing
+  them under *Document outline*, and the next Save removes them and writes the
+  current set, so renames and removals land in the file and nothing stacks up.
+  An unnamed bookmark is written as "Page N" for other readers but reclaimed
+  as unnamed, so it keeps renumbering.
+
+  The record is trusted only while the outline still **ends with exactly
+  those titles**, none of them with children. If another app has renamed,
+  reordered or added bookmarks since, nothing is claimed: those entries show
+  as read-only document entries, and Save neither deletes nor duplicates
+  them. The viewer (`matchOwn`) and the worker (`removeOwnBookmarks`) apply
+  the same rule, and must keep doing so — if they disagreed, a save could
+  write a second copy of bookmarks the viewer never reclaimed. Reclaiming
+  happens once per document record; after that the draft is the truth, so a
+  bookmark removed but not yet saved does not come back from the file.
 - **Notes flow across pages.** Text that no longer fits above the bottom of
   its page continues into a note at the top of the next page, chaining as far
   as it needs to. Shortening the text pulls it back up again. Continuations
@@ -292,8 +310,10 @@ _locales/<20 locales>/   messages.json per language; en is the source of truth
                          (rotation-aware), draws stroke outlines via
                          drawSvgPath, multiply-blended highlight rectangles,
                          typed notes as real text (embedded Helvetica), and
-                         embeds images/notes upright on rotated pages; appends
-                         the user's bookmarks to the document outline
+                         embeds images/notes upright on rotated pages;
+                         replaces the user's bookmarks in the document outline
+                         (its own entries untouched) and records them in the
+                         /SidePDFBookmarks Info key
 libs/                    pdf.js, pdf.js worker, pdf-lib (ESM), perfect-freehand,
                          @pdf-lib/fontkit (bundled with pako) — all packaged
                          locally (MV3 forbids remote code)

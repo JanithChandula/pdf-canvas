@@ -2,16 +2,19 @@
 <!--
   Drives viewer/export-worker.js directly and reads the result back with a
   fresh pdf.js — i.e. the outline exactly as Acrobat, Preview or Chrome would
-  see it. Covers: creating an outline, a second save appending (never
-  replacing), an existing NESTED outline left intact, bookmarks landing on an
-  inserted blank page, and no-op when there are no bookmarks.
+  see it. Covers: creating an outline, a second save REPLACING the first
+  save's bookmarks (not stacking a second copy), an existing NESTED outline
+  left intact, bookmarks landing on an inserted blank page, and no-op when
+  there are no bookmarks.
 
     node tools/make-asset-fixtures.mjs     # sample.pdf is from make-fixtures
     node tools/dev-server.mjs
     open http://localhost:8321/tools/bookmark-test.html
 
-  Expected: nestedAfter/withBlank keep "Section 1.1" indented under
-  "Chapter 1", and every user bookmark follows the document's own entries.
+  Expected: secondSave shows ONLY "Second save" (the first save's two were
+  ours, so they are replaced); nestedAfter/withBlank keep "Section 1.1"
+  indented under "Chapter 1", with every user bookmark after the document's
+  own entries.
 -->
 <pre id="out">running…</pre>
 <script type="module">
@@ -62,7 +65,8 @@ try {
   ]);
   R.fresh = await describe(a);
 
-  // 2. Save again with a new bookmark: appended after the first two.
+  // 2. Save again: the first save's bookmarks are ours, so they are
+  //    REPLACED by this set, not stacked under it.
   const b = await exportWith(a, [{ index: 9, title: 'Second save' }]);
   R.secondSave = await describe(b);
 

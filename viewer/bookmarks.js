@@ -3,11 +3,13 @@
 //
 // User bookmarks live in the document record beside the annotations, keyed by
 // the page's STABLE key (pv.key), so inserting a blank page never moves one to
-// a different page. They stay editable until Save, which writes them into the
-// PDF's real outline (export-worker.js, appendBookmarks). From then on they
-// are part of the document: they show under "Document outline" here, and in
-// Acrobat, Preview or Chrome's viewer alike. That is the same lifecycle as the
-// annotations, which Save bakes into the page content.
+// a different page. Save writes them into the PDF's real outline
+// (export-worker.js), so they work in Acrobat, Preview or Chrome's viewer too.
+//
+// Unlike annotations, they stay editable after saving. Save also records which
+// outline entries are ours; reopening the saved file reclaims them as "Your
+// bookmarks" (matchOwn), and the next Save replaces them rather than adding a
+// second copy.
 
 import { t } from './i18n.js';
 import { pdfToCss } from './coords.js';
@@ -177,7 +179,9 @@ export function bookmarksPayload(finalIndex) {
     .map((b) => ({ b, index: finalIndex.get(b.key) }))
     .filter((r) => r.index !== undefined)
     .sort((a, z) => a.index - z.index)
-    .map(({ b, index }) => ({ index, title: titleOf(b, index + 1) }));
+    // `auto`: unnamed. Written as "Page N" so other readers show something,
+    // and reclaimed as unnamed so it keeps renumbering here.
+    .map(({ b, index }) => ({ index, title: titleOf(b, index + 1), auto: !b.title }));
 }
 
 // ---------------------------------------------------------------- page ribbon
@@ -314,14 +318,84 @@ export async function loadOutline() {
   outline = { pdf, items: [] };
   renderOutline();
   let items = [];
+  let own = null;
   try {
     items = (await pdf.getOutline()) || [];
   } catch {
     /* a damaged outline: show none rather than fail the open */
   }
+  try {
+    own = parseOwn((await pdf.getMetadata()).info?.Custom?.SidePDFBookmarks);
+  } catch {
+    /* no record: every entry is the document's */
+  }
   if (app.pdf !== pdf) return; // another file was opened meanwhile
-  outline = { pdf, items };
+
+  // Entries a previous Save appended are shown as "Your bookmarks", never
+  // also under "Document outline".
+  const n = matchOwn(items, own);
+  outline = { pdf, items: n ? items.slice(0, -n) : items };
   renderOutline();
+  if (n) await importOwn(pdf, items.slice(-n), own.items);
+}
+
+function parseOwn(raw) {
+  if (typeof raw !== 'string') return null;
+  try {
+    const rec = JSON.parse(raw);
+    return Array.isArray(rec.items) && rec.items.length ? rec : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * How many trailing top-level entries are the ones Save recorded as ours: all
+ * of them, or none. Same rule as removeOwnBookmarks in export-worker.js — the
+ * two must agree, or a save could duplicate what the viewer did not reclaim.
+ */
+function matchOwn(items, own) {
+  const n = own ? own.items.length : 0;
+  if (!n || items.length < n) return 0;
+  const tail = items.slice(-n);
+  const ours = tail.every(
+    (it, i) => it.title === own.items[i].t && !(it.items && it.items.length)
+  );
+  return ours ? n : 0;
+}
+
+/**
+ * Seed the draft from the file, once per document record. After that the
+ * record is the truth: a bookmark removed since the last save must not come
+ * back from the file on reopen, just because the file still has it.
+ */
+async function importOwn(pdf, tail, recItems) {
+  if (!app.doc || app.doc.bookmarksImported) return;
+  const found = [];
+  for (let i = 0; i < tail.length; i++) {
+    try {
+      const dest = tail[i].dest;
+      const ref = Array.isArray(dest) ? dest[0] : null;
+      const index = ref && typeof ref === 'object' ? await pdf.getPageIndex(ref) : null;
+      // Every page of a saved file is an original page, keyed by number.
+      if (index !== null) {
+        found.push({ id: newId(), key: String(index + 1), title: recItems[i].a ? '' : tail[i].title });
+      }
+    } catch {
+      /* a destination that no longer resolves: skip that one */
+    }
+  }
+  if (app.pdf !== pdf) return;
+  const have = new Set(list().map((b) => b.key));
+  for (const b of found) {
+    if (have.has(b.key)) continue; // one per page, as everywhere else
+    have.add(b.key);
+    list().push(b);
+  }
+  app.doc.bookmarksImported = true;
+  for (const pv of app.pages) syncRibbon(pv);
+  renderUserList();
+  app.scheduleSave();
 }
 
 function renderOutline() {
