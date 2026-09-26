@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Mulai menganotasi"
+  },
+  "bookmarks": {
+    "message": "Penanda"
+  },
+  "bookmarksTitle": {
+    "message": "Penanda dan kerangka dokumen"
+  },
+  "closeBookmarks": {
+    "message": "Tutup penanda"
+  },
+  "bookmarkThisPage": {
+    "message": "Tandai halaman ini"
+  },
+  "removeBookmark": {
+    "message": "Hapus penanda"
+  },
+  "renameBookmark": {
+    "message": "Ganti nama penanda"
+  },
+  "yourBookmarks": {
+    "message": "Penanda Anda"
+  },
+  "bookmarksHint": {
+    "message": "Ditulis ke dalam PDF saat Anda menyimpan, jadi berfungsi di pembaca PDF mana pun."
+  },
+  "bookmarksEmpty": {
+    "message": "Belum ada penanda."
+  },
+  "documentOutline": {
+    "message": "Kerangka dokumen"
+  },
+  "outlineEmpty": {
+    "message": "PDF ini tidak memiliki kerangka."
+  },
+  "outlineToggle": {
+    "message": "Tampilkan atau sembunyikan subbagian"
+  },
+  "bookmarkPageTitle": {
+    "message": "Halaman $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "hlm. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "PDF ini memiliki pembatasan pengeditan yang ditetapkan oleh pembuatnya, jadi SidePDF tidak dapat menyimpan catatan Anda ke dalamnya. Catatan Anda aman — tetap tersimpan sebagai draf di peramban ini."
   }
 }

@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "ابدأ التعليق"
+  },
+  "bookmarks": {
+    "message": "الإشارات المرجعية"
+  },
+  "bookmarksTitle": {
+    "message": "الإشارات المرجعية وفهرس المستند"
+  },
+  "closeBookmarks": {
+    "message": "إغلاق الإشارات المرجعية"
+  },
+  "bookmarkThisPage": {
+    "message": "إضافة إشارة مرجعية لهذه الصفحة"
+  },
+  "removeBookmark": {
+    "message": "إزالة الإشارة المرجعية"
+  },
+  "renameBookmark": {
+    "message": "إعادة تسمية الإشارة المرجعية"
+  },
+  "yourBookmarks": {
+    "message": "إشاراتك المرجعية"
+  },
+  "bookmarksHint": {
+    "message": "تُكتب داخل ملف PDF عند الحفظ، لتعمل في أي قارئ PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "لا توجد إشارات مرجعية بعد."
+  },
+  "documentOutline": {
+    "message": "فهرس المستند"
+  },
+  "outlineEmpty": {
+    "message": "لا يحتوي ملف PDF هذا على فهرس."
+  },
+  "outlineToggle": {
+    "message": "إظهار الأقسام الفرعية أو إخفاؤها"
+  },
+  "bookmarkPageTitle": {
+    "message": "صفحة $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "ص $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "يحتوي ملف PDF هذا على قيود تحرير وضعها مؤلفه، لذا لا يمكن لـ SidePDF حفظ ملاحظاتك فيه. ملاحظاتك في أمان: تبقى كمسودة في هذا المتصفح."
   }
 }

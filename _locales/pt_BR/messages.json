@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Começar a anotar"
+  },
+  "bookmarks": {
+    "message": "Marcadores"
+  },
+  "bookmarksTitle": {
+    "message": "Marcadores e sumário do documento"
+  },
+  "closeBookmarks": {
+    "message": "Fechar marcadores"
+  },
+  "bookmarkThisPage": {
+    "message": "Marcar esta página"
+  },
+  "removeBookmark": {
+    "message": "Remover marcador"
+  },
+  "renameBookmark": {
+    "message": "Renomear marcador"
+  },
+  "yourBookmarks": {
+    "message": "Seus marcadores"
+  },
+  "bookmarksHint": {
+    "message": "Gravados dentro do PDF ao salvar, para funcionar em qualquer leitor de PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Nenhum marcador ainda."
+  },
+  "documentOutline": {
+    "message": "Sumário do documento"
+  },
+  "outlineEmpty": {
+    "message": "Este PDF não tem sumário."
+  },
+  "outlineToggle": {
+    "message": "Mostrar ou ocultar subseções"
+  },
+  "bookmarkPageTitle": {
+    "message": "Página $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "p. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Este PDF tem restrições de edição definidas pelo autor, então o SidePDF não consegue salvar suas anotações nele. Suas anotações estão seguras: ficam guardadas como rascunho neste navegador."
   }
 }

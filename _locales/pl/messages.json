@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Zacznij robić notatki"
+  },
+  "bookmarks": {
+    "message": "Zakładki"
+  },
+  "bookmarksTitle": {
+    "message": "Zakładki i konspekt dokumentu"
+  },
+  "closeBookmarks": {
+    "message": "Zamknij zakładki"
+  },
+  "bookmarkThisPage": {
+    "message": "Dodaj zakładkę do tej strony"
+  },
+  "removeBookmark": {
+    "message": "Usuń zakładkę"
+  },
+  "renameBookmark": {
+    "message": "Zmień nazwę zakładki"
+  },
+  "yourBookmarks": {
+    "message": "Twoje zakładki"
+  },
+  "bookmarksHint": {
+    "message": "Zapisywane w pliku PDF przy zapisie, więc działają w każdym czytniku PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Brak zakładek."
+  },
+  "documentOutline": {
+    "message": "Konspekt dokumentu"
+  },
+  "outlineEmpty": {
+    "message": "Ten plik PDF nie ma konspektu."
+  },
+  "outlineToggle": {
+    "message": "Pokaż lub ukryj podsekcje"
+  },
+  "bookmarkPageTitle": {
+    "message": "Strona $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "s. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Ten plik PDF ma ograniczenia edycji ustawione przez autora, więc SidePDF nie może zapisać w nim Twoich notatek. Twoje notatki są bezpieczne — zostają jako wersja robocza w tej przeglądarce."
   }
 }

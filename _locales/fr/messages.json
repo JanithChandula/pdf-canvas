@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Commencer à annoter"
+  },
+  "bookmarks": {
+    "message": "Signets"
+  },
+  "bookmarksTitle": {
+    "message": "Signets et plan du document"
+  },
+  "closeBookmarks": {
+    "message": "Fermer les signets"
+  },
+  "bookmarkThisPage": {
+    "message": "Ajouter un signet à cette page"
+  },
+  "removeBookmark": {
+    "message": "Supprimer le signet"
+  },
+  "renameBookmark": {
+    "message": "Renommer le signet"
+  },
+  "yourBookmarks": {
+    "message": "Vos signets"
+  },
+  "bookmarksHint": {
+    "message": "Écrits dans le PDF lorsque vous enregistrez, ils fonctionnent dans tout lecteur PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Aucun signet pour l’instant."
+  },
+  "documentOutline": {
+    "message": "Plan du document"
+  },
+  "outlineEmpty": {
+    "message": "Ce PDF n’a pas de plan."
+  },
+  "outlineToggle": {
+    "message": "Afficher ou masquer les sous-sections"
+  },
+  "bookmarkPageTitle": {
+    "message": "Page $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "p. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Ce PDF comporte des restrictions de modification définies par son auteur : SidePDF ne peut donc pas y enregistrer vos notes. Vos notes sont en sécurité : elles restent en brouillon dans ce navigateur."
   }
 }

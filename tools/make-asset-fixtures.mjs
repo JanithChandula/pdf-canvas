@@ -1,8 +1,13 @@
 #!/usr/bin/env node
-// Generates the three fixtures that prove the Opera build's JSON asset
-// bundles behave exactly like the loose files Chrome and Edge ship. Each one
-// deliberately depends on an asset pdf.js has to fetch on demand; open
-// tools/asset-parity.html against the dev server to compare the two paths.
+// Generates the hand-built fixtures:
+//
+//   cjk / cmyk / ding  prove the Opera build's JSON asset bundles behave
+//                      exactly like the loose files Chrome and Edge ship. Each
+//                      depends on an asset pdf.js has to fetch on demand; open
+//                      tools/asset-parity.html against the dev server.
+//   outline            a nested document outline, for the bookmarks panel and
+//                      tools/bookmark-test.html (Save must append to it, never
+//                      rewrite it).
 //
 //   node tools/make-asset-fixtures.mjs
 //
@@ -71,3 +76,22 @@ writeFileSync(join(OUT, 'ding.pdf'), rawPdf([
   stream(`BT /D 36 Tf 20 55 Td (34567) Tj ET
 BT /S 36 Tf 20 15 Td (abgd) Tj ET`),
 ]));
+
+// A book-style outline: "Chapter 1" starts open (/Count 1) with a nested
+// "Section 1.1" that lands 100pt down page 2 (/XYZ), then "Chapter 2" on page
+// 3 via /Fit. Covers nesting, the open/closed flag and two destination kinds.
+{
+  const content = (rgb) => stream(`${rgb} rg 20 20 260 460 re f`);
+  const pageAt = (n) =>
+    `<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 500]/Contents ${n} 0 R>>`;
+  writeFileSync(join(OUT, 'outline.pdf'), rawPdf([
+    `<</Type/Catalog/Pages 2 0 R/Outlines 9 0 R>>`,
+    `<</Type/Pages/Kids[3 0 R 4 0 R 5 0 R]/Count 3>>`,
+    pageAt(6), pageAt(7), pageAt(8),
+    content('0 0 1'), content('0 1 0'), content('1 0 0'),
+    `<</Type/Outlines/First 10 0 R/Last 12 0 R/Count 3>>`,
+    `<</Title(Chapter 1)/Parent 9 0 R/Next 12 0 R/First 11 0 R/Last 11 0 R/Count 1/Dest[3 0 R/XYZ null 500 null]>>`,
+    `<</Title(Section 1.1)/Parent 10 0 R/Dest[4 0 R/XYZ null 400 null]>>`,
+    `<</Title(Chapter 2)/Parent 9 0 R/Prev 10 0 R/Dest[5 0 R/Fit]>>`,
+  ]));
+}

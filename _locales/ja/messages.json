@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "注釈を始める"
+  },
+  "bookmarks": {
+    "message": "ブックマーク"
+  },
+  "bookmarksTitle": {
+    "message": "ブックマークと文書の目次"
+  },
+  "closeBookmarks": {
+    "message": "ブックマークを閉じる"
+  },
+  "bookmarkThisPage": {
+    "message": "このページをブックマーク"
+  },
+  "removeBookmark": {
+    "message": "ブックマークを削除"
+  },
+  "renameBookmark": {
+    "message": "ブックマーク名を変更"
+  },
+  "yourBookmarks": {
+    "message": "追加したブックマーク"
+  },
+  "bookmarksHint": {
+    "message": "保存時に PDF 内へ書き込まれるため、どの PDF リーダーでも使えます。"
+  },
+  "bookmarksEmpty": {
+    "message": "ブックマークはまだありません。"
+  },
+  "documentOutline": {
+    "message": "文書の目次"
+  },
+  "outlineEmpty": {
+    "message": "この PDF には目次がありません。"
+  },
+  "outlineToggle": {
+    "message": "下位項目の表示／非表示"
+  },
+  "bookmarkPageTitle": {
+    "message": "$n$ ページ",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "p. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "この PDF には作成者による編集制限が設定されているため、SidePDF はメモを書き込んで保存できません。メモは失われません。このブラウザーに下書きとして保存されています。"
   }
 }

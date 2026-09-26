@@ -115,6 +115,29 @@ own `#empty-error` element rather than overwriting the tagline.
   front of your notes shifts the badges, not the data. Undo records carry the
   same key, so an undo can never be redirected to a different page by an
   insert that happened after it.
+- **Bookmarks.** The toolbar's ribbon button opens a side panel with two
+  lists. **Document outline** is the PDF's own table of contents — nested,
+  collapsible, and it jumps to the heading itself when the entry says where
+  on the page it is, not just to the top of the page. Chrome's built-in viewer
+  shows this outline; without the panel, replacing that viewer lost it.
+  **Your bookmarks** are pages you mark yourself: with the ribbon at the
+  bottom-right of any page (opposite the page number), or **Bookmark this
+  page** in the panel, which opens the name field straight away. Rename,
+  remove and undo all work. One bookmark per page, and an unnamed one shows as
+  "Page N", renumbering itself if pages are inserted in front of it.
+
+  Like annotations, your bookmarks are keyed by the page's stable key, so
+  inserting a page never moves one to a different page. A bookmark on an
+  inserted blank disappears with it and returns if the delete is undone.
+
+  **Save writes them into the PDF's real outline**, appended after the
+  document's own entries, which are never rewritten (a rebuild would drop
+  whatever we do not model: nesting depth, colours, non-page actions). So
+  they work in Acrobat, Preview and Chrome, not only here. It also has to
+  happen: Save reloads the baked file under a new fingerprint, so a bookmark
+  kept only in IndexedDB would vanish on the first save. After saving, they
+  appear under *Document outline* and are no longer editable here — the same
+  lifecycle as annotations, which Save flattens into the page.
 - **Notes flow across pages.** Text that no longer fits above the bottom of
   its page continues into a note at the top of the next page, chaining as far
   as it needs to. Shortening the text pulls it back up again. Continuations
@@ -192,6 +215,30 @@ own `#empty-error` element rather than overwriting the tagline.
   original's fingerprint, re-attach the stored annotations on reopen, and
   bake them in twice on the next save.
 
+  **PDFs with editing restrictions cannot be saved into, and Save says so.**
+  These carry an owner password but open without one — common on papers,
+  statements and forms. pdf.js decrypts them to render, so they view,
+  annotate and autosave normally; pdf-lib cannot decrypt at all. Before this
+  was caught, both outcomes were broken. With compressed object streams the
+  page tree was unreadable, and Save failed with *"Expected instance of n,
+  but got instance of undefined"* — a real user report. Without them the
+  save "succeeded" and wrote a file **no reader could open**, over the
+  original on an in-place save. Now `openPdf` records `app.restricted` (from
+  pdf.js `getPermissions()`), Save refuses before the file picker, and the
+  worker independently refuses any `/Encrypt`ed input with
+  `code: 'encrypted'` so nothing unreadable can reach disk. The draft is
+  untouched.
+
+  Workaround for a user who needs one: `qpdf --decrypt in.pdf out.pdf`
+  keeps the document's `/ID[0]`, which is what the draft is keyed by, so
+  opening `out.pdf` brings the markup straight back and Save works. Tools
+  that re-mint the ID ("Print to PDF", most online unlockers) produce a
+  file the draft will not find.
+
+  A failed save logs the step that broke (`at: page 3`, `at: write`, …) and
+  the worker's stack to the console. The alert alone can't show where it
+  failed, which is what made the original report hard to diagnose.
+
 ## Architecture
 
 ```
@@ -227,6 +274,10 @@ viewer/
                          on-screen and exported ink match exactly
   store.js               IndexedDB (docs + image blobs), keyed by PDF.js
                          fingerprint
+  bookmarks.js           bookmarks panel: the PDF's outline (pdf.js
+                         getOutline, children rendered on first expand) and
+                         the user's page bookmarks (app.doc.bookmarks, keyed by
+                         stable page key); per-page ribbon; Save payload
   confetti.js            one-shot celebration on the first successful save
   onboarding.js          first-run guided tour (dependency-free coachmarks:
                          dimmed backdrop + spotlight + popover), shown once
@@ -241,7 +292,8 @@ _locales/<20 locales>/   messages.json per language; en is the source of truth
                          (rotation-aware), draws stroke outlines via
                          drawSvgPath, multiply-blended highlight rectangles,
                          typed notes as real text (embedded Helvetica), and
-                         embeds images/notes upright on rotated pages
+                         embeds images/notes upright on rotated pages; appends
+                         the user's bookmarks to the document outline
 libs/                    pdf.js, pdf.js worker, pdf-lib (ESM), perfect-freehand,
                          @pdf-lib/fontkit (bundled with pako) — all packaged
                          locally (MV3 forbids remote code)
@@ -493,4 +545,7 @@ exercised without loading the extension. Generate test PDFs (plain,
 CropBox≠MediaBox, rotated pages) with `tools/make-fixtures.mjs` (needs
 `pdf-lib` available to Node), and the three asset fixtures with
 `tools/make-asset-fixtures.mjs` (no dependencies — see
-[Why the Opera package differs](#why-the-opera-package-differs)).
+[Why the Opera package differs](#why-the-opera-package-differs)), which also
+builds `outline.pdf`, a nested outline for the bookmarks panel.
+`tools/bookmark-test.html` drives the export worker directly and reads the
+saved outline back the way any other reader would.

@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Inizia ad annotare"
+  },
+  "bookmarks": {
+    "message": "Segnalibri"
+  },
+  "bookmarksTitle": {
+    "message": "Segnalibri e struttura del documento"
+  },
+  "closeBookmarks": {
+    "message": "Chiudi i segnalibri"
+  },
+  "bookmarkThisPage": {
+    "message": "Aggiungi un segnalibro a questa pagina"
+  },
+  "removeBookmark": {
+    "message": "Rimuovi segnalibro"
+  },
+  "renameBookmark": {
+    "message": "Rinomina segnalibro"
+  },
+  "yourBookmarks": {
+    "message": "I tuoi segnalibri"
+  },
+  "bookmarksHint": {
+    "message": "Vengono scritti nel PDF quando salvi, così funzionano in qualsiasi lettore PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Ancora nessun segnalibro."
+  },
+  "documentOutline": {
+    "message": "Struttura del documento"
+  },
+  "outlineEmpty": {
+    "message": "Questo PDF non ha una struttura."
+  },
+  "outlineToggle": {
+    "message": "Mostra o nascondi le sottosezioni"
+  },
+  "bookmarkPageTitle": {
+    "message": "Pagina $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "p. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Questo PDF ha restrizioni di modifica impostate dall’autore, quindi SidePDF non può salvarci dentro le tue note. Le tue note sono al sicuro: restano come bozza in questo browser."
   }
 }

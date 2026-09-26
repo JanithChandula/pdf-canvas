@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8"><title>bookmark export test</title>
+<!--
+  Drives viewer/export-worker.js directly and reads the result back with a
+  fresh pdf.js — i.e. the outline exactly as Acrobat, Preview or Chrome would
+  see it. Covers: creating an outline, a second save appending (never
+  replacing), an existing NESTED outline left intact, bookmarks landing on an
+  inserted blank page, and no-op when there are no bookmarks.
+
+    node tools/make-asset-fixtures.mjs     # sample.pdf is from make-fixtures
+    node tools/dev-server.mjs
+    open http://localhost:8321/tools/bookmark-test.html
+
+  Expected: nestedAfter/withBlank keep "Section 1.1" indented under
+  "Chapter 1", and every user bookmark follows the document's own entries.
+-->
+<pre id="out">running…</pre>
+<script type="module">
+import * as pdfjs from '/libs/pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc = '/libs/pdf.worker.min.mjs';
+const log = (s) => { document.getElementById('out').textContent += '\n' + s; };
+const load = async (p) => new Uint8Array(await (await fetch(p)).arrayBuffer());
+
+function exportWith(bytes, bookmarks, blanks = []) {
+  return new Promise((resolve, reject) => {
+    const w = new Worker('/viewer/export-worker.js', { type: 'module' });
+    w.onmessage = (e) => { w.terminate(); e.data.ok ? resolve(e.data.bytes) : reject(new Error(e.data.error)); };
+    w.onerror = (e) => { w.terminate(); reject(new Error(e.message)); };
+    const buf = bytes.slice().buffer;
+    w.postMessage({ bytes: buf, pages: [], blanks, bookmarks }, [buf]);
+  });
+}
+
+// Flatten the outline as pdf.js (i.e. every other reader) sees it:
+// "title -> page N [top]" with indentation for nesting.
+async function describe(bytes) {
+  const doc = await pdfjs.getDocument({ data: bytes.slice() }).promise;
+  const out = [];
+  async function walk(items, depth) {
+    for (const it of items || []) {
+      let dest = it.dest;
+      if (typeof dest === 'string') dest = await doc.getDestination(dest);
+      let where = '(no dest)';
+      if (Array.isArray(dest)) {
+        const idx = await doc.getPageIndex(dest[0]);
+        where = `p${idx + 1} ${dest[1].name}${dest[1].name === 'XYZ' ? ' top=' + dest[3] : ''}`;
+      }
+      out.push('  '.repeat(depth) + `${it.title} -> ${where}`);
+      await walk(it.items, depth + 1);
+    }
+  }
+  await walk(await doc.getOutline(), 0);
+  return { pages: doc.numPages, outline: out };
+}
+
+const R = {};
+try {
+  // 1. No outline yet: one is created.
+  const sample = await load('/tools/fixtures/sample.pdf');
+  const a = await exportWith(sample, [
+    { index: 0, title: 'Introduction' },
+    { index: 4, title: 'Résumé — 日本語 — العربية' },
+  ]);
+  R.fresh = await describe(a);
+
+  // 2. Save again with a new bookmark: appended after the first two.
+  const b = await exportWith(a, [{ index: 9, title: 'Second save' }]);
+  R.secondSave = await describe(b);
+
+  // 3. Existing nested outline: left intact, ours follow it.
+  const nested = await load('/tools/fixtures/outline.pdf');
+  R.nestedBefore = await describe(nested);
+  const c = await exportWith(nested, [{ index: 1, title: 'My note' }]);
+  R.nestedAfter = await describe(c);
+
+  // 4. With an inserted blank page, indices are FINAL indices.
+  const d = await exportWith(nested, [{ index: 1, title: 'On the blank' }], [{ index: 1, w: 300, h: 500 }]);
+  R.withBlank = await describe(d);
+
+  // 5. No bookmarks: output outline identical to input.
+  const e = await exportWith(nested, []);
+  R.noBookmarks = await describe(e);
+} catch (err) { R.error = String(err && err.stack || err); }
+for (const [k, v] of Object.entries(R)) log(`== ${k} ==\n` + JSON.stringify(v, null, 1));
+window.__results = R; window.__done = true;
+</script>

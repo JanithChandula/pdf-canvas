@@ -21,6 +21,12 @@
 
     <span class="tb-sep"></span>
 
+    <button id="btn-bookmarks" class="tb-btn" aria-label="Bookmarks" data-i18n-label="bookmarks"
+            aria-pressed="false" aria-controls="bookmarks-panel"
+            title="Bookmarks and the document outline" data-i18n-title="bookmarksTitle">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></svg>
+    </button>
+
     <div class="tb-group tb-field">
       <input type="number" id="page-input" min="1" value="1" aria-label="Page number" data-i18n-label="pageNumber" title="Type a page number and press Enter" data-i18n-title="pageNumberTitle" />
       <span id="page-total">/ –</span>
@@ -170,6 +176,31 @@
   </div>
   </div>
 
+  <div id="workspace">
+  <aside id="bookmarks-panel" aria-labelledby="bm-heading" hidden>
+    <div class="bm-head">
+      <h2 id="bm-heading" data-i18n="bookmarks">Bookmarks</h2>
+      <button id="bm-close" class="bm-icon" aria-label="Close bookmarks" data-i18n-label="closeBookmarks"
+              title="Close bookmarks" data-i18n-title="closeBookmarks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <button id="bm-add" class="bm-add">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></svg>
+      <span data-i18n="bookmarkThisPage">Bookmark this page</span>
+    </button>
+    <section class="bm-section">
+      <h3 data-i18n="yourBookmarks">Your bookmarks</h3>
+      <p class="bm-hint" data-i18n="bookmarksHint">Written into the PDF when you save, so they work in any PDF reader.</p>
+      <ul id="bm-user" class="bm-list"></ul>
+      <p id="bm-user-empty" class="bm-empty" data-i18n="bookmarksEmpty">No bookmarks yet.</p>
+    </section>
+    <section class="bm-section">
+      <h3 data-i18n="documentOutline">Document outline</h3>
+      <ul id="bm-outline" class="bm-list bm-tree"></ul>
+      <p id="bm-outline-empty" class="bm-empty" data-i18n="outlineEmpty">This PDF has no outline.</p>
+    </section>
+  </aside>
   <main id="viewer-container">
     <div id="empty-state">
       <!-- Same artwork as the extension icon (tools/make-icons.html), redrawn
@@ -211,6 +242,7 @@
     </div>
     <div id="pages"></div>
   </main>
+  </div>
 
   <div id="export-overlay" hidden>
     <div class="export-box">

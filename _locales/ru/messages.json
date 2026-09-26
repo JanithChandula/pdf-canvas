@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Начать работу"
+  },
+  "bookmarks": {
+    "message": "Закладки"
+  },
+  "bookmarksTitle": {
+    "message": "Закладки и оглавление документа"
+  },
+  "closeBookmarks": {
+    "message": "Закрыть закладки"
+  },
+  "bookmarkThisPage": {
+    "message": "Добавить закладку на эту страницу"
+  },
+  "removeBookmark": {
+    "message": "Удалить закладку"
+  },
+  "renameBookmark": {
+    "message": "Переименовать закладку"
+  },
+  "yourBookmarks": {
+    "message": "Ваши закладки"
+  },
+  "bookmarksHint": {
+    "message": "Записываются в PDF при сохранении, поэтому работают в любой программе для просмотра PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Закладок пока нет."
+  },
+  "documentOutline": {
+    "message": "Оглавление документа"
+  },
+  "outlineEmpty": {
+    "message": "В этом PDF нет оглавления."
+  },
+  "outlineToggle": {
+    "message": "Показать или скрыть подразделы"
+  },
+  "bookmarkPageTitle": {
+    "message": "Страница $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "стр. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "В этом PDF автор установил ограничения на редактирование, поэтому SidePDF не может сохранить в нём ваши заметки. Ваши заметки в безопасности: они хранятся как черновик в этом браузере."
   }
 }

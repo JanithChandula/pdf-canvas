@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Empezar a anotar"
+  },
+  "bookmarks": {
+    "message": "Marcadores"
+  },
+  "bookmarksTitle": {
+    "message": "Marcadores y esquema del documento"
+  },
+  "closeBookmarks": {
+    "message": "Cerrar marcadores"
+  },
+  "bookmarkThisPage": {
+    "message": "Añadir marcador a esta página"
+  },
+  "removeBookmark": {
+    "message": "Quitar marcador"
+  },
+  "renameBookmark": {
+    "message": "Cambiar nombre del marcador"
+  },
+  "yourBookmarks": {
+    "message": "Tus marcadores"
+  },
+  "bookmarksHint": {
+    "message": "Se escriben dentro del PDF al guardar, así funcionan en cualquier lector de PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Aún no hay marcadores."
+  },
+  "documentOutline": {
+    "message": "Esquema del documento"
+  },
+  "outlineEmpty": {
+    "message": "Este PDF no tiene esquema."
+  },
+  "outlineToggle": {
+    "message": "Mostrar u ocultar subsecciones"
+  },
+  "bookmarkPageTitle": {
+    "message": "Página $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "pág. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Este PDF tiene restricciones de edición establecidas por su autor, así que SidePDF no puede guardar tus notas en él. Tus notas están a salvo: se conservan como borrador en este navegador."
   }
 }

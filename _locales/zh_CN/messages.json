@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "开始批注"
+  },
+  "bookmarks": {
+    "message": "书签"
+  },
+  "bookmarksTitle": {
+    "message": "书签和文档大纲"
+  },
+  "closeBookmarks": {
+    "message": "关闭书签"
+  },
+  "bookmarkThisPage": {
+    "message": "为此页添加书签"
+  },
+  "removeBookmark": {
+    "message": "删除书签"
+  },
+  "renameBookmark": {
+    "message": "重命名书签"
+  },
+  "yourBookmarks": {
+    "message": "我的书签"
+  },
+  "bookmarksHint": {
+    "message": "保存时会写入 PDF 文件，因此在任何 PDF 阅读器中都能使用。"
+  },
+  "bookmarksEmpty": {
+    "message": "还没有书签。"
+  },
+  "documentOutline": {
+    "message": "文档大纲"
+  },
+  "outlineEmpty": {
+    "message": "此 PDF 没有大纲。"
+  },
+  "outlineToggle": {
+    "message": "显示或隐藏子章节"
+  },
+  "bookmarkPageTitle": {
+    "message": "第 $n$ 页",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "第 $n$ 页",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "此 PDF 设有作者添加的编辑限制，因此 SidePDF 无法将你的笔记保存到其中。你的笔记是安全的——它们作为草稿保存在此浏览器中。"
   }
 }

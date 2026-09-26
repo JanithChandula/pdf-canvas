@@ -41,6 +41,14 @@ import {
 } from './i18n.js';
 import { ASSET_MODE } from './build-config.js';
 import { bundledFactory } from './asset-bundle.js';
+import {
+  initBookmarks,
+  loadOutline,
+  refreshBookmarks,
+  makeRibbon,
+  undoBookmarkOp,
+  bookmarksPayload,
+} from './bookmarks.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   '../libs/pdf.worker.min.mjs',
@@ -98,6 +106,7 @@ export const app = {
   pdfLoadingTask: null, // owns destroy() for releasing the document
   originalBytes: null, // pristine copy of the source PDF, needed at export
   fingerprint: null,
+  restricted: false, // PDF has editing restrictions: cannot be saved into
   fileName: 'document.pdf',
   fileHandle: null, // FileSystemFileHandle to save back to (in-place saves)
   doc: null, // persisted record: { fingerprint, pages: { [num]: pageData } }
@@ -194,6 +203,7 @@ async function main() {
   initI18n();
   wireToolbar();
   initGlobalAnnotationListeners(app);
+  initBookmarks({ app, goToPage });
   initRating();
   // Counts today towards the days-of-use trigger; may ask later in the
   // session, never on load, and never over the tour.
@@ -278,6 +288,9 @@ async function openPdf(arrayBuffer, name) {
     ...PDF_DOC_OPTIONS,
   });
   const pdf = await loadingTask.promise;
+  // Editing restrictions: pdf.js decrypts to render, the export engine can't
+  // (see export-worker.js). Known now so Save can say so before the picker.
+  const restricted = (await pdf.getPermissions().catch(() => null)) !== null;
   if (token !== loadToken) {
     releaseDocument(loadingTask);
     return;
@@ -289,6 +302,7 @@ async function openPdf(arrayBuffer, name) {
   releaseImageUrls(); // previous document's blob URLs pinned their Blobs
   app.originalBytes = originalBytes;
   app.pdf = pdf;
+  app.restricted = restricted;
   app.fingerprint = pdf.fingerprints[0];
   app.fileName = name;
   document.title = name;
@@ -315,6 +329,7 @@ async function openPdf(arrayBuffer, name) {
   await buildPages(token);
   if (token !== loadToken) return;
   scrollToFirstPageContent();
+  loadOutline();
   if (prevTask && prevTask !== loadingTask) releaseDocument(prevTask);
   setBodyToolClass();
   updatePageIndicator();
@@ -467,6 +482,7 @@ function layoutPages() {
       textLayer: null, // pdf.js TextLayer instance, for cancel()
       dividerL: null,
       dividerR: null,
+      bookmarkBtn: null, // per-page bookmark toggle (bookmarks.js)
       pdfViewport: null, // real pdf.js viewport (TextLayer)
       leftCss: 0, // left margin width in CSS px
       rendered: false,
@@ -480,6 +496,7 @@ function layoutPages() {
 
   setupObserver();
   updatePageIndicator();
+  refreshBookmarks();
 }
 
 function createPageShell(pv) {
@@ -578,6 +595,7 @@ function createPageShell(pv) {
     controlsL,
     controlsR,
     badge,
+    makeRibbon(pv),
     insertBelow
   );
   if (insertAbove) c.append(insertAbove);
@@ -1241,12 +1259,15 @@ function onScroll() {
   });
 }
 
-/** Scroll so page n sits at the top of the view (clamped to the document). */
-function goToPage(n) {
+/**
+ * Scroll so page n sits at the top of the view (clamped to the document), or
+ * `within` CSS px further down it — where an outline entry's heading is.
+ */
+function goToPage(n, within = 0) {
   if (!app.pages.length) return;
   const num = Math.min(app.pages.length, Math.max(1, n));
   const pv = app.pages[num - 1];
-  viewerContainer.scrollTop = Math.max(0, pv.container.offsetTop - 24);
+  viewerContainer.scrollTop = Math.max(0, pv.container.offsetTop + within - 24);
   app.currentPageNum = num;
   updatePageIndicator();
 }
@@ -1276,6 +1297,9 @@ function updatePageIndicator() {
 function undo() {
   const op = app.undoStack.pop();
   if (!op) return;
+
+  // Bookmarks belong to the document, not to any page's annotation data.
+  if (undoBookmarkOp(op)) return;
 
   // Page structure changes have no page data of their own, and undoing them
   // relayouts the list — handle before any page lookup.
@@ -1435,6 +1459,13 @@ async function resolveSaveHandle() {
 
 async function savePdf() {
   if (!app.pdf) return;
+  // Before the picker and before any writing: an encrypted PDF cannot be
+  // saved correctly, and an in-place save would overwrite the original with
+  // a file that no longer opens. The draft is untouched either way.
+  if (app.restricted) {
+    alert(t('saveRestricted'));
+    return;
+  }
 
   // Typed notes are baked with the embedded Noto Sans subset, which covers
   // Latin, Greek, Cyrillic and Vietnamese but not CJK, Arabic, Devanagari or
@@ -1529,10 +1560,19 @@ async function savePdf() {
     const result = await new Promise((resolve, reject) => {
       worker.onmessage = (e) => resolve(e.data);
       worker.onerror = (e) => reject(new Error(e.message || 'Worker error'));
-      worker.postMessage({ bytes, pages: pagesPayload, blanks }, transfers);
+      worker.postMessage(
+        { bytes, pages: pagesPayload, blanks, bookmarks: bookmarksPayload(finalIndex) },
+        transfers
+      );
     });
     worker.terminate();
-    if (!result.ok) throw new Error(result.error);
+    if (!result.ok) {
+      const err = new Error(result.error);
+      err.code = result.code;
+      err.stage = result.stage;
+      err.workerStack = result.stack;
+      throw err;
+    }
 
     const blob = new Blob([result.bytes], { type: 'application/pdf' });
     if (handle) {
@@ -1569,8 +1609,9 @@ async function savePdf() {
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
     }
   } catch (err) {
-    console.error('Save failed:', err);
-    alert(t('saveFailed', [err.message]));
+    // Everything support needs is in this one console line.
+    console.error('Save failed:', err, err.stage ? `at: ${err.stage}` : '', err.workerStack || '');
+    alert(err.code === 'encrypted' ? t('saveRestricted') : t('saveFailed', [err.message]));
   } finally {
     overlay.hidden = true;
   }

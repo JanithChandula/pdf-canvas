@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "開始註解"
+  },
+  "bookmarks": {
+    "message": "書籤"
+  },
+  "bookmarksTitle": {
+    "message": "書籤與文件大綱"
+  },
+  "closeBookmarks": {
+    "message": "關閉書籤"
+  },
+  "bookmarkThisPage": {
+    "message": "為此頁加上書籤"
+  },
+  "removeBookmark": {
+    "message": "移除書籤"
+  },
+  "renameBookmark": {
+    "message": "重新命名書籤"
+  },
+  "yourBookmarks": {
+    "message": "我的書籤"
+  },
+  "bookmarksHint": {
+    "message": "儲存時會寫入 PDF 檔案，因此在任何 PDF 閱讀器中都能使用。"
+  },
+  "bookmarksEmpty": {
+    "message": "目前還沒有書籤。"
+  },
+  "documentOutline": {
+    "message": "文件大綱"
+  },
+  "outlineEmpty": {
+    "message": "此 PDF 沒有大綱。"
+  },
+  "outlineToggle": {
+    "message": "顯示或隱藏子章節"
+  },
+  "bookmarkPageTitle": {
+    "message": "第 $n$ 頁",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "第 $n$ 頁",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "此 PDF 設有作者加上的編輯限制，因此 SidePDF 無法將你的筆記儲存到其中。你的筆記是安全的——它們會以草稿形式保存在這個瀏覽器中。"
   }
 }

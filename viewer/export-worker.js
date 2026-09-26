@@ -13,11 +13,18 @@
 //   boxes  : [{ color, size, x, y, w, h }]  hollow outline, PDF points
 //   images : [{ bytes, mime, cx, cy, w, h }]  (center + visual size, PDF pts)
 //   notes  : [{ color, size, x, y, w, text }]  (top-left + wrap width, PDF pts)
-// Output:  { ok: true, bytes: Uint8Array } | { ok: false, error }
+//   bookmarks: [{ index, title }] the user's page bookmarks, ascending by
+//            FINAL index; appended to the document's own outline
+// Output:  { ok: true, bytes: Uint8Array }
+//        | { ok: false, error, code?: 'encrypted', stage, stack }
 
 import {
   PDFDocument,
   PDFHexString,
+  PDFDict,
+  PDFName,
+  PDFNumber,
+  PDFRef,
   StandardFonts,
   BlendMode,
   LineCapStyle,
@@ -95,23 +102,44 @@ async function getFonts(doc) {
 }
 
 self.onmessage = async (e) => {
-  const { bytes, pages, blanks = [] } = e.data;
+  const { bytes, pages, blanks = [], bookmarks = [] } = e.data;
+  let stage = 'load'; // reported with any failure: which step broke
   try {
-    // ignoreEncryption: tolerate the common owner-password-only PDFs that
-    // PDF.js happily renders.
+    // ignoreEncryption only so the check below decides, with a clear code,
+    // instead of pdf-lib throwing its own generic error.
     const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+
+    // Encrypted = editing restrictions (an owner password; the file still
+    // opens without one). pdf.js decrypts these to render them, but pdf-lib
+    // cannot decrypt at all, and BOTH ways of carrying on are broken:
+    //  - with compressed object streams, the page tree is inside encrypted
+    //    streams pdf-lib cannot read -> "Expected instance of n, but got
+    //    instance of undefined" (a user's real report);
+    //  - without them, the save "succeeds" but writes a file no reader can
+    //    open ("No password given") — over the original, on an in-place save.
+    // Refuse instead. The viewer checks first; this is the backstop.
+    if (doc.isEncrypted) {
+      self.postMessage({ ok: false, code: 'encrypted', error: 'PDF is encrypted', stage });
+      return;
+    }
 
     // Blank pages the user inserted, FIRST — `pages[].pageIndex` below is
     // each page's index in the finished document, so the blanks have to be
     // in place before anything is drawn. The indices arrive ascending, and
     // inserting in that order leaves every later index still correct.
+    stage = 'insert blank pages';
     for (const b of blanks) {
       doc.insertPage(b.index, [b.w, b.h]);
     }
 
     for (const p of pages) {
+      stage = `page ${p.pageIndex + 1}`;
       await processPage(doc, p);
     }
+    // After the pages: a bookmark points at a page object, and the blanks
+    // above are what give every page its final index.
+    stage = 'bookmarks';
+    appendBookmarks(doc, bookmarks);
     // Stamp a fresh trailer /ID. PDF.js derives its document fingerprint
     // from the /ID (falling back to hashing the file's first bytes, which
     // our appended content does NOT change) — without a new ID, a saved
@@ -123,12 +151,94 @@ self.onmessage = async (e) => {
       .toUpperCase();
     const id = PDFHexString.of(idHex);
     doc.context.trailerInfo.ID = doc.context.obj([id, id]);
+    stage = 'write';
     const out = await doc.save();
     self.postMessage({ ok: true, bytes: out }, [out.buffer]);
   } catch (err) {
-    self.postMessage({ ok: false, error: String((err && err.message) || err) });
+    // The stage and stack go to the viewer's console: the one-line alert is
+    // all a user can see, and on its own it cannot say where it failed.
+    self.postMessage({
+      ok: false,
+      error: String((err && err.message) || err),
+      stage,
+      stack: (err && err.stack) || null,
+    });
   }
 };
+
+/**
+ * Append the user's page bookmarks to the document outline — the panel that
+ * Acrobat, Preview and Chrome all call "Bookmarks".
+ *
+ * Appended, never rebuilt: the document's own entries are left exactly as
+ * they were, including whatever we do not model (nesting, colours, actions
+ * other than go-to-page). Ours follow them at the top level. Rewriting the
+ * tree instead would silently lose those details from someone's document.
+ */
+function appendBookmarks(doc, bookmarks) {
+  const pages = doc.getPages();
+  const valid = bookmarks.filter((b) => pages[b.index]);
+  if (!valid.length) return;
+
+  const { context, catalog } = doc;
+  const OUTLINES = PDFName.of('Outlines');
+  const FIRST = PDFName.of('First');
+  const LAST = PDFName.of('Last');
+  const NEXT = PDFName.of('Next');
+  const PREV = PDFName.of('Prev');
+  const COUNT = PDFName.of('Count');
+
+  // The spec requires /Outlines to be an indirect reference, since every
+  // item points back at it through /Parent. Register a direct one if some
+  // writer left it inline, and create the root if there is none.
+  let root = catalog.lookupMaybe(OUTLINES, PDFDict);
+  let rootRef = catalog.get(OUTLINES);
+  if (!root) {
+    root = context.obj({ Type: 'Outlines' });
+    rootRef = context.register(root);
+    catalog.set(OUTLINES, rootRef);
+  } else if (!(rootRef instanceof PDFRef)) {
+    rootRef = context.register(root);
+    catalog.set(OUTLINES, rootRef);
+  }
+
+  const refs = valid.map(() => context.nextRef());
+  valid.forEach((b, i) => {
+    const page = pages[b.index];
+    // /XYZ with the page's top edge and null left/zoom: land on the top of
+    // the page at whatever zoom the reader is already using. A bare /Fit
+    // would change the reader's zoom on every jump.
+    const { y, height } = page.getCropBox();
+    const item = context.obj({
+      // UTF-16BE: titles are shown in the reader's own UI font, so any
+      // script works here — no embedded font needed, unlike note text.
+      Title: PDFHexString.fromText(b.title),
+      Parent: rootRef,
+      Dest: [page.ref, 'XYZ', null, y + height, null],
+    });
+    if (i > 0) item.set(PREV, refs[i - 1]);
+    if (i < refs.length - 1) item.set(NEXT, refs[i + 1]);
+    context.assign(refs[i], item);
+  });
+
+  const oldLast = root.get(LAST);
+  const lastItem = oldLast instanceof PDFRef ? context.lookupMaybe(oldLast, PDFDict) : null;
+  if (lastItem) {
+    lastItem.set(NEXT, refs[0]);
+    context.lookup(refs[0], PDFDict).set(PREV, oldLast);
+  } else {
+    root.set(FIRST, refs[0]);
+  }
+  root.set(LAST, refs[refs.length - 1]);
+
+  // The root's /Count is its number of visible items. Ours are top-level
+  // and childless, so each adds exactly one. If the document had entries but
+  // no /Count, leave it absent: readers recompute it, and a guess would be
+  // wrong in exactly the files that nest.
+  const count = root.lookupMaybe(COUNT, PDFNumber);
+  if (count) root.set(COUNT, PDFNumber.of(Math.max(0, count.asNumber()) + refs.length));
+  else if (!lastItem) root.set(COUNT, PDFNumber.of(refs.length));
+}
 
 async function processPage(
   doc,

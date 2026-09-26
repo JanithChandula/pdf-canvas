@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Почати роботу"
+  },
+  "bookmarks": {
+    "message": "Закладки"
+  },
+  "bookmarksTitle": {
+    "message": "Закладки та зміст документа"
+  },
+  "closeBookmarks": {
+    "message": "Закрити закладки"
+  },
+  "bookmarkThisPage": {
+    "message": "Додати закладку на цю сторінку"
+  },
+  "removeBookmark": {
+    "message": "Видалити закладку"
+  },
+  "renameBookmark": {
+    "message": "Перейменувати закладку"
+  },
+  "yourBookmarks": {
+    "message": "Ваші закладки"
+  },
+  "bookmarksHint": {
+    "message": "Записуються в PDF під час збереження, тож працюють у будь-якій програмі для перегляду PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Закладок поки немає."
+  },
+  "documentOutline": {
+    "message": "Зміст документа"
+  },
+  "outlineEmpty": {
+    "message": "У цьому PDF немає змісту."
+  },
+  "outlineToggle": {
+    "message": "Показати або сховати підрозділи"
+  },
+  "bookmarkPageTitle": {
+    "message": "Сторінка $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "с. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "У цьому PDF автор встановив обмеження на редагування, тому SidePDF не може зберегти в ньому ваші нотатки. Ваші нотатки в безпеці: вони зберігаються як чернетка в цьому браузері."
   }
 }

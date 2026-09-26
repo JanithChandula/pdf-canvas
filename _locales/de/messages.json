@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Loslegen"
+  },
+  "bookmarks": {
+    "message": "Lesezeichen"
+  },
+  "bookmarksTitle": {
+    "message": "Lesezeichen und Inhaltsverzeichnis des Dokuments"
+  },
+  "closeBookmarks": {
+    "message": "Lesezeichen schließen"
+  },
+  "bookmarkThisPage": {
+    "message": "Lesezeichen für diese Seite"
+  },
+  "removeBookmark": {
+    "message": "Lesezeichen entfernen"
+  },
+  "renameBookmark": {
+    "message": "Lesezeichen umbenennen"
+  },
+  "yourBookmarks": {
+    "message": "Deine Lesezeichen"
+  },
+  "bookmarksHint": {
+    "message": "Werden beim Speichern ins PDF geschrieben und funktionieren so in jedem PDF-Reader."
+  },
+  "bookmarksEmpty": {
+    "message": "Noch keine Lesezeichen."
+  },
+  "documentOutline": {
+    "message": "Inhaltsverzeichnis"
+  },
+  "outlineEmpty": {
+    "message": "Dieses PDF hat kein Inhaltsverzeichnis."
+  },
+  "outlineToggle": {
+    "message": "Unterabschnitte ein- oder ausblenden"
+  },
+  "bookmarkPageTitle": {
+    "message": "Seite $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "S. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Dieses PDF hat Bearbeitungsbeschränkungen seines Erstellers, daher kann SidePDF deine Notizen nicht hineinspeichern. Deine Notizen sind sicher – sie bleiben als Entwurf in diesem Browser."
   }
 }

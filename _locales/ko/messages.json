@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "주석 시작하기"
+  },
+  "bookmarks": {
+    "message": "북마크"
+  },
+  "bookmarksTitle": {
+    "message": "북마크 및 문서 개요"
+  },
+  "closeBookmarks": {
+    "message": "북마크 닫기"
+  },
+  "bookmarkThisPage": {
+    "message": "이 페이지 북마크"
+  },
+  "removeBookmark": {
+    "message": "북마크 삭제"
+  },
+  "renameBookmark": {
+    "message": "북마크 이름 바꾸기"
+  },
+  "yourBookmarks": {
+    "message": "내 북마크"
+  },
+  "bookmarksHint": {
+    "message": "저장할 때 PDF 안에 기록되므로 어떤 PDF 리더에서도 작동합니다."
+  },
+  "bookmarksEmpty": {
+    "message": "아직 북마크가 없습니다."
+  },
+  "documentOutline": {
+    "message": "문서 개요"
+  },
+  "outlineEmpty": {
+    "message": "이 PDF에는 개요가 없습니다."
+  },
+  "outlineToggle": {
+    "message": "하위 섹션 표시 또는 숨기기"
+  },
+  "bookmarkPageTitle": {
+    "message": "$n$페이지",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "$n$쪽",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "이 PDF에는 작성자가 설정한 편집 제한이 있어 SidePDF가 메모를 저장할 수 없습니다. 메모는 안전합니다. 이 브라우저에 임시 저장본으로 보관됩니다."
   }
 }

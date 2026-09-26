@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Beginnen met annoteren"
+  },
+  "bookmarks": {
+    "message": "Bladwijzers"
+  },
+  "bookmarksTitle": {
+    "message": "Bladwijzers en inhoudsopgave van het document"
+  },
+  "closeBookmarks": {
+    "message": "Bladwijzers sluiten"
+  },
+  "bookmarkThisPage": {
+    "message": "Bladwijzer voor deze pagina"
+  },
+  "removeBookmark": {
+    "message": "Bladwijzer verwijderen"
+  },
+  "renameBookmark": {
+    "message": "Bladwijzer hernoemen"
+  },
+  "yourBookmarks": {
+    "message": "Je bladwijzers"
+  },
+  "bookmarksHint": {
+    "message": "Worden bij het opslaan in de PDF geschreven, zodat ze in elke PDF-lezer werken."
+  },
+  "bookmarksEmpty": {
+    "message": "Nog geen bladwijzers."
+  },
+  "documentOutline": {
+    "message": "Inhoudsopgave"
+  },
+  "outlineEmpty": {
+    "message": "Deze PDF heeft geen inhoudsopgave."
+  },
+  "outlineToggle": {
+    "message": "Subsecties tonen of verbergen"
+  },
+  "bookmarkPageTitle": {
+    "message": "Pagina $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "p. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Deze PDF heeft bewerkingsbeperkingen van de maker, dus SidePDF kan je notities er niet in opslaan. Je notities zijn veilig: ze blijven als concept in deze browser bewaard."
   }
 }

@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "एनोटेट करना शुरू करें"
+  },
+  "bookmarks": {
+    "message": "बुकमार्क"
+  },
+  "bookmarksTitle": {
+    "message": "बुकमार्क और दस्तावेज़ की रूपरेखा"
+  },
+  "closeBookmarks": {
+    "message": "बुकमार्क बंद करें"
+  },
+  "bookmarkThisPage": {
+    "message": "इस पेज को बुकमार्क करें"
+  },
+  "removeBookmark": {
+    "message": "बुकमार्क हटाएँ"
+  },
+  "renameBookmark": {
+    "message": "बुकमार्क का नाम बदलें"
+  },
+  "yourBookmarks": {
+    "message": "आपके बुकमार्क"
+  },
+  "bookmarksHint": {
+    "message": "सेव करने पर PDF में ही लिख दिए जाते हैं, ताकि किसी भी PDF रीडर में काम करें।"
+  },
+  "bookmarksEmpty": {
+    "message": "अभी कोई बुकमार्क नहीं है।"
+  },
+  "documentOutline": {
+    "message": "दस्तावेज़ की रूपरेखा"
+  },
+  "outlineEmpty": {
+    "message": "इस PDF में कोई रूपरेखा नहीं है।"
+  },
+  "outlineToggle": {
+    "message": "उप-खंड दिखाएँ या छिपाएँ"
+  },
+  "bookmarkPageTitle": {
+    "message": "पेज $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "पृ. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "इस PDF में उसके लेखक ने संपादन पर पाबंदियाँ लगाई हैं, इसलिए SidePDF आपके नोट्स इसमें सेव नहीं कर सकता। आपके नोट्स सुरक्षित हैं — वे इसी ब्राउज़र में ड्राफ़्ट के रूप में रखे रहते हैं।"
   }
 }

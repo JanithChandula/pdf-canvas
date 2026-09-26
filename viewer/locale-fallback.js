@@ -99,5 +99,20 @@ export const EN = {
   "tourSaveBody": "Save bakes everything into the PDF itself, so it opens in any reader. Drafts autosave while you work.",
   "tourEndTitle": "You’re all set!",
   "tourEndBody": "Pick a tool and start marking up your PDF. Your work saves automatically as you go. Happy annotating!",
-  "tourEndCta": "Start annotating"
+  "tourEndCta": "Start annotating",
+  "bookmarks": "Bookmarks",
+  "bookmarksTitle": "Bookmarks and the document outline",
+  "closeBookmarks": "Close bookmarks",
+  "bookmarkThisPage": "Bookmark this page",
+  "removeBookmark": "Remove bookmark",
+  "renameBookmark": "Rename bookmark",
+  "yourBookmarks": "Your bookmarks",
+  "bookmarksHint": "Written into the PDF when you save, so they work in any PDF reader.",
+  "bookmarksEmpty": "No bookmarks yet.",
+  "documentOutline": "Document outline",
+  "outlineEmpty": "This PDF has no outline.",
+  "outlineToggle": "Show or hide sub-sections",
+  "bookmarkPageTitle": "Page $1",
+  "bookmarkPageLabel": "p. $1",
+  "saveRestricted": "This PDF has editing restrictions set by its author, so SidePDF can’t save your notes into it. Your notes are safe — they stay in this browser as a draft."
 };

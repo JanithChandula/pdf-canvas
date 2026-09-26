@@ -295,5 +295,62 @@
   },
   "tourEndCta": {
     "message": "Not almaya başla"
+  },
+  "bookmarks": {
+    "message": "Yer imleri"
+  },
+  "bookmarksTitle": {
+    "message": "Yer imleri ve belge ana hattı"
+  },
+  "closeBookmarks": {
+    "message": "Yer imlerini kapat"
+  },
+  "bookmarkThisPage": {
+    "message": "Bu sayfaya yer imi ekle"
+  },
+  "removeBookmark": {
+    "message": "Yer imini kaldır"
+  },
+  "renameBookmark": {
+    "message": "Yer imini yeniden adlandır"
+  },
+  "yourBookmarks": {
+    "message": "Yer imleriniz"
+  },
+  "bookmarksHint": {
+    "message": "Kaydettiğinizde PDF’nin içine yazılır, böylece her PDF okuyucuda çalışır."
+  },
+  "bookmarksEmpty": {
+    "message": "Henüz yer imi yok."
+  },
+  "documentOutline": {
+    "message": "Belge ana hattı"
+  },
+  "outlineEmpty": {
+    "message": "Bu PDF’de ana hat yok."
+  },
+  "outlineToggle": {
+    "message": "Alt bölümleri göster veya gizle"
+  },
+  "bookmarkPageTitle": {
+    "message": "Sayfa $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "s. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Bu PDF’de yazarı tarafından ayarlanmış düzenleme kısıtlamaları var, bu yüzden SidePDF notlarınızı içine kaydedemiyor. Notlarınız güvende: bu tarayıcıda taslak olarak saklanıyor."
   }
 }
