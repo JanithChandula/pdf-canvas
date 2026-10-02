@@ -295,5 +295,141 @@
   },
   "tourEndCta": {
     "message": "Empezar a anotar"
+  },
+  "bookmarks": {
+    "message": "Marcadores"
+  },
+  "bookmarksTitle": {
+    "message": "Marcadores y esquema del documento"
+  },
+  "closeBookmarks": {
+    "message": "Cerrar marcadores"
+  },
+  "bookmarkThisPage": {
+    "message": "Añadir marcador a esta página"
+  },
+  "removeBookmark": {
+    "message": "Quitar marcador"
+  },
+  "renameBookmark": {
+    "message": "Cambiar nombre del marcador"
+  },
+  "yourBookmarks": {
+    "message": "Tus marcadores"
+  },
+  "bookmarksHint": {
+    "message": "Se escriben dentro del PDF al guardar, así funcionan en cualquier lector de PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Aún no hay marcadores."
+  },
+  "documentOutline": {
+    "message": "Esquema del documento"
+  },
+  "outlineEmpty": {
+    "message": "Este PDF no tiene esquema."
+  },
+  "outlineToggle": {
+    "message": "Mostrar u ocultar subsecciones"
+  },
+  "bookmarkPageTitle": {
+    "message": "Página $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "pág. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Este PDF tiene restricciones de edición establecidas por su autor, así que SidePDF no puede guardar tus notas en él. Tus notas están a salvo: se conservan como borrador en este navegador."
+  },
+  "tourBookmarksTitle": {
+    "message": "Marca tus páginas"
+  },
+  "tourBookmarksBody": {
+    "message": "Marca las páginas a las que quieras volver y recorre el esquema del propio PDF. Los marcadores se guardan en el PDF y siguen siendo editables."
+  },
+  "tourRibbonTitle": {
+    "message": "Marca cualquier página"
+  },
+  "tourRibbonBody": {
+    "message": "Pasa el ratón por una página y haz clic en este icono de su esquina para añadir un marcador. Vuelve a hacer clic para quitarlo."
+  },
+  "search": {
+    "message": "Buscar"
+  },
+  "searchTitle": {
+    "message": "Buscar en el PDF y en tus notas (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Buscar en el PDF y en tus notas"
+  },
+  "searchInNote": {
+    "message": "En tus notas"
+  },
+  "searchPrev": {
+    "message": "Resultado anterior"
+  },
+  "searchPrevTitle": {
+    "message": "Resultado anterior (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Resultado siguiente"
+  },
+  "searchNextTitle": {
+    "message": "Resultado siguiente (Enter)"
+  },
+  "searchClose": {
+    "message": "Cerrar búsqueda"
+  },
+  "searchCloseTitle": {
+    "message": "Cerrar búsqueda (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ de $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Buscando… $percent$ %",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Sin resultados"
+  },
+  "bookmarkSearch": {
+    "message": "Buscar marcadores"
+  },
+  "bookmarkSearchNone": {
+    "message": "Ningún marcador coincide."
+  },
+  "tourSearchTitle": {
+    "message": "Busca en tu PDF"
+  },
+  "tourSearchBody": {
+    "message": "Encuentra cualquier palabra en el PDF y en tus propias notas. Atajo: Ctrl+F (Cmd+F en Mac)."
   }
 }

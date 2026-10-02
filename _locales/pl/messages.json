@@ -295,5 +295,141 @@
   },
   "tourEndCta": {
     "message": "Zacznij robić notatki"
+  },
+  "bookmarks": {
+    "message": "Zakładki"
+  },
+  "bookmarksTitle": {
+    "message": "Zakładki i konspekt dokumentu"
+  },
+  "closeBookmarks": {
+    "message": "Zamknij zakładki"
+  },
+  "bookmarkThisPage": {
+    "message": "Dodaj zakładkę do tej strony"
+  },
+  "removeBookmark": {
+    "message": "Usuń zakładkę"
+  },
+  "renameBookmark": {
+    "message": "Zmień nazwę zakładki"
+  },
+  "yourBookmarks": {
+    "message": "Twoje zakładki"
+  },
+  "bookmarksHint": {
+    "message": "Zapisywane w pliku PDF przy zapisie, więc działają w każdym czytniku PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Brak zakładek."
+  },
+  "documentOutline": {
+    "message": "Konspekt dokumentu"
+  },
+  "outlineEmpty": {
+    "message": "Ten plik PDF nie ma konspektu."
+  },
+  "outlineToggle": {
+    "message": "Pokaż lub ukryj podsekcje"
+  },
+  "bookmarkPageTitle": {
+    "message": "Strona $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "s. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Ten plik PDF ma ograniczenia edycji ustawione przez autora, więc SidePDF nie może zapisać w nim Twoich notatek. Twoje notatki są bezpieczne — zostają jako wersja robocza w tej przeglądarce."
+  },
+  "tourBookmarksTitle": {
+    "message": "Dodaj zakładki"
+  },
+  "tourBookmarksBody": {
+    "message": "Oznacz strony, do których chcesz wrócić, i przechodź po konspekcie PDF-a. Zakładki zapisują się w pliku PDF i można je dalej edytować."
+  },
+  "tourRibbonTitle": {
+    "message": "Oznacz dowolną stronę"
+  },
+  "tourRibbonBody": {
+    "message": "Najedź na stronę i kliknij tę ikonę w jej rogu, aby dodać zakładkę. Kliknij ponownie, aby ją usunąć."
+  },
+  "search": {
+    "message": "Szukaj"
+  },
+  "searchTitle": {
+    "message": "Szukaj w pliku PDF i Twoich notatkach (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Szukaj w pliku PDF i Twoich notatkach"
+  },
+  "searchInNote": {
+    "message": "W Twoich notatkach"
+  },
+  "searchPrev": {
+    "message": "Poprzedni wynik"
+  },
+  "searchPrevTitle": {
+    "message": "Poprzedni wynik (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Następny wynik"
+  },
+  "searchNextTitle": {
+    "message": "Następny wynik (Enter)"
+  },
+  "searchClose": {
+    "message": "Zamknij wyszukiwanie"
+  },
+  "searchCloseTitle": {
+    "message": "Zamknij wyszukiwanie (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ z $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Szukanie… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Brak wyników"
+  },
+  "bookmarkSearch": {
+    "message": "Szukaj w zakładkach"
+  },
+  "bookmarkSearchNone": {
+    "message": "Brak pasujących zakładek."
+  },
+  "tourSearchTitle": {
+    "message": "Przeszukaj swój PDF"
+  },
+  "tourSearchBody": {
+    "message": "Znajdź dowolne słowo w pliku PDF i we własnych notatkach. Skrót: Ctrl+F (Cmd+F na Macu)."
   }
 }

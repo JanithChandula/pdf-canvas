@@ -5,34 +5,42 @@ Character counts are given against the field limits Google enforces.
 
 ---
 
-## 1. Extension name  (limit 75)
+## 1. Extension name
 
 ```
-PDF Note Taker & Annotator – Margin Notes, Highlight
+SidePDF - PDF Note Taker & Annotator
 ```
-**52 characters.** Two changes that matter for search:
+**36 characters, ASCII only.**
 
-1. **It now carries both query families.** People search either “pdf note
-   taker” *or* “pdf annotator” — these are largely separate audiences, and
-   the old title only matched the first. Carrying both roughly doubles the
-   queries this can rank for, at no cost to readability.
-2. **“Margin Notes” stays as the differentiator.** It's the one phrase no
-   competitor ranks for, and it's now literally true on *both* sides.
+Length is set by the *strictest* store, not Chrome:
 
-Only ~40 characters show in store search results, which truncates to
-*“PDF Note Taker & Annotator – Margin Note…”* — brand, category and
-differentiator all still visible.
+| Store | Name limit |
+|---|---|
+| Chrome Web Store | 75 |
+| Edge Add-ons | 45 |
+| **Opera addons** | **45** |
 
-Alternates, if you want a different emphasis:
+An earlier 62-character name (`SidePDF - PDF Note Taker & Annotator – Margin
+Notes, Highlight`) was rejected by Opera. It also contained an en dash
+(U+2013); the name is now plain ASCII, since validators differ on non-ASCII
+and it buys nothing.
+
+Almost nothing was lost. Chrome only shows about 40 characters in search
+results, so everything past `…Annotator` was already invisible there. What
+survives is the brand plus **both query families** — people search either
+"pdf note taker" *or* "pdf annotator", and these are largely separate
+audiences.
+
+Alternates, all ASCII and under 45:
 
 | Name | Chars | Leans toward |
 |---|---|---|
-| `PDF Note Taker – Cornell Margins, Highlight & Draw` | 50 | Students; owns “cornell notes”, a taught method with real search demand and no competition |
-| `PDF Annotator & Note Taker – Highlight, Draw, Notes` | 51 | Puts the higher-volume “pdf annotator” first |
-| `PDF Note Taker – Annotate, Highlight & Write on PDFs` | 52 | Handwriting / stylus users |
+| `SidePDF - PDF Note Taker, Margin Notes` | 38 | The differentiator, at the cost of "annotator" |
+| `SidePDF - PDF Annotator & Margin Notes` | 38 | Higher-volume "annotator" first |
+| `SidePDF - PDF Notes, Annotate & Highlight` | 41 | Three verbs, no brand-category anchor |
 
 > Don't stuff more keywords in. Google rejects listings for keyword spam in
-> the title, and every extra word shrinks what's visible in results.
+> the title, and every extra word shrinks what is visible in results.
 
 ---
 
@@ -90,7 +98,20 @@ No printing. No templates. No copying the reading into a separate notebook — t
 
 • Jump to any page — Type a page number in the toolbar and go straight there.
 
+• Insert a blank page — Need more space than a margin gives you? Add a whole blank page anywhere in the document: between any two pages, or ahead of the first. Write, draw, highlight and paste images on it exactly like a printed page, and it becomes a real page in the saved PDF, so the page count and page order in the file match what you see on screen.
+
+• Notes that flow onto the next page — Keep typing past the bottom of the page and your note continues at the top of the following one, chaining as far as your writing needs. Shorten it and the text pulls back up on its own. No more squeezing a long thought into a text box that ran out of room.
+
+• Distraction-free full screen — Press F and the document takes over the whole screen, with the browser's tabs and address bar out of the way. The toolbar comes along, so you can keep highlighting and writing while you read.
+
+• Write notes in your own alphabet — Typed notes cover Latin, Greek, Cyrillic and Vietnamese, so Polish, Czech, Turkish, Russian, Ukrainian and Vietnamese text is embedded in the saved PDF exactly as you typed it, accents and all.
+
 • Save into the same file — Saving writes back to the file you opened, so you don't collect a folder of "document-annotated-final-v2.pdf" copies.
+
+
+★ USE IT IN YOUR OWN LANGUAGE
+
+Every tool, tooltip and the guided tour are translated into 20 languages, and Chrome picks yours automatically. Spanish, Portuguese, French, German, Italian and Dutch are covered, along with Polish, Turkish, Russian and Ukrainian. So are Japanese, Korean and both Chinese scripts, plus Hindi, Arabic, Indonesian, Vietnamese and Thai. Arabic reads right-to-left throughout, while the document itself stays the way the page was written.
 
 
 ★ BUILT FOR
@@ -118,7 +139,8 @@ A short guided tour walks you through it the first time you open the extension.
 • Works with online PDFs and, once you enable "Allow access to file URLs" on the extension's details page, with local files too.
 • Handles real-world documents: scanned pages, JPEG 2000 images, rotated pages, and PDFs whose crop area differs from the page size.
 • Saved files are flattened into the page content, exactly like printing to PDF — so they open identically in every reader.
-• Typed notes export using the standard PDF font, which covers Latin characters.
+• Typed notes are embedded with a real Unicode font covering Latin, Greek, Cyrillic and Vietnamese. Chinese, Japanese, Korean, Arabic, Hindi and Thai are not yet embeddable — you can type and keep them, but the extension tells you plainly before saving rather than silently changing them.
+• Inserted blank pages, page margins and every annotation become genuine page content in the saved file — nothing depends on the extension being installed to read it back.
 ```
 
 **4,161 characters** — comfortably inside the 16,000 limit while staying
@@ -274,13 +296,21 @@ at exactly 1280×800, annotate a page, and take a full-window screenshot
 project root:
 
 ```sh
-./tools/package.sh
+./tools/package.sh            # Chrome Web Store + Edge Add-ons
+./tools/package.sh --opera    # Opera addons
 ```
 
 It validates first (locale parity, font coverage, JS syntax), copies only the
 files that ship into `../pdf-note-taker-build/`, zips them, and then checks
 the archive itself: manifest at the root, `_locales/` present, and no
 development files. It refuses to produce a zip that would fail at upload.
+
+The two artefacts are `pdf-note-taker-<version>.zip` (Chrome + Edge) and
+`pdf-note-taker-<version>-opera.zip`. They are built from the same code and
+differ only in how pdf.js's on-demand assets are packaged, because Opera
+rejects `.bcmap`, `.pfb` and `.icc` by file extension — see
+[Why the Opera package differs](../README.md#why-the-opera-package-differs)
+in the README before changing anything under `libs/`.
 
 Exclusions are named individually rather than globbed, so a new stray
 top-level folder can't silently ride along — `Images/` (20 MB of store

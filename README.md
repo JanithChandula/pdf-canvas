@@ -29,7 +29,9 @@ own `#empty-error` element rather than overwriting the tagline.
 ## Using it
 
 - **First-run tour**: a short guided tour spotlights the tools, page
-  stretching, inserting a blank page, images, and Save. The opening step is a
+  stretching, inserting a blank page, images, bookmarks (the toolbar panel,
+  then the marker on the page itself — hover-only, so the step reveals it),
+  search (with its Ctrl/Cmd+F shortcut), and Save. The opening step is a
   wide two-column modal (illustration drawn inline as SVG, `welcomeArt()`);
   every later step is a compact coachmark with a pointer aimed at whatever it
   describes. Opening straight into a PDF runs the full
@@ -115,6 +117,75 @@ own `#empty-error` element rather than overwriting the tagline.
   front of your notes shifts the badges, not the data. Undo records carry the
   same key, so an undo can never be redirected to a different page by an
   insert that happened after it.
+- **Bookmarks.** The toolbar's ribbon button opens a side panel with two
+  lists. **Document outline** is the PDF's own table of contents — nested,
+  collapsible, and it jumps to the heading itself when the entry says where
+  on the page it is, not just to the top of the page. Chrome's built-in viewer
+  shows this outline; without the panel, replacing that viewer lost it.
+  **Your bookmarks** are pages you mark yourself: with the ribbon at the
+  bottom-right of any page (opposite the page number), or **Bookmark this
+  page** in the panel, which opens the name field straight away. Rename,
+  remove and undo all work. One bookmark per page, and an unnamed one shows as
+  "Page N", renumbering itself if pages are inserted in front of it.
+
+  Like annotations, your bookmarks are keyed by the page's stable key, so
+  inserting a page never moves one to a different page. A bookmark on an
+  inserted blank disappears with it and returns if the delete is undone.
+
+  **Save writes them into the PDF's real outline**, after the document's own
+  entries, which are never rewritten (a rebuild would drop whatever we do not
+  model: nesting depth, colours, non-page actions). So they work in Acrobat,
+  Preview and Chrome, not only here. It also has to happen: Save reloads the
+  baked file under a new fingerprint, so a bookmark kept only in IndexedDB
+  would vanish on the first save.
+
+  **They stay editable after saving** — unlike annotations, which Save
+  flattens. Save records which outline entries are ours in a private Info
+  key, `/SidePDFBookmarks` (their titles, in order, plus which were unnamed);
+  other readers ignore it, and pdf.js exposes it as `info.Custom`. Reopening
+  the saved file reclaims those entries as *Your bookmarks* instead of listing
+  them under *Document outline*, and the next Save removes them and writes the
+  current set, so renames and removals land in the file and nothing stacks up.
+  An unnamed bookmark is written as "Page N" for other readers but reclaimed
+  as unnamed, so it keeps renumbering.
+
+  The record is trusted only while the outline still **ends with exactly
+  those titles**, none of them with children. If another app has renamed,
+  reordered or added bookmarks since, nothing is claimed: those entries show
+  as read-only document entries, and Save neither deletes nor duplicates
+  them. The viewer (`matchOwn`) and the worker (`removeOwnBookmarks`) apply
+  the same rule, and must keep doing so — if they disagreed, a save could
+  write a second copy of bookmarks the viewer never reclaimed. Reclaiming
+  happens once per document record; after that the draft is the truth, so a
+  bookmark removed but not yet saved does not come back from the file.
+- **Search** (toolbar magnifier or `Ctrl`/`Cmd`+`F`, which is taken over
+  from the browser) finds text in the PDF **and** in your typed notes. A
+  find bar shows "3 of 27"; `Enter` / `Shift`+`Enter` step through results,
+  `Esc` closes. Every match on a visible page is marked, the current one
+  more strongly, and a result inside a note says *In your notes*. Matching
+  is case- and accent-insensitive, folds ligatures, and treats a line break
+  in the PDF as a space, so a phrase still matches across lines
+  (`text-match.js`).
+
+  The browser's own find only sees the handful of pages that are rendered,
+  which is why search is ours. Each page's text is read once with
+  `getTextContent()` and kept for the document's lifetime, so only the first
+  search of a long book waits (with a live "Searching… 40%"). That pass
+  starts at the page being read and wraps, so the nearest result comes
+  first. Highlights are measured with a DOM `Range` over the text layer's own
+  spans; pdf.js builds that layer from the same `getTextContent()` call, so
+  span *i* is item *i*, and a layer that ever fails to line up is skipped
+  rather than highlighted in the wrong place. They are repainted whenever a
+  page's text layer is rebuilt (first render, zoom, scrolling back).
+
+  The **bookmarks panel** has its own search box. It filters your bookmarks
+  and the document outline together; a matching outline entry keeps the
+  chapters above it, expanded. An unnamed bookmark matches as it is shown
+  ("Page 12").
+
+  Single-letter shortcuts now fire only for the bare key. Before, `Cmd`+`F`
+  also toggled full screen, and `Cmd`+`R`/`P`/`A` switched tools on the
+  way to reloading, printing or selecting all.
 - **Notes flow across pages.** Text that no longer fits above the bottom of
   its page continues into a note at the top of the next page, chaining as far
   as it needs to. Shortening the text pulls it back up again. Continuations
@@ -192,10 +263,38 @@ own `#empty-error` element rather than overwriting the tagline.
   original's fingerprint, re-attach the stored annotations on reopen, and
   bake them in twice on the next save.
 
+  **PDFs with editing restrictions cannot be saved into, and Save says so.**
+  These carry an owner password but open without one — common on papers,
+  statements and forms. pdf.js decrypts them to render, so they view,
+  annotate and autosave normally; pdf-lib cannot decrypt at all. Before this
+  was caught, both outcomes were broken. With compressed object streams the
+  page tree was unreadable, and Save failed with *"Expected instance of n,
+  but got instance of undefined"* — a real user report. Without them the
+  save "succeeded" and wrote a file **no reader could open**, over the
+  original on an in-place save. Now `openPdf` records `app.restricted` (from
+  pdf.js `getPermissions()`), Save refuses before the file picker, and the
+  worker independently refuses any `/Encrypt`ed input with
+  `code: 'encrypted'` so nothing unreadable can reach disk. The draft is
+  untouched.
+
+  Workaround for a user who needs one: `qpdf --decrypt in.pdf out.pdf`
+  keeps the document's `/ID[0]`, which is what the draft is keyed by, so
+  opening `out.pdf` brings the markup straight back and Save works. Tools
+  that re-mint the ID ("Print to PDF", most online unlockers) produce a
+  file the draft will not find.
+
+  A failed save logs the step that broke (`at: page 3`, `at: write`, …) and
+  the worker's stack to the console. The alert alone can't show where it
+  failed, which is what made the original report hard to diagnose.
+
 ## Architecture
 
 ```
-manifest.json            MV3; DNR + tabs + unlimitedStorage, <all_urls>
+manifest.json            MV3; DNR + tabs + unlimitedStorage, <all_urls>.
+                         Name is <=45 ASCII chars and carries no
+                         Chrome-only keys (no minimum_chrome_version), so the
+                         one package is accepted by Chrome, Edge and Opera —
+                         Opera rejects both.
 background.js            declarativeNetRequest redirect for http(s) *.pdf
                          main-frame navigations; tabs.onUpdated rewrite for
                          file:// PDFs (DNR cannot match the file: scheme)
@@ -223,6 +322,15 @@ viewer/
                          on-screen and exported ink match exactly
   store.js               IndexedDB (docs + image blobs), keyed by PDF.js
                          fingerprint
+  bookmarks.js           bookmarks panel: the PDF's outline (pdf.js
+                         getOutline, children rendered on first expand) and
+                         the user's page bookmarks (app.doc.bookmarks, keyed by
+                         stable page key); per-page ribbon; Save payload
+  search.js              find bar: per-document text index (getTextContent,
+                         cached), notes searched live, results streamed from
+                         the current page outward, Range-measured highlights
+  text-match.js          case/accent-insensitive folding with a map back to
+                         the original characters; shared with bookmark search
   confetti.js            one-shot celebration on the first successful save
   onboarding.js          first-run guided tour (dependency-free coachmarks:
                          dimmed backdrop + spotlight + popover), shown once
@@ -237,7 +345,10 @@ _locales/<20 locales>/   messages.json per language; en is the source of truth
                          (rotation-aware), draws stroke outlines via
                          drawSvgPath, multiply-blended highlight rectangles,
                          typed notes as real text (embedded Helvetica), and
-                         embeds images/notes upright on rotated pages
+                         embeds images/notes upright on rotated pages;
+                         replaces the user's bookmarks in the document outline
+                         (its own entries untouched) and records them in the
+                         /SidePDFBookmarks Info key
 libs/                    pdf.js, pdf.js worker, pdf-lib (ESM), perfect-freehand,
                          @pdf-lib/fontkit (bundled with pako) — all packaged
                          locally (MV3 forbids remote code)
@@ -348,11 +459,124 @@ main profile.
 
 ## Publishing
 
-Store copy, permission justifications, privacy policy and the packaging
-command all live in [`store/STORE_LISTING.md`](store/STORE_LISTING.md).
-Icons and promo tiles are generated by opening `tools/make-icons.html`
-while the dev server runs. `tools/` and `store/` are development-only and
-are excluded from the published ZIP.
+Store copy, permission justifications and the privacy policy live in
+[`store/STORE_LISTING.md`](store/STORE_LISTING.md). Icons and promo tiles are
+generated by opening `tools/make-icons.html` while the dev server runs.
+`tools/` and `store/` are development-only and never reach the published ZIP.
+
+**One branch, one tag per version — not a branch per browser.** Chrome, Edge
+and Opera are all Chromium and run the same MV3 code; the review URL is picked
+from the user agent at runtime (see the rating ask above). Only the packaging
+of pdf.js's on-demand assets differs, and `package.sh` handles that.
+
+### Building the store ZIPs
+
+There is nothing to install and no compile step — just `bash`, `node` and
+`zip`. From the repo root:
+
+```sh
+./tools/package.sh            # Chrome Web Store + Microsoft Edge Add-ons
+./tools/package.sh --opera    # Opera addons
+```
+
+| Command | Upload to | Artefact | Size |
+|---|---|---|---|
+| `./tools/package.sh` | Chrome, Edge | `pdf-note-taker-<version>.zip` | 3.3 MB, 273 files |
+| `./tools/package.sh --opera` | Opera | `pdf-note-taker-<version>-opera.zip` | 3.4 MB, 92 files |
+
+Both land in `../pdf-note-taker-build/` — a **sibling of the repo**, never
+inside it, so a previous build can never be swept into the next one. The
+version number comes from `manifest.json`, so bump it there first: every store
+rejects a re-upload of a version it already has.
+
+Each run does four things, and stops at the first failure rather than
+producing a ZIP you would find out about only after uploading:
+
+1. **Validates** — the 20 locales are in sync, the export fonts still cover
+   their declared ranges, every JS file parses, and `manifest.json` obeys the
+   strictest store's rules (name ≤ 45 ASCII chars, no Chrome-only keys). It
+   also rebuilds `libs/bundles/` from `libs/`, so the Opera asset bundles
+   cannot drift from the files they are generated out of.
+2. **Stages** a copy outside the repo using named exclusions, never a
+   wildcard, so a new stray top-level folder cannot silently ship. It then
+   stamps `ASSET_MODE` into that copy — never into your working tree.
+3. **Zips** the staged copy.
+4. **Verifies the archive itself**, by reading the ZIP back rather than
+   trusting the staging directory: `manifest.json` at the root, `_locales`
+   present, no `tools/`/`store/`/`Images/`/`README`, and the per-store asset
+   rules below.
+
+The asset rules run in both directions, so neither package can quietly lose
+what it needs:
+
+- **Chrome/Edge** fails if the `.icc`, any of the 10 `.pfb`, or any of the
+  168 `.bcmap` files are missing — or if the Opera bundles were shipped
+  needlessly, which would waste 2.5 MB.
+- **Opera** fails if any extension it rejects is present, if either bundle is
+  missing, if the asset licences were dropped along with the assets, or if
+  `ASSET_MODE` was not stamped.
+
+A clean run ends with the path, size and file count:
+
+```
+✓ .icc profile, 10 .pfb fonts and 168 .bcmap CMaps present
+✓ no redundant asset bundles
+✓ viewer stamped ASSET_MODE=files
+
+../pdf-note-taker-build/pdf-note-taker-1.2.0.zip
+size: 3.3M
+files: 273
+```
+
+### Why the Opera package differs
+
+Both zips are built from the same code. Opera's uploader validates a package
+by **file extension**, not by content ("Invalid type on file: ..."), and
+rejects all three extensions pdf.js uses for its on-demand assets. It accepts
+`.wasm` — it walked past all four WASM decoders to flag the `.pfb` that
+follows them in zip order — and extensionless files, so the vendored licences
+still ship.
+
+| Extension Opera rejects | What pdf.js uses it for | Cost of simply dropping it |
+|---|---|---|
+| `libs/cmaps/*.bcmap` (168) | CJK CMaps | **cannot be dropped** — a CJK PDF using a predefined CMap with a non-embedded font renders as a completely blank page: 0 ink pixels, no text, and no error |
+| `libs/standard_fonts/*.pfb` (10) | Type-1 faces for the standard 14 | Times and Courier **identical** (system faces substitute); only Symbol and ZapfDingbats change |
+| `libs/iccs/*.icc` | DeviceCMYK colour conversion | slight shift; magenta `#ea028c` → `#fb3199` |
+
+Because the CMaps are not optional, the Opera package carries the CMaps and
+standard fonts base64-encoded in `libs/bundles/*.json` and feeds them to
+pdf.js through a `BinaryDataFactory` (`viewer/asset-bundle.js`), selected by
+the `ASSET_MODE` constant in `viewer/build-config.js` that `package.sh` stamps
+into the copy it zips. Rendering is then **pixel-identical** to the Chrome
+build on every fixture except CMYK:
+
+| Fixture | Chrome (loose files) | Opera (bundles) |
+|---|---|---|
+| `cjk.pdf` | `26324c9b` | `26324c9b` |
+| `ding.pdf` (Symbol + ZapfDingbats) | `e7d1353c` | `e7d1353c` |
+| `sample.pdf` | `93499e9` | `93499e9` |
+| `cmyk.pdf` | `19f52555` | `4d6a7555` |
+
+That one difference is unavoidable: supplying a factory forces pdf.js to
+fetch assets off the worker, and it hard-disables QCMS — and therefore ICC
+colour management — in that mode. Verified directly: `useWorkerFetch: false`
+*with* `iccUrl` produces exactly the same pixels as omitting `iccUrl`
+altogether. So the loss stays confined to the one store that forces it, which
+was already paying it. Opera does gain Symbol and ZapfDingbats back.
+
+The Chrome/Edge zip is the cheaper of the two: it omits the 2.5 MB of bundles,
+and the loose files render better.
+
+`libs/bundles/` is gitignored — it duplicates files already tracked here, so
+`package.sh` rebuilds it every run and it cannot go stale. After upgrading
+pdf.js, re-run the parity check by hand: a new version may ask a factory for
+different filenames, and nothing else would catch that.
+
+```sh
+node tools/make-asset-bundles.mjs    # build libs/bundles/*.json
+node tools/make-asset-fixtures.mjs   # cjk / cmyk / ding fixtures
+node tools/dev-server.mjs            # then open /tools/asset-parity.html
+```
 
 ## Development
 
@@ -364,17 +588,6 @@ node tools/dev-server.mjs
 There is no compile step — plain ES modules with vendored libraries, so
 editing a file and reloading is the whole loop.
 
-**One branch, one zip, three stores.** Chrome, Edge and Opera are all
-Chromium and accept the same MV3 package; the only per-store difference is
-the review URL, resolved at runtime (see the rating ask above). Release from
-`main` with a tag per version rather than a branch per browser.
-
-To produce the upload:
-
-```sh
-./tools/package.sh     # validate + zip -> ../pdf-note-taker-build/
-```
-
 Checks that run on their own, and inside the packaging script:
 
 ```sh
@@ -385,4 +598,9 @@ node tools/check-font-coverage.mjs   # export fonts vs declared ranges
 The viewer is plain web tech, so everything except URL interception can be
 exercised without loading the extension. Generate test PDFs (plain,
 CropBox≠MediaBox, rotated pages) with `tools/make-fixtures.mjs` (needs
-`pdf-lib` available to Node).
+`pdf-lib` available to Node), and the three asset fixtures with
+`tools/make-asset-fixtures.mjs` (no dependencies — see
+[Why the Opera package differs](#why-the-opera-package-differs)), which also
+builds `outline.pdf`, a nested outline for the bookmarks panel.
+`tools/bookmark-test.html` drives the export worker directly and reads the
+saved outline back the way any other reader would.

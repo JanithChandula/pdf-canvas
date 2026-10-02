@@ -295,5 +295,141 @@
   },
   "tourEndCta": {
     "message": "Bắt đầu ghi chú"
+  },
+  "bookmarks": {
+    "message": "Dấu trang"
+  },
+  "bookmarksTitle": {
+    "message": "Dấu trang và mục lục tài liệu"
+  },
+  "closeBookmarks": {
+    "message": "Đóng dấu trang"
+  },
+  "bookmarkThisPage": {
+    "message": "Đánh dấu trang này"
+  },
+  "removeBookmark": {
+    "message": "Xóa dấu trang"
+  },
+  "renameBookmark": {
+    "message": "Đổi tên dấu trang"
+  },
+  "yourBookmarks": {
+    "message": "Dấu trang của bạn"
+  },
+  "bookmarksHint": {
+    "message": "Được ghi vào tệp PDF khi bạn lưu, nên dùng được trong mọi trình đọc PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Chưa có dấu trang nào."
+  },
+  "documentOutline": {
+    "message": "Mục lục tài liệu"
+  },
+  "outlineEmpty": {
+    "message": "Tệp PDF này không có mục lục."
+  },
+  "outlineToggle": {
+    "message": "Hiện hoặc ẩn các mục con"
+  },
+  "bookmarkPageTitle": {
+    "message": "Trang $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "tr. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "Tệp PDF này có giới hạn chỉnh sửa do tác giả đặt, nên SidePDF không thể lưu ghi chú của bạn vào đó. Ghi chú của bạn vẫn an toàn — chúng được giữ dưới dạng bản nháp trong trình duyệt này."
+  },
+  "tourBookmarksTitle": {
+    "message": "Đánh dấu trang"
+  },
+  "tourBookmarksBody": {
+    "message": "Đánh dấu những trang bạn muốn quay lại và di chuyển theo mục lục của chính tệp PDF. Dấu trang được lưu vào PDF và vẫn chỉnh sửa được."
+  },
+  "tourRibbonTitle": {
+    "message": "Đánh dấu bất kỳ trang nào"
+  },
+  "tourRibbonBody": {
+    "message": "Di chuột lên một trang và nhấp vào biểu tượng này ở góc để đánh dấu trang. Nhấp lần nữa để bỏ dấu trang."
+  },
+  "search": {
+    "message": "Tìm kiếm"
+  },
+  "searchTitle": {
+    "message": "Tìm trong PDF và ghi chú của bạn (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Tìm trong PDF và ghi chú của bạn"
+  },
+  "searchInNote": {
+    "message": "Trong ghi chú của bạn"
+  },
+  "searchPrev": {
+    "message": "Kết quả trước"
+  },
+  "searchPrevTitle": {
+    "message": "Kết quả trước (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Kết quả tiếp theo"
+  },
+  "searchNextTitle": {
+    "message": "Kết quả tiếp theo (Enter)"
+  },
+  "searchClose": {
+    "message": "Đóng tìm kiếm"
+  },
+  "searchCloseTitle": {
+    "message": "Đóng tìm kiếm (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ / $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Đang tìm… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Không có kết quả"
+  },
+  "bookmarkSearch": {
+    "message": "Tìm dấu trang"
+  },
+  "bookmarkSearchNone": {
+    "message": "Không có dấu trang phù hợp."
+  },
+  "tourSearchTitle": {
+    "message": "Tìm trong PDF"
+  },
+  "tourSearchBody": {
+    "message": "Tìm bất kỳ từ nào trong PDF và trong ghi chú của bạn. Phím tắt: Ctrl+F (Cmd+F trên Mac)."
   }
 }

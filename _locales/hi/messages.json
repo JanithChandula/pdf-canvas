@@ -295,5 +295,141 @@
   },
   "tourEndCta": {
     "message": "एनोटेट करना शुरू करें"
+  },
+  "bookmarks": {
+    "message": "बुकमार्क"
+  },
+  "bookmarksTitle": {
+    "message": "बुकमार्क और दस्तावेज़ की रूपरेखा"
+  },
+  "closeBookmarks": {
+    "message": "बुकमार्क बंद करें"
+  },
+  "bookmarkThisPage": {
+    "message": "इस पेज को बुकमार्क करें"
+  },
+  "removeBookmark": {
+    "message": "बुकमार्क हटाएँ"
+  },
+  "renameBookmark": {
+    "message": "बुकमार्क का नाम बदलें"
+  },
+  "yourBookmarks": {
+    "message": "आपके बुकमार्क"
+  },
+  "bookmarksHint": {
+    "message": "सेव करने पर PDF में ही लिख दिए जाते हैं, ताकि किसी भी PDF रीडर में काम करें।"
+  },
+  "bookmarksEmpty": {
+    "message": "अभी कोई बुकमार्क नहीं है।"
+  },
+  "documentOutline": {
+    "message": "दस्तावेज़ की रूपरेखा"
+  },
+  "outlineEmpty": {
+    "message": "इस PDF में कोई रूपरेखा नहीं है।"
+  },
+  "outlineToggle": {
+    "message": "उप-खंड दिखाएँ या छिपाएँ"
+  },
+  "bookmarkPageTitle": {
+    "message": "पेज $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "पृ. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "इस PDF में उसके लेखक ने संपादन पर पाबंदियाँ लगाई हैं, इसलिए SidePDF आपके नोट्स इसमें सेव नहीं कर सकता। आपके नोट्स सुरक्षित हैं — वे इसी ब्राउज़र में ड्राफ़्ट के रूप में रखे रहते हैं।"
+  },
+  "tourBookmarksTitle": {
+    "message": "पेज बुकमार्क करें"
+  },
+  "tourBookmarksBody": {
+    "message": "जिन पेजों पर लौटना हो उन्हें बुकमार्क करें, और PDF की अपनी रूपरेखा से सीधे जाएँ। बुकमार्क PDF में सेव होते हैं और बाद में भी बदले जा सकते हैं।"
+  },
+  "tourRibbonTitle": {
+    "message": "कोई भी पेज बुकमार्क करें"
+  },
+  "tourRibbonBody": {
+    "message": "किसी पेज पर माउस ले जाएँ और उसके कोने में इस आइकन पर क्लिक करके उसे बुकमार्क करें। हटाने के लिए फिर से क्लिक करें।"
+  },
+  "search": {
+    "message": "खोजें"
+  },
+  "searchTitle": {
+    "message": "PDF और अपने नोट्स में खोजें (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "PDF और अपने नोट्स में खोजें"
+  },
+  "searchInNote": {
+    "message": "आपके नोट्स में"
+  },
+  "searchPrev": {
+    "message": "पिछला परिणाम"
+  },
+  "searchPrevTitle": {
+    "message": "पिछला परिणाम (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "अगला परिणाम"
+  },
+  "searchNextTitle": {
+    "message": "अगला परिणाम (Enter)"
+  },
+  "searchClose": {
+    "message": "खोज बंद करें"
+  },
+  "searchCloseTitle": {
+    "message": "खोज बंद करें (Esc)"
+  },
+  "searchCount": {
+    "message": "$total$ में से $current$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "खोज रहे हैं… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "कोई परिणाम नहीं"
+  },
+  "bookmarkSearch": {
+    "message": "बुकमार्क में खोजें"
+  },
+  "bookmarkSearchNone": {
+    "message": "कोई मेल खाता बुकमार्क नहीं।"
+  },
+  "tourSearchTitle": {
+    "message": "अपना PDF खोजें"
+  },
+  "tourSearchBody": {
+    "message": "PDF और अपने नोट्स में कोई भी शब्द खोजें। शॉर्टकट: Ctrl+F (Mac पर Cmd+F)।"
   }
 }

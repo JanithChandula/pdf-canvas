@@ -39,6 +39,22 @@ import {
   previewedLocale,
   t,
 } from './i18n.js';
+import { ASSET_MODE } from './build-config.js';
+import { bundledFactory } from './asset-bundle.js';
+import {
+  initBookmarks,
+  loadOutline,
+  refreshBookmarks,
+  makeRibbon,
+  undoBookmarkOp,
+  bookmarksPayload,
+} from './bookmarks.js';
+import {
+  initSearch,
+  openSearch,
+  paintSearch,
+  searchDocumentOpened,
+} from './search.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   '../libs/pdf.worker.min.mjs',
@@ -54,10 +70,26 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
 const asset = (dir) => new URL(`../libs/${dir}/`, import.meta.url).toString();
 const PDF_DOC_OPTIONS = {
   wasmUrl: asset('wasm'),
-  iccUrl: asset('iccs'),
-  standardFontDataUrl: asset('standard_fonts'),
-  cMapUrl: asset('cmaps'),
   cMapPacked: true,
+
+  // Opera's uploader rejects .bcmap, .pfb and .icc by extension, so that
+  // package carries the CMaps and standard fonts base64-encoded in
+  // libs/bundles/*.json and hands them to pdf.js through a factory instead.
+  // Doing so moves asset fetching off the worker, which disables ICC colour
+  // management — hence the split: only the store that forces it pays for it.
+  ...(ASSET_MODE === 'bundle'
+    ? {
+        useWorkerFetch: false,
+        BinaryDataFactory: bundledFactory({
+          bundleUrl: asset('bundles'),
+          wasmUrl: asset('wasm'),
+        }),
+      }
+    : {
+        iccUrl: asset('iccs'),
+        standardFontDataUrl: asset('standard_fonts'),
+        cMapUrl: asset('cmaps'),
+      }),
 
   // Errors only. Real-world PDFs routinely contain harmless defects that
   // pdf.js reports at WARNINGS (its default) — e.g. "TT: undefined function:
@@ -80,6 +112,7 @@ export const app = {
   pdfLoadingTask: null, // owns destroy() for releasing the document
   originalBytes: null, // pristine copy of the source PDF, needed at export
   fingerprint: null,
+  restricted: false, // PDF has editing restrictions: cannot be saved into
   fileName: 'document.pdf',
   fileHandle: null, // FileSystemFileHandle to save back to (in-place saves)
   doc: null, // persisted record: { fingerprint, pages: { [num]: pageData } }
@@ -176,6 +209,8 @@ async function main() {
   initI18n();
   wireToolbar();
   initGlobalAnnotationListeners(app);
+  initBookmarks({ app, goToPage });
+  initSearch({ app, viewerContainer });
   initRating();
   // Counts today towards the days-of-use trigger; may ask later in the
   // session, never on load, and never over the tour.
@@ -216,7 +251,7 @@ async function main() {
   }
 
   try {
-    const resp = await fetch(raw);
+    const resp = await fetchPdf(raw);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     await openPdf(await resp.arrayBuffer(), nameFromUrl(raw));
   } catch (err) {
@@ -228,6 +263,29 @@ async function main() {
       p.textContent = t('loadError', [raw, err.message]);
       p.hidden = false;
     }
+  }
+}
+
+/**
+ * Download the PDF the browser was navigating to, as the signed-in user.
+ *
+ * The viewer runs on the extension's own origin, so a plain fetch() is
+ * cross-origin and, by default, sends no cookies. A PDF behind a login — a
+ * score report, a bank statement, a course portal — then answers 401, even
+ * though the very navigation we took over would have carried the session.
+ * `credentials: 'include'` sends the same cookies that navigation would have.
+ *
+ * The retry is for a server whose CORS policy forbids credentialed requests
+ * (`Access-Control-Allow-Origin: *`): there fetch() rejects outright, and an
+ * anonymous request is exactly what worked before this existed. Extension
+ * pages with host permissions are exempt from CORS, so in the packaged
+ * extension this only ever repeats a genuine network failure.
+ */
+async function fetchPdf(url) {
+  try {
+    return await fetch(url, { credentials: 'include' });
+  } catch {
+    return fetch(url);
   }
 }
 
@@ -260,6 +318,9 @@ async function openPdf(arrayBuffer, name) {
     ...PDF_DOC_OPTIONS,
   });
   const pdf = await loadingTask.promise;
+  // Editing restrictions: pdf.js decrypts to render, the export engine can't
+  // (see export-worker.js). Known now so Save can say so before the picker.
+  const restricted = (await pdf.getPermissions().catch(() => null)) !== null;
   if (token !== loadToken) {
     releaseDocument(loadingTask);
     return;
@@ -271,6 +332,7 @@ async function openPdf(arrayBuffer, name) {
   releaseImageUrls(); // previous document's blob URLs pinned their Blobs
   app.originalBytes = originalBytes;
   app.pdf = pdf;
+  app.restricted = restricted;
   app.fingerprint = pdf.fingerprints[0];
   app.fileName = name;
   document.title = name;
@@ -296,6 +358,9 @@ async function openPdf(arrayBuffer, name) {
   $('file-access-banner').hidden = true;
   await buildPages(token);
   if (token !== loadToken) return;
+  scrollToFirstPageContent();
+  loadOutline();
+  searchDocumentOpened(); // the previous document's text index is stale
   if (prevTask && prevTask !== loadingTask) releaseDocument(prevTask);
   setBodyToolClass();
   updatePageIndicator();
@@ -375,6 +440,48 @@ async function buildPages(token) {
   layoutPages();
 }
 
+// Breathing room left of a page too wide to fit, so its edge is not flush
+// against the window. Mirrors the padding on #pages.
+const PAGE_GUTTER = 24;
+
+/**
+ * Put the horizontal scroll on the first page's ORIGINAL page box, not on the
+ * left edge of the stack.
+ *
+ * `#pages` is `width: max-content`, so the stack is as wide as the widest page
+ * in the whole document, and `align-items: center` then centres every page
+ * inside that width. In a document where one page carries a large left margin,
+ * that has two effects at scrollLeft 0: a narrower page is pushed right, far
+ * enough to be off-screen entirely, and a page that IS stretched shows its
+ * blank note margin rather than the page. Either way the reader opens the file
+ * looking at nothing. Scrolling to the content sidesteps both, whatever the
+ * mix of margins happens to be.
+ *
+ * Only for opening a document. Zoom keeps its own scroll ratio, insert/delete
+ * go through relayoutPreservingScroll, and saving restores the exact position
+ * via reloadBakedFile — none of them should jump the view.
+ */
+function scrollToFirstPageContent() {
+  const pv = app.pages[0];
+  if (!pv || !pv.container) return;
+
+  // offsetParent is #viewer-container (the scroller, `position: relative`),
+  // and it has no padding, so offsetLeft is already in scrollLeft's units.
+  const contentLeft = pv.container.offsetLeft + pv.leftCss;
+  const contentW = Math.round(pv.baseW * app.scale);
+  const view = viewerContainer.clientWidth;
+
+  // Centre the page when it fits; otherwise show where its text starts, since
+  // centring a page wider than the window would cut off the left edge.
+  const target =
+    contentW <= view
+      ? contentLeft + contentW / 2 - view / 2
+      : contentLeft - PAGE_GUTTER;
+
+  const max = viewerContainer.scrollWidth - view;
+  viewerContainer.scrollLeft = Math.max(0, Math.min(target, max));
+}
+
 /** (Re)build the page views from app.pageProxies + app.doc.inserts. */
 function layoutPages() {
 
@@ -402,10 +509,12 @@ function layoutPages() {
       liveCanvas: null,
       imageLayer: null,
       noteLayer: null,
+      searchLayer: null, // match highlights (search.js)
       textLayerDiv: null,
       textLayer: null, // pdf.js TextLayer instance, for cancel()
       dividerL: null,
       dividerR: null,
+      bookmarkBtn: null, // per-page bookmark toggle (bookmarks.js)
       pdfViewport: null, // real pdf.js viewport (TextLayer)
       leftCss: 0, // left margin width in CSS px
       rendered: false,
@@ -419,6 +528,7 @@ function layoutPages() {
 
   setupObserver();
   updatePageIndicator();
+  refreshBookmarks();
 }
 
 function createPageShell(pv) {
@@ -438,6 +548,8 @@ function createPageShell(pv) {
   pv.imageLayer.className = 'object-layer image-layer';
   pv.noteLayer = document.createElement('div');
   pv.noteLayer.className = 'object-layer note-layer';
+  pv.searchLayer = document.createElement('div');
+  pv.searchLayer.className = 'search-layer';
   pv.liveCanvas = document.createElement('canvas');
   pv.liveCanvas.className = 'live-canvas';
 
@@ -511,12 +623,14 @@ function createPageShell(pv) {
     pv.imageLayer,
     pv.inkCanvas,
     pv.noteLayer,
+    pv.searchLayer,
     pv.liveCanvas,
     pv.dividerL,
     pv.dividerR,
     controlsL,
     controlsR,
     badge,
+    makeRibbon(pv),
     insertBelow
   );
   if (insertAbove) c.append(insertAbove);
@@ -857,6 +971,7 @@ async function ensureRendered(pv) {
     redrawInk(pv, app);
     redrawHighlights(pv, app);
     rebuildObjects(pv, app);
+    paintSearch(pv);
     return;
   }
 
@@ -915,6 +1030,7 @@ async function renderTextLayer(pv) {
       viewport: pv.pdfViewport,
     });
     await pv.textLayer.render();
+    paintSearch(pv);
   } catch {
     // Cancelled mid-render (zoom/teardown) — selection is just unavailable
     // for this pass; the next ensureRendered rebuilds it.
@@ -938,6 +1054,7 @@ function teardownPage(pv) {
   pv.textLayerDiv.textContent = '';
   pv.imageLayer.textContent = '';
   pv.noteLayer.textContent = '';
+  pv.searchLayer.textContent = '';
   // Drop pdf.js's cached operator list for this page; without this every
   // page visited in a long document stays resident for the whole session.
   try {
@@ -1044,14 +1161,28 @@ function wireToolbar() {
   viewerContainer.addEventListener('scroll', onScroll, { passive: true });
 
   document.addEventListener('keydown', (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    // Our search, not the browser's: its find bar only sees the few pages
+    // that happen to be rendered. Works from inside a note too.
+    if (mod && !e.altKey && e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
     // Never steal keys from form fields or a note being typed into.
     if (e.target.isContentEditable || e.target.matches('input, textarea')) {
       return;
     }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+    if (mod && e.key.toLowerCase() === 'z') {
       e.preventDefault();
       undo();
-    } else if (e.key === 'v') setTool('pan');
+      return;
+    }
+    // Single-letter shortcuts are for the bare key only. Without this,
+    // Cmd/Ctrl+F toggled full screen, and Cmd+R, Cmd+P, Cmd+A switched tools
+    // on the way to reloading, printing or selecting all.
+    if (mod || e.altKey) return;
+    if (e.key === 'v') setTool('pan');
     else if (e.key === 'p') setTool('pen');
     else if (e.key === 'a') setTool('arrow');
     else if (e.key === 'r') setTool('box');
@@ -1180,12 +1311,15 @@ function onScroll() {
   });
 }
 
-/** Scroll so page n sits at the top of the view (clamped to the document). */
-function goToPage(n) {
+/**
+ * Scroll so page n sits at the top of the view (clamped to the document), or
+ * `within` CSS px further down it — where an outline entry's heading is.
+ */
+function goToPage(n, within = 0) {
   if (!app.pages.length) return;
   const num = Math.min(app.pages.length, Math.max(1, n));
   const pv = app.pages[num - 1];
-  viewerContainer.scrollTop = Math.max(0, pv.container.offsetTop - 24);
+  viewerContainer.scrollTop = Math.max(0, pv.container.offsetTop + within - 24);
   app.currentPageNum = num;
   updatePageIndicator();
 }
@@ -1215,6 +1349,9 @@ function updatePageIndicator() {
 function undo() {
   const op = app.undoStack.pop();
   if (!op) return;
+
+  // Bookmarks belong to the document, not to any page's annotation data.
+  if (undoBookmarkOp(op)) return;
 
   // Page structure changes have no page data of their own, and undoing them
   // relayouts the list — handle before any page lookup.
@@ -1374,6 +1511,13 @@ async function resolveSaveHandle() {
 
 async function savePdf() {
   if (!app.pdf) return;
+  // Before the picker and before any writing: an encrypted PDF cannot be
+  // saved correctly, and an in-place save would overwrite the original with
+  // a file that no longer opens. The draft is untouched either way.
+  if (app.restricted) {
+    alert(t('saveRestricted'));
+    return;
+  }
 
   // Typed notes are baked with the embedded Noto Sans subset, which covers
   // Latin, Greek, Cyrillic and Vietnamese but not CJK, Arabic, Devanagari or
@@ -1468,10 +1612,19 @@ async function savePdf() {
     const result = await new Promise((resolve, reject) => {
       worker.onmessage = (e) => resolve(e.data);
       worker.onerror = (e) => reject(new Error(e.message || 'Worker error'));
-      worker.postMessage({ bytes, pages: pagesPayload, blanks }, transfers);
+      worker.postMessage(
+        { bytes, pages: pagesPayload, blanks, bookmarks: bookmarksPayload(finalIndex) },
+        transfers
+      );
     });
     worker.terminate();
-    if (!result.ok) throw new Error(result.error);
+    if (!result.ok) {
+      const err = new Error(result.error);
+      err.code = result.code;
+      err.stage = result.stage;
+      err.workerStack = result.stack;
+      throw err;
+    }
 
     const blob = new Blob([result.bytes], { type: 'application/pdf' });
     if (handle) {
@@ -1508,8 +1661,9 @@ async function savePdf() {
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
     }
   } catch (err) {
-    console.error('Save failed:', err);
-    alert(t('saveFailed', [err.message]));
+    // Everything support needs is in this one console line.
+    console.error('Save failed:', err, err.stage ? `at: ${err.stage}` : '', err.workerStack || '');
+    alert(err.code === 'encrypted' ? t('saveRestricted') : t('saveFailed', [err.message]));
   } finally {
     overlay.hidden = true;
   }
