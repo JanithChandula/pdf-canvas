@@ -13,6 +13,7 @@
 
 import { t } from './i18n.js';
 import { pdfToCss } from './coords.js';
+import { fold, foldQuery, markMatches } from './text-match.js';
 
 const OPEN_KEY = 'pdfnt.bookmarks.open';
 
@@ -21,6 +22,9 @@ let goToPage = null;
 // The outline of app.pdf. Held with the document it came from, so a render
 // that races a newly opened file can never show the previous file's outline.
 let outline = { pdf: null, items: [] };
+// The panel's search box, folded (text-match.js). '' = show everything.
+let needle = '';
+const shown = { user: 0, outline: 0 };
 
 const $ = (id) => document.getElementById(id);
 
@@ -53,6 +57,34 @@ export function initBookmarks(hooks) {
   }
   setPanelOpen(open, { persist: false });
   $('bm-add').disabled = true; // until a document is open
+
+  const search = $('bm-search');
+  search.addEventListener('input', () => {
+    needle = foldQuery(search.value);
+    renderUserList();
+    renderOutline();
+  });
+  search.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && search.value) {
+      e.preventDefault();
+      clearSearch();
+    }
+  });
+}
+
+function clearSearch() {
+  $('bm-search').value = '';
+  needle = '';
+  renderUserList();
+  renderOutline();
+}
+
+/** While searching, show only sections with matches — or say there are none. */
+function updateSearchEmpty() {
+  const searching = !!needle;
+  $('bm-user-section').hidden = searching && !shown.user;
+  $('bm-outline-section').hidden = searching && !shown.outline;
+  $('bm-search-empty').hidden = !searching || shown.user + shown.outline > 0;
 }
 
 // ---------------------------------------------------------------- panel
@@ -103,6 +135,7 @@ function newId() {
 // One bookmark per page: bookmarking an already-bookmarked page shows the
 // existing one rather than stacking duplicates on it.
 function addBookmark(pv, { rename = false } = {}) {
+  if (needle) clearSearch(); // the row we are about to show may not match
   const existing = list().find((b) => b.key === pv.key);
   if (existing) {
     setPanelOpen(true);
@@ -223,12 +256,19 @@ export function refreshBookmarks() {
 function renderUserList() {
   const ul = $('bm-user');
   ul.textContent = '';
-  const rows = list()
+  const all = list()
     .map((b) => ({ b, pv: pageOf(b.key) }))
     .filter((r) => r.pv)
     .sort((a, z) => a.pv.num - z.pv.num);
-  $('bm-user-empty').hidden = rows.length > 0;
+  // Match what the reader sees: an unnamed bookmark is "Page 12" here, so
+  // "page 12" should find it.
+  const rows = needle
+    ? all.filter(({ b, pv }) => fold(titleOf(b, pv.num)).norm.includes(needle))
+    : all;
+  $('bm-user-empty').hidden = all.length > 0 || !!needle;
   for (const { b, pv } of rows) ul.append(userRow(b, pv));
+  shown.user = rows.length;
+  updateSearchEmpty();
 }
 
 function iconButton(cls, icon, label) {
@@ -249,7 +289,7 @@ function userRow(b, pv) {
   go.className = 'bm-go';
   const title = document.createElement('span');
   title.className = 'bm-title';
-  title.textContent = titleOf(b, pv.num);
+  markMatches(title, titleOf(b, pv.num), needle);
   if (!b.title) title.classList.add('untitled');
   const page = document.createElement('span');
   page.className = 'bm-page';
@@ -402,8 +442,27 @@ function renderOutline() {
   const ul = $('bm-outline');
   ul.textContent = '';
   const items = outline.pdf === app.pdf ? outline.items : [];
-  $('bm-outline-empty').hidden = items.length > 0;
-  appendNodes(ul, items);
+  $('bm-outline-empty').hidden = items.length > 0 || !!needle;
+  const visible = needle ? filterTree(items) : items;
+  appendNodes(ul, visible);
+  shown.outline = visible.length;
+  updateSearchEmpty();
+}
+
+/**
+ * The entries whose title matches, each with the chapters above it so it
+ * keeps its context — expanded, since a hit hidden in a collapsed chapter
+ * is no hit at all. Works on the outline data, not the DOM: children of a
+ * never-opened chapter have not been rendered yet.
+ */
+function filterTree(items) {
+  const out = [];
+  for (const it of items) {
+    const kids = it.items && it.items.length ? filterTree(it.items) : [];
+    const self = fold(it.title || '').norm.includes(needle);
+    if (self || kids.length) out.push({ ...it, items: kids, count: kids.length ? 1 : 0 });
+  }
+  return out;
 }
 
 // Children render on first expand: a book's outline can run to thousands of
@@ -443,7 +502,7 @@ function appendNodes(ul, items) {
     go.className = 'bm-go';
     const title = document.createElement('span');
     title.className = 'bm-title';
-    title.textContent = it.title || '—';
+    markMatches(title, it.title || '—', needle);
     if (it.bold) title.style.fontWeight = '600';
     if (it.italic) title.style.fontStyle = 'italic';
     go.append(title);

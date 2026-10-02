@@ -11,6 +11,7 @@
 //   <span data-i18n="key">          -> textContent
 //   <button data-i18n-title="key">  -> title
 //   <button data-i18n-label="key">  -> aria-label
+//   <input data-i18n-placeholder="key"> -> placeholder
 // so one element can localise several attributes at once.
 
 import { EN } from './locale-fallback.js';
@@ -149,6 +150,9 @@ export function applyI18n(root = document) {
   }
   for (const el of root.querySelectorAll('[data-i18n-label]')) {
     el.setAttribute('aria-label', t(el.dataset.i18nLabel));
+  }
+  for (const el of root.querySelectorAll('[data-i18n-placeholder]')) {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
   }
 }
 

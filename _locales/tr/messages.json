@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "Bu PDF’de yazarı tarafından ayarlanmış düzenleme kısıtlamaları var, bu yüzden SidePDF notlarınızı içine kaydedemiyor. Notlarınız güvende: bu tarayıcıda taslak olarak saklanıyor."
+  },
+  "tourBookmarksTitle": {
+    "message": "Sayfalarınızı işaretleyin"
+  },
+  "tourBookmarksBody": {
+    "message": "Döneceğiniz sayfaları işaretleyin ve PDF’in kendi ana hattında gezinin. Yer imleri PDF’e kaydedilir ve düzenlenebilir kalır."
+  },
+  "tourRibbonTitle": {
+    "message": "Herhangi bir sayfayı işaretleyin"
+  },
+  "tourRibbonBody": {
+    "message": "Bir sayfanın üzerine gelin ve köşesindeki bu simgeye tıklayarak yer imi ekleyin. Kaldırmak için tekrar tıklayın."
+  },
+  "search": {
+    "message": "Ara"
+  },
+  "searchTitle": {
+    "message": "PDF’de ve notlarınızda arayın (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "PDF’de ve notlarınızda arayın"
+  },
+  "searchInNote": {
+    "message": "Notlarınızda"
+  },
+  "searchPrev": {
+    "message": "Önceki sonuç"
+  },
+  "searchPrevTitle": {
+    "message": "Önceki sonuç (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Sonraki sonuç"
+  },
+  "searchNextTitle": {
+    "message": "Sonraki sonuç (Enter)"
+  },
+  "searchClose": {
+    "message": "Aramayı kapat"
+  },
+  "searchCloseTitle": {
+    "message": "Aramayı kapat (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ / $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Aranıyor… %$percent$",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Sonuç yok"
+  },
+  "bookmarkSearch": {
+    "message": "Yer imlerinde ara"
+  },
+  "bookmarkSearchNone": {
+    "message": "Eşleşen yer imi yok."
+  },
+  "tourSearchTitle": {
+    "message": "PDF’inizde arayın"
+  },
+  "tourSearchBody": {
+    "message": "PDF’deki ve kendi notlarınızdaki her kelimeyi bulun. Kısayol: Ctrl+F (Mac’te Cmd+F)."
   }
 }

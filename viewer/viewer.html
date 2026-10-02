@@ -27,6 +27,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></svg>
     </button>
 
+    <button id="btn-search" class="tb-btn" aria-label="Search" data-i18n-label="search"
+            aria-pressed="false" aria-controls="find-bar"
+            title="Search the PDF and your notes (Ctrl+F)" data-i18n-title="searchTitle">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+    </button>
+
     <div class="tb-group tb-field">
       <input type="number" id="page-input" min="1" value="1" aria-label="Page number" data-i18n-label="pageNumber" title="Type a page number and press Enter" data-i18n-title="pageNumberTitle" />
       <span id="page-total">/ –</span>
@@ -185,21 +191,28 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
+    <label class="bm-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+      <input id="bm-search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search bookmarks" data-i18n-placeholder="bookmarkSearch"
+             aria-label="Search bookmarks" data-i18n-label="bookmarkSearch" />
+    </label>
     <button id="bm-add" class="bm-add">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></svg>
       <span data-i18n="bookmarkThisPage">Bookmark this page</span>
     </button>
-    <section class="bm-section">
+    <section class="bm-section" id="bm-user-section">
       <h3 data-i18n="yourBookmarks">Your bookmarks</h3>
       <p class="bm-hint" data-i18n="bookmarksHint">Written into the PDF when you save, so they work in any PDF reader.</p>
       <ul id="bm-user" class="bm-list"></ul>
       <p id="bm-user-empty" class="bm-empty" data-i18n="bookmarksEmpty">No bookmarks yet.</p>
     </section>
-    <section class="bm-section">
+    <section class="bm-section" id="bm-outline-section">
       <h3 data-i18n="documentOutline">Document outline</h3>
       <ul id="bm-outline" class="bm-list bm-tree"></ul>
       <p id="bm-outline-empty" class="bm-empty" data-i18n="outlineEmpty">This PDF has no outline.</p>
     </section>
+    <p id="bm-search-empty" class="bm-empty" data-i18n="bookmarkSearchNone" hidden>No matching bookmarks.</p>
   </aside>
   <main id="viewer-container">
     <div id="empty-state">
@@ -242,6 +255,26 @@
     </div>
     <div id="pages"></div>
   </main>
+  <div id="find-bar" role="search" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+    <input id="find-input" type="text" autocomplete="off" spellcheck="false"
+           placeholder="Search the PDF and your notes" data-i18n-placeholder="searchPlaceholder"
+           aria-label="Search the PDF and your notes" data-i18n-label="searchPlaceholder" />
+    <span id="find-note-chip" class="find-chip" data-i18n="searchInNote" hidden>In your notes</span>
+    <span id="find-status" class="find-status" aria-live="polite"></span>
+    <button id="find-prev" class="find-btn" aria-label="Previous result" data-i18n-label="searchPrev"
+            title="Previous result (Shift+Enter)" data-i18n-title="searchPrevTitle" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+    </button>
+    <button id="find-next" class="find-btn" aria-label="Next result" data-i18n-label="searchNext"
+            title="Next result (Enter)" data-i18n-title="searchNextTitle" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <button id="find-close" class="find-btn" aria-label="Close search" data-i18n-label="searchClose"
+            title="Close search (Esc)" data-i18n-title="searchCloseTitle">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
   </div>
 
   <div id="export-overlay" hidden>

@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "この PDF には作成者による編集制限が設定されているため、SidePDF はメモを書き込んで保存できません。メモは失われません。このブラウザーに下書きとして保存されています。"
+  },
+  "tourBookmarksTitle": {
+    "message": "ページをブックマーク"
+  },
+  "tourBookmarksBody": {
+    "message": "あとで戻りたいページをブックマークしたり、PDF の目次からすぐに移動したりできます。ブックマークは PDF に保存され、あとから編集もできます。"
+  },
+  "tourRibbonTitle": {
+    "message": "どのページもブックマーク"
+  },
+  "tourRibbonBody": {
+    "message": "ページにマウスを合わせ、隅にあるこのアイコンをクリックするとブックマークできます。もう一度クリックすると解除されます。"
+  },
+  "search": {
+    "message": "検索"
+  },
+  "searchTitle": {
+    "message": "PDF とメモを検索 (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "PDF とメモを検索"
+  },
+  "searchInNote": {
+    "message": "メモ内"
+  },
+  "searchPrev": {
+    "message": "前の結果"
+  },
+  "searchPrevTitle": {
+    "message": "前の結果 (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "次の結果"
+  },
+  "searchNextTitle": {
+    "message": "次の結果 (Enter)"
+  },
+  "searchClose": {
+    "message": "検索を閉じる"
+  },
+  "searchCloseTitle": {
+    "message": "検索を閉じる (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ / $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "検索中… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "一致なし"
+  },
+  "bookmarkSearch": {
+    "message": "ブックマークを検索"
+  },
+  "bookmarkSearchNone": {
+    "message": "一致するブックマークはありません。"
+  },
+  "tourSearchTitle": {
+    "message": "PDF を検索"
+  },
+  "tourSearchBody": {
+    "message": "PDF 内の言葉も、自分のメモの言葉も見つけられます。ショートカット: Ctrl+F（Mac は Cmd+F）"
   }
 }

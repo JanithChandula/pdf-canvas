@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "Questo PDF ha restrizioni di modifica impostate dall’autore, quindi SidePDF non può salvarci dentro le tue note. Le tue note sono al sicuro: restano come bozza in questo browser."
+  },
+  "tourBookmarksTitle": {
+    "message": "Aggiungi segnalibri"
+  },
+  "tourBookmarksBody": {
+    "message": "Segna le pagine su cui tornare e sfoglia la struttura del PDF. I segnalibri si salvano nel PDF e restano modificabili."
+  },
+  "tourRibbonTitle": {
+    "message": "Segna qualsiasi pagina"
+  },
+  "tourRibbonBody": {
+    "message": "Passa il mouse su una pagina e fai clic su questa icona nell’angolo per aggiungere un segnalibro. Fai di nuovo clic per rimuoverlo."
+  },
+  "search": {
+    "message": "Cerca"
+  },
+  "searchTitle": {
+    "message": "Cerca nel PDF e nelle tue note (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Cerca nel PDF e nelle tue note"
+  },
+  "searchInNote": {
+    "message": "Nelle tue note"
+  },
+  "searchPrev": {
+    "message": "Risultato precedente"
+  },
+  "searchPrevTitle": {
+    "message": "Risultato precedente (Maiusc+Invio)"
+  },
+  "searchNext": {
+    "message": "Risultato successivo"
+  },
+  "searchNextTitle": {
+    "message": "Risultato successivo (Invio)"
+  },
+  "searchClose": {
+    "message": "Chiudi ricerca"
+  },
+  "searchCloseTitle": {
+    "message": "Chiudi ricerca (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ di $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Ricerca… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Nessun risultato"
+  },
+  "bookmarkSearch": {
+    "message": "Cerca nei segnalibri"
+  },
+  "bookmarkSearchNone": {
+    "message": "Nessun segnalibro corrispondente."
+  },
+  "tourSearchTitle": {
+    "message": "Cerca nel tuo PDF"
+  },
+  "tourSearchBody": {
+    "message": "Trova qualsiasi parola nel PDF e nelle tue note. Scorciatoia: Ctrl+F (Cmd+F su Mac)."
   }
 }

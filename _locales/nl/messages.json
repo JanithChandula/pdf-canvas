@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "Deze PDF heeft bewerkingsbeperkingen van de maker, dus SidePDF kan je notities er niet in opslaan. Je notities zijn veilig: ze blijven als concept in deze browser bewaard."
+  },
+  "tourBookmarksTitle": {
+    "message": "Bladwijzers toevoegen"
+  },
+  "tourBookmarksBody": {
+    "message": "Markeer pagina’s waar je naar terug wilt en spring door de inhoudsopgave van de PDF. Bladwijzers worden in de PDF opgeslagen en blijven bewerkbaar."
+  },
+  "tourRibbonTitle": {
+    "message": "Elke pagina markeren"
+  },
+  "tourRibbonBody": {
+    "message": "Beweeg over een pagina en klik op dit pictogram in de hoek om een bladwijzer toe te voegen. Klik nogmaals om hem te verwijderen."
+  },
+  "search": {
+    "message": "Zoeken"
+  },
+  "searchTitle": {
+    "message": "Zoeken in de PDF en je notities (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Zoeken in de PDF en je notities"
+  },
+  "searchInNote": {
+    "message": "In je notities"
+  },
+  "searchPrev": {
+    "message": "Vorig resultaat"
+  },
+  "searchPrevTitle": {
+    "message": "Vorig resultaat (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Volgend resultaat"
+  },
+  "searchNextTitle": {
+    "message": "Volgend resultaat (Enter)"
+  },
+  "searchClose": {
+    "message": "Zoeken sluiten"
+  },
+  "searchCloseTitle": {
+    "message": "Zoeken sluiten (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ van $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Zoeken… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Geen resultaten"
+  },
+  "bookmarkSearch": {
+    "message": "Bladwijzers doorzoeken"
+  },
+  "bookmarkSearchNone": {
+    "message": "Geen bladwijzers gevonden."
+  },
+  "tourSearchTitle": {
+    "message": "Doorzoek je PDF"
+  },
+  "tourSearchBody": {
+    "message": "Vind elk woord in de PDF en in je eigen notities. Sneltoets: Ctrl+F (Cmd+F op een Mac)."
   }
 }

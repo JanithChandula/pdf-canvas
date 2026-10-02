@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "يحتوي ملف PDF هذا على قيود تحرير وضعها مؤلفه، لذا لا يمكن لـ SidePDF حفظ ملاحظاتك فيه. ملاحظاتك في أمان: تبقى كمسودة في هذا المتصفح."
+  },
+  "tourBookmarksTitle": {
+    "message": "ضع إشارات مرجعية"
+  },
+  "tourBookmarksBody": {
+    "message": "علِّم الصفحات التي تريد العودة إليها، وتنقّل عبر فهرس ملف PDF نفسه. تُحفَظ الإشارات المرجعية داخل الملف وتبقى قابلة للتعديل."
+  },
+  "tourRibbonTitle": {
+    "message": "علِّم أي صفحة"
+  },
+  "tourRibbonBody": {
+    "message": "مرِّر المؤشر فوق أي صفحة وانقر هذه الأيقونة في زاويتها لإضافة إشارة مرجعية. انقر مرة أخرى لإزالتها."
+  },
+  "search": {
+    "message": "بحث"
+  },
+  "searchTitle": {
+    "message": "ابحث في ملف PDF وملاحظاتك (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "ابحث في ملف PDF وملاحظاتك"
+  },
+  "searchInNote": {
+    "message": "في ملاحظاتك"
+  },
+  "searchPrev": {
+    "message": "النتيجة السابقة"
+  },
+  "searchPrevTitle": {
+    "message": "النتيجة السابقة (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "النتيجة التالية"
+  },
+  "searchNextTitle": {
+    "message": "النتيجة التالية (Enter)"
+  },
+  "searchClose": {
+    "message": "إغلاق البحث"
+  },
+  "searchCloseTitle": {
+    "message": "إغلاق البحث (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ من $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "جارٍ البحث… $percent$٪",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "لا توجد نتائج"
+  },
+  "bookmarkSearch": {
+    "message": "ابحث في الإشارات المرجعية"
+  },
+  "bookmarkSearchNone": {
+    "message": "لا توجد إشارات مرجعية مطابقة."
+  },
+  "tourSearchTitle": {
+    "message": "ابحث في ملف PDF"
+  },
+  "tourSearchBody": {
+    "message": "اعثر على أي كلمة في ملف PDF وفي ملاحظاتك. الاختصار: Ctrl+F، أو Cmd+F على Mac."
   }
 }

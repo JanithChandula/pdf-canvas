@@ -49,6 +49,12 @@ import {
   undoBookmarkOp,
   bookmarksPayload,
 } from './bookmarks.js';
+import {
+  initSearch,
+  openSearch,
+  paintSearch,
+  searchDocumentOpened,
+} from './search.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   '../libs/pdf.worker.min.mjs',
@@ -204,6 +210,7 @@ async function main() {
   wireToolbar();
   initGlobalAnnotationListeners(app);
   initBookmarks({ app, goToPage });
+  initSearch({ app, viewerContainer });
   initRating();
   // Counts today towards the days-of-use trigger; may ask later in the
   // session, never on load, and never over the tour.
@@ -244,7 +251,7 @@ async function main() {
   }
 
   try {
-    const resp = await fetch(raw);
+    const resp = await fetchPdf(raw);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     await openPdf(await resp.arrayBuffer(), nameFromUrl(raw));
   } catch (err) {
@@ -256,6 +263,29 @@ async function main() {
       p.textContent = t('loadError', [raw, err.message]);
       p.hidden = false;
     }
+  }
+}
+
+/**
+ * Download the PDF the browser was navigating to, as the signed-in user.
+ *
+ * The viewer runs on the extension's own origin, so a plain fetch() is
+ * cross-origin and, by default, sends no cookies. A PDF behind a login — a
+ * score report, a bank statement, a course portal — then answers 401, even
+ * though the very navigation we took over would have carried the session.
+ * `credentials: 'include'` sends the same cookies that navigation would have.
+ *
+ * The retry is for a server whose CORS policy forbids credentialed requests
+ * (`Access-Control-Allow-Origin: *`): there fetch() rejects outright, and an
+ * anonymous request is exactly what worked before this existed. Extension
+ * pages with host permissions are exempt from CORS, so in the packaged
+ * extension this only ever repeats a genuine network failure.
+ */
+async function fetchPdf(url) {
+  try {
+    return await fetch(url, { credentials: 'include' });
+  } catch {
+    return fetch(url);
   }
 }
 
@@ -330,6 +360,7 @@ async function openPdf(arrayBuffer, name) {
   if (token !== loadToken) return;
   scrollToFirstPageContent();
   loadOutline();
+  searchDocumentOpened(); // the previous document's text index is stale
   if (prevTask && prevTask !== loadingTask) releaseDocument(prevTask);
   setBodyToolClass();
   updatePageIndicator();
@@ -478,6 +509,7 @@ function layoutPages() {
       liveCanvas: null,
       imageLayer: null,
       noteLayer: null,
+      searchLayer: null, // match highlights (search.js)
       textLayerDiv: null,
       textLayer: null, // pdf.js TextLayer instance, for cancel()
       dividerL: null,
@@ -516,6 +548,8 @@ function createPageShell(pv) {
   pv.imageLayer.className = 'object-layer image-layer';
   pv.noteLayer = document.createElement('div');
   pv.noteLayer.className = 'object-layer note-layer';
+  pv.searchLayer = document.createElement('div');
+  pv.searchLayer.className = 'search-layer';
   pv.liveCanvas = document.createElement('canvas');
   pv.liveCanvas.className = 'live-canvas';
 
@@ -589,6 +623,7 @@ function createPageShell(pv) {
     pv.imageLayer,
     pv.inkCanvas,
     pv.noteLayer,
+    pv.searchLayer,
     pv.liveCanvas,
     pv.dividerL,
     pv.dividerR,
@@ -936,6 +971,7 @@ async function ensureRendered(pv) {
     redrawInk(pv, app);
     redrawHighlights(pv, app);
     rebuildObjects(pv, app);
+    paintSearch(pv);
     return;
   }
 
@@ -994,6 +1030,7 @@ async function renderTextLayer(pv) {
       viewport: pv.pdfViewport,
     });
     await pv.textLayer.render();
+    paintSearch(pv);
   } catch {
     // Cancelled mid-render (zoom/teardown) — selection is just unavailable
     // for this pass; the next ensureRendered rebuilds it.
@@ -1017,6 +1054,7 @@ function teardownPage(pv) {
   pv.textLayerDiv.textContent = '';
   pv.imageLayer.textContent = '';
   pv.noteLayer.textContent = '';
+  pv.searchLayer.textContent = '';
   // Drop pdf.js's cached operator list for this page; without this every
   // page visited in a long document stays resident for the whole session.
   try {
@@ -1123,14 +1161,28 @@ function wireToolbar() {
   viewerContainer.addEventListener('scroll', onScroll, { passive: true });
 
   document.addEventListener('keydown', (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    // Our search, not the browser's: its find bar only sees the few pages
+    // that happen to be rendered. Works from inside a note too.
+    if (mod && !e.altKey && e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
     // Never steal keys from form fields or a note being typed into.
     if (e.target.isContentEditable || e.target.matches('input, textarea')) {
       return;
     }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+    if (mod && e.key.toLowerCase() === 'z') {
       e.preventDefault();
       undo();
-    } else if (e.key === 'v') setTool('pan');
+      return;
+    }
+    // Single-letter shortcuts are for the bare key only. Without this,
+    // Cmd/Ctrl+F toggled full screen, and Cmd+R, Cmd+P, Cmd+A switched tools
+    // on the way to reloading, printing or selecting all.
+    if (mod || e.altKey) return;
+    if (e.key === 'v') setTool('pan');
     else if (e.key === 'p') setTool('pen');
     else if (e.key === 'a') setTool('arrow');
     else if (e.key === 'r') setTool('box');

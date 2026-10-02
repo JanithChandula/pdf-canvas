@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "Este PDF tem restrições de edição definidas pelo autor, então o SidePDF não consegue salvar suas anotações nele. Suas anotações estão seguras: ficam guardadas como rascunho neste navegador."
+  },
+  "tourBookmarksTitle": {
+    "message": "Marque suas páginas"
+  },
+  "tourBookmarksBody": {
+    "message": "Marque as páginas para voltar depois e navegue pelo sumário do próprio PDF. Os marcadores são salvos no PDF e continuam editáveis."
+  },
+  "tourRibbonTitle": {
+    "message": "Marque qualquer página"
+  },
+  "tourRibbonBody": {
+    "message": "Passe o mouse sobre uma página e clique neste ícone no canto para marcá-la. Clique de novo para remover o marcador."
+  },
+  "search": {
+    "message": "Pesquisar"
+  },
+  "searchTitle": {
+    "message": "Pesquisar no PDF e nas suas anotações (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Pesquisar no PDF e nas suas anotações"
+  },
+  "searchInNote": {
+    "message": "Nas suas anotações"
+  },
+  "searchPrev": {
+    "message": "Resultado anterior"
+  },
+  "searchPrevTitle": {
+    "message": "Resultado anterior (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Próximo resultado"
+  },
+  "searchNextTitle": {
+    "message": "Próximo resultado (Enter)"
+  },
+  "searchClose": {
+    "message": "Fechar pesquisa"
+  },
+  "searchCloseTitle": {
+    "message": "Fechar pesquisa (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ de $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Pesquisando… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Nenhum resultado"
+  },
+  "bookmarkSearch": {
+    "message": "Pesquisar marcadores"
+  },
+  "bookmarkSearchNone": {
+    "message": "Nenhum marcador encontrado."
+  },
+  "tourSearchTitle": {
+    "message": "Pesquise no seu PDF"
+  },
+  "tourSearchBody": {
+    "message": "Encontre qualquer palavra no PDF e nas suas próprias anotações. Atalho: Ctrl+F (Cmd+F no Mac)."
   }
 }

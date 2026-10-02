@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "이 PDF에는 작성자가 설정한 편집 제한이 있어 SidePDF가 메모를 저장할 수 없습니다. 메모는 안전합니다. 이 브라우저에 임시 저장본으로 보관됩니다."
+  },
+  "tourBookmarksTitle": {
+    "message": "페이지 북마크"
+  },
+  "tourBookmarksBody": {
+    "message": "다시 볼 페이지를 북마크하고, PDF 자체의 개요로 바로 이동하세요. 북마크는 PDF에 저장되며 나중에도 편집할 수 있습니다."
+  },
+  "tourRibbonTitle": {
+    "message": "어느 페이지든 북마크"
+  },
+  "tourRibbonBody": {
+    "message": "페이지 위에 마우스를 올리고 모서리의 이 아이콘을 클릭하면 북마크됩니다. 다시 클릭하면 해제됩니다."
+  },
+  "search": {
+    "message": "검색"
+  },
+  "searchTitle": {
+    "message": "PDF와 메모 검색 (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "PDF와 메모 검색"
+  },
+  "searchInNote": {
+    "message": "메모에서"
+  },
+  "searchPrev": {
+    "message": "이전 결과"
+  },
+  "searchPrevTitle": {
+    "message": "이전 결과 (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "다음 결과"
+  },
+  "searchNextTitle": {
+    "message": "다음 결과 (Enter)"
+  },
+  "searchClose": {
+    "message": "검색 닫기"
+  },
+  "searchCloseTitle": {
+    "message": "검색 닫기 (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ / $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "검색 중… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "결과 없음"
+  },
+  "bookmarkSearch": {
+    "message": "북마크 검색"
+  },
+  "bookmarkSearchNone": {
+    "message": "일치하는 북마크가 없습니다."
+  },
+  "tourSearchTitle": {
+    "message": "PDF 검색"
+  },
+  "tourSearchBody": {
+    "message": "PDF와 내 메모에서 어떤 단어든 찾을 수 있습니다. 단축키: Ctrl+F (Mac은 Cmd+F)"
   }
 }

@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "此 PDF 设有作者添加的编辑限制，因此 SidePDF 无法将你的笔记保存到其中。你的笔记是安全的——它们作为草稿保存在此浏览器中。"
+  },
+  "tourBookmarksTitle": {
+    "message": "为页面添加书签"
+  },
+  "tourBookmarksBody": {
+    "message": "为想要回看的页面添加书签，或通过 PDF 自带的大纲快速跳转。书签会保存进 PDF，之后仍可编辑。"
+  },
+  "tourRibbonTitle": {
+    "message": "为任意页面添加书签"
+  },
+  "tourRibbonBody": {
+    "message": "将鼠标移到页面上，点击页角的这个图标即可添加书签。再次点击可取消。"
+  },
+  "search": {
+    "message": "搜索"
+  },
+  "searchTitle": {
+    "message": "搜索 PDF 和你的笔记 (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "搜索 PDF 和你的笔记"
+  },
+  "searchInNote": {
+    "message": "在你的笔记中"
+  },
+  "searchPrev": {
+    "message": "上一个结果"
+  },
+  "searchPrevTitle": {
+    "message": "上一个结果 (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "下一个结果"
+  },
+  "searchNextTitle": {
+    "message": "下一个结果 (Enter)"
+  },
+  "searchClose": {
+    "message": "关闭搜索"
+  },
+  "searchCloseTitle": {
+    "message": "关闭搜索 (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ / $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "正在搜索… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "无结果"
+  },
+  "bookmarkSearch": {
+    "message": "搜索书签"
+  },
+  "bookmarkSearchNone": {
+    "message": "没有匹配的书签。"
+  },
+  "tourSearchTitle": {
+    "message": "搜索你的 PDF"
+  },
+  "tourSearchBody": {
+    "message": "在 PDF 和你自己的笔记中查找任何字词。快捷键：Ctrl+F（Mac 上为 Cmd+F）"
   }
 }

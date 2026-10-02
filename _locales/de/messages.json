@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "Dieses PDF hat Bearbeitungsbeschränkungen seines Erstellers, daher kann SidePDF deine Notizen nicht hineinspeichern. Deine Notizen sind sicher – sie bleiben als Entwurf in diesem Browser."
+  },
+  "tourBookmarksTitle": {
+    "message": "Lesezeichen setzen"
+  },
+  "tourBookmarksBody": {
+    "message": "Markiere Seiten, zu denen du zurückkehren willst, und springe durch das Inhaltsverzeichnis des PDFs. Lesezeichen werden ins PDF gespeichert und bleiben bearbeitbar."
+  },
+  "tourRibbonTitle": {
+    "message": "Jede Seite markieren"
+  },
+  "tourRibbonBody": {
+    "message": "Fahre mit der Maus über eine Seite und klicke auf dieses Symbol in ihrer Ecke, um ein Lesezeichen zu setzen. Ein erneuter Klick entfernt es."
+  },
+  "search": {
+    "message": "Suchen"
+  },
+  "searchTitle": {
+    "message": "PDF und deine Notizen durchsuchen (Strg+F)"
+  },
+  "searchPlaceholder": {
+    "message": "PDF und deine Notizen durchsuchen"
+  },
+  "searchInNote": {
+    "message": "In deinen Notizen"
+  },
+  "searchPrev": {
+    "message": "Vorheriger Treffer"
+  },
+  "searchPrevTitle": {
+    "message": "Vorheriger Treffer (Umschalt+Eingabe)"
+  },
+  "searchNext": {
+    "message": "Nächster Treffer"
+  },
+  "searchNextTitle": {
+    "message": "Nächster Treffer (Eingabe)"
+  },
+  "searchClose": {
+    "message": "Suche schließen"
+  },
+  "searchCloseTitle": {
+    "message": "Suche schließen (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ von $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Suche … $percent$ %",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Keine Treffer"
+  },
+  "bookmarkSearch": {
+    "message": "Lesezeichen durchsuchen"
+  },
+  "bookmarkSearchNone": {
+    "message": "Keine passenden Lesezeichen."
+  },
+  "tourSearchTitle": {
+    "message": "Durchsuche dein PDF"
+  },
+  "tourSearchBody": {
+    "message": "Finde jedes Wort im PDF und in deinen eigenen Notizen. Tastenkürzel: Strg+F (Cmd+F auf dem Mac)."
   }
 }

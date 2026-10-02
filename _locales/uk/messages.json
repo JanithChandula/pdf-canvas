@@ -352,5 +352,84 @@
   },
   "saveRestricted": {
     "message": "У цьому PDF автор встановив обмеження на редагування, тому SidePDF не може зберегти в ньому ваші нотатки. Ваші нотатки в безпеці: вони зберігаються як чернетка в цьому браузері."
+  },
+  "tourBookmarksTitle": {
+    "message": "Додавайте закладки"
+  },
+  "tourBookmarksBody": {
+    "message": "Позначайте сторінки, до яких хочете повернутися, і переходьте за змістом PDF. Закладки зберігаються в PDF, і їх можна змінювати."
+  },
+  "tourRibbonTitle": {
+    "message": "Позначте будь-яку сторінку"
+  },
+  "tourRibbonBody": {
+    "message": "Наведіть курсор на сторінку й натисніть цей значок у її куті, щоб додати закладку. Натисніть ще раз, щоб прибрати її."
+  },
+  "search": {
+    "message": "Пошук"
+  },
+  "searchTitle": {
+    "message": "Пошук у PDF і ваших нотатках (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Пошук у PDF і ваших нотатках"
+  },
+  "searchInNote": {
+    "message": "У ваших нотатках"
+  },
+  "searchPrev": {
+    "message": "Попередній результат"
+  },
+  "searchPrevTitle": {
+    "message": "Попередній результат (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Наступний результат"
+  },
+  "searchNextTitle": {
+    "message": "Наступний результат (Enter)"
+  },
+  "searchClose": {
+    "message": "Закрити пошук"
+  },
+  "searchCloseTitle": {
+    "message": "Закрити пошук (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ з $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Пошук… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Нічого не знайдено"
+  },
+  "bookmarkSearch": {
+    "message": "Пошук у закладках"
+  },
+  "bookmarkSearchNone": {
+    "message": "Відповідних закладок немає."
+  },
+  "tourSearchTitle": {
+    "message": "Шукайте в PDF"
+  },
+  "tourSearchBody": {
+    "message": "Знаходьте будь-яке слово в PDF і у своїх нотатках. Комбінація клавіш: Ctrl+F (Cmd+F на Mac)."
   }
 }

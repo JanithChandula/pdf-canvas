@@ -29,7 +29,9 @@ own `#empty-error` element rather than overwriting the tagline.
 ## Using it
 
 - **First-run tour**: a short guided tour spotlights the tools, page
-  stretching, inserting a blank page, images, and Save. The opening step is a
+  stretching, inserting a blank page, images, bookmarks (the toolbar panel,
+  then the marker on the page itself — hover-only, so the step reveals it),
+  search (with its Ctrl/Cmd+F shortcut), and Save. The opening step is a
   wide two-column modal (illustration drawn inline as SVG, `welcomeArt()`);
   every later step is a compact coachmark with a pointer aimed at whatever it
   describes. Opening straight into a PDF runs the full
@@ -156,6 +158,34 @@ own `#empty-error` element rather than overwriting the tagline.
   write a second copy of bookmarks the viewer never reclaimed. Reclaiming
   happens once per document record; after that the draft is the truth, so a
   bookmark removed but not yet saved does not come back from the file.
+- **Search** (toolbar magnifier or `Ctrl`/`Cmd`+`F`, which is taken over
+  from the browser) finds text in the PDF **and** in your typed notes. A
+  find bar shows "3 of 27"; `Enter` / `Shift`+`Enter` step through results,
+  `Esc` closes. Every match on a visible page is marked, the current one
+  more strongly, and a result inside a note says *In your notes*. Matching
+  is case- and accent-insensitive, folds ligatures, and treats a line break
+  in the PDF as a space, so a phrase still matches across lines
+  (`text-match.js`).
+
+  The browser's own find only sees the handful of pages that are rendered,
+  which is why search is ours. Each page's text is read once with
+  `getTextContent()` and kept for the document's lifetime, so only the first
+  search of a long book waits (with a live "Searching… 40%"). That pass
+  starts at the page being read and wraps, so the nearest result comes
+  first. Highlights are measured with a DOM `Range` over the text layer's own
+  spans; pdf.js builds that layer from the same `getTextContent()` call, so
+  span *i* is item *i*, and a layer that ever fails to line up is skipped
+  rather than highlighted in the wrong place. They are repainted whenever a
+  page's text layer is rebuilt (first render, zoom, scrolling back).
+
+  The **bookmarks panel** has its own search box. It filters your bookmarks
+  and the document outline together; a matching outline entry keeps the
+  chapters above it, expanded. An unnamed bookmark matches as it is shown
+  ("Page 12").
+
+  Single-letter shortcuts now fire only for the bare key. Before, `Cmd`+`F`
+  also toggled full screen, and `Cmd`+`R`/`P`/`A` switched tools on the
+  way to reloading, printing or selecting all.
 - **Notes flow across pages.** Text that no longer fits above the bottom of
   its page continues into a note at the top of the next page, chaining as far
   as it needs to. Shortening the text pulls it back up again. Continuations
@@ -296,6 +326,11 @@ viewer/
                          getOutline, children rendered on first expand) and
                          the user's page bookmarks (app.doc.bookmarks, keyed by
                          stable page key); per-page ribbon; Save payload
+  search.js              find bar: per-document text index (getTextContent,
+                         cached), notes searched live, results streamed from
+                         the current page outward, Range-measured highlights
+  text-match.js          case/accent-insensitive folding with a map back to
+                         the original characters; shared with bookmark search
   confetti.js            one-shot celebration on the first successful save
   onboarding.js          first-run guided tour (dependency-free coachmarks:
                          dimmed backdrop + spotlight + popover), shown once

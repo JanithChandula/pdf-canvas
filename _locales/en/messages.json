@@ -404,5 +404,84 @@
   },
   "saveRestricted": {
     "message": "This PDF has editing restrictions set by its author, so SidePDF can’t save your notes into it. Your notes are safe — they stay in this browser as a draft."
+  },
+  "tourBookmarksTitle": {
+    "message": "Bookmark your pages"
+  },
+  "tourBookmarksBody": {
+    "message": "Mark pages to come back to, and jump through the PDF’s own contents. Bookmarks save into the PDF and stay editable."
+  },
+  "tourRibbonTitle": {
+    "message": "Bookmark any page"
+  },
+  "tourRibbonBody": {
+    "message": "Hover over any page and click this icon in its corner to bookmark it. Click it again to remove the bookmark."
+  },
+  "search": {
+    "message": "Search"
+  },
+  "searchTitle": {
+    "message": "Search the PDF and your notes (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Search the PDF and your notes"
+  },
+  "searchInNote": {
+    "message": "In your notes"
+  },
+  "searchPrev": {
+    "message": "Previous result"
+  },
+  "searchPrevTitle": {
+    "message": "Previous result (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Next result"
+  },
+  "searchNextTitle": {
+    "message": "Next result (Enter)"
+  },
+  "searchClose": {
+    "message": "Close search"
+  },
+  "searchCloseTitle": {
+    "message": "Close search (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ of $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Searching… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "No results"
+  },
+  "bookmarkSearch": {
+    "message": "Search bookmarks"
+  },
+  "bookmarkSearchNone": {
+    "message": "No matching bookmarks."
+  },
+  "tourSearchTitle": {
+    "message": "Search your PDF"
+  },
+  "tourSearchBody": {
+    "message": "Find any word in the PDF and in your own notes. Shortcut: Ctrl+F (Cmd+F on a Mac)."
   }
 }
