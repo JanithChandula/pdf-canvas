@@ -70,6 +70,40 @@ const STEPS = [
     target: () => document.getElementById('btn-add-image'),
   },
   {
+    // Just before Save: bookmarks are one of the things Save writes into the
+    // PDF. Spotlights the toolbar toggle; the panel itself stays closed so
+    // the tour never rearranges the page under the user.
+    title: t('tourBookmarksTitle'),
+    body: t('tourBookmarksBody'),
+    target: () => document.getElementById('btn-bookmarks'),
+  },
+  {
+    // The toolbar step shows where bookmarks are listed; this one shows how
+    // to make one. The marker is hover-only, so reveal it on the first page
+    // for the length of the step, like the margin and insert-page steps.
+    title: t('tourRibbonTitle'),
+    body: t('tourRibbonBody'),
+    target: () => {
+      const c = document.querySelector('#pages .page-container');
+      return c && c.querySelector('.page-bookmark');
+    },
+    onShow: () =>
+      document
+        .querySelector('#pages .page-container')
+        ?.classList.add('tour-show-controls'),
+    onHide: () =>
+      document
+        .querySelector('#pages .page-container')
+        ?.classList.remove('tour-show-controls'),
+  },
+  {
+    // After the bookmark steps: both are about finding your way back to
+    // something. Mentions the shortcut, since Ctrl/Cmd+F is ours here.
+    title: t('tourSearchTitle'),
+    body: t('tourSearchBody'),
+    target: () => document.getElementById('btn-search'),
+  },
+  {
     title: t('tourSaveTitle'),
     body: t('tourSaveBody'),
     target: () => document.getElementById('btn-export'),

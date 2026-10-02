@@ -295,5 +295,141 @@
   },
   "tourEndCta": {
     "message": "Mulai menganotasi"
+  },
+  "bookmarks": {
+    "message": "Penanda"
+  },
+  "bookmarksTitle": {
+    "message": "Penanda dan kerangka dokumen"
+  },
+  "closeBookmarks": {
+    "message": "Tutup penanda"
+  },
+  "bookmarkThisPage": {
+    "message": "Tandai halaman ini"
+  },
+  "removeBookmark": {
+    "message": "Hapus penanda"
+  },
+  "renameBookmark": {
+    "message": "Ganti nama penanda"
+  },
+  "yourBookmarks": {
+    "message": "Penanda Anda"
+  },
+  "bookmarksHint": {
+    "message": "Ditulis ke dalam PDF saat Anda menyimpan, jadi berfungsi di pembaca PDF mana pun."
+  },
+  "bookmarksEmpty": {
+    "message": "Belum ada penanda."
+  },
+  "documentOutline": {
+    "message": "Kerangka dokumen"
+  },
+  "outlineEmpty": {
+    "message": "PDF ini tidak memiliki kerangka."
+  },
+  "outlineToggle": {
+    "message": "Tampilkan atau sembunyikan subbagian"
+  },
+  "bookmarkPageTitle": {
+    "message": "Halaman $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "hlm. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "PDF ini memiliki pembatasan pengeditan yang ditetapkan oleh pembuatnya, jadi SidePDF tidak dapat menyimpan catatan Anda ke dalamnya. Catatan Anda aman — tetap tersimpan sebagai draf di peramban ini."
+  },
+  "tourBookmarksTitle": {
+    "message": "Tandai halaman Anda"
+  },
+  "tourBookmarksBody": {
+    "message": "Tandai halaman yang ingin Anda buka lagi, dan jelajahi kerangka PDF itu sendiri. Penanda tersimpan di dalam PDF dan tetap bisa diubah."
+  },
+  "tourRibbonTitle": {
+    "message": "Tandai halaman mana pun"
+  },
+  "tourRibbonBody": {
+    "message": "Arahkan kursor ke halaman dan klik ikon ini di sudutnya untuk menandainya. Klik lagi untuk menghapus penanda."
+  },
+  "search": {
+    "message": "Cari"
+  },
+  "searchTitle": {
+    "message": "Cari di PDF dan catatan Anda (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Cari di PDF dan catatan Anda"
+  },
+  "searchInNote": {
+    "message": "Di catatan Anda"
+  },
+  "searchPrev": {
+    "message": "Hasil sebelumnya"
+  },
+  "searchPrevTitle": {
+    "message": "Hasil sebelumnya (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Hasil berikutnya"
+  },
+  "searchNextTitle": {
+    "message": "Hasil berikutnya (Enter)"
+  },
+  "searchClose": {
+    "message": "Tutup pencarian"
+  },
+  "searchCloseTitle": {
+    "message": "Tutup pencarian (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ dari $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Mencari… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Tidak ada hasil"
+  },
+  "bookmarkSearch": {
+    "message": "Cari penanda"
+  },
+  "bookmarkSearchNone": {
+    "message": "Tidak ada penanda yang cocok."
+  },
+  "tourSearchTitle": {
+    "message": "Cari di PDF Anda"
+  },
+  "tourSearchBody": {
+    "message": "Temukan kata apa pun di PDF dan di catatan Anda sendiri. Pintasan: Ctrl+F (Cmd+F di Mac)."
   }
 }

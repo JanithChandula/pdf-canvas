@@ -29,7 +29,9 @@ own `#empty-error` element rather than overwriting the tagline.
 ## Using it
 
 - **First-run tour**: a short guided tour spotlights the tools, page
-  stretching, inserting a blank page, images, and Save. The opening step is a
+  stretching, inserting a blank page, images, bookmarks (the toolbar panel,
+  then the marker on the page itself — hover-only, so the step reveals it),
+  search (with its Ctrl/Cmd+F shortcut), and Save. The opening step is a
   wide two-column modal (illustration drawn inline as SVG, `welcomeArt()`);
   every later step is a compact coachmark with a pointer aimed at whatever it
   describes. Opening straight into a PDF runs the full
@@ -115,6 +117,75 @@ own `#empty-error` element rather than overwriting the tagline.
   front of your notes shifts the badges, not the data. Undo records carry the
   same key, so an undo can never be redirected to a different page by an
   insert that happened after it.
+- **Bookmarks.** The toolbar's ribbon button opens a side panel with two
+  lists. **Document outline** is the PDF's own table of contents — nested,
+  collapsible, and it jumps to the heading itself when the entry says where
+  on the page it is, not just to the top of the page. Chrome's built-in viewer
+  shows this outline; without the panel, replacing that viewer lost it.
+  **Your bookmarks** are pages you mark yourself: with the ribbon at the
+  bottom-right of any page (opposite the page number), or **Bookmark this
+  page** in the panel, which opens the name field straight away. Rename,
+  remove and undo all work. One bookmark per page, and an unnamed one shows as
+  "Page N", renumbering itself if pages are inserted in front of it.
+
+  Like annotations, your bookmarks are keyed by the page's stable key, so
+  inserting a page never moves one to a different page. A bookmark on an
+  inserted blank disappears with it and returns if the delete is undone.
+
+  **Save writes them into the PDF's real outline**, after the document's own
+  entries, which are never rewritten (a rebuild would drop whatever we do not
+  model: nesting depth, colours, non-page actions). So they work in Acrobat,
+  Preview and Chrome, not only here. It also has to happen: Save reloads the
+  baked file under a new fingerprint, so a bookmark kept only in IndexedDB
+  would vanish on the first save.
+
+  **They stay editable after saving** — unlike annotations, which Save
+  flattens. Save records which outline entries are ours in a private Info
+  key, `/SidePDFBookmarks` (their titles, in order, plus which were unnamed);
+  other readers ignore it, and pdf.js exposes it as `info.Custom`. Reopening
+  the saved file reclaims those entries as *Your bookmarks* instead of listing
+  them under *Document outline*, and the next Save removes them and writes the
+  current set, so renames and removals land in the file and nothing stacks up.
+  An unnamed bookmark is written as "Page N" for other readers but reclaimed
+  as unnamed, so it keeps renumbering.
+
+  The record is trusted only while the outline still **ends with exactly
+  those titles**, none of them with children. If another app has renamed,
+  reordered or added bookmarks since, nothing is claimed: those entries show
+  as read-only document entries, and Save neither deletes nor duplicates
+  them. The viewer (`matchOwn`) and the worker (`removeOwnBookmarks`) apply
+  the same rule, and must keep doing so — if they disagreed, a save could
+  write a second copy of bookmarks the viewer never reclaimed. Reclaiming
+  happens once per document record; after that the draft is the truth, so a
+  bookmark removed but not yet saved does not come back from the file.
+- **Search** (toolbar magnifier or `Ctrl`/`Cmd`+`F`, which is taken over
+  from the browser) finds text in the PDF **and** in your typed notes. A
+  find bar shows "3 of 27"; `Enter` / `Shift`+`Enter` step through results,
+  `Esc` closes. Every match on a visible page is marked, the current one
+  more strongly, and a result inside a note says *In your notes*. Matching
+  is case- and accent-insensitive, folds ligatures, and treats a line break
+  in the PDF as a space, so a phrase still matches across lines
+  (`text-match.js`).
+
+  The browser's own find only sees the handful of pages that are rendered,
+  which is why search is ours. Each page's text is read once with
+  `getTextContent()` and kept for the document's lifetime, so only the first
+  search of a long book waits (with a live "Searching… 40%"). That pass
+  starts at the page being read and wraps, so the nearest result comes
+  first. Highlights are measured with a DOM `Range` over the text layer's own
+  spans; pdf.js builds that layer from the same `getTextContent()` call, so
+  span *i* is item *i*, and a layer that ever fails to line up is skipped
+  rather than highlighted in the wrong place. They are repainted whenever a
+  page's text layer is rebuilt (first render, zoom, scrolling back).
+
+  The **bookmarks panel** has its own search box. It filters your bookmarks
+  and the document outline together; a matching outline entry keeps the
+  chapters above it, expanded. An unnamed bookmark matches as it is shown
+  ("Page 12").
+
+  Single-letter shortcuts now fire only for the bare key. Before, `Cmd`+`F`
+  also toggled full screen, and `Cmd`+`R`/`P`/`A` switched tools on the
+  way to reloading, printing or selecting all.
 - **Notes flow across pages.** Text that no longer fits above the bottom of
   its page continues into a note at the top of the next page, chaining as far
   as it needs to. Shortening the text pulls it back up again. Continuations
@@ -192,6 +263,30 @@ own `#empty-error` element rather than overwriting the tagline.
   original's fingerprint, re-attach the stored annotations on reopen, and
   bake them in twice on the next save.
 
+  **PDFs with editing restrictions cannot be saved into, and Save says so.**
+  These carry an owner password but open without one — common on papers,
+  statements and forms. pdf.js decrypts them to render, so they view,
+  annotate and autosave normally; pdf-lib cannot decrypt at all. Before this
+  was caught, both outcomes were broken. With compressed object streams the
+  page tree was unreadable, and Save failed with *"Expected instance of n,
+  but got instance of undefined"* — a real user report. Without them the
+  save "succeeded" and wrote a file **no reader could open**, over the
+  original on an in-place save. Now `openPdf` records `app.restricted` (from
+  pdf.js `getPermissions()`), Save refuses before the file picker, and the
+  worker independently refuses any `/Encrypt`ed input with
+  `code: 'encrypted'` so nothing unreadable can reach disk. The draft is
+  untouched.
+
+  Workaround for a user who needs one: `qpdf --decrypt in.pdf out.pdf`
+  keeps the document's `/ID[0]`, which is what the draft is keyed by, so
+  opening `out.pdf` brings the markup straight back and Save works. Tools
+  that re-mint the ID ("Print to PDF", most online unlockers) produce a
+  file the draft will not find.
+
+  A failed save logs the step that broke (`at: page 3`, `at: write`, …) and
+  the worker's stack to the console. The alert alone can't show where it
+  failed, which is what made the original report hard to diagnose.
+
 ## Architecture
 
 ```
@@ -227,6 +322,15 @@ viewer/
                          on-screen and exported ink match exactly
   store.js               IndexedDB (docs + image blobs), keyed by PDF.js
                          fingerprint
+  bookmarks.js           bookmarks panel: the PDF's outline (pdf.js
+                         getOutline, children rendered on first expand) and
+                         the user's page bookmarks (app.doc.bookmarks, keyed by
+                         stable page key); per-page ribbon; Save payload
+  search.js              find bar: per-document text index (getTextContent,
+                         cached), notes searched live, results streamed from
+                         the current page outward, Range-measured highlights
+  text-match.js          case/accent-insensitive folding with a map back to
+                         the original characters; shared with bookmark search
   confetti.js            one-shot celebration on the first successful save
   onboarding.js          first-run guided tour (dependency-free coachmarks:
                          dimmed backdrop + spotlight + popover), shown once
@@ -241,7 +345,10 @@ _locales/<20 locales>/   messages.json per language; en is the source of truth
                          (rotation-aware), draws stroke outlines via
                          drawSvgPath, multiply-blended highlight rectangles,
                          typed notes as real text (embedded Helvetica), and
-                         embeds images/notes upright on rotated pages
+                         embeds images/notes upright on rotated pages;
+                         replaces the user's bookmarks in the document outline
+                         (its own entries untouched) and records them in the
+                         /SidePDFBookmarks Info key
 libs/                    pdf.js, pdf.js worker, pdf-lib (ESM), perfect-freehand,
                          @pdf-lib/fontkit (bundled with pako) — all packaged
                          locally (MV3 forbids remote code)
@@ -493,4 +600,7 @@ exercised without loading the extension. Generate test PDFs (plain,
 CropBox≠MediaBox, rotated pages) with `tools/make-fixtures.mjs` (needs
 `pdf-lib` available to Node), and the three asset fixtures with
 `tools/make-asset-fixtures.mjs` (no dependencies — see
-[Why the Opera package differs](#why-the-opera-package-differs)).
+[Why the Opera package differs](#why-the-opera-package-differs)), which also
+builds `outline.pdf`, a nested outline for the bookmarks panel.
+`tools/bookmark-test.html` drives the export worker directly and reads the
+saved outline back the way any other reader would.

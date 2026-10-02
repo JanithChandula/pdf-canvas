@@ -295,5 +295,141 @@
   },
   "tourEndCta": {
     "message": "Начать работу"
+  },
+  "bookmarks": {
+    "message": "Закладки"
+  },
+  "bookmarksTitle": {
+    "message": "Закладки и оглавление документа"
+  },
+  "closeBookmarks": {
+    "message": "Закрыть закладки"
+  },
+  "bookmarkThisPage": {
+    "message": "Добавить закладку на эту страницу"
+  },
+  "removeBookmark": {
+    "message": "Удалить закладку"
+  },
+  "renameBookmark": {
+    "message": "Переименовать закладку"
+  },
+  "yourBookmarks": {
+    "message": "Ваши закладки"
+  },
+  "bookmarksHint": {
+    "message": "Записываются в PDF при сохранении, поэтому работают в любой программе для просмотра PDF."
+  },
+  "bookmarksEmpty": {
+    "message": "Закладок пока нет."
+  },
+  "documentOutline": {
+    "message": "Оглавление документа"
+  },
+  "outlineEmpty": {
+    "message": "В этом PDF нет оглавления."
+  },
+  "outlineToggle": {
+    "message": "Показать или скрыть подразделы"
+  },
+  "bookmarkPageTitle": {
+    "message": "Страница $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "стр. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "В этом PDF автор установил ограничения на редактирование, поэтому SidePDF не может сохранить в нём ваши заметки. Ваши заметки в безопасности: они хранятся как черновик в этом браузере."
+  },
+  "tourBookmarksTitle": {
+    "message": "Добавляйте закладки"
+  },
+  "tourBookmarksBody": {
+    "message": "Отмечайте страницы, к которым хотите вернуться, и переходите по оглавлению PDF. Закладки сохраняются в PDF, и их можно менять."
+  },
+  "tourRibbonTitle": {
+    "message": "Отметьте любую страницу"
+  },
+  "tourRibbonBody": {
+    "message": "Наведите курсор на страницу и нажмите этот значок в её углу, чтобы добавить закладку. Нажмите ещё раз, чтобы убрать её."
+  },
+  "search": {
+    "message": "Поиск"
+  },
+  "searchTitle": {
+    "message": "Поиск по PDF и вашим заметкам (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "Поиск по PDF и вашим заметкам"
+  },
+  "searchInNote": {
+    "message": "В ваших заметках"
+  },
+  "searchPrev": {
+    "message": "Предыдущий результат"
+  },
+  "searchPrevTitle": {
+    "message": "Предыдущий результат (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "Следующий результат"
+  },
+  "searchNextTitle": {
+    "message": "Следующий результат (Enter)"
+  },
+  "searchClose": {
+    "message": "Закрыть поиск"
+  },
+  "searchCloseTitle": {
+    "message": "Закрыть поиск (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ из $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "Поиск… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "Ничего не найдено"
+  },
+  "bookmarkSearch": {
+    "message": "Поиск по закладкам"
+  },
+  "bookmarkSearchNone": {
+    "message": "Подходящих закладок нет."
+  },
+  "tourSearchTitle": {
+    "message": "Ищите по PDF"
+  },
+  "tourSearchBody": {
+    "message": "Находите любое слово в PDF и в своих заметках. Сочетание клавиш: Ctrl+F (Cmd+F на Mac)."
   }
 }

@@ -295,5 +295,141 @@
   },
   "tourEndCta": {
     "message": "เริ่มใส่คำอธิบายประกอบ"
+  },
+  "bookmarks": {
+    "message": "บุ๊กมาร์ก"
+  },
+  "bookmarksTitle": {
+    "message": "บุ๊กมาร์กและสารบัญของเอกสาร"
+  },
+  "closeBookmarks": {
+    "message": "ปิดบุ๊กมาร์ก"
+  },
+  "bookmarkThisPage": {
+    "message": "บุ๊กมาร์กหน้านี้"
+  },
+  "removeBookmark": {
+    "message": "ลบบุ๊กมาร์ก"
+  },
+  "renameBookmark": {
+    "message": "เปลี่ยนชื่อบุ๊กมาร์ก"
+  },
+  "yourBookmarks": {
+    "message": "บุ๊กมาร์กของคุณ"
+  },
+  "bookmarksHint": {
+    "message": "จะถูกเขียนลงในไฟล์ PDF เมื่อคุณบันทึก จึงใช้ได้กับโปรแกรมอ่าน PDF ทุกตัว"
+  },
+  "bookmarksEmpty": {
+    "message": "ยังไม่มีบุ๊กมาร์ก"
+  },
+  "documentOutline": {
+    "message": "สารบัญของเอกสาร"
+  },
+  "outlineEmpty": {
+    "message": "PDF นี้ไม่มีสารบัญ"
+  },
+  "outlineToggle": {
+    "message": "แสดงหรือซ่อนหัวข้อย่อย"
+  },
+  "bookmarkPageTitle": {
+    "message": "หน้า $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "bookmarkPageLabel": {
+    "message": "น. $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "saveRestricted": {
+    "message": "PDF นี้มีข้อจำกัดการแก้ไขที่ผู้สร้างตั้งไว้ SidePDF จึงบันทึกโน้ตของคุณลงในไฟล์นี้ไม่ได้ โน้ตของคุณยังปลอดภัย โดยเก็บเป็นฉบับร่างไว้ในเบราว์เซอร์นี้"
+  },
+  "tourBookmarksTitle": {
+    "message": "บุ๊กมาร์กหน้า"
+  },
+  "tourBookmarksBody": {
+    "message": "บุ๊กมาร์กหน้าที่อยากกลับมาอ่าน และข้ามไปตามสารบัญของ PDF ได้ทันที บุ๊กมาร์กจะถูกบันทึกลงใน PDF และยังแก้ไขได้ภายหลัง"
+  },
+  "tourRibbonTitle": {
+    "message": "บุ๊กมาร์กหน้าใดก็ได้"
+  },
+  "tourRibbonBody": {
+    "message": "วางเมาส์เหนือหน้าใดก็ได้ แล้วคลิกไอคอนนี้ที่มุมหน้าเพื่อบุ๊กมาร์ก คลิกอีกครั้งเพื่อเอาออก"
+  },
+  "search": {
+    "message": "ค้นหา"
+  },
+  "searchTitle": {
+    "message": "ค้นหาใน PDF และโน้ตของคุณ (Ctrl+F)"
+  },
+  "searchPlaceholder": {
+    "message": "ค้นหาใน PDF และโน้ตของคุณ"
+  },
+  "searchInNote": {
+    "message": "ในโน้ตของคุณ"
+  },
+  "searchPrev": {
+    "message": "ผลลัพธ์ก่อนหน้า"
+  },
+  "searchPrevTitle": {
+    "message": "ผลลัพธ์ก่อนหน้า (Shift+Enter)"
+  },
+  "searchNext": {
+    "message": "ผลลัพธ์ถัดไป"
+  },
+  "searchNextTitle": {
+    "message": "ผลลัพธ์ถัดไป (Enter)"
+  },
+  "searchClose": {
+    "message": "ปิดการค้นหา"
+  },
+  "searchCloseTitle": {
+    "message": "ปิดการค้นหา (Esc)"
+  },
+  "searchCount": {
+    "message": "$current$ จาก $total$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "3"
+      },
+      "total": {
+        "content": "$2",
+        "example": "27"
+      }
+    }
+  },
+  "searchBusy": {
+    "message": "กำลังค้นหา… $percent$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "40"
+      }
+    }
+  },
+  "searchNone": {
+    "message": "ไม่พบผลลัพธ์"
+  },
+  "bookmarkSearch": {
+    "message": "ค้นหาบุ๊กมาร์ก"
+  },
+  "bookmarkSearchNone": {
+    "message": "ไม่มีบุ๊กมาร์กที่ตรงกัน"
+  },
+  "tourSearchTitle": {
+    "message": "ค้นหาใน PDF"
+  },
+  "tourSearchBody": {
+    "message": "ค้นหาคำใดก็ได้ใน PDF และในโน้ตของคุณ ปุ่มลัด: Ctrl+F (Cmd+F บน Mac)"
   }
 }
