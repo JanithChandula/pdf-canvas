@@ -11,6 +11,7 @@ import { appendSourcePdf } from './notebook-import.js';
 import { encodeProject, decodeProject } from './project-file.js';
 import { requireProjectPro, showDocumentRequired } from './project-ui.js';
 import { initSettings } from './settings.js';
+import { scheduleJotLayerPromo } from './jotlayer-promo.js';
 import { startVideoNotebook } from './video-notes.js';
 import { initWhatsNew, whatsNewBusy } from './whats-new.js';
 import { initDrawingControls } from './drawing-preferences.js';
@@ -226,6 +227,7 @@ async function main() {
   initSearch({ app, viewerContainer });
   initRating();
   if (!samplePreview && !upgradeEntry) await initWhatsNew();
+  if (!samplePreview && !upgradeEntry) void scheduleJotLayerPromo(onboardingBusy);
   // Counts today towards the days-of-use trigger; may ask later in the
   // session, never on load, and never over the tour.
   if (!samplePreview) recordSession(() => onboardingBusy() || whatsNewBusy());

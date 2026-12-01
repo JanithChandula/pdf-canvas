@@ -1,6 +1,7 @@
 import { openNotebookManager } from './notebook-manager.js';
 import { proUpgradeUrl } from './pro-promotion.js';
 import { openProSample } from './project-ui.js';
+import { JOTLAYER_ICON, jotLayerStoreUrl, openJotLayerPromo } from './jotlayer-promo.js';
 const FEATURES = [
   ['toolbarThemes','Toolbar Themes','Custom colours, patterns and seasonal themes for your toolbar and buttons.'],
   ['videoNotes','Video Notes','Capture video moments or scan slides into pages you can annotate.'],
@@ -18,6 +19,7 @@ export function initSettings() {
   const proControls = [[project,'editableProjects'],[shared,'sharedNotebooks'],[layouts,'pageLayouts']];
   function paintControls(state) {
     const pro=!!state?.pro;
+    document.documentElement.toggleAttribute('data-show-plan-badges', state?.ok === true && state.pro === false);
     upgrade.hidden=pro;
     themes.hidden=state?.features?.toolbarThemes===false;themes.classList.remove('pro-locked');
     for(const [button,feature] of proControls){
@@ -39,10 +41,21 @@ export function initSettings() {
     if(document.querySelector('.sidepdf-settings[open]'))return;
     const box=document.createElement('dialog'); box.className='sidepdf-settings settings-panel';
     box.setAttribute('aria-labelledby','sidepdf-settings-title');
-    box.innerHTML=`<div class="settings-heading"><h2 id="sidepdf-settings-title">Settings</h2><button class="settings-close" aria-label="Close settings">×</button></div><div class="settings-account-slot"></div>
-      <div class="settings-features" role="group" aria-label="Extension features">${FEATURES.map(([id,title,description])=>`<div class="settings-feature"><span><strong>${title} <small>${id==='toolbarThemes'?'FREE':'PRO'}</small></strong><p>${description}</p></span><div class="settings-feature-actions">${id==='toolbarThemes'?'':`<button class="settings-ok settings-explore" data-explore="${id}" aria-label="Explore ${title}" hidden>Explore</button>`}<input data-feature="${id}" type="checkbox" role="switch" aria-label="Enable ${title}" disabled></div></div>`).join('')}</div>
+    box.innerHTML=`<div class="settings-heading"><h2 id="sidepdf-settings-title">Settings</h2><div class="settings-heading-actions">
+        <a class="settings-feature-request" href="https://jotlayer.com/contact" target="_blank" rel="noopener noreferrer">Request a feature <span aria-hidden="true">↗</span></a>
+        <button type="button" class="settings-close" aria-label="Close settings" autofocus>×</button>
+      </div></div><div class="settings-account-slot"></div>
+      <div class="settings-features" role="group" aria-label="Extension features">${FEATURES.map(([id,title,description])=>`<div class="settings-feature"><span><strong>${title} <small class="plan-badge">${id==='toolbarThemes'?'FREE':'PRO'}</small></strong><p>${description}</p></span><div class="settings-feature-actions">${id==='toolbarThemes'?'':`<button class="settings-ok settings-explore" data-explore="${id}" aria-label="Explore ${title}" hidden>Explore</button>`}<input data-feature="${id}" type="checkbox" role="switch" aria-label="Enable ${title}" disabled></div></div>`).join('')}</div>
       <div class="settings-footer"><label class="settings-testing" hidden><input type="checkbox"> Enable Pro for local testing</label>
-      <p class="settings-status" role="status">Checking access…</p><a class="settings-upgrade" href="${proUpgradeUrl('general','settings')}" target="_blank" rel="noopener noreferrer" hidden>View Pro Plans</a></div>`;
+      <p class="settings-status" role="status">Checking access…</p><a class="settings-upgrade" href="${proUpgradeUrl('general','settings')}" target="_blank" rel="noopener noreferrer" hidden>View Pro Plans</a>
+      <aside class="jotlayer-banner" aria-label="JotLayer extension">
+        <img src="${JOTLAYER_ICON}" alt="" width="36" height="36">
+        <span class="jotlayer-banner-copy"><strong>SidePDF is a product of JotLayer</strong><span>Draw and handwrite directly on Notion pages.</span></span>
+        <div class="jotlayer-banner-actions">
+          <a class="jotlayer-banner-link" href="${jotLayerStoreUrl('jotlayer_settings_banner')}" target="_blank" rel="noopener noreferrer">Chrome Web Store <span aria-hidden="true">↗</span></a>
+          <button type="button" class="jotlayer-banner-preview" aria-haspopup="dialog" aria-label="Learn more about JotLayer">Learn more</button>
+        </div>
+      </aside></div>`;
     const status=box.querySelector('.settings-status');
     const toggles=[...box.querySelectorAll('input[data-feature]')];
     async function explore(feature){
@@ -53,11 +66,13 @@ export function initSettings() {
     box.querySelectorAll('[data-explore]').forEach(button=>button.onclick=async()=>{try{await explore(button.dataset.explore);}catch(err){status.textContent=err.message;}});
     const testingRow=box.querySelector('.settings-testing'), testingToggle=testingRow.querySelector('input');
     box.querySelector('.settings-close').onclick=()=>box.close();
+    box.querySelector('.jotlayer-banner-preview').onclick=openJotLayerPromo;
     box.addEventListener('keydown',e=>e.stopPropagation());
     box.addEventListener('close',()=>box.remove(),{once:true});
     document.body.append(box);box.showModal();
     document.dispatchEvent(new CustomEvent('sidepdf-settings-opened',{detail:box}));
     const paint=state=>{
+      paintControls(state);
       testingRow.hidden=!state?.testingAvailable;
       testingRow.style.display=state?.testingAvailable?'flex':'none';
       testingToggle.checked=!!state?.testing;testingToggle.disabled=!state?.ok;

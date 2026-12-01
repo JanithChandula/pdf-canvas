@@ -98,7 +98,7 @@
   async function fetchAccess(userId, epoch) {
     // Persist the routine retry time so worker restarts and repeated toolbar
     // requests cannot hammer Supabase while offline. Checkout and Refresh bypass it.
-    await updateAccount(userId, epoch, saved => ({...saved, nextCheckAt:Date.now() + DAY}));
+    const previous = await updateAccount(userId, epoch, saved => ({...saved, nextCheckAt:Date.now() + DAY}));
     let result;
     try {
       result = await lookupAccess(userId, epoch);
@@ -121,7 +121,12 @@
       nextCheckAt,
     }));
     const state = snapshot(saved);
-    if (state.pro) await globalThis.sidePDFPurchasePolling?.complete(userId);
+    if (state.pro) {
+      // A welcome or polling storage failure must not affect paid access.
+      await globalThis.sidePDFPurchasePolling?.complete(userId, {
+        confirmed:true, previouslyPro:previous.access?.pro === true,
+      }).catch(() => {});
+    }
     if (epoch !== generation) throw Error('Account changed.');
     return state;
   }

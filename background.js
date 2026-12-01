@@ -31,7 +31,10 @@ const VIEWER_URL = chrome.runtime.getURL('viewer/viewer.html');
 const PDF_HANDOFF_URL = chrome.runtime.getURL('viewer/pdf-handoff.html');
 const PDF_RULE_ID = 1;
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'install' || reason === 'update') {
+    void globalThis.videoNotebooks.getInstallation().catch(() => {});
+  }
   chrome.declarativeNetRequest.updateDynamicRules({
     removeRuleIds: [PDF_RULE_ID],
     addRules: [

@@ -20,6 +20,10 @@ function browser() {
         get:async id => records.get(id),
         change:async (id, update) => records.set(id, update(records.get(id))),
         remove:async id => records.delete(id),
+        async proWelcome(id, pending) {
+          const key = 'welcome:' + id;
+          if (!records.has(key)) records.set(key, pending);
+        },
       },
       chrome:{alarms:{
         onAlarm:{addListener:callback => { alarmListener = callback; }},
@@ -66,6 +70,34 @@ test('only pending checkouts poll, and a confirmed purchase stops future checks'
   assert.equal(b.calls.length, 3);
   assert.equal(b.alarms.size, 0);
   assert.equal(b.records.size, 0);
+});
+
+test('a first paid checkout queues a durable, account-specific welcome', async () => {
+  const b = browser();
+  await b.polling.start('alice');
+  assert.equal(b.records.has('welcome:alice'), false);
+  await b.polling.complete('alice', {confirmed:true});
+  assert.equal(b.records.get('welcome:alice'), true);
+  assert.equal(b.alarms.size, 0);
+  await b.launch().complete('alice', {confirmed:true, previouslyPro:true});
+  assert.equal(b.records.get('welcome:alice'), true);
+  assert.equal(b.records.has('welcome:bob'), false);
+});
+
+test('restored Pro access, renewals and incomplete checkout never queue a welcome', async () => {
+  const b = browser();
+  await b.polling.complete('alice', {confirmed:true});
+  assert.equal(b.records.get('welcome:alice'), false);
+  await b.polling.start('alice');
+  await b.polling.complete('alice', {confirmed:true});
+  assert.equal(b.records.get('welcome:alice'), false);
+  b.signInAs('bob');
+  await b.polling.start('bob');
+  await b.polling.complete('bob');
+  assert.equal(b.records.has('welcome:bob'), false);
+  await b.polling.start('bob');
+  await b.polling.complete('bob', {confirmed:true, previouslyPro:true});
+  assert.equal(b.records.get('welcome:bob'), false);
 });
 
 test('returns and alarms share concurrent checks; positive auth callback can clear the poll during sync', async () => {

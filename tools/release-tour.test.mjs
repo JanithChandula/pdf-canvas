@@ -1,14 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {RELEASE_SLIDES,showRelease,whatsNewBusy} from '../viewer/whats-new.js';
+import {RELEASE_SLIDES,showProWelcome,showRelease,whatsNewBusy} from '../viewer/whats-new.js';
 import {PRO_PITCHES,proFeatureKey} from '../viewer/pro-promotion.js';
 
 function setup(pro=false){
  const dialogs=[];
  const previous={document:globalThis.document,chrome:globalThis.chrome};
  function node(){
-  return {children:[],attributes:{},listeners:{},hidden:false,textContent:'',
+  return {children:[],attributes:{},listeners:{},hidden:false,textContent:'',classList:{add(){}},
    append(child){this.children.push(child);},replaceChildren(){this.children=[];},
    setAttribute(key,value){this.attributes[key]=value;},removeAttribute(key){delete this.attributes[key];},
    addEventListener(key,fn){this.listeners[key]=fn;},showModal(){this.open=true;},
@@ -67,5 +67,22 @@ test('subscribers keep all slides without an upgrade link, including after navig
   get('.wn-next').onclick();assert.equal(get('.release-upgrade').hidden,true);
   get('.release-dots').children.at(-1).onclick();assert.equal(get('.release-upgrade').hidden,true);
   get('.wn-close').onclick();assert.equal(whatsNewBusy(),false);
+ }finally{h.restore();}
+});
+
+test('purchase welcome opens the existing walkthrough without upgrade prompts', () => {
+ const h=setup();try{
+  showProWelcome();const get=selector=>h.dialogs[0].querySelector(selector);
+  assert.equal(get('#whats-new-title').textContent,'Welcome to SidePDF Pro');
+  assert.equal(get('.wn-next').textContent,'Start walkthrough →');
+  assert.equal(get('.wn-count').textContent,'1 of '+(RELEASE_SLIDES.length+1));
+  assert.equal(get('.release-upgrade').hidden,true);
+  for(const slide of RELEASE_SLIDES){
+   get('.wn-next').onclick();
+   assert.equal(get('#whats-new-title').textContent,slide.title);
+   assert.equal(get('.release-upgrade').hidden,true);
+  }
+  assert.equal(get('.wn-next').textContent,'Done');
+  get('.wn-next').onclick();assert.equal(whatsNewBusy(),false);
  }finally{h.restore();}
 });

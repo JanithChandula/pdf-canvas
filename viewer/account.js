@@ -1,3 +1,6 @@
+import { editorBusy } from './rating.js';
+import { showProWelcome } from './whats-new.js';
+
 let notificationTimer;
 function notifySignIn(message, success) {
  clearTimeout(notificationTimer);
@@ -26,6 +29,22 @@ export function initAccount(busy=()=>false) {
   row.classList.toggle('is-pro',!!state.pro);
  }
  async function refresh(){try{state=await call('account-status');paintAccountRow();paintDialog?.();}catch{}}
+ async function maybeShowWelcome() {
+  const userId=state.user?.id;
+  const blocked=()=>busy() || editorBusy() || document.getElementById('rate-modal')?.hidden===false;
+  if(!state.pro || !userId || blocked() || !navigator.locks)return;
+  const key='sidepdf.proWelcome.v1:'+userId;
+  try{
+   if(localStorage.getItem(key))return;
+   await navigator.locks.request(key,async()=>{
+    if(localStorage.getItem(key))return;
+    const welcome=await globalThis.videoNotebooks.proWelcome(userId);
+    if(!welcome || !state.pro || state.user?.id!==userId || blocked())return;
+    localStorage.setItem(key,'1');
+    if(welcome.pending)showProWelcome();
+   });
+  }catch{ /* Keep account controls available when local storage is blocked. */ }
+ }
  async function refreshOnReturn(){
   if(document.visibilityState==='visible'){
    try{await call('account-checkout-return');}catch{}
@@ -121,6 +140,7 @@ export function initAccount(busy=()=>false) {
  void refreshOnReturn();
  const timer=setInterval(async()=>{
   await refresh();
+  await maybeShowWelcome();
   if(document.visibilityState!=='visible' || busy() || document.querySelector('dialog[open]'))return;
   try{
    if(!state.signedIn && !localStorage.getItem(PROMPT_KEY)){

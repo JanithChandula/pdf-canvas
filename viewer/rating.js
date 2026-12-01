@@ -68,7 +68,7 @@ function withRatingLock(action) {
   return locks?.request(KEY, () => action()).catch(() => {});
 }
 
-function editorBusy() {
+export function editorBusy() {
   const active = document.activeElement;
   return document.visibilityState !== 'visible' || !document.hasFocus() || whatsNewBusy() ||
     activePointers.size > 0 || Date.now() - lastInteractionAt < IDLE_MS ||

@@ -39,9 +39,16 @@
     });
   }
 
-  function complete(userId) {
+  function complete(userId, {confirmed = false, previouslyPro = false} = {}) {
     return change(async () => {
-      if ((await videoNotebooks.get(key))?.userId === userId) await discard();
+      const record = await videoNotebooks.get(key);
+      const sameCheckout = record?.userId === userId;
+      if (confirmed) {
+        // Remember the first verified access for the account. Only a recent
+        // checkout can queue the welcome, and later checks preserve it.
+        await videoNotebooks.proWelcome(userId, !previouslyPro && sameCheckout && Date.now() < record.returnUntil);
+      }
+      if (sameCheckout) await discard();
     });
   }
 

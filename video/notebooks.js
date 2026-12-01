@@ -1,5 +1,6 @@
 // Shared by the classic service worker and the editor ES module.
 (() => {
+  const INSTALLATION_ID = 'sidepdf-installation';
   let opened;
   const db = () => opened ||= new Promise((resolve, reject) => {
     const r = indexedDB.open('sidepdf-video-notes', 1);
@@ -58,5 +59,16 @@
       tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
     });
   }
-  globalThis.videoNotebooks = { get: id => change(id), change, list, remove, pruneReviews };
+  async function getInstallation() {
+    const existing = await change(INSTALLATION_ID);
+    // A concurrent editor or update may have recorded the date after the read.
+    return existing || change(INSTALLATION_ID, record => record || {id:INSTALLATION_ID});
+  }
+  async function proWelcome(userId, pending) {
+    const id = 'sidepdf-pro-welcome:' + userId;
+    const existing = await change(id);
+    if (existing || pending === undefined) return existing;
+    return change(id, record => record || {id, pending});
+  }
+  globalThis.videoNotebooks = { get: id => change(id), change, list, remove, pruneReviews, getInstallation, proWelcome };
 })();

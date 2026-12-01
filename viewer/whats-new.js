@@ -80,38 +80,58 @@ export const RELEASE_SLIDES = [
     art:'drawing-favourites-pro-hero.png'},
 ];
 
+const PRO_WELCOME_SLIDE = {
+  name:'Welcome', title:'Welcome to SidePDF Pro',
+  body:'Your Pro tools are ready. Take a quick tour to see what you can do with them.',
+  benefits:[], art:'welcome-hero.png',
+};
+
 export function showRelease(version) {
+  showTour(RELEASE_SLIDES, 'What’s new in SidePDF · '+version);
+}
+
+export function showProWelcome() {
+  showTour([PRO_WELCOME_SLIDE, ...RELEASE_SLIDES], 'SidePDF Pro', true);
+}
+
+function showTour(slides, heading, welcome = false) {
   if(active)return;
   const dialog=document.createElement('dialog');
   dialog.className='whats-new release-tour';
+  if(welcome)dialog.classList.add('pro-welcome-tour');
   dialog.setAttribute('aria-labelledby','whats-new-title');
-  dialog.innerHTML=`<div class="wn-heading"><span class="wn-version"></span><button class="wn-close" type="button" aria-label="Close update tour">×</button></div>
+  dialog.innerHTML=`<div class="wn-heading"><span class="wn-version"></span><button class="wn-close" type="button" aria-label="${welcome?'Close Pro walkthrough':'Close update tour'}">×</button></div>
     <section class="release-slide" aria-roledescription="slide"><div class="release-hero"><div><p class="release-feature"></p><h2 id="whats-new-title"></h2><p class="release-copy"></p></div><img class="release-art" alt="" width="180" height="180"></div><ul class="release-benefits"></ul></section>
     <div class="release-progress"><div class="release-dots" role="group" aria-label="Tour slides"></div><span class="wn-count" aria-live="polite" aria-atomic="true"></span></div>
     <footer><a class="release-upgrade" target="_blank" rel="noopener noreferrer">Explore Pro ↗</a><div class="release-navigation"><button class="wn-back" type="button">Back</button><button class="wn-next" type="button">Next →</button></div></footer>`;
   const get=selector=>dialog.querySelector(selector),dots=get('.release-dots');
-  let index=0,pro=false;
-  get('.wn-version').textContent='What’s new in SidePDF · '+version;
+  let index=0,pro=welcome;
+  get('.wn-version').textContent=heading;
   function render(){
-    const slide=RELEASE_SLIDES[index];
+    const slide=slides[index];
+    const intro=welcome && index===0;
+    get('.release-feature').hidden=intro;
     get('.release-feature').textContent=slide.name+' / '+(slide.free?'Free':'SidePDF Pro');
     get('#whats-new-title').textContent=slide.title;
     get('.release-copy').textContent=slide.body;
     get('.release-art').src=new URL('./assets/'+slide.art,import.meta.url).href;
     const list=get('.release-benefits');list.replaceChildren();
+    list.hidden=slide.benefits.length===0;
     for(const benefit of slide.benefits){const li=document.createElement('li');li.textContent=benefit;list.append(li);}
-    get('.release-slide').setAttribute('aria-label',slide.name+', slide '+(index+1)+' of '+RELEASE_SLIDES.length);
-    get('.wn-count').textContent=(index+1)+' of '+RELEASE_SLIDES.length;
+    get('.release-slide').setAttribute('aria-label',slide.name+', slide '+(index+1)+' of '+slides.length);
+    get('.wn-count').textContent=(index+1)+' of '+slides.length;
     get('.wn-back').disabled=index===0;
-    get('.wn-next').textContent=index===RELEASE_SLIDES.length-1?'Done':'Next →';
-    const upgrade=get('.release-upgrade');upgrade.hidden=pro || index!==RELEASE_SLIDES.length-1;
-    upgrade.textContent='Explore Pro ↗';
-    upgrade.href=proUpgradeUrl(slide.feature,slide.placement || 'update_slideshow');
+    get('.wn-next').textContent=intro?'Start walkthrough →':index===slides.length-1?'Done':'Next →';
+    const upgrade=get('.release-upgrade');upgrade.hidden=pro || index!==slides.length-1;
+    if(!welcome){
+      upgrade.textContent='Explore Pro ↗';
+      upgrade.href=proUpgradeUrl(slide.feature,slide.placement || 'update_slideshow');
+    }
     [...dots.children].forEach((dot,i)=>{
       if(i===index)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');
     });
   }
-  for(const [i,slide] of RELEASE_SLIDES.entries()){
+  for(const [i,slide] of slides.entries()){
     const dot=document.createElement('button');dot.type='button';dot.className='release-dot';
     dot.setAttribute('aria-label','Go to slide '+(i+1)+': '+slide.name);
     dot.onclick=()=>{index=i;render();};dots.append(dot);
@@ -119,16 +139,17 @@ export function showRelease(version) {
   const close=()=>dialog.close();
   get('.wn-close').onclick=close;
   get('.wn-back').onclick=()=>{if(index>0){index--;render();}};
-  get('.wn-next').onclick=()=>{if(index===RELEASE_SLIDES.length-1)close();else{index++;render();}};
+  get('.wn-next').onclick=()=>{if(index===slides.length-1)close();else{index++;render();}};
   get('.release-upgrade').onclick=close;
   dialog.addEventListener('keydown',event=>{
     event.stopPropagation();
     if(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)return;
     const direction=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;
-    if(direction){event.preventDefault();index=Math.max(0,Math.min(RELEASE_SLIDES.length-1,index+direction));render();}
+    if(direction){event.preventDefault();index=Math.max(0,Math.min(slides.length-1,index+direction));render();}
   });
   dialog.addEventListener('close',()=>{active=false;dialog.remove();},{once:true});
   render();document.body.append(dialog);dialog.showModal();active=true;
+  if(welcome)return;
   // Subscribers get the same tour, with no upgrade links.
   globalThis.chrome?.runtime?.sendMessage?.({type:'video-settings-get'})?.then(state=>{
     if(!state?.pro)return;
