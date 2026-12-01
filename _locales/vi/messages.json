@@ -3,7 +3,40 @@
     "message": "PDF Note Taker"
   },
   "appDesc": {
-    "message": "Ghi chú ngay bên cạnh mọi tệp PDF. Mở rộng lề trái hoặc lề phải rồi viết tay, tô sáng, gõ chữ và vẽ — tất cả đều được lưu vào PDF."
+    "message": "Ghi chú ngay bên cạnh mọi tệp PDF. Mở rộng lề trái hoặc lề phải rồi viết tay, tô sáng, gõ chữ và vẽ, tất cả đều được lưu vào PDF."
+  },
+  "createPdf": {
+    "message": "Tạo PDF"
+  },
+  "blankPdfName": {
+    "message": "Tên tài liệu"
+  },
+  "blankPdfPages": {
+    "message": "Số trang"
+  },
+  "blankPdfPaperSize": {
+    "message": "Khổ giấy"
+  },
+  "blankPdfCustom": {
+    "message": "Tùy chỉnh"
+  },
+  "blankPdfWidth": {
+    "message": "Chiều rộng (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Chiều cao (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Ghi chú Cornell"
+  },
+  "blankPdfPreview": {
+    "message": "Xem trước trang"
+  },
+  "blankPdfCancel": {
+    "message": "Hủy"
+  },
+  "createPdfFailed": {
+    "message": "Không thể tạo PDF. Vui lòng thử lại."
   },
   "openPdf": {
     "message": "Mở PDF"
@@ -48,25 +81,25 @@
     "message": "Mũi tên"
   },
   "toolArrowTitle": {
-    "message": "Mũi tên — kéo để chỉ vào một chỗ (A)"
+    "message": "Mũi tên: kéo để chỉ vào một chỗ (A)"
   },
   "toolBox": {
     "message": "Khung"
   },
   "toolBoxTitle": {
-    "message": "Khung — kéo để vẽ hình chữ nhật rỗng; giữ Shift để vẽ hình vuông (R)"
+    "message": "Khung: kéo để vẽ hình chữ nhật rỗng; giữ Shift để vẽ hình vuông (R)"
   },
   "toolHighlight": {
     "message": "Bút tô sáng"
   },
   "toolHighlightTitle": {
-    "message": "Bút tô sáng — chọn văn bản để tô sáng (H)"
+    "message": "Bút tô sáng: chọn văn bản để tô sáng (H)"
   },
   "toolText": {
     "message": "Ghi chú văn bản"
   },
   "toolTextTitle": {
-    "message": "Văn bản — nhấp để nhập ghi chú (T)"
+    "message": "Văn bản: nhấp để nhập ghi chú (T)"
   },
   "toolEraser": {
     "message": "Tẩy"
@@ -111,13 +144,22 @@
     "message": "Ghi chú thích vào chính tệp PDF và lưu lại vào cùng tệp đó (lần lưu đầu tiên có thể hỏi vị trí)"
   },
   "draftTitle": {
-    "message": "Tự động lưu bản nháp — chú thích của bạn được lưu trong trình duyệt này trong lúc làm việc"
+    "message": "Tự động lưu bản nháp: chú thích của bạn được lưu trong trình duyệt này trong lúc làm việc"
   },
   "brandSub": {
     "message": "Ghi chú và chỉnh sửa PDF"
   },
   "brandHint": {
     "message": "…hoặc chỉ cần mở bất kỳ liên kết PDF nào."
+  },
+  "pdfRetryWithSession": {
+    "message": "Thử lại bằng phiên đăng nhập của trang web"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Mở trong trình duyệt"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "Không thể mở PDF trong trình duyệt."
   },
   "loadError": {
     "message": "Không tải được $1 ($2). Bạn vẫn có thể mở bản sao trên máy ở phía trên."
@@ -135,7 +177,7 @@
     "message": "Bạn đánh giá SidePDF thế nào?"
   },
   "rateBody": {
-    "message": "Đánh giá của bạn rất có giá trị với chúng tôi. SidePDF miễn phí — không quảng cáo, không tài khoản, không trả phí. Đánh giá là cách chính để người khác tìm thấy nó."
+    "message": "Đánh giá của bạn giúp mọi người biết đến SidePDF và hỗ trợ các công cụ miễn phí. Hãy chia sẻ trải nghiệm chân thực của bạn."
   },
   "rateSubmit": {
     "message": "Gửi"
@@ -168,22 +210,22 @@
     "message": "Đã lưu vào $1"
   },
   "savedReload": {
-    "message": "Đã lưu — tải lại thẻ để tiếp tục"
+    "message": "Đã lưu: tải lại thẻ để tiếp tục"
   },
   "saveFailed": {
     "message": "Không lưu được: $1"
   },
   "exportCharWarning": {
-    "message": "$1 ghi chú có chứa ký tự $2 ($3).\n\nĐịnh dạng PDF cần nhúng phông chữ cho từng hệ chữ viết, và tiện ích này chỉ nhúng chữ Latinh, Hy Lạp và Kirin. Những ký tự đó sẽ được lưu thành “?”.\n\nMọi thứ khác — nét vẽ, phần tô sáng, hình ảnh và phần văn bản còn lại — đều không bị ảnh hưởng.\n\nVẫn lưu chứ?"
+    "message": "$1 ghi chú có chứa ký tự $2 ($3).\n\nĐịnh dạng PDF cần nhúng phông chữ cho từng hệ chữ viết, và tiện ích này chỉ nhúng chữ Latinh, Hy Lạp và Kirin. Những ký tự đó sẽ được lưu thành “?”.\n\nMọi thứ khác (nét vẽ, phần tô sáng, hình ảnh và phần văn bản còn lại) đều không bị ảnh hưởng.\n\nVẫn lưu chứ?"
   },
   "addLeftMargin": {
-    "message": "Thêm lề trái — khoảng trắng để ghi chú"
+    "message": "Thêm lề trái: khoảng trắng để ghi chú"
   },
   "removeLeftMargin": {
     "message": "Bỏ lề trái"
   },
   "addRightMargin": {
-    "message": "Thêm lề phải — khoảng trắng để ghi chú"
+    "message": "Thêm lề phải: khoảng trắng để ghi chú"
   },
   "removeRightMargin": {
     "message": "Bỏ lề phải"
@@ -246,7 +288,7 @@
     "message": "Chào mừng bạn đến với SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Viết tay, tô sáng và gõ chữ trên mọi tệp PDF — rồi lưu tất cả vào chính tệp đó. Đây là phần giới thiệu 30 giây."
+    "message": "Viết tay, tô sáng và gõ chữ trên mọi tệp PDF, rồi lưu tất cả vào chính tệp đó. Đây là phần giới thiệu 30 giây."
   },
   "tourOpenTitle": {
     "message": "Mở một tệp PDF để bắt đầu"
@@ -279,7 +321,7 @@
     "message": "Thêm hình ảnh"
   },
   "tourImagesBody": {
-    "message": "Chèn ảnh chụp màn hình hoặc sơ đồ bằng nút hình ảnh, hoặc kéo thả thẳng vào trang."
+    "message": "Chèn ảnh chụp màn hình hoặc sơ đồ bằng nút hình ảnh, hoặc kéo thả thẳng vào trang. Bạn cũng có thể sao chép hình ảnh bằng Ctrl+C rồi dán vào trang bằng Ctrl+V (Cmd+C và Cmd+V trên Mac)."
   },
   "tourSaveTitle": {
     "message": "Lưu vào tệp PDF"
@@ -351,7 +393,7 @@
     }
   },
   "saveRestricted": {
-    "message": "Tệp PDF này có giới hạn chỉnh sửa do tác giả đặt, nên SidePDF không thể lưu ghi chú của bạn vào đó. Ghi chú của bạn vẫn an toàn — chúng được giữ dưới dạng bản nháp trong trình duyệt này."
+    "message": "Tệp PDF này có giới hạn chỉnh sửa do tác giả đặt, nên SidePDF không thể lưu ghi chú của bạn vào đó. Ghi chú của bạn vẫn an toàn, chúng được giữ dưới dạng bản nháp trong trình duyệt này."
   },
   "tourBookmarksTitle": {
     "message": "Đánh dấu trang"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "Tìm bất kỳ từ nào trong PDF và trong ghi chú của bạn. Phím tắt: Ctrl+F (Cmd+F trên Mac)."
+  },
+  "whatsNewTitle": {
+    "message": "Có gì mới"
+  },
+  "whatsNewClose": {
+    "message": "Đóng cập nhật"
   }
 }

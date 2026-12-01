@@ -3,7 +3,40 @@
     "message": "PDF Note Taker"
   },
   "appDesc": {
-    "message": "Prenez des notes à côté de tout PDF. Élargissez la marge gauche ou droite, puis écrivez, surlignez et dessinez — tout est gardé."
+    "message": "Prenez des notes à côté de tout PDF. Élargissez la marge gauche ou droite, puis écrivez, surlignez et dessinez, tout est gardé."
+  },
+  "createPdf": {
+    "message": "Créer un PDF"
+  },
+  "blankPdfName": {
+    "message": "Nom du document"
+  },
+  "blankPdfPages": {
+    "message": "Nombre de pages"
+  },
+  "blankPdfPaperSize": {
+    "message": "Format du papier"
+  },
+  "blankPdfCustom": {
+    "message": "Personnalisé"
+  },
+  "blankPdfWidth": {
+    "message": "Largeur (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Hauteur (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Notes Cornell"
+  },
+  "blankPdfPreview": {
+    "message": "Aperçu de la page"
+  },
+  "blankPdfCancel": {
+    "message": "Annuler"
+  },
+  "createPdfFailed": {
+    "message": "Impossible de créer le PDF. Réessaie."
   },
   "openPdf": {
     "message": "Ouvrir un PDF"
@@ -111,13 +144,22 @@
     "message": "Intègre les annotations dans le PDF et l’enregistre dans le même fichier (le premier enregistrement peut demander l’emplacement)"
   },
   "draftTitle": {
-    "message": "Enregistrement automatique du brouillon — vos annotations sont conservées dans ce navigateur pendant que vous travaillez"
+    "message": "Enregistrement automatique du brouillon: vos annotations sont conservées dans ce navigateur pendant que vous travaillez"
   },
   "brandSub": {
     "message": "Notes et édition de PDF"
   },
   "brandHint": {
     "message": "…ou ouvrez simplement n’importe quel lien vers un PDF."
+  },
+  "pdfRetryWithSession": {
+    "message": "Réessayer avec la session du site"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Ouvrir dans le navigateur"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "Impossible d’ouvrir le PDF dans le navigateur."
   },
   "loadError": {
     "message": "Impossible de charger $1 ($2). Vous pouvez toujours ouvrir une copie locale ci-dessus."
@@ -135,7 +177,7 @@
     "message": "Comment noteriez-vous SidePDF ?"
   },
   "rateBody": {
-    "message": "Votre avis compte beaucoup pour nous. SidePDF est gratuit : sans publicité, sans compte, sans abonnement. Un avis est le principal moyen pour que d'autres le découvrent."
+    "message": "Votre avis aide à faire découvrir SidePDF et soutient ses outils gratuits. Partagez votre expérience en toute sincérité."
   },
   "rateSubmit": {
     "message": "Envoyer"
@@ -168,22 +210,22 @@
     "message": "Enregistré dans $1"
   },
   "savedReload": {
-    "message": "Enregistré — rechargez l’onglet pour continuer"
+    "message": "Enregistré: rechargez l’onglet pour continuer"
   },
   "saveFailed": {
     "message": "Échec de l’enregistrement : $1"
   },
   "exportCharWarning": {
-    "message": "$1 note(s) contiennent des caractères $2 ($3).\n\nLe format PDF exige une police intégrée pour chaque écriture, et cette extension n’intègre que le latin, le grec et le cyrillique. Ces caractères seront enregistrés sous la forme « ? ».\n\nTout le reste — encre, surlignages, images et le reste de votre texte — n’est pas affecté.\n\nEnregistrer quand même ?"
+    "message": "$1 note(s) contiennent des caractères $2 ($3).\n\nLe format PDF exige une police intégrée pour chaque écriture, et cette extension n’intègre que le latin, le grec et le cyrillique. Ces caractères seront enregistrés sous la forme « ? ».\n\nTout le reste (encre, surlignages, images et le reste de votre texte) n’est pas affecté.\n\nEnregistrer quand même ?"
   },
   "addLeftMargin": {
-    "message": "Ajouter une marge à gauche — de l’espace vierge pour vos notes"
+    "message": "Ajouter une marge à gauche: de l’espace vierge pour vos notes"
   },
   "removeLeftMargin": {
     "message": "Supprimer la marge de gauche"
   },
   "addRightMargin": {
-    "message": "Ajouter une marge à droite — de l’espace vierge pour vos notes"
+    "message": "Ajouter une marge à droite: de l’espace vierge pour vos notes"
   },
   "removeRightMargin": {
     "message": "Supprimer la marge de droite"
@@ -279,7 +321,7 @@
     "message": "Ajoutez des images"
   },
   "tourImagesBody": {
-    "message": "Insérez des captures ou des schémas avec le bouton image, ou glissez-les directement sur la page."
+    "message": "Insérez des captures ou des schémas avec le bouton image, ou glissez-les directement sur la page. Tu peux aussi copier une image avec Ctrl+C et la coller sur la page avec Ctrl+V (Cmd+C et Cmd+V sur Mac)."
   },
   "tourSaveTitle": {
     "message": "Enregistrez dans le PDF"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "Trouvez n’importe quel mot dans le PDF et dans vos propres notes. Raccourci : Ctrl+F (Cmd+F sur Mac)."
+  },
+  "whatsNewTitle": {
+    "message": "Nouveautés"
+  },
+  "whatsNewClose": {
+    "message": "Fermer les nouveautés"
   }
 }

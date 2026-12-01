@@ -1,0 +1,999 @@
+-------------------------------------
+Translated Report (Full Report Below)
+-------------------------------------
+Process:             Google Chrome [37490]
+Path:                /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+Identifier:          com.google.Chrome
+Version:             154.0.8037.97 (8037.97)
+Code Type:           ARM-64 (Native)
+Role:                Foreground
+Parent Process:      launchd [1]
+Coalition:           com.google.Chrome [751]
+User ID:             501
+
+Date/Time:           2026-10-04 06:54:06.2556 +0530
+Launch Time:         2026-10-04 06:54:01.5693 +0530
+Hardware Model:      Mac17,3
+OS Version:          macOS 26.6.2 (25G83)
+Release Type:        User
+
+Crash Reporter Key:  19F67334-89CD-1133-5229-0A0B6A2CA47C
+Incident Identifier: B6FE6BCD-1925-47EF-BB69-6274176BF6C5
+
+Sleep/Wake UUID:       3ADD11A7-08FE-47D7-B566-3B0BF13A5994
+
+Time Awake Since Boot: 38000 seconds
+Time Since Wake:       367 seconds
+
+System Integrity Protection: enabled
+
+Triggered by Thread: 10  ThreadPoolForegroundWorker
+
+Exception Type:    EXC_BREAKPOINT (SIGTRAP)
+Exception Codes:   0x0000000000000001, 0x000000013731ec8c
+
+Termination Reason:  Namespace SIGNAL, Code 5, Trace/BPT trap: 5
+Terminating Process: exc handler [37490]
+
+
+Thread 0:: CrBrowserMain Dispatch queue: com.apple.main-thread
+0   libsystem_platform.dylib      	       0x18aa053b8 _platform_memmove + 88
+1   Google Chrome Framework       	       0x13244fe3c ChromeMain + 56914556
+2   Google Chrome Framework       	       0x1352fc154 ChromeMain + 105854356
+3   Google Chrome Framework       	       0x1352fc734 ChromeMain + 105855860
+4   Google Chrome Framework       	       0x1343f0fd8 ChromeMain + 90080280
+5   Google Chrome Framework       	       0x12fc13aa4 ChromeMain + 14724836
+6   Google Chrome Framework       	       0x12f22a4cc ChromeMain + 4331788
+7   Google Chrome Framework       	       0x12f102278 ChromeMain + 3118776
+8   Google Chrome Framework       	       0x13290becc ChromeMain + 61879052
+9   Google Chrome Framework       	       0x12f488904 ChromeMain + 6815044
+10  Google Chrome Framework       	       0x12f0b0e50 ChromeMain + 2785936
+11  Google Chrome Framework       	       0x130715504 ChromeMain + 26265924
+12  Google Chrome Framework       	       0x12f0522ec ChromeMain + 2397996
+13  Google Chrome Framework       	       0x132900c3c ChromeMain + 61833340
+14  CoreFoundation                	       0x18aad2348 __CFRUNLOOP_IS_CALLING_OUT_TO_A_TIMER_CALLBACK_FUNCTION__ + 32
+15  CoreFoundation                	       0x18aad2040 __CFRunLoopDoTimer + 980
+16  CoreFoundation                	       0x18aad1bb8 __CFRunLoopDoTimers + 280
+17  CoreFoundation                	       0x18aab7c68 __CFRunLoopRun + 1816
+18  CoreFoundation                	       0x18ab8a264 _CFRunLoopRunSpecificWithOptions + 532
+19  HIToolbox                     	       0x1978a3560 RunCurrentEventLoopInMode + 320
+20  HIToolbox                     	       0x1978a68bc ReceiveNextEventCommon + 488
+21  HIToolbox                     	       0x197a3014c _BlockUntilNextEventMatchingListInMode + 48
+22  AppKit                        	       0x18f59a3d0 _DPSBlockUntilNextEventMatchingListInMode + 228
+23  AppKit                        	       0x18eeee084 _DPSNextEvent + 576
+24  AppKit                        	       0x18fa8396c -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 688
+25  AppKit                        	       0x18fa83678 -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] + 72
+26  Google Chrome Framework       	       0x133015644 ChromeMain + 69257860
+27  Google Chrome Framework       	       0x12f0522ec ChromeMain + 2397996
+28  Google Chrome Framework       	       0x1329928a4 ChromeMain + 62430436
+29  AppKit                        	       0x18eee113c -[NSApplication run] + 368
+30  Google Chrome Framework       	       0x1315e11ec ChromeMain + 41780780
+31  Google Chrome Framework       	       0x1315e103c ChromeMain + 41780348
+32  Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+33  Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+34  Google Chrome Framework       	       0x131cbb974 ChromeMain + 48967092
+35  Google Chrome Framework       	       0x131cbb6bc ChromeMain + 48966396
+36  Google Chrome Framework       	       0x131086284 ChromeMain + 36165316
+37  Google Chrome Framework       	       0x130b08f7c ChromeMain + 30409660
+38  Google Chrome Framework       	       0x12ee08d7c ChromeMain + 444
+39  Google Chrome                 	       0x102db8810 main + 200
+40  dyld                          	       0x18a6304e4 start + 6992
+
+Thread 1:
+
+Thread 2:
+
+Thread 3:
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x131d6d0c8 ChromeMain + 49693960
+5   Google Chrome Framework       	       0x131d6cd58 ChromeMain + 49693080
+6   Google Chrome Framework       	       0x13af1861c ChromeMain + 202439260
+7   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+8   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 4:
+
+Thread 5:: com.apple.NSEventThread
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   CoreFoundation                	       0x18aab9108 __CFRunLoopServiceMachPort + 160
+5   CoreFoundation                	       0x18aab79f4 __CFRunLoopRun + 1188
+6   CoreFoundation                	       0x18ab8a264 _CFRunLoopRunSpecificWithOptions + 532
+7   AppKit                        	       0x18f00fcac _NSEventThread + 184
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 6:: HangWatcher
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x1304be454 ChromeMain + 23812244
+5   Google Chrome Framework       	       0x137342b18 ChromeMain + 139698008
+6   Google Chrome Framework       	       0x137342be8 ChromeMain + 139698216
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 7:: PerfettoTrace
+0   libsystem_kernel.dylib        	       0x18a9c3ba8 kevent64 + 8
+1   Google Chrome Framework       	       0x12fc42750 ChromeMain + 14916496
+2   Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+3   Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+4   Google Chrome Framework       	       0x130a67074 ChromeMain + 29746356
+5   Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+6   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+7   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+8   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 8:: ThreadPoolServiceThread
+0   libsystem_kernel.dylib        	       0x18a9c3ba8 kevent64 + 8
+1   Google Chrome Framework       	       0x12fc42750 ChromeMain + 14916496
+2   Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+3   Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+4   Google Chrome Framework       	       0x1328fc830 ChromeMain + 61815920
+5   Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+6   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+7   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+8   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 9:: ThreadPoolForegroundWorker
+0   Google Chrome Framework       	       0x1307be3d0 ChromeMain + 26957840
+1   Google Chrome Framework       	       0x1307bdf30 ChromeMain + 26956656
+2   Google Chrome Framework       	       0x1307bdd60 ChromeMain + 26956192
+3   Google Chrome Framework       	       0x1329653d4 ChromeMain + 62244884
+4   Google Chrome Framework       	       0x1380c66d8 ChromeMain + 153869080
+5   Google Chrome Framework       	       0x130ca84e8 ChromeMain + 32110888
+6   Google Chrome Framework       	       0x13064bf04 ChromeMain + 25441092
+7   Google Chrome Framework       	       0x1354d5628 ChromeMain + 107793000
+8   Google Chrome Framework       	       0x1354d6798 ChromeMain + 107797464
+9   Google Chrome Framework       	       0x1354bb4c4 ChromeMain + 107686148
+10  Google Chrome Framework       	       0x1323fe8bc ChromeMain + 56581372
+11  Google Chrome Framework       	       0x1325baba4 ChromeMain + 58400740
+12  Google Chrome Framework       	       0x12fc1577c ChromeMain + 14732220
+13  Google Chrome Framework       	       0x12fc13dcc ChromeMain + 14725644
+14  Google Chrome Framework       	       0x12f22a4cc ChromeMain + 4331788
+15  Google Chrome Framework       	       0x12f102278 ChromeMain + 3118776
+16  Google Chrome Framework       	       0x13290becc ChromeMain + 61879052
+17  Google Chrome Framework       	       0x12f488904 ChromeMain + 6815044
+18  Google Chrome Framework       	       0x12f84f6e0 ChromeMain + 10775328
+19  Google Chrome Framework       	       0x12f84f58c ChromeMain + 10774988
+20  Google Chrome Framework       	       0x12f84ea14 ChromeMain + 10772052
+21  Google Chrome Framework       	       0x12f84c8c8 ChromeMain + 10763528
+22  Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+23  Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+24  Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+25  libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+26  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 10 Crashed:: ThreadPoolForegroundWorker
+0   Google Chrome Framework       	       0x13731ec8c ChromeMain + 139550924
+1   Google Chrome Framework       	       0x12f316e0c ChromeMain + 5300812
+2   Google Chrome Framework       	       0x13731ed44 ChromeMain + 139551108
+3   Google Chrome Framework       	       0x13731ed5c ChromeMain + 139551132
+4   Google Chrome Framework       	       0x137350750 ChromeMain + 139754384
+5   Google Chrome Framework       	       0x1354e8eb8 ChromeMain + 107873016
+6   Google Chrome Framework       	       0x1343ee1c4 ChromeMain + 90068484
+7   Google Chrome Framework       	       0x12fc13aa4 ChromeMain + 14724836
+8   Google Chrome Framework       	       0x12f22a4cc ChromeMain + 4331788
+9   Google Chrome Framework       	       0x12f102278 ChromeMain + 3118776
+10  Google Chrome Framework       	       0x13290becc ChromeMain + 61879052
+11  Google Chrome Framework       	       0x12f488904 ChromeMain + 6815044
+12  Google Chrome Framework       	       0x12f84f6e0 ChromeMain + 10775328
+13  Google Chrome Framework       	       0x12f84f58c ChromeMain + 10774988
+14  Google Chrome Framework       	       0x12f84ea14 ChromeMain + 10772052
+15  Google Chrome Framework       	       0x12f84c8c8 ChromeMain + 10763528
+16  Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+17  Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+18  Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+19  libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+20  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 11:: ThreadPoolBackgroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c8c4 ChromeMain + 24132868
+6   Google Chrome Framework       	       0x13050c788 ChromeMain + 24132552
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 12:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 13:: ThreadPoolBackgroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c8c4 ChromeMain + 24132868
+6   Google Chrome Framework       	       0x13050c788 ChromeMain + 24132552
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 14:: Chrome_IOThread
+0   libsystem_kernel.dylib        	       0x18a9c3ba8 kevent64 + 8
+1   Google Chrome Framework       	       0x12fc42750 ChromeMain + 14916496
+2   Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+3   Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+4   Google Chrome Framework       	       0x132811c98 ChromeMain + 60854488
+5   Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+6   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+7   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+8   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 15:: MemoryInfra
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x1304be454 ChromeMain + 23812244
+5   Google Chrome Framework       	       0x12f0d31f8 ChromeMain + 2926136
+6   Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+7   Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+8   Google Chrome Framework       	       0x130a67074 ChromeMain + 29746356
+9   Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+10  Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+11  libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+12  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 16:: NetworkConfigWatcher
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   CoreFoundation                	       0x18aab9108 __CFRunLoopServiceMachPort + 160
+5   CoreFoundation                	       0x18aab79f4 __CFRunLoopRun + 1188
+6   CoreFoundation                	       0x18ab8a264 _CFRunLoopRunSpecificWithOptions + 532
+7   Foundation                    	       0x18c303c34 -[NSRunLoop(NSRunLoop) runMode:beforeDate:] + 212
+8   Google Chrome Framework       	       0x1315e1178 ChromeMain + 41780664
+9   Google Chrome Framework       	       0x1315e103c ChromeMain + 41780348
+10  Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+11  Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+12  Google Chrome Framework       	       0x130a67074 ChromeMain + 29746356
+13  Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+14  Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+15  libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+16  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 17:: CrShutdownDetector
+0   libsystem_kernel.dylib        	       0x18a9b891c read + 8
+1   Google Chrome Framework       	       0x135cb191c ChromeMain + 116034908
+2   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+3   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+4   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 18:: ThreadPoolSingleThreadForegroundBlocking
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c950 ChromeMain + 24133008
+6   Google Chrome Framework       	       0x13050c7b0 ChromeMain + 24132592
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 19:: NetworkConfigWatcher
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   CoreFoundation                	       0x18aab9108 __CFRunLoopServiceMachPort + 160
+5   CoreFoundation                	       0x18aab79f4 __CFRunLoopRun + 1188
+6   CoreFoundation                	       0x18ab8a264 _CFRunLoopRunSpecificWithOptions + 532
+7   Foundation                    	       0x18c303c34 -[NSRunLoop(NSRunLoop) runMode:beforeDate:] + 212
+8   Google Chrome Framework       	       0x1315e1178 ChromeMain + 41780664
+9   Google Chrome Framework       	       0x1315e103c ChromeMain + 41780348
+10  Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+11  Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+12  Google Chrome Framework       	       0x130a67074 ChromeMain + 29746356
+13  Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+14  Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+15  libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+16  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 20:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 21:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 22:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 23:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 24:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 25:: NetworkNotificationThreadMac
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   CoreFoundation                	       0x18aab9108 __CFRunLoopServiceMachPort + 160
+5   CoreFoundation                	       0x18aab79f4 __CFRunLoopRun + 1188
+6   CoreFoundation                	       0x18ab8a264 _CFRunLoopRunSpecificWithOptions + 532
+7   Foundation                    	       0x18c303c34 -[NSRunLoop(NSRunLoop) runMode:beforeDate:] + 212
+8   Google Chrome Framework       	       0x1315e1178 ChromeMain + 41780664
+9   Google Chrome Framework       	       0x1315e103c ChromeMain + 41780348
+10  Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+11  Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+12  Google Chrome Framework       	       0x130a67074 ChromeMain + 29746356
+13  Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+14  Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+15  libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+16  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 26:: ThreadPoolSingleThreadForegroundBlocking
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c950 ChromeMain + 24133008
+6   Google Chrome Framework       	       0x13050c7b0 ChromeMain + 24132592
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 27:: CompositorTileWorker1
+0   CoreFoundation                	       0x18aa5b268 CFGetTypeID + 180
+1   CoreGraphics                  	       0x1917f4cc8 CGGlyphBuilderRelease + 44
+2   CoreGraphics                  	       0x1917eb140 draw_glyph_bitmaps + 888
+3   CoreGraphics                  	       0x1917eacf8 ripc_DrawGlyphs + 1536
+4   CoreGraphics                  	       0x1917ea4b4 CGContextDelegateDrawGlyphs + 344
+5   CoreGraphics                  	       0x191be93f0 draw_glyphs.18922 + 540
+6   CoreText                      	       0x18d9c9bc4 invocation function for block in DrawGlyphsAtPositions(TFont const*, unsigned short const*, CGPoint const*, unsigned long, CGContext*, (anonymous namespace)::DrawGlyphsConfiguration const&) + 244
+7   CoreText                      	       0x18d9c22d8 EnumerateOverlappingGlyphs(CGContext*, TFont const&, unsigned short const*, long, int, void (CFRange, bool) block_pointer) + 1380
+8   CoreText                      	       0x18d9c47e8 DrawGlyphsAtPositions(TFont const*, unsigned short const*, CGPoint const*, unsigned long, CGContext*, (anonymous namespace)::DrawGlyphsConfiguration const&) + 3372
+9   CoreText                      	       0x18d966554 CTFontDrawGlyphs + 248
+10  Google Chrome Framework       	       0x1304fd234 ChromeMain + 24069748
+11  Google Chrome Framework       	       0x12f77be6c ChromeMain + 9908908
+12  Google Chrome Framework       	       0x12f77bd34 ChromeMain + 9908596
+13  Google Chrome Framework       	       0x132df8960 ChromeMain + 67042720
+14  Google Chrome Framework       	       0x12f1a9744 ChromeMain + 3804036
+15  Google Chrome Framework       	       0x12f644cc4 ChromeMain + 8634628
+16  Google Chrome Framework       	       0x13377f538 ChromeMain + 77031800
+17  Google Chrome Framework       	       0x133761b2c ChromeMain + 76910444
+18  Google Chrome Framework       	       0x12f391cd4 ChromeMain + 5804308
+19  Google Chrome Framework       	       0x12fcb5b88 ChromeMain + 15388616
+20  Google Chrome Framework       	       0x12fcb5928 ChromeMain + 15388008
+21  Google Chrome Framework       	       0x137b59338 ChromeMain + 148178808
+22  Google Chrome Framework       	       0x1382d8ec4 ChromeMain + 156041988
+23  Google Chrome Framework       	       0x1382d8dfc ChromeMain + 156041788
+24  Google Chrome Framework       	       0x138311734 ChromeMain + 156273524
+25  Google Chrome Framework       	       0x138312008 ChromeMain + 156275784
+26  Google Chrome Framework       	       0x12f783bc4 ChromeMain + 9940996
+27  Google Chrome Framework       	       0x13226a17c ChromeMain + 54924732
+28  Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+29  libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+30  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 28:: ThreadPoolSingleThreadSharedBackgroundBlocking
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c920 ChromeMain + 24132960
+6   Google Chrome Framework       	       0x13050c7c4 ChromeMain + 24132612
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 29:: NetworkConfigWatcher
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   CoreFoundation                	       0x18aab9108 __CFRunLoopServiceMachPort + 160
+5   CoreFoundation                	       0x18aab79f4 __CFRunLoopRun + 1188
+6   CoreFoundation                	       0x18ab8a264 _CFRunLoopRunSpecificWithOptions + 532
+7   Foundation                    	       0x18c303c34 -[NSRunLoop(NSRunLoop) runMode:beforeDate:] + 212
+8   Google Chrome Framework       	       0x1315e1178 ChromeMain + 41780664
+9   Google Chrome Framework       	       0x1315e103c ChromeMain + 41780348
+10  Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+11  Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+12  Google Chrome Framework       	       0x130a67074 ChromeMain + 29746356
+13  Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+14  Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+15  libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+16  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 30:: ThreadPoolSingleThreadSharedForeground
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c8f0 ChromeMain + 24132912
+6   Google Chrome Framework       	       0x13050c79c ChromeMain + 24132572
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 31:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 32:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 33:: NetworkConfigWatcher
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   CoreFoundation                	       0x18aab9108 __CFRunLoopServiceMachPort + 160
+5   CoreFoundation                	       0x18aab79f4 __CFRunLoopRun + 1188
+6   CoreFoundation                	       0x18ab8a264 _CFRunLoopRunSpecificWithOptions + 532
+7   Foundation                    	       0x18c303c34 -[NSRunLoop(NSRunLoop) runMode:beforeDate:] + 212
+8   Google Chrome Framework       	       0x1315e1178 ChromeMain + 41780664
+9   Google Chrome Framework       	       0x1315e103c ChromeMain + 41780348
+10  Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+11  Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+12  Google Chrome Framework       	       0x130a67074 ChromeMain + 29746356
+13  Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+14  Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+15  libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+16  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 34:
+
+Thread 35:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 36:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 37:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 38:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 39:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 40:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 41:: CacheThread_BlockFile
+0   libsystem_kernel.dylib        	       0x18a9c3ba8 kevent64 + 8
+1   Google Chrome Framework       	       0x12fc42750 ChromeMain + 14916496
+2   Google Chrome Framework       	       0x1307c84b0 ChromeMain + 26999024
+3   Google Chrome Framework       	       0x1307c7df4 ChromeMain + 26997300
+4   Google Chrome Framework       	       0x130a67074 ChromeMain + 29746356
+5   Google Chrome Framework       	       0x130a66de0 ChromeMain + 29745696
+6   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+7   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+8   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 42:
+
+Thread 43:
+
+Thread 44:: org.libusb.device-hotplug
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   CoreFoundation                	       0x18aab9108 __CFRunLoopServiceMachPort + 160
+5   CoreFoundation                	       0x18aab79f4 __CFRunLoopRun + 1188
+6   CoreFoundation                	       0x18ab8a264 _CFRunLoopRunSpecificWithOptions + 532
+7   CoreFoundation                	       0x18ab2db24 CFRunLoopRun + 64
+8   Google Chrome Framework       	       0x131a2122c ChromeMain + 46237292
+9   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+10  libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 45:: UsbEventHandler
+0   libsystem_kernel.dylib        	       0x18a9c06f8 poll + 8
+1   Google Chrome Framework       	       0x131745018 ChromeMain + 43238488
+2   Google Chrome Framework       	       0x131744ce4 ChromeMain + 43237668
+3   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+4   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+5   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 46:: ThreadPoolBackgroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c8c4 ChromeMain + 24132868
+6   Google Chrome Framework       	       0x13050c788 ChromeMain + 24132552
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+Thread 47:: ThreadPoolForegroundWorker
+0   libsystem_kernel.dylib        	       0x18a9b7c34 mach_msg2_trap + 8
+1   libsystem_kernel.dylib        	       0x18a9ca5a4 mach_msg2_internal + 76
+2   libsystem_kernel.dylib        	       0x18a9c09c0 mach_msg_overwrite + 480
+3   libsystem_kernel.dylib        	       0x18a9b7fc0 mach_msg + 24
+4   Google Chrome Framework       	       0x12f84cd64 ChromeMain + 10764708
+5   Google Chrome Framework       	       0x13050c800 ChromeMain + 24132672
+6   Google Chrome Framework       	       0x13050c750 ChromeMain + 24132496
+7   Google Chrome Framework       	       0x1300f6918 ChromeMain + 19848536
+8   libsystem_pthread.dylib       	       0x18a9fbc58 _pthread_start + 136
+9   libsystem_pthread.dylib       	       0x18a9f6c1c thread_start + 8
+
+
+Thread 10 crashed with ARM Thread State (64-bit):
+    x0: 0x0000000000000000   x1: 0x0000011c0d0ca6c0   x2: 0x000000000000000c   x3: 0x000000018aa02a10
+    x4: 0x000000016fb247c0   x5: 0x0000000000000010   x6: 0x203a3732383a6363   x7: 0x0000000000000000
+    x8: 0x0000000000000000   x9: 0x0000000000000000  x10: 0x0000000000000000  x11: 0x0000000000000002
+   x12: 0x0000000000000000  x13: 0x0000000000000000  x14: 0x0000011c0d0ca1fc  x15: 0x00000000726f7765
+   x16: 0x000000018a9f6944  x17: 0x000000016fb27000  x18: 0x0000000000000000  x19: 0x00000000000008cb
+   x20: 0x000000016fb24b90  x21: 0x000000016fb24ca8  x22: 0x000000013d6f9000  x23: 0x00000000000008cc
+   x24: 0x0000000000000002  x25: 0x00000000000008cc  x26: 0x0000000000000000  x27: 0x000000016fb24bc8
+   x28: 0x0000000000000870   fp: 0x000000016fb24b80   lr: 0x000000013731ebb4
+    sp: 0x000000016fb24750   pc: 0x000000013731ec8c cpsr: 0x60000000
+   far: 0x0000000000000000  esr: 0xf2000000 (Breakpoint) brk 0
+
+Binary Images:
+       0x102db8000 -        0x102dbbfff com.google.Chrome (154.0.8037.97) <4c4c44cd-5555-3144-a1ed-b01bfec18669> /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+       0x12ee04000 -        0x13ca97fff com.google.Chrome.framework (154.0.8037.97) <4c4c449a-5555-3144-a13c-6b119982016e> /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/154.0.8037.97/Google Chrome Framework
+       0x107f54000 -        0x107f5ffff libobjc-trampolines.dylib (*) <690edff1-56be-3018-bec2-9f63287ceb2d> /usr/lib/libobjc-trampolines.dylib
+       0x11eba8000 -        0x11f563fff com.apple.AGXMetalG17G (353.14) <f14a06e5-32d7-31f1-85d4-587f20b4579b> /System/Library/Extensions/AGXMetalG17G.bundle/Contents/MacOS/AGXMetalG17G
+       0x125314000 -        0x12640ffff liboptimization_guide_internal.dylib (*) <4c4c440c-5555-3144-a146-8113fd5abdd4> /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/154.0.8037.97/Libraries/liboptimization_guide_internal.dylib
+       0x122e94000 -        0x122eaffff com.apple.security.csparser (3.0) <54d0f766-9081-3c48-a978-b372b0777944> /System/Library/Frameworks/Security.framework/Versions/A/PlugIns/csparser.bundle/Contents/MacOS/csparser
+       0x18aa02000 -        0x18aa0a963 libsystem_platform.dylib (*) <edb83a19-ec17-32de-9350-6145970a85d6> /usr/lib/system/libsystem_platform.dylib
+       0x18aa3b000 -        0x18af995bf com.apple.CoreFoundation (6.9) <9b672762-7b1f-30bc-96de-f176b372d66d> /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+       0x1977e6000 -        0x197ae111f com.apple.HIToolbox (2.1.1) <38408482-ce3b-359e-9465-7feb4bb79b54> /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+       0x18eeb5000 -        0x1905d849f com.apple.AppKit (6.9) <b6b4bdad-6428-3e64-8747-275700109b46> /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+       0x18a610000 -        0x18a6c34ff dyld (*) <74e52480-c2bd-3c8d-812d-95fe2b74a096> /usr/lib/dyld
+               0x0 - 0xffffffffffffffff ??? (*) <00000000-0000-0000-0000-000000000000> ???
+       0x18a9b7000 -        0x18a9f42e7 libsystem_kernel.dylib (*) <c6a4a4cb-92e6-3baf-aae0-e8306259209a> /usr/lib/system/libsystem_kernel.dylib
+       0x18a9f5000 -        0x18aa01b3b libsystem_pthread.dylib (*) <a373f0b0-9880-326a-88b4-dd8be4e33072> /usr/lib/system/libsystem_pthread.dylib
+       0x18c2aa000 -        0x18d28da9f com.apple.Foundation (6.9) <91dace39-fa28-3191-818d-1fcc6a0e615a> /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+       0x1917a4000 -        0x191ef95ff com.apple.CoreGraphics (2.0) <38c8fbec-de88-33fe-b742-a192f22cc754> /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+       0x18d922000 -        0x18db4bd9f com.apple.CoreText (877.6.0.2) <b00fad17-3ab0-343a-8cd8-f188911d898a> /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+       0x18a7ed000 -        0x18a83d257 libsystem_malloc.dylib (*) <d969a907-3e43-3951-9365-8c2db3812e9d> /usr/lib/system/libsystem_malloc.dylib
+
+External Modification Summary:
+  Calls made by other processes targeting this process:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+  Calls made by this process:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+  Calls made by all processes on this machine:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+
+-----------
+Full Report
+-----------
+
+{"app_name":"Google Chrome","timestamp":"2026-10-04 06:54:09.00 +0530","app_version":"154.0.8037.97","slice_uuid":"4c4c44cd-5555-3144-a1ed-b01bfec18669","build_version":"8037.97","platform":1,"bundleID":"com.google.Chrome","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 26.6.2 (25G83)","roots_installed":0,"name":"Google Chrome","incident_id":"B6FE6BCD-1925-47EF-BB69-6274176BF6C5"}
+{
+  "uptime" : 38000,
+  "procRole" : "Foreground",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,3",
+  "coalitionID" : 751,
+  "osVersion" : {
+    "train" : "macOS 26.6.2",
+    "build" : "25G83",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-10-04 06:54:06.2556 +0530",
+  "codeSigningMonitor" : 2,
+  "incident" : "B6FE6BCD-1925-47EF-BB69-6274176BF6C5",
+  "pid" : 37490,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-10-04 06:54:01.5693 +0530",
+  "procStartAbsTime" : 923067101943,
+  "procExitAbsTime" : 923179194622,
+  "procName" : "Google Chrome",
+  "procPath" : "\/Applications\/Google Chrome.app\/Contents\/MacOS\/Google Chrome",
+  "bundleInfo" : {"CFBundleShortVersionString":"154.0.8037.97","CFBundleVersion":"8037.97","CFBundleIdentifier":"com.google.Chrome"},
+  "storeInfo" : {"deviceIdentifierForVendor":"A170403F-049A-50AF-86D1-5EDC42B62257","thirdParty":true},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.google.Chrome",
+  "crashReporterKey" : "19F67334-89CD-1133-5229-0A0B6A2CA47C",
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "codeSigningID" : "com.google.Chrome",
+  "codeSigningTeamID" : "EQHXZ8M8AV",
+  "codeSigningFlags" : 570522369,
+  "codeSigningValidationCategory" : 6,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"CADouB8FAHHh+\/9UCAhA+QABP9bc\/\/8XUWQMlUB6ApAAQAyRq1wMlw==","atPC":"AAAg1AAAQNQgACDU\/wMB0fRPAqn9ewOp\/cMAkeMTAanlGwCpEwBA+Q=="},
+  "bootSessionUUID" : "1A70028E-260C-404C-8726-AB55C3E143B3",
+  "wakeTime" : 367,
+  "sleepWakeUUID" : "3ADD11A7-08FE-47D7-B566-3B0BF13A5994",
+  "sip" : "enabled",
+  "exception" : {"codes":"0x0000000000000001, 0x000000013731ec8c","rawCodes":[1,5220985996],"type":"EXC_BREAKPOINT","signal":"SIGTRAP"},
+  "termination" : {"flags":0,"code":5,"namespace":"SIGNAL","indicator":"Trace\/BPT trap: 5","byProc":"exc handler","byPid":37490},
+  "os_fault" : {"process":"Google Chrome"},
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 10,
+  "threads" : [{"threadState":{"x":[{"value":1219999367168},{"value":4964373984},{"value":2236024},{"value":1220002272704},{"value":18446742858671652864},{"value":32},{"value":6123960934},{"value":0},{"value":24},{"value":2147483647},{"value":536870910},{"value":1220004511740},{"value":5144576},{"value":4},{"value":1},{"value":18446744073709551611},{"value":6620730208,"symbolLocation":0,"symbol":"_platform_memmove"},{"value":112},{"value":0},{"value":5141624},{"value":1219999367168},{"value":6123962248},{"value":1219993454848},{"value":6123962312},{"value":1219999367168},{"value":1219867420736},{"value":1219779767616},{"value":5141624},{"value":4961468416}],"flavor":"ARM_THREAD_STATE64","lr":{"value":5138349628},"cpsr":{"value":536870912},"fp":{"value":6123962000},"sp":{"value":6123961984},"esr":{"value":2449473607,"description":"(Data Abort) byte write Translation fault"},"pc":{"value":6620730296},"far":{"value":0}},"id":536241,"name":"CrBrowserMain","queue":"com.apple.main-thread","frames":[{"imageOffset":13240,"symbol":"_platform_memmove","symbolLocation":88,"imageIndex":6},{"imageOffset":56933948,"symbol":"ChromeMain","symbolLocation":56914556,"imageIndex":1},{"imageOffset":105873748,"symbol":"ChromeMain","symbolLocation":105854356,"imageIndex":1},{"imageOffset":105875252,"symbol":"ChromeMain","symbolLocation":105855860,"imageIndex":1},{"imageOffset":90099672,"symbol":"ChromeMain","symbolLocation":90080280,"imageIndex":1},{"imageOffset":14744228,"symbol":"ChromeMain","symbolLocation":14724836,"imageIndex":1},{"imageOffset":4351180,"symbol":"ChromeMain","symbolLocation":4331788,"imageIndex":1},{"imageOffset":3138168,"symbol":"ChromeMain","symbolLocation":3118776,"imageIndex":1},{"imageOffset":61898444,"symbol":"ChromeMain","symbolLocation":61879052,"imageIndex":1},{"imageOffset":6834436,"symbol":"ChromeMain","symbolLocation":6815044,"imageIndex":1},{"imageOffset":2805328,"symbol":"ChromeMain","symbolLocation":2785936,"imageIndex":1},{"imageOffset":26285316,"symbol":"ChromeMain","symbolLocation":26265924,"imageIndex":1},{"imageOffset":2417388,"symbol":"ChromeMain","symbolLocation":2397996,"imageIndex":1},{"imageOffset":61852732,"symbol":"ChromeMain","symbolLocation":61833340,"imageIndex":1},{"imageOffset":619336,"symbol":"__CFRUNLOOP_IS_CALLING_OUT_TO_A_TIMER_CALLBACK_FUNCTION__","symbolLocation":32,"imageIndex":7},{"imageOffset":618560,"symbol":"__CFRunLoopDoTimer","symbolLocation":980,"imageIndex":7},{"imageOffset":617400,"symbol":"__CFRunLoopDoTimers","symbolLocation":280,"imageIndex":7},{"imageOffset":511080,"symbol":"__CFRunLoopRun","symbolLocation":1816,"imageIndex":7},{"imageOffset":1372772,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":532,"imageIndex":7},{"imageOffset":775520,"symbol":"RunCurrentEventLoopInMode","symbolLocation":320,"imageIndex":8},{"imageOffset":788668,"symbol":"ReceiveNextEventCommon","symbolLocation":488,"imageIndex":8},{"imageOffset":2400588,"symbol":"_BlockUntilNextEventMatchingListInMode","symbolLocation":48,"imageIndex":8},{"imageOffset":7230416,"symbol":"_DPSBlockUntilNextEventMatchingListInMode","symbolLocation":228,"imageIndex":9},{"imageOffset":233604,"symbol":"_DPSNextEvent","symbolLocation":576,"imageIndex":9},{"imageOffset":12380524,"symbol":"-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]","symbolLocation":688,"imageIndex":9},{"imageOffset":12379768,"symbol":"-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]","symbolLocation":72,"imageIndex":9},{"imageOffset":69277252,"symbol":"ChromeMain","symbolLocation":69257860,"imageIndex":1},{"imageOffset":2417388,"symbol":"ChromeMain","symbolLocation":2397996,"imageIndex":1},{"imageOffset":62449828,"symbol":"ChromeMain","symbolLocation":62430436,"imageIndex":1},{"imageOffset":180540,"symbol":"-[NSApplication run]","symbolLocation":368,"imageIndex":9},{"imageOffset":41800172,"symbol":"ChromeMain","symbolLocation":41780780,"imageIndex":1},{"imageOffset":41799740,"symbol":"ChromeMain","symbolLocation":41780348,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":48986484,"symbol":"ChromeMain","symbolLocation":48967092,"imageIndex":1},{"imageOffset":48985788,"symbol":"ChromeMain","symbolLocation":48966396,"imageIndex":1},{"imageOffset":36184708,"symbol":"ChromeMain","symbolLocation":36165316,"imageIndex":1},{"imageOffset":30429052,"symbol":"ChromeMain","symbolLocation":30409660,"imageIndex":1},{"imageOffset":19836,"symbol":"ChromeMain","symbolLocation":444,"imageIndex":1},{"imageOffset":2064,"symbol":"main","symbolLocation":200,"imageIndex":0},{"imageOffset":132324,"symbol":"start","symbolLocation":6992,"imageIndex":10}]},{"id":536264,"frames":[],"threadState":{"x":[{"value":6124531712},{"value":3587},{"value":6123995136},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6124531712},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620670984},"far":{"value":0}}},{"id":536265,"frames":[],"threadState":{"x":[{"value":6125105152},{"value":4611},{"value":6124568576},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6125105152},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620670984},"far":{"value":0}}},{"id":536271,"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":49713352,"symbol":"ChromeMain","symbolLocation":49693960,"imageIndex":1},{"imageOffset":49712472,"symbol":"ChromeMain","symbolLocation":49693080,"imageIndex":1},{"imageOffset":202458652,"symbol":"ChromeMain","symbolLocation":202439260,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}],"threadState":{"x":[{"value":268451845},{"value":17179869186},{"value":0},{"value":0},{"value":0},{"value":41794326757376},{"value":48},{"value":0},{"value":0},{"value":17179869184},{"value":48},{"value":0},{"value":0},{"value":0},{"value":9731},{"value":0},{"value":18446744073709551569},{"value":8466707432},{"value":0},{"value":0},{"value":48},{"value":41794326757376},{"value":0},{"value":0},{"value":17179870210},{"value":4343480320},{"value":0},{"value":18446744073709550527},{"value":1026}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6125677264},"sp":{"value":6125677184},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}}},{"id":536280,"frames":[],"threadState":{"x":[{"value":6126252032},{"value":18435},{"value":6125715456},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6126252032},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620670984},"far":{"value":0}}},{"id":536298,"name":"com.apple.NSEventThread","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":129755256979456},{"value":0},{"value":129755256979456},{"value":2},{"value":4294967295},{"value":0},{"value":17179869184},{"value":0},{"value":2},{"value":0},{"value":0},{"value":30211},{"value":0},{"value":18446744073709551569},{"value":8466709096},{"value":0},{"value":4294967295},{"value":2},{"value":129755256979456},{"value":0},{"value":129755256979456},{"value":21592279046},{"value":6126821512},{"value":8589934592},{"value":18446744073709550527},{"value":4412409862}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6126821360},"sp":{"value":6126821280},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":516360,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":160,"imageIndex":7},{"imageOffset":510452,"symbol":"__CFRunLoopRun","symbolLocation":1188,"imageIndex":7},{"imageOffset":1372772,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":532,"imageIndex":7},{"imageOffset":1420460,"symbol":"_NSEventThread","symbolLocation":184,"imageIndex":9},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536360,"name":"HangWatcher","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":157603824926720},{"value":0},{"value":157603824926720},{"value":32},{"value":10000},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":36695},{"value":3},{"value":18446744073709551569},{"value":8466715888},{"value":0},{"value":10000},{"value":32},{"value":157603824926720},{"value":0},{"value":157603824926720},{"value":17179870466},{"value":6135246416},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6135245696},"sp":{"value":6135245616},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":23831636,"symbol":"ChromeMain","symbolLocation":23812244,"imageIndex":1},{"imageOffset":139717400,"symbol":"ChromeMain","symbolLocation":139698008,"imageIndex":1},{"imageOffset":139717608,"symbol":"ChromeMain","symbolLocation":139698216,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536362,"name":"PerfettoTrace","threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":1202598428960},{"value":1},{"value":0},{"value":0},{"value":0},{"value":0},{"value":1202598215936},{"value":88},{"value":1},{"value":1202593613824},{"value":232},{"value":80},{"value":104},{"value":369},{"value":3},{"value":0},{"value":1202592697352},{"value":1202598176800},{"value":1202592697088},{"value":9223372036854775807},{"value":39171},{"value":1},{"value":1202598428960},{"value":1202593613680},{"value":1},{"value":1}],"flavor":"ARM_THREAD_STATE64","lr":{"value":5096351568},"cpsr":{"value":536870912},"fp":{"value":6143667600},"sp":{"value":6143667264},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620461992},"far":{"value":0}},"frames":[{"imageOffset":52136,"symbol":"kevent64","symbolLocation":8,"imageIndex":12},{"imageOffset":14935888,"symbol":"ChromeMain","symbolLocation":14916496,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":29765748,"symbol":"ChromeMain","symbolLocation":29746356,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536367,"name":"ThreadPoolServiceThread","threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":1219771774368},{"value":6},{"value":0},{"value":0},{"value":42},{"value":0},{"value":1202598216224},{"value":88},{"value":38465533500},{"value":1202593615872},{"value":232},{"value":6152084904},{"value":8000},{"value":369},{"value":1},{"value":0},{"value":1202592697736},{"value":1202598178336},{"value":1202592697472},{"value":38466533608},{"value":8000},{"value":1},{"value":1219771774368},{"value":1202593615728},{"value":1},{"value":1}],"flavor":"ARM_THREAD_STATE64","lr":{"value":5096351568},"cpsr":{"value":536870912},"fp":{"value":6152088976},"sp":{"value":6152088640},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620461992},"far":{"value":0}},"frames":[{"imageOffset":52136,"symbol":"kevent64","symbolLocation":8,"imageIndex":12},{"imageOffset":14935888,"symbol":"ChromeMain","symbolLocation":14916496,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":61835312,"symbol":"ChromeMain","symbolLocation":61815920,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536368,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":4294967292},{"value":1219869745102},{"value":4},{"value":8},{"value":202},{"value":206},{"value":219},{"value":3},{"value":1},{"value":50},{"value":50},{"value":0},{"value":0},{"value":0},{"value":1},{"value":0},{"value":6620720912,"symbolLocation":0,"symbol":"_platform_memcmp"},{"value":1202591446528},{"value":0},{"value":1219950390144},{"value":1219869745088},{"value":1219869743368},{"value":0},{"value":25},{"value":25},{"value":1219869743376},{"value":1219869742768},{"value":1219869742721},{"value":1219869745089}],"flavor":"ARM_THREAD_STATE64","lr":{"value":5108392912},"cpsr":{"value":536870912},"fp":{"value":6160500640},"sp":{"value":6160500400},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":5108392912},"far":{"value":0}},"frames":[{"imageOffset":26977232,"symbol":"ChromeMain","symbolLocation":26957840,"imageIndex":1},{"imageOffset":26976048,"symbol":"ChromeMain","symbolLocation":26956656,"imageIndex":1},{"imageOffset":26975584,"symbol":"ChromeMain","symbolLocation":26956192,"imageIndex":1},{"imageOffset":62264276,"symbol":"ChromeMain","symbolLocation":62244884,"imageIndex":1},{"imageOffset":153888472,"symbol":"ChromeMain","symbolLocation":153869080,"imageIndex":1},{"imageOffset":32130280,"symbol":"ChromeMain","symbolLocation":32110888,"imageIndex":1},{"imageOffset":25460484,"symbol":"ChromeMain","symbolLocation":25441092,"imageIndex":1},{"imageOffset":107812392,"symbol":"ChromeMain","symbolLocation":107793000,"imageIndex":1},{"imageOffset":107816856,"symbol":"ChromeMain","symbolLocation":107797464,"imageIndex":1},{"imageOffset":107705540,"symbol":"ChromeMain","symbolLocation":107686148,"imageIndex":1},{"imageOffset":56600764,"symbol":"ChromeMain","symbolLocation":56581372,"imageIndex":1},{"imageOffset":58420132,"symbol":"ChromeMain","symbolLocation":58400740,"imageIndex":1},{"imageOffset":14751612,"symbol":"ChromeMain","symbolLocation":14732220,"imageIndex":1},{"imageOffset":14745036,"symbol":"ChromeMain","symbolLocation":14725644,"imageIndex":1},{"imageOffset":4351180,"symbol":"ChromeMain","symbolLocation":4331788,"imageIndex":1},{"imageOffset":3138168,"symbol":"ChromeMain","symbolLocation":3118776,"imageIndex":1},{"imageOffset":61898444,"symbol":"ChromeMain","symbolLocation":61879052,"imageIndex":1},{"imageOffset":6834436,"symbol":"ChromeMain","symbolLocation":6815044,"imageIndex":1},{"imageOffset":10794720,"symbol":"ChromeMain","symbolLocation":10775328,"imageIndex":1},{"imageOffset":10794380,"symbol":"ChromeMain","symbolLocation":10774988,"imageIndex":1},{"imageOffset":10791444,"symbol":"ChromeMain","symbolLocation":10772052,"imageIndex":1},{"imageOffset":10782920,"symbol":"ChromeMain","symbolLocation":10763528,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"triggered":true,"id":536369,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":0},{"value":1219989644992},{"value":12},{"value":6620719632},{"value":6168922048},{"value":16},{"value":2322229246694155107},{"value":0},{"value":0},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":1219989643772},{"value":1919907685},{"value":6620670276,"symbolLocation":0,"symbol":"pthread_mutex_unlock"},{"value":6168932352},{"value":0},{"value":2251},{"value":6168923024},{"value":6168923304},{"value":5325688832},{"value":2252},{"value":2},{"value":2252},{"value":0},{"value":6168923080},{"value":2160}],"flavor":"ARM_THREAD_STATE64","lr":{"value":5220985780},"cpsr":{"value":1610612736},"fp":{"value":6168923008},"sp":{"value":6168921936},"esr":{"value":4060086272,"description":"(Breakpoint) brk 0"},"pc":{"value":5220985996,"matchesCrashFrame":1},"far":{"value":0}},"frames":[{"imageOffset":139570316,"symbol":"ChromeMain","symbolLocation":139550924,"imageIndex":1},{"imageOffset":5320204,"symbol":"ChromeMain","symbolLocation":5300812,"imageIndex":1},{"imageOffset":139570500,"symbol":"ChromeMain","symbolLocation":139551108,"imageIndex":1},{"imageOffset":139570524,"symbol":"ChromeMain","symbolLocation":139551132,"imageIndex":1},{"imageOffset":139773776,"symbol":"ChromeMain","symbolLocation":139754384,"imageIndex":1},{"imageOffset":107892408,"symbol":"ChromeMain","symbolLocation":107873016,"imageIndex":1},{"imageOffset":90087876,"symbol":"ChromeMain","symbolLocation":90068484,"imageIndex":1},{"imageOffset":14744228,"symbol":"ChromeMain","symbolLocation":14724836,"imageIndex":1},{"imageOffset":4351180,"symbol":"ChromeMain","symbolLocation":4331788,"imageIndex":1},{"imageOffset":3138168,"symbol":"ChromeMain","symbolLocation":3118776,"imageIndex":1},{"imageOffset":61898444,"symbol":"ChromeMain","symbolLocation":61879052,"imageIndex":1},{"imageOffset":6834436,"symbol":"ChromeMain","symbolLocation":6815044,"imageIndex":1},{"imageOffset":10794720,"symbol":"ChromeMain","symbolLocation":10775328,"imageIndex":1},{"imageOffset":10794380,"symbol":"ChromeMain","symbolLocation":10774988,"imageIndex":1},{"imageOffset":10791444,"symbol":"ChromeMain","symbolLocation":10772052,"imageIndex":1},{"imageOffset":10782920,"symbol":"ChromeMain","symbolLocation":10763528,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536370,"name":"ThreadPoolBackgroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":188029373251584},{"value":0},{"value":188029373251584},{"value":32},{"value":60757},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":43779},{"value":120},{"value":18446744073709551569},{"value":1202591449600},{"value":0},{"value":60757},{"value":32},{"value":188029373251584},{"value":0},{"value":188029373251584},{"value":17179870466},{"value":6177353312},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6177352448},"sp":{"value":6177352368},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152260,"symbol":"ChromeMain","symbolLocation":24132868,"imageIndex":1},{"imageOffset":24151944,"symbol":"ChromeMain","symbolLocation":24132552,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536371,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":277141354708992},{"value":0},{"value":277141354708992},{"value":32},{"value":60392},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":64527},{"value":851002217},{"value":18446744073709551569},{"value":1202591451136},{"value":0},{"value":60392},{"value":32},{"value":277141354708992},{"value":0},{"value":277141354708992},{"value":17179870466},{"value":6185774688},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6185773824},"sp":{"value":6185773744},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536372,"name":"ThreadPoolBackgroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":191327908134912},{"value":0},{"value":191327908134912},{"value":32},{"value":60633},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":44547},{"value":8443504456,"symbolLocation":0,"symbol":"OBJC_CLASS_$___NSCFString"},{"value":18446744073709551569},{"value":8466714624},{"value":0},{"value":60633},{"value":32},{"value":191327908134912},{"value":0},{"value":191327908134912},{"value":17179870466},{"value":6194196064},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6194195200},"sp":{"value":6194195120},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152260,"symbol":"ChromeMain","symbolLocation":24132868,"imageIndex":1},{"imageOffset":24151944,"symbol":"ChromeMain","symbolLocation":24132552,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536373,"name":"Chrome_IOThread","threadState":{"x":[{"value":1},{"value":0},{"value":0},{"value":1219955631104},{"value":36},{"value":0},{"value":0},{"value":18446744073709551568},{"value":0},{"value":1202598216512},{"value":88},{"value":38465612000},{"value":990117889},{"value":5143218048,"symbolLocation":61782976,"symbol":"ChromeMain"},{"value":5143218048,"symbolLocation":61782976,"symbol":"ChromeMain"},{"value":0},{"value":369},{"value":1202591454208},{"value":0},{"value":1202592699656},{"value":1202598173728},{"value":1202592699392},{"value":38494460910},{"value":72057594037927935},{"value":1},{"value":1219856480768},{"value":1202593603440},{"value":1},{"value":1}],"flavor":"ARM_THREAD_STATE64","lr":{"value":5096351568},"cpsr":{"value":2147483648},"fp":{"value":6202617216},"sp":{"value":6202616880},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620461992},"far":{"value":0}},"frames":[{"imageOffset":52136,"symbol":"kevent64","symbolLocation":8,"imageIndex":12},{"imageOffset":14935888,"symbol":"ChromeMain","symbolLocation":14916496,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":60873880,"symbol":"ChromeMain","symbolLocation":60854488,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536374,"name":"MemoryInfra","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":200124001157120},{"value":0},{"value":200124001157120},{"value":32},{"value":11243},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":46595},{"value":112},{"value":18446744073709551569},{"value":3},{"value":0},{"value":11243},{"value":32},{"value":200124001157120},{"value":0},{"value":200124001157120},{"value":17179870466},{"value":6211038320},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6211037600},"sp":{"value":6211037520},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":23831636,"symbol":"ChromeMain","symbolLocation":23812244,"imageIndex":1},{"imageOffset":2945528,"symbol":"ChromeMain","symbolLocation":2926136,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":29765748,"symbol":"ChromeMain","symbolLocation":29746356,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536375,"name":"NetworkConfigWatcher","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":259497629057024},{"value":0},{"value":259497629057024},{"value":2},{"value":4294967295},{"value":0},{"value":17179869184},{"value":0},{"value":2},{"value":0},{"value":0},{"value":60419},{"value":0},{"value":18446744073709551569},{"value":8466709096},{"value":0},{"value":4294967295},{"value":2},{"value":259497629057024},{"value":0},{"value":259497629057024},{"value":21592279046},{"value":6219455912},{"value":8589934592},{"value":18446744073709550527},{"value":4412409862}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6219455760},"sp":{"value":6219455680},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":516360,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":160,"imageIndex":7},{"imageOffset":510452,"symbol":"__CFRunLoopRun","symbolLocation":1188,"imageIndex":7},{"imageOffset":1372772,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":532,"imageIndex":7},{"imageOffset":367668,"symbol":"-[NSRunLoop(NSRunLoop) runMode:beforeDate:]","symbolLocation":212,"imageIndex":14},{"imageOffset":41800056,"symbol":"ChromeMain","symbolLocation":41780664,"imageIndex":1},{"imageOffset":41799740,"symbol":"ChromeMain","symbolLocation":41780348,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":29765748,"symbol":"ChromeMain","symbolLocation":29746356,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536376,"name":"CrShutdownDetector","threadState":{"x":[{"value":4},{"value":0},{"value":4},{"value":6227882083},{"value":6227881400},{"value":18},{"value":0},{"value":0},{"value":18},{"value":8443421016,"symbolLocation":0,"symbol":"_current_pid"},{"value":8026668483491361347},{"value":1099511628034},{"value":16384},{"value":16383},{"value":160},{"value":160},{"value":3},{"value":8466715888},{"value":0},{"value":1219770792816},{"value":6227881788},{"value":0},{"value":4},{"value":5328390176},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":5197469980},"cpsr":{"value":1610612736},"fp":{"value":6227881840},"sp":{"value":6227881472},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620416284},"far":{"value":0}},"frames":[{"imageOffset":6428,"symbol":"read","symbolLocation":8,"imageIndex":12},{"imageOffset":116054300,"symbol":"ChromeMain","symbolLocation":116034908,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536378,"name":"ThreadPoolSingleThreadForegroundBlocking","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":205724638511104},{"value":0},{"value":205724638511104},{"value":32},{"value":60513},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":47899},{"value":96},{"value":18446744073709551569},{"value":1219777661952},{"value":0},{"value":60513},{"value":32},{"value":205724638511104},{"value":0},{"value":205724638511104},{"value":17179870466},{"value":6236302944},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6236302080},"sp":{"value":6236302000},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152400,"symbol":"ChromeMain","symbolLocation":24133008,"imageIndex":1},{"imageOffset":24151984,"symbol":"ChromeMain","symbolLocation":24132592,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536379,"name":"NetworkConfigWatcher","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":211119117434880},{"value":0},{"value":211119117434880},{"value":2},{"value":4294967295},{"value":0},{"value":17179869184},{"value":0},{"value":2},{"value":0},{"value":0},{"value":49155},{"value":0},{"value":18446744073709551569},{"value":8466709096},{"value":0},{"value":4294967295},{"value":2},{"value":211119117434880},{"value":0},{"value":211119117434880},{"value":21592279046},{"value":6244720040},{"value":8589934592},{"value":18446744073709550527},{"value":4412409862}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6244719888},"sp":{"value":6244719808},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":516360,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":160,"imageIndex":7},{"imageOffset":510452,"symbol":"__CFRunLoopRun","symbolLocation":1188,"imageIndex":7},{"imageOffset":1372772,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":532,"imageIndex":7},{"imageOffset":367668,"symbol":"-[NSRunLoop(NSRunLoop) runMode:beforeDate:]","symbolLocation":212,"imageIndex":14},{"imageOffset":41800056,"symbol":"ChromeMain","symbolLocation":41780664,"imageIndex":1},{"imageOffset":41799740,"symbol":"ChromeMain","symbolLocation":41780348,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":29765748,"symbol":"ChromeMain","symbolLocation":29746356,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536380,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":214417652318208},{"value":0},{"value":214417652318208},{"value":32},{"value":60395},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":49923},{"value":851002217},{"value":18446744073709551569},{"value":1219777671168},{"value":0},{"value":60395},{"value":32},{"value":214417652318208},{"value":0},{"value":214417652318208},{"value":17179870466},{"value":6253145696},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6253144832},"sp":{"value":6253144752},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536381,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":251801047662592},{"value":0},{"value":251801047662592},{"value":32},{"value":60572},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":58627},{"value":240},{"value":18446744073709551569},{"value":1219777669632},{"value":0},{"value":60572},{"value":32},{"value":251801047662592},{"value":0},{"value":251801047662592},{"value":17179870466},{"value":6261567072},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6261566208},"sp":{"value":6261566128},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536382,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":215517163945984},{"value":0},{"value":215517163945984},{"value":32},{"value":60572},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":50179},{"value":851002217},{"value":18446744073709551569},{"value":1219777675776},{"value":0},{"value":60572},{"value":32},{"value":215517163945984},{"value":0},{"value":215517163945984},{"value":17179870466},{"value":6269988448},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6269987584},"sp":{"value":6269987504},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536383,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":248502512779264},{"value":0},{"value":248502512779264},{"value":32},{"value":60696},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":57859},{"value":410117837255936},{"value":18446744073709551569},{"value":1219777672704},{"value":0},{"value":60696},{"value":32},{"value":248502512779264},{"value":0},{"value":248502512779264},{"value":17179870466},{"value":6278409824},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6278408960},"sp":{"value":6278408880},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536384,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":247403001151488},{"value":0},{"value":247403001151488},{"value":32},{"value":60696},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":57603},{"value":401321744231680},{"value":18446744073709551569},{"value":1219777674240},{"value":0},{"value":60696},{"value":32},{"value":247403001151488},{"value":0},{"value":247403001151488},{"value":17179870466},{"value":6286831200},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6286830336},"sp":{"value":6286830256},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536385,"name":"NetworkNotificationThreadMac","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":222114233712640},{"value":0},{"value":222114233712640},{"value":2},{"value":4294967295},{"value":0},{"value":17179869184},{"value":0},{"value":2},{"value":0},{"value":0},{"value":51715},{"value":0},{"value":18446744073709551569},{"value":8466709096},{"value":0},{"value":4294967295},{"value":2},{"value":222114233712640},{"value":0},{"value":222114233712640},{"value":21592279046},{"value":6295248296},{"value":8589934592},{"value":18446744073709550527},{"value":4412409862}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6295248144},"sp":{"value":6295248064},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":516360,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":160,"imageIndex":7},{"imageOffset":510452,"symbol":"__CFRunLoopRun","symbolLocation":1188,"imageIndex":7},{"imageOffset":1372772,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":532,"imageIndex":7},{"imageOffset":367668,"symbol":"-[NSRunLoop(NSRunLoop) runMode:beforeDate:]","symbolLocation":212,"imageIndex":14},{"imageOffset":41800056,"symbol":"ChromeMain","symbolLocation":41780664,"imageIndex":1},{"imageOffset":41799740,"symbol":"ChromeMain","symbolLocation":41780348,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":29765748,"symbol":"ChromeMain","symbolLocation":29746356,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536386,"name":"ThreadPoolSingleThreadForegroundBlocking","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":227611791851520},{"value":0},{"value":227611791851520},{"value":32},{"value":60392},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":52995},{"value":104},{"value":18446744073709551569},{"value":1219777681920},{"value":0},{"value":60392},{"value":32},{"value":227611791851520},{"value":0},{"value":227611791851520},{"value":17179870466},{"value":6303673952},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6303673088},"sp":{"value":6303673008},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152400,"symbol":"ChromeMain","symbolLocation":24133008,"imageIndex":1},{"imageOffset":24151984,"symbol":"ChromeMain","symbolLocation":24132592,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536388,"name":"CompositorTileWorker1","threadState":{"x":[{"value":0},{"value":1219810059296},{"value":1179541946688},{"value":6312081776},{"value":16},{"value":4},{"value":0},{"value":1219830734728},{"value":8443503816,"symbolLocation":0,"symbol":"OBJC_CLASS_$___NSCFType"},{"value":140737488355320},{"value":1219800316032},{"value":8443509184,"symbolLocation":0,"symbol":"__CFRuntimeClassTables"},{"value":16384},{"value":16383},{"value":4},{"value":0},{"value":8443503816,"symbolLocation":0,"symbol":"OBJC_CLASS_$___NSCFType"},{"value":8443503816,"symbolLocation":0,"symbol":"OBJC_CLASS_$___NSCFType"},{"value":0},{"value":1219810059296},{"value":1219810059304},{"value":1},{"value":1219849328928},{"value":1219832150016},{"value":6312082000},{"value":6312082000},{"value":6312081984},{"value":549755814016},{"value":1219810059296}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6621082216},"cpsr":{"value":1610612736},"fp":{"value":6312081920},"sp":{"value":6312081904},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6621082216},"far":{"value":0}},"frames":[{"imageOffset":131688,"symbol":"CFGetTypeID","symbolLocation":180,"imageIndex":7},{"imageOffset":330952,"symbol":"CGGlyphBuilderRelease","symbolLocation":44,"imageIndex":15},{"imageOffset":291136,"symbol":"draw_glyph_bitmaps","symbolLocation":888,"imageIndex":15},{"imageOffset":290040,"symbol":"ripc_DrawGlyphs","symbolLocation":1536,"imageIndex":15},{"imageOffset":287924,"symbol":"CGContextDelegateDrawGlyphs","symbolLocation":344,"imageIndex":15},{"imageOffset":4477936,"symbol":"draw_glyphs.18922","symbolLocation":540,"imageIndex":15},{"imageOffset":687044,"symbol":"invocation function for block in DrawGlyphsAtPositions(TFont const*, unsigned short const*, CGPoint const*, unsigned long, CGContext*, (anonymous namespace)::DrawGlyphsConfiguration const&)","symbolLocation":244,"imageIndex":16},{"imageOffset":656088,"symbol":"EnumerateOverlappingGlyphs(CGContext*, TFont const&, unsigned short const*, long, int, void (CFRange, bool) block_pointer)","symbolLocation":1380,"imageIndex":16},{"imageOffset":665576,"symbol":"DrawGlyphsAtPositions(TFont const*, unsigned short const*, CGPoint const*, unsigned long, CGContext*, (anonymous namespace)::DrawGlyphsConfiguration const&)","symbolLocation":3372,"imageIndex":16},{"imageOffset":279892,"symbol":"CTFontDrawGlyphs","symbolLocation":248,"imageIndex":16},{"imageOffset":24089140,"symbol":"ChromeMain","symbolLocation":24069748,"imageIndex":1},{"imageOffset":9928300,"symbol":"ChromeMain","symbolLocation":9908908,"imageIndex":1},{"imageOffset":9927988,"symbol":"ChromeMain","symbolLocation":9908596,"imageIndex":1},{"imageOffset":67062112,"symbol":"ChromeMain","symbolLocation":67042720,"imageIndex":1},{"imageOffset":3823428,"symbol":"ChromeMain","symbolLocation":3804036,"imageIndex":1},{"imageOffset":8654020,"symbol":"ChromeMain","symbolLocation":8634628,"imageIndex":1},{"imageOffset":77051192,"symbol":"ChromeMain","symbolLocation":77031800,"imageIndex":1},{"imageOffset":76929836,"symbol":"ChromeMain","symbolLocation":76910444,"imageIndex":1},{"imageOffset":5823700,"symbol":"ChromeMain","symbolLocation":5804308,"imageIndex":1},{"imageOffset":15408008,"symbol":"ChromeMain","symbolLocation":15388616,"imageIndex":1},{"imageOffset":15407400,"symbol":"ChromeMain","symbolLocation":15388008,"imageIndex":1},{"imageOffset":148198200,"symbol":"ChromeMain","symbolLocation":148178808,"imageIndex":1},{"imageOffset":156061380,"symbol":"ChromeMain","symbolLocation":156041988,"imageIndex":1},{"imageOffset":156061180,"symbol":"ChromeMain","symbolLocation":156041788,"imageIndex":1},{"imageOffset":156292916,"symbol":"ChromeMain","symbolLocation":156273524,"imageIndex":1},{"imageOffset":156295176,"symbol":"ChromeMain","symbolLocation":156275784,"imageIndex":1},{"imageOffset":9960388,"symbol":"ChromeMain","symbolLocation":9940996,"imageIndex":1},{"imageOffset":54944124,"symbol":"ChromeMain","symbolLocation":54924732,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536420,"name":"ThreadPoolSingleThreadSharedBackgroundBlocking","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":355258219888640},{"value":0},{"value":355258219888640},{"value":32},{"value":60800},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":82715},{"value":104},{"value":18446744073709551569},{"value":1219777684992},{"value":0},{"value":60800},{"value":32},{"value":355258219888640},{"value":0},{"value":355258219888640},{"value":17179870466},{"value":6320516704},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6320515840},"sp":{"value":6320515760},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152352,"symbol":"ChromeMain","symbolLocation":24132960,"imageIndex":1},{"imageOffset":24152004,"symbol":"ChromeMain","symbolLocation":24132612,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536421,"name":"NetworkConfigWatcher","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":312274187190272},{"value":0},{"value":312274187190272},{"value":2},{"value":4294967295},{"value":0},{"value":17179869184},{"value":0},{"value":2},{"value":0},{"value":0},{"value":72707},{"value":0},{"value":18446744073709551569},{"value":8466709096},{"value":0},{"value":4294967295},{"value":2},{"value":312274187190272},{"value":0},{"value":312274187190272},{"value":21592279046},{"value":6328933800},{"value":8589934592},{"value":18446744073709550527},{"value":4412409862}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6328933648},"sp":{"value":6328933568},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":516360,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":160,"imageIndex":7},{"imageOffset":510452,"symbol":"__CFRunLoopRun","symbolLocation":1188,"imageIndex":7},{"imageOffset":1372772,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":532,"imageIndex":7},{"imageOffset":367668,"symbol":"-[NSRunLoop(NSRunLoop) runMode:beforeDate:]","symbolLocation":212,"imageIndex":14},{"imageOffset":41800056,"symbol":"ChromeMain","symbolLocation":41780664,"imageIndex":1},{"imageOffset":41799740,"symbol":"ChromeMain","symbolLocation":41780348,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":29765748,"symbol":"ChromeMain","symbolLocation":29746356,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536425,"name":"ThreadPoolSingleThreadSharedForeground","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":342029720616960},{"value":0},{"value":342029720616960},{"value":32},{"value":60391},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":79635},{"value":112},{"value":18446744073709551569},{"value":1219777694208},{"value":0},{"value":60391},{"value":32},{"value":342029720616960},{"value":0},{"value":342029720616960},{"value":17179870466},{"value":6337359456},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6337358592},"sp":{"value":6337358512},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152304,"symbol":"ChromeMain","symbolLocation":24132912,"imageIndex":1},{"imageOffset":24151964,"symbol":"ChromeMain","symbolLocation":24132572,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536426,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":340930208989184},{"value":0},{"value":340930208989184},{"value":32},{"value":60696},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":79379},{"value":240},{"value":18446744073709551569},{"value":1219777692672},{"value":0},{"value":60696},{"value":32},{"value":340930208989184},{"value":0},{"value":340930208989184},{"value":17179870466},{"value":6345780832},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6345779968},"sp":{"value":6345779888},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536427,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":318922796564480},{"value":0},{"value":318922796564480},{"value":32},{"value":60696},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":74255},{"value":851002217},{"value":18446744073709551569},{"value":1219777695744},{"value":0},{"value":60696},{"value":32},{"value":318922796564480},{"value":0},{"value":318922796564480},{"value":17179870466},{"value":6354202208},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6354201344},"sp":{"value":6354201264},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536429,"name":"NetworkConfigWatcher","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":323269303468032},{"value":0},{"value":323269303468032},{"value":2},{"value":4294967295},{"value":0},{"value":17179869184},{"value":0},{"value":2},{"value":0},{"value":0},{"value":75267},{"value":0},{"value":18446744073709551569},{"value":8466709096},{"value":0},{"value":4294967295},{"value":2},{"value":323269303468032},{"value":0},{"value":323269303468032},{"value":21592279046},{"value":6362619304},{"value":8589934592},{"value":18446744073709550527},{"value":4412409862}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6362619152},"sp":{"value":6362619072},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":516360,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":160,"imageIndex":7},{"imageOffset":510452,"symbol":"__CFRunLoopRun","symbolLocation":1188,"imageIndex":7},{"imageOffset":1372772,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":532,"imageIndex":7},{"imageOffset":367668,"symbol":"-[NSRunLoop(NSRunLoop) runMode:beforeDate:]","symbolLocation":212,"imageIndex":14},{"imageOffset":41800056,"symbol":"ChromeMain","symbolLocation":41780664,"imageIndex":1},{"imageOffset":41799740,"symbol":"ChromeMain","symbolLocation":41780348,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":29765748,"symbol":"ChromeMain","symbolLocation":29746356,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536499,"frames":[],"threadState":{"x":[{"value":6363197440},{"value":161291},{"value":6362660864},{"value":6363196288},{"value":5193732},{"value":1},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6363196272},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620670984},"far":{"value":0}}},{"id":536506,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":540972605767680},{"value":0},{"value":540972605767680},{"value":32},{"value":60054},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":125955},{"value":240},{"value":18446744073709551569},{"value":1219777680384},{"value":0},{"value":60054},{"value":32},{"value":540972605767680},{"value":0},{"value":540972605767680},{"value":17179870466},{"value":6371618400},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6371617536},"sp":{"value":6371617456},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536507,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":539873094139904},{"value":0},{"value":539873094139904},{"value":32},{"value":60055},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":125699},{"value":240},{"value":18446744073709551569},{"value":1219777688064},{"value":0},{"value":60055},{"value":32},{"value":539873094139904},{"value":0},{"value":539873094139904},{"value":17179870466},{"value":6380039776},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6380038912},"sp":{"value":6380038832},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536508,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":536574559256576},{"value":0},{"value":536574559256576},{"value":32},{"value":60055},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":124931},{"value":240},{"value":18446744073709551569},{"value":1219777711104},{"value":0},{"value":60055},{"value":32},{"value":536574559256576},{"value":0},{"value":536574559256576},{"value":17179870466},{"value":6396882528},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6396881664},"sp":{"value":6396881584},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536509,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":535475047628800},{"value":0},{"value":535475047628800},{"value":32},{"value":60055},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":124675},{"value":240},{"value":18446744073709551569},{"value":1219777712640},{"value":0},{"value":60055},{"value":32},{"value":535475047628800},{"value":0},{"value":535475047628800},{"value":17179870466},{"value":6405303904},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6405303040},"sp":{"value":6405302960},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536510,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":384841954623488},{"value":0},{"value":384841954623488},{"value":32},{"value":60055},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":89603},{"value":368336395390720},{"value":18446744073709551569},{"value":1219777715712},{"value":0},{"value":60055},{"value":32},{"value":384841954623488},{"value":0},{"value":384841954623488},{"value":17179870466},{"value":6388461152},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6388460288},"sp":{"value":6388460208},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536511,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":388140489506816},{"value":0},{"value":388140489506816},{"value":32},{"value":60055},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":90371},{"value":240},{"value":18446744073709551569},{"value":1219777714176},{"value":0},{"value":60055},{"value":32},{"value":388140489506816},{"value":0},{"value":388140489506816},{"value":17179870466},{"value":6413725280},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6413724416},"sp":{"value":6413724336},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536513,"name":"CacheThread_BlockFile","threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":1219830030768},{"value":2},{"value":0},{"value":0},{"value":0},{"value":0},{"value":1219829732864},{"value":88},{"value":38462071875},{"value":72},{"value":1219828520192},{"value":5880},{"value":96},{"value":369},{"value":3},{"value":0},{"value":1219820698632},{"value":1219828520480},{"value":1219820698368},{"value":38491774940},{"value":92675},{"value":1},{"value":1219830030768},{"value":1219826488176},{"value":1},{"value":1}],"flavor":"ARM_THREAD_STATE64","lr":{"value":5096351568},"cpsr":{"value":536870912},"fp":{"value":6422146448},"sp":{"value":6422146112},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620461992},"far":{"value":0}},"frames":[{"imageOffset":52136,"symbol":"kevent64","symbolLocation":8,"imageIndex":12},{"imageOffset":14935888,"symbol":"ChromeMain","symbolLocation":14916496,"imageIndex":1},{"imageOffset":27018416,"symbol":"ChromeMain","symbolLocation":26999024,"imageIndex":1},{"imageOffset":27016692,"symbol":"ChromeMain","symbolLocation":26997300,"imageIndex":1},{"imageOffset":29765748,"symbol":"ChromeMain","symbolLocation":29746356,"imageIndex":1},{"imageOffset":29765088,"symbol":"ChromeMain","symbolLocation":29745696,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":536570,"frames":[],"threadState":{"x":[{"value":6422720512},{"value":161551},{"value":6422183936},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6422720512},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620670984},"far":{"value":0}}},{"id":536571,"frames":[],"threadState":{"x":[{"value":6423293952},{"value":0},{"value":6422757376},{"value":0},{"value":278532},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6423293952},"esr":{"value":0},"pc":{"value":6620670984},"far":{"value":0}}},{"id":537015,"name":"org.libusb.device-hotplug","threadState":{"x":[{"value":268451845},{"value":21592279046},{"value":8589934592},{"value":1078805590441984},{"value":0},{"value":1078805590441984},{"value":2},{"value":4294967295},{"value":0},{"value":17179869184},{"value":0},{"value":2},{"value":0},{"value":0},{"value":251179},{"value":0},{"value":18446744073709551569},{"value":6618537192,"symbolLocation":0,"symbol":"malloc"},{"value":0},{"value":4294967295},{"value":2},{"value":1078805590441984},{"value":0},{"value":1078805590441984},{"value":21592279046},{"value":6423863336},{"value":8589934592},{"value":18446744073709550527},{"value":4412409862}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6423863184},"sp":{"value":6423863104},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":516360,"symbol":"__CFRunLoopServiceMachPort","symbolLocation":160,"imageIndex":7},{"imageOffset":510452,"symbol":"__CFRunLoopRun","symbolLocation":1188,"imageIndex":7},{"imageOffset":1372772,"symbol":"_CFRunLoopRunSpecificWithOptions","symbolLocation":532,"imageIndex":7},{"imageOffset":994084,"symbol":"CFRunLoopRun","symbolLocation":64,"imageIndex":7},{"imageOffset":46256684,"symbol":"ChromeMain","symbolLocation":46237292,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":537016,"name":"UsbEventHandler","threadState":{"x":[{"value":4},{"value":0},{"value":60000},{"value":185859},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":60000},{"value":2},{"value":1},{"value":8443421088,"symbolLocation":0,"symbol":"vm_page_size"},{"value":0},{"value":160},{"value":230},{"value":8466715888},{"value":0},{"value":1219987237376},{"value":1219836103232},{"value":2},{"value":60},{"value":5329059840},{"value":0},{"value":1219987237720},{"value":1219987237712},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":5124673560},"cpsr":{"value":1610612736},"fp":{"value":6432288208},"sp":{"value":6432288128},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620448504},"far":{"value":0}},"frames":[{"imageOffset":38648,"symbol":"poll","symbolLocation":8,"imageIndex":12},{"imageOffset":43257880,"symbol":"ChromeMain","symbolLocation":43238488,"imageIndex":1},{"imageOffset":43257060,"symbol":"ChromeMain","symbolLocation":43237668,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":537017,"name":"ThreadPoolBackgroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":1059942094077952},{"value":0},{"value":1059942094077952},{"value":32},{"value":33000},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":246787},{"value":96},{"value":18446744073709551569},{"value":1219842725888},{"value":0},{"value":33000},{"value":32},{"value":1059942094077952},{"value":0},{"value":1059942094077952},{"value":17179870466},{"value":6440709728},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":6440708864},"sp":{"value":6440708784},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152260,"symbol":"ChromeMain","symbolLocation":24132868,"imageIndex":1},{"imageOffset":24151944,"symbol":"ChromeMain","symbolLocation":24132552,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]},{"id":537061,"name":"ThreadPoolForegroundWorker","threadState":{"x":[{"value":268451845},{"value":17179869442},{"value":0},{"value":804992835387392},{"value":0},{"value":804992835387392},{"value":32},{"value":33000},{"value":0},{"value":17179869184},{"value":32},{"value":0},{"value":0},{"value":0},{"value":187427},{"value":240},{"value":18446744073709551569},{"value":1219842702848},{"value":0},{"value":33000},{"value":32},{"value":804992835387392},{"value":0},{"value":804992835387392},{"value":17179870466},{"value":12893302368},{"value":0},{"value":18446744073709550527},{"value":1282}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6620489124},"cpsr":{"value":0},"fp":{"value":12893301504},"sp":{"value":12893301424},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6620412980},"far":{"value":0}},"frames":[{"imageOffset":3124,"symbol":"mach_msg2_trap","symbolLocation":8,"imageIndex":12},{"imageOffset":79268,"symbol":"mach_msg2_internal","symbolLocation":76,"imageIndex":12},{"imageOffset":39360,"symbol":"mach_msg_overwrite","symbolLocation":480,"imageIndex":12},{"imageOffset":4032,"symbol":"mach_msg","symbolLocation":24,"imageIndex":12},{"imageOffset":10784100,"symbol":"ChromeMain","symbolLocation":10764708,"imageIndex":1},{"imageOffset":24152064,"symbol":"ChromeMain","symbolLocation":24132672,"imageIndex":1},{"imageOffset":24151888,"symbol":"ChromeMain","symbolLocation":24132496,"imageIndex":1},{"imageOffset":19867928,"symbol":"ChromeMain","symbolLocation":19848536,"imageIndex":1},{"imageOffset":27736,"symbol":"_pthread_start","symbolLocation":136,"imageIndex":13},{"imageOffset":7196,"symbol":"thread_start","symbolLocation":8,"imageIndex":13}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4342906880,
+    "CFBundleShortVersionString" : "154.0.8037.97",
+    "CFBundleIdentifier" : "com.google.Chrome",
+    "size" : 16384,
+    "uuid" : "4c4c44cd-5555-3144-a1ed-b01bfec18669",
+    "path" : "\/Applications\/Google Chrome.app\/Contents\/MacOS\/Google Chrome",
+    "name" : "Google Chrome",
+    "CFBundleVersion" : "8037.97"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 5081415680,
+    "CFBundleShortVersionString" : "154.0.8037.97",
+    "CFBundleIdentifier" : "com.google.Chrome.framework",
+    "size" : 231292928,
+    "uuid" : "4c4c449a-5555-3144-a13c-6b119982016e",
+    "path" : "\/Applications\/Google Chrome.app\/Contents\/Frameworks\/Google Chrome Framework.framework\/Versions\/154.0.8037.97\/Google Chrome Framework",
+    "name" : "Google Chrome Framework",
+    "CFBundleVersion" : "8037.97"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4428480512,
+    "size" : 49152,
+    "uuid" : "690edff1-56be-3018-bec2-9f63287ceb2d",
+    "path" : "\/usr\/lib\/libobjc-trampolines.dylib",
+    "name" : "libobjc-trampolines.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4810506240,
+    "CFBundleShortVersionString" : "353.14",
+    "CFBundleIdentifier" : "com.apple.AGXMetalG17G",
+    "size" : 10207232,
+    "uuid" : "f14a06e5-32d7-31f1-85d4-587f20b4579b",
+    "path" : "\/System\/Library\/Extensions\/AGXMetalG17G.bundle\/Contents\/MacOS\/AGXMetalG17G",
+    "name" : "AGXMetalG17G",
+    "CFBundleVersion" : "353.14"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4918951936,
+    "size" : 17809408,
+    "uuid" : "4c4c440c-5555-3144-a146-8113fd5abdd4",
+    "path" : "\/Applications\/Google Chrome.app\/Contents\/Frameworks\/Google Chrome Framework.framework\/Versions\/154.0.8037.97\/Libraries\/liboptimization_guide_internal.dylib",
+    "name" : "liboptimization_guide_internal.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4880678912,
+    "CFBundleShortVersionString" : "3.0",
+    "CFBundleIdentifier" : "com.apple.security.csparser",
+    "size" : 114688,
+    "uuid" : "54d0f766-9081-3c48-a978-b372b0777944",
+    "path" : "\/System\/Library\/Frameworks\/Security.framework\/Versions\/A\/PlugIns\/csparser.bundle\/Contents\/MacOS\/csparser",
+    "name" : "csparser",
+    "CFBundleVersion" : "61901.160.44"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6620717056,
+    "size" : 35172,
+    "uuid" : "edb83a19-ec17-32de-9350-6145970a85d6",
+    "path" : "\/usr\/lib\/system\/libsystem_platform.dylib",
+    "name" : "libsystem_platform.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6620950528,
+    "CFBundleShortVersionString" : "6.9",
+    "CFBundleIdentifier" : "com.apple.CoreFoundation",
+    "size" : 5629376,
+    "uuid" : "9b672762-7b1f-30bc-96de-f176b372d66d",
+    "path" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/Versions\/A\/CoreFoundation",
+    "name" : "CoreFoundation",
+    "CFBundleVersion" : "5026.6.7"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6836609024,
+    "CFBundleShortVersionString" : "2.1.1",
+    "CFBundleIdentifier" : "com.apple.HIToolbox",
+    "size" : 3125536,
+    "uuid" : "38408482-ce3b-359e-9465-7feb4bb79b54",
+    "path" : "\/System\/Library\/Frameworks\/Carbon.framework\/Versions\/A\/Frameworks\/HIToolbox.framework\/Versions\/A\/HIToolbox",
+    "name" : "HIToolbox"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6692753408,
+    "CFBundleShortVersionString" : "6.9",
+    "CFBundleIdentifier" : "com.apple.AppKit",
+    "size" : 24261792,
+    "uuid" : "b6b4bdad-6428-3e64-8747-275700109b46",
+    "path" : "\/System\/Library\/Frameworks\/AppKit.framework\/Versions\/C\/AppKit",
+    "name" : "AppKit",
+    "CFBundleVersion" : "2685.70.101"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6616580096,
+    "size" : 734464,
+    "uuid" : "74e52480-c2bd-3c8d-812d-95fe2b74a096",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6620409856,
+    "size" : 250600,
+    "uuid" : "c6a4a4cb-92e6-3baf-aae0-e8306259209a",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6620663808,
+    "size" : 52028,
+    "uuid" : "a373f0b0-9880-326a-88b4-dd8be4e33072",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6646571008,
+    "CFBundleShortVersionString" : "6.9",
+    "CFBundleIdentifier" : "com.apple.Foundation",
+    "size" : 16661152,
+    "uuid" : "91dace39-fa28-3191-818d-1fcc6a0e615a",
+    "path" : "\/System\/Library\/Frameworks\/Foundation.framework\/Versions\/C\/Foundation",
+    "name" : "Foundation",
+    "CFBundleVersion" : "5026.6.7"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6735675392,
+    "CFBundleShortVersionString" : "2.0",
+    "CFBundleIdentifier" : "com.apple.CoreGraphics",
+    "size" : 7689728,
+    "uuid" : "38c8fbec-de88-33fe-b742-a192f22cc754",
+    "path" : "\/System\/Library\/Frameworks\/CoreGraphics.framework\/Versions\/A\/CoreGraphics",
+    "name" : "CoreGraphics",
+    "CFBundleVersion" : "1965.6.3"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6670131200,
+    "CFBundleShortVersionString" : "877.6.0.2",
+    "CFBundleIdentifier" : "com.apple.CoreText",
+    "size" : 2268576,
+    "uuid" : "b00fad17-3ab0-343a-8cd8-f188911d898a",
+    "path" : "\/System\/Library\/Frameworks\/CoreText.framework\/Versions\/A\/CoreText",
+    "name" : "CoreText",
+    "CFBundleVersion" : "877.6.0.2"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6618533888,
+    "size" : 328280,
+    "uuid" : "d969a907-3e43-3951-9365-8c2db3812e9d",
+    "path" : "\/usr\/lib\/system\/libsystem_malloc.dylib",
+    "name" : "libsystem_malloc.dylib"
+  }
+],
+  "sharedCache" : {
+  "base" : 6615449600,
+  "size" : 6010847232,
+  "uuid" : "f2e86c53-6052-388b-ba71-5a0c9b569413"
+},
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "name" : "ThreadPoolForegroundWorker"
+  }
+},
+  "logWritingSignature" : "bd20ccfe05641f4ad2d576f57fdf85c623aa338d",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 1,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "6425c75e4327780c10cc4252",
+      "factorPackIds" : [
+        "642600a457e7664b1698eb32"
+      ],
+      "deploymentId" : 240000004
+    },
+    {
+      "rolloutId" : "654439cdafbf5b61207873a9",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000004
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
+
+Model: Mac17,3, BootROM 18000.161.10, proc 10:4:6:0 processors, 16 GB, SMC 
+Graphics: Apple M5, Apple M5, Built-In
+Display: Color LCD, 2560 x 1664 Retina, Main, MirrorOff, Online
+Display: V247Y E, 1920 x 1080 (1080p FHD - Full High Definition), MirrorOff, Online
+Memory Module: LPDDR5, Samsung
+AirPort: chip id: 0x11 api 1.2 firmware [Rev 72.129.725 N1B1 devFused=0] phy [20.1.62.0], core80211 [324.129.733 N1_silicon_b ], Jul 31 2026 19:34:17 version XBS_BUILD_TAG GIT_DESCRIBE FWID chip id: 0x11 api 1.2 firmware [Rev 72.129.725 N1B1 devFused=0] phy [20.1.62.0], core80211 [324.129.733 N1_silicon_b ]
+IO80211_driverkit-1566.5 "IO80211_driverkit-1566.5" Jul 31 2026 19:08:25
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports
+Network Service: Wi-Fi, AirPort, en0
+Thunderbolt Bus: MacBook Air, Apple Inc.
+Thunderbolt Bus: MacBook Air, Apple Inc.

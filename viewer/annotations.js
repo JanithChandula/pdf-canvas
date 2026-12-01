@@ -1,3 +1,6 @@
+import { ruledRegionAt } from './page-layouts.js';
+import {croppedImagePlacement} from './image-crop.js';
+import {openImageCrop} from './image-crop-ui.js';
 // Interaction layer: pressure-aware ink on a per-page overlay canvas, a
 // stroke-level eraser, and drag/drop + paste images that can be moved and
 // resized. All committed geometry is stored in PDF user-space points (see
@@ -9,6 +12,7 @@ import {
   outlineToSvgPath,
   arrowGeometry,
   NOTE_LINE_HEIGHT,
+  NOTE_BASELINE,
   NOTE_FONT_CSS,
 } from './ink.js';
 import * as store from './store.js';
@@ -308,7 +312,7 @@ export function attachPageInteraction(pv, app) {
   };
 
   canvas.addEventListener('pointerdown', (e) => {
-    if (!pv.rendered || e.button !== 0) return;
+    if (app.mode==='view' || app.tool==='link' || !pv.rendered || e.button !== 0) return;
     e.preventDefault();
     try {
       canvas.setPointerCapture(e.pointerId);
@@ -568,6 +572,7 @@ export function initGlobalAnnotationListeners(app) {
       f.type.startsWith('image/')
     );
     if (!files.length || !app.pdf) return;
+    app.setMode?.('edit');
     const pv = pageAtPoint(app, e.clientX, e.clientY) || currentPage(app);
     if (!pv || !pv.rendered) return;
     const rect = pv.container.getBoundingClientRect();
@@ -619,7 +624,7 @@ export function initGlobalAnnotationListeners(app) {
   // Highlighter: a finished text selection becomes a highlight. The
   // setTimeout lets the browser finalize the selection after pointerup.
   document.addEventListener('pointerup', () => {
-    if (app.tool !== 'highlight') return;
+    if (app.mode==='view' || app.tool !== 'highlight') return;
     setTimeout(() => captureHighlight(app), 0);
   });
 }
@@ -630,6 +635,7 @@ export function initGlobalAnnotationListeners(app) {
  * picker and the paste handler.
  */
 export async function insertImageFiles(app, files) {
+  if(files.length)app.setMode?.('edit');
   const pv = currentPage(app);
   if (!pv || !pv.rendered) return;
   const cont = pv.container.getBoundingClientRect();
@@ -804,12 +810,23 @@ function createImageEl(pv, app, im) {
     app.scheduleSave();
   });
 
+  const crop = document.createElement('button');
+  crop.type='button';crop.className='img-crop';crop.title='Crop image';crop.setAttribute('aria-label','Crop image');
+  crop.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v15h15M3 6h15v15"/></svg><span>Crop</span>';
+  crop.addEventListener('pointerdown',event=>event.stopPropagation());
+  crop.addEventListener('click',async event=>{
+    event.stopPropagation();if(app.mode==='view' || crop.disabled)return;
+    crop.disabled=true;
+    try{await cropPageImage(pv,app,im);}catch(err){alert(err.message || 'Could not open this image for cropping.');}
+    finally{crop.disabled=false;}
+  });
+
   const handle = document.createElement('div');
   handle.className = 'img-handle';
 
   let mode = null; // { resize, startX, startY, left, top, w, h }
   el.addEventListener('pointerdown', (e) => {
-    if (e.target === del || e.button !== 0) return;
+    if (app.mode==='view' || e.target === del || e.target.closest('.img-crop') || e.button !== 0) return;
     // In text mode the click bubbles to the container and creates a note on
     // top of the image instead of dragging it.
     if (app.tool === 'text') return;
@@ -868,8 +885,30 @@ function createImageEl(pv, app, im) {
   el.addEventListener('pointercancel', commit);
   el.addEventListener('lostpointercapture', commit);
 
-  el.append(img, del, handle);
+  el.append(img, crop, del, handle);
   return el;
+}
+
+async function cropPageImage(pv,app,image) {
+  const fingerprint=app.fingerprint,originalId=image.id,key=pv.key;
+  const blob=await store.getImageBlob(fingerprint,originalId);
+  if(!blob)throw Error('The original image is unavailable. Try inserting it again.');
+  await openImageCrop(blob,async(cropped,box,source)=>{
+    const pd=app.doc?.pages[key],current=pd?.images.find(im=>im.id===originalId);
+    if(app.fingerprint!==fingerprint || !current)throw Error('This image is no longer available. Close the crop window and try again.');
+    const placement=croppedImagePlacement(pv.viewport,current,box,source);
+    const next={...current,id:uid(),...placement,cx:r2(placement.cx),cy:r2(placement.cy)};
+    // Keep the original asset for Undo. Only the cropped asset is referenced
+    // by the draft/project, so normal exports need no special clipping layer.
+    await store.saveImageBlob(fingerprint,next.id,cropped);
+    if(app.fingerprint!==fingerprint || app.doc?.pages[key]!==pd || !pd.images.includes(current))throw Error('The document changed. Close the crop window and try again.');
+    app.pushUndo({type:'image-crop',key,imageId:next.id,image:{...current}});
+    pd.images.splice(pd.images.indexOf(current),1,next);
+    const oldUrl=objectUrls.get(originalId);
+    if(oldUrl){URL.revokeObjectURL(oldUrl);objectUrls.delete(originalId);}
+    objectUrls.set(next.id,URL.createObjectURL(cropped));
+    rebuildImages(pv,app);armInsertedImage(app,pv,next.id);app.scheduleSave();
+  });
 }
 
 // ----------------------------------------------------------- text notes
@@ -1010,10 +1049,10 @@ function measureBox(pv) {
   return el;
 }
 
-function heightOfRuns(pv, runs, widthCss, fontPx) {
+function heightOfRuns(pv, runs, widthCss, fontPx, lineHeight=NOTE_LINE_HEIGHT) {
   const m = measureBox(pv);
   m.style.width = widthCss + 'px';
-  m.style.font = `${fontPx}px/${NOTE_LINE_HEIGHT} ${NOTE_FONT_CSS}`;
+  m.style.font = `${fontPx}px/${lineHeight} ${NOTE_FONT_CSS}`;
   setNoteContent(m, { runs });
   return m.offsetHeight;
 }
@@ -1022,16 +1061,16 @@ function heightOfRuns(pv, runs, widthCss, fontPx) {
  * Largest number of leading characters of `runs` that still fits in maxH,
  * snapped back to a word boundary so words are not cut in half.
  */
-function fitCharCount(pv, runs, widthCss, fontPx, maxH) {
+function fitCharCount(pv, runs, widthCss, fontPx, maxH, lineHeight=NOTE_LINE_HEIGHT) {
   const total = runsLength(runs);
   if (!total) return 0;
-  if (heightOfRuns(pv, runs, widthCss, fontPx) <= maxH) return total;
+  if (heightOfRuns(pv, runs, widthCss, fontPx,lineHeight) <= maxH) return total;
   let lo = 0;
   let hi = total;
   while (lo < hi) {
     const mid = Math.ceil((lo + hi) / 2);
     const [headRuns] = splitRunsAt(runs, mid);
-    if (heightOfRuns(pv, headRuns, widthCss, fontPx) <= maxH) lo = mid;
+    if (heightOfRuns(pv, headRuns, widthCss, fontPx,lineHeight) <= maxH) lo = mid;
     else hi = mid - 1;
   }
   const text = runsToText(runs);
@@ -1126,7 +1165,7 @@ export function reflowNote(app, pv, note) {
       fontPx * NOTE_LINE_HEIGHT,
       cursorPv.container.clientHeight - topCss - FLOW_BOTTOM_PAD
     );
-    const k = fitCharCount(cursorPv, rest, widthCss, fontPx, maxH);
+    const k = fitCharCount(cursorPv, rest, widthCss, fontPx, maxH, cursorNote.lineStep ? cursorNote.lineStep/cursorNote.size : NOTE_LINE_HEIGHT);
     const [fit, over] = splitRunsAt(rest, k);
     cursorNote.runs = fit;
     cursorNote.text = runsToText(fit);
@@ -1145,7 +1184,7 @@ export function reflowNote(app, pv, note) {
       cursorNote.flowNext = null;
       break;
     }
-    const nextPd = app.pageData(nextPv.num);
+    const nextPd = app.pageData(nextPv.key);
     const [nx, ny] = cssToPdf(
       nextPv.viewport,
       Math.max(GRIP_PAD_CSS, Math.min(headXCss, nextPv.container.clientWidth - 40)),
@@ -1155,11 +1194,12 @@ export function reflowNote(app, pv, note) {
       id: uid(),
       x: r2(nx),
       y: r2(ny),
-      w: cursorNote.w,
+      w: cursorNote.ruled ? Math.min(cursorNote.w,cssLenToPdf(nextPv.viewport,nextPv.container.clientWidth-Math.max(GRIP_PAD_CSS,Math.min(headXCss,nextPv.container.clientWidth-40))-10)) : cursorNote.w,
       size: cursorNote.size,
       color: cursorNote.color,
       text: '',
       runs: [],
+      lineStep:cursorNote.lineStep,
       flowPrev: cursorNote.id,
       flowNext: null,
     };
@@ -1197,17 +1237,44 @@ function reflowAndRefresh(app, pv, note) {
 /** In text mode, clicking empty page space creates a note at that point. */
 function attachNoteCreation(pv, app) {
   pv.container.addEventListener('pointerdown', (e) => {
-    if (app.tool !== 'text' || !pv.rendered || e.button !== 0) return;
-    // Clicking an IMAGE in text mode intentionally creates a note on top of
-    // it (images are the lowest layer); notes and controls stay excluded.
-    if (e.target.closest('.annot-note, .page-controls, .note-toolbar')) return;
+    if (app.mode==='view' || !pv.rendered || e.button !== 0) return;
+    if (e.target.closest('.annot-note, .page-controls, .note-toolbar, .page-insert, .page-bookmark, .page-remove')) return;
+    const rect = pv.container.getBoundingClientRect();
+    const cssX=e.clientX-rect.left,cssY=e.clientY-rect.top;
+    const pd=app.pageData(pv.key);
+    if(app.tool==='pan' || app.tool==='text'){
+      const hit=ruledRegionAt(pd.layout,pv.baseW,pv.baseH,pd.mL || 0,pd.mR || 0,cssX/app.scale-pv.baseW*(pd.mL || 0),cssY/app.scale);
+      if(hit){
+        e.preventDefault();e.stopPropagation();
+        focusRuledNote(pv,app,hit);return;
+      }
+    }
+    if(app.tool!=='text')return;
     e.preventDefault();
     // Don't let the document-level outside-click handler see this gesture and
     // immediately delete the empty note we're about to create.
     e.stopPropagation();
-    const rect = pv.container.getBoundingClientRect();
-    createNote(pv, app, e.clientX - rect.left, e.clientY - rect.top);
+    createNote(pv, app, cssX, cssY);
   });
+}
+
+function focusRuledNote(pv,app,hit){
+  const pd=app.pageData(pv.key);
+  let note=pd.notes.find(n=>n.ruled?.region===hit.region);
+  if(!note){
+    const size=Math.min(14,hit.spacing/NOTE_LINE_HEIGHT);
+    const baseline=NOTE_BASELINE*size+(hit.spacing-NOTE_LINE_HEIGHT*size)/2;
+    const [x,y]=cssToPdf(pv.viewport,(hit.x+pv.baseW*(pd.mL || 0))*app.scale,(hit.y-2-baseline)*app.scale);
+    note={id:uid(),x:r2(x),y:r2(y),w:r2(hit.width),size,color:app.penColor,text:'',runs:[],lineStep:hit.spacing,ruled:{region:hit.region,line:hit.line}};
+    pd.notes.push(note);app.pushUndo({type:'note-add',key:pv.key,noteId:note.id});rebuildNotes(pv,app);
+  }
+  app.setTool('text');
+  const el=pv.noteLayer.querySelector(`[data-note-id="${note.id}"]`);
+  if(el){
+    el.classList.add('editing');const text=el.querySelector('.note-text');setActiveNote({pv,app,note,el,text});text.focus();
+    const selection=window.getSelection(),range=document.createRange();range.selectNodeContents(text);range.collapse(false);selection.removeAllRanges();selection.addRange(range);
+  }
+  app.scheduleSave();
 }
 
 function createNote(pv, app, cssX, cssY) {
@@ -1289,7 +1356,7 @@ function removeNote(pv, app, note, withUndo) {
 
 function createNoteEl(pv, app, note) {
   const el = document.createElement('div');
-  el.className = 'annot-note';
+  el.className = 'annot-note' + (note.ruled ? ' ruled-note' : '');
   el.dataset.noteId = note.id;
   const [cx, cy] = pdfToCss(pv.viewport, note.x, note.y);
   el.style.left = cx + 'px';
@@ -1299,9 +1366,10 @@ function createNoteEl(pv, app, note) {
   text.className = 'note-text';
   // Rich (not plaintext-only) so ranges can be bolded. Paste is sanitised to
   // plain text below, so the only markup ever present is <b> and <br>.
-  text.contentEditable = 'true';
+  text.contentEditable = app.mode==='view'?'false':'true';
   text.spellcheck = false;
   text.style.font = `${pdfLenToCss(pv.viewport, note.size)}px/${NOTE_LINE_HEIGHT} ${NOTE_FONT_CSS}`;
+  if(note.ruled && note.lineStep)text.style.lineHeight=pdfLenToCss(pv.viewport,note.lineStep)+'px';
   text.style.color = note.color;
   setNoteContent(text, note);
 
@@ -1352,10 +1420,12 @@ function createNoteEl(pv, app, note) {
     if (files.length) insertImageFiles(app, files);
   });
   text.addEventListener('focus', () => {
+    if(app.mode==='view')return;
     el.classList.add('editing');
     setActiveNote(ctx);
   });
   text.addEventListener('blur', () => {
+    if(app.mode==='view')return;
     // Only leave edit mode; deletion of an empty note happens when the note
     // is truly deselected (clearActiveNote), so clicking a toolbar button
     // that steals focus won't discard a brand-new note.
@@ -1385,7 +1455,7 @@ function createNoteEl(pv, app, note) {
 
   let mode = null; // { resize, startX, startY, left, top, wCss }
   el.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
+    if (app.mode==='view' || e.button !== 0) return;
     // In text mode / while editing, a click on the text starts editing —
     // but the grip and width handle always take priority for move/resize.
     const onGrip = e.target.closest('.note-grip');
@@ -1399,7 +1469,7 @@ function createNoteEl(pv, app, note) {
       !onGrip &&
       !onHandle &&
       text.contains(e.target) &&
-      (app.tool === 'text' || el.classList.contains('editing'))
+      (note.ruled || app.tool === 'text' || el.classList.contains('editing'))
     ) {
       return;
     }
@@ -1469,12 +1539,14 @@ function createNoteEl(pv, app, note) {
 
   // Double-click edits from any tool.
   el.addEventListener('dblclick', () => {
+    if(app.mode==='view')return;
     el.classList.add('editing');
     setActiveNote(ctx);
     text.focus();
   });
 
-  el.append(text, grip, handle);
+  if(note.ruled){text.setAttribute('aria-label','Type on ruled lines');el.append(text);}
+  else el.append(text, grip, handle);
   return el;
 }
 
@@ -1605,8 +1677,14 @@ function updateBoldButtonState() {
 function changeActiveFont(delta) {
   if (!activeNote) return;
   const { pv, note, text, app } = activeNote;
-  const next = Math.min(96, Math.max(6, Math.round(note.size + delta)));
+  const next = Math.min(note.ruled && note.lineStep ? note.lineStep / NOTE_LINE_HEIGHT : 96, Math.max(6, Math.round(note.size + delta)));
   if (next === note.size) return;
+  if(note.ruled && note.lineStep){
+    const baseline=size=>NOTE_BASELINE*size+(note.lineStep-NOTE_LINE_HEIGHT*size)/2;
+    const [left,top]=pdfToCss(pv.viewport,note.x,note.y);
+    const newTop=top+pdfLenToCss(pv.viewport,baseline(note.size)-baseline(next));
+    const [x,y]=cssToPdf(pv.viewport,left,newTop);note.x=x;note.y=y;activeNote.el.style.top=newTop+'px';
+  }
   note.size = next;
   text.style.fontSize = pdfLenToCss(pv.viewport, note.size) + 'px';
   positionNoteToolbar();

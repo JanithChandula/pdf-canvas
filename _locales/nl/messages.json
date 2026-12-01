@@ -3,7 +3,40 @@
     "message": "PDF Note Taker"
   },
   "appDesc": {
-    "message": "Aantekeningen naast elke PDF. Verbreed de linker- of rechtermarge en schrijf, markeer, typ en teken — alles wordt in de PDF bewaard."
+    "message": "Aantekeningen naast elke PDF. Verbreed de linker- of rechtermarge en schrijf, markeer, typ en teken, alles wordt in de PDF bewaard."
+  },
+  "createPdf": {
+    "message": "PDF maken"
+  },
+  "blankPdfName": {
+    "message": "Documentnaam"
+  },
+  "blankPdfPages": {
+    "message": "Aantal pagina’s"
+  },
+  "blankPdfPaperSize": {
+    "message": "Papierformaat"
+  },
+  "blankPdfCustom": {
+    "message": "Aangepast"
+  },
+  "blankPdfWidth": {
+    "message": "Breedte (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Hoogte (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Cornell-notities"
+  },
+  "blankPdfPreview": {
+    "message": "Paginavoorbeeld"
+  },
+  "blankPdfCancel": {
+    "message": "Annuleren"
+  },
+  "createPdfFailed": {
+    "message": "Kan de PDF niet maken. Probeer het opnieuw."
   },
   "openPdf": {
     "message": "PDF openen"
@@ -48,25 +81,25 @@
     "message": "Pijl"
   },
   "toolArrowTitle": {
-    "message": "Pijl — sleep om iets aan te wijzen (A)"
+    "message": "Pijl: sleep om iets aan te wijzen (A)"
   },
   "toolBox": {
     "message": "Kader"
   },
   "toolBoxTitle": {
-    "message": "Kader — sleep een leeg rechthoekje; houd Shift ingedrukt voor een vierkant (R)"
+    "message": "Kader: sleep een leeg rechthoekje; houd Shift ingedrukt voor een vierkant (R)"
   },
   "toolHighlight": {
     "message": "Markeerstift"
   },
   "toolHighlightTitle": {
-    "message": "Markeerstift — selecteer tekst om te markeren (H)"
+    "message": "Markeerstift: selecteer tekst om te markeren (H)"
   },
   "toolText": {
     "message": "Tekstnotitie"
   },
   "toolTextTitle": {
-    "message": "Tekst — klik om een notitie te typen (T)"
+    "message": "Tekst: klik om een notitie te typen (T)"
   },
   "toolEraser": {
     "message": "Gum"
@@ -111,13 +144,22 @@
     "message": "Zet de annotaties vast in de PDF en slaat op in hetzelfde bestand (de eerste keer wordt mogelijk gevraagd waar)"
   },
   "draftTitle": {
-    "message": "Concept wordt automatisch opgeslagen — je annotaties blijven in deze browser bewaard terwijl je werkt"
+    "message": "Concept wordt automatisch opgeslagen: je annotaties blijven in deze browser bewaard terwijl je werkt"
   },
   "brandSub": {
     "message": "PDF-notities en -bewerking"
   },
   "brandHint": {
     "message": "…of open gewoon een willekeurige PDF-link."
+  },
+  "pdfRetryWithSession": {
+    "message": "Opnieuw proberen met je websitesessie"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Openen in browser"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "De pdf kon niet in de browser worden geopend."
   },
   "loadError": {
     "message": "Kan $1 niet laden ($2). Je kunt hierboven nog steeds een lokale kopie openen."
@@ -135,7 +177,7 @@
     "message": "Hoe zou je SidePDF beoordelen?"
   },
   "rateBody": {
-    "message": "Jouw beoordeling is waardevol voor ons. SidePDF is gratis — geen advertenties, geen account, geen betaalmuur. Een beoordeling is de belangrijkste manier waarop anderen het vinden."
+    "message": "Je beoordeling helpt anderen SidePDF te ontdekken en ondersteunt de gratis functies. Deel je eerlijke ervaring."
   },
   "rateSubmit": {
     "message": "Verzenden"
@@ -168,22 +210,22 @@
     "message": "Opgeslagen in $1"
   },
   "savedReload": {
-    "message": "Opgeslagen — laad het tabblad opnieuw om verder te gaan"
+    "message": "Opgeslagen: laad het tabblad opnieuw om verder te gaan"
   },
   "saveFailed": {
     "message": "Opslaan mislukt: $1"
   },
   "exportCharWarning": {
-    "message": "$1 notitie(s) bevatten $2-tekens ($3).\n\nDe PDF-indeling heeft voor elk schrift een ingesloten lettertype nodig, en deze extensie sluit alleen Latijn, Grieks en Cyrillisch in. Die tekens worden opgeslagen als ‘?’.\n\nAl het andere — inkt, markeringen, afbeeldingen en de rest van je tekst — blijft ongewijzigd.\n\nToch opslaan?"
+    "message": "$1 notitie(s) bevatten $2-tekens ($3).\n\nDe PDF-indeling heeft voor elk schrift een ingesloten lettertype nodig, en deze extensie sluit alleen Latijn, Grieks en Cyrillisch in. Die tekens worden opgeslagen als ‘?’.\n\nAl het andere (inkt, markeringen, afbeeldingen en de rest van je tekst) blijft ongewijzigd.\n\nToch opslaan?"
   },
   "addLeftMargin": {
-    "message": "Linkermarge toevoegen — lege ruimte voor notities"
+    "message": "Linkermarge toevoegen: lege ruimte voor notities"
   },
   "removeLeftMargin": {
     "message": "Linkermarge verwijderen"
   },
   "addRightMargin": {
-    "message": "Rechtermarge toevoegen — lege ruimte voor notities"
+    "message": "Rechtermarge toevoegen: lege ruimte voor notities"
   },
   "removeRightMargin": {
     "message": "Rechtermarge verwijderen"
@@ -246,7 +288,7 @@
     "message": "Welkom bij SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Schrijf, markeer en typ op elke PDF — en sla alles op in het bestand zelf. Hier is een rondleiding van 30 seconden."
+    "message": "Schrijf, markeer en typ op elke PDF, en sla alles op in het bestand zelf. Hier is een rondleiding van 30 seconden."
   },
   "tourOpenTitle": {
     "message": "Open een PDF om te beginnen"
@@ -279,7 +321,7 @@
     "message": "Afbeeldingen toevoegen"
   },
   "tourImagesBody": {
-    "message": "Voeg schermafbeeldingen of diagrammen toe met de afbeeldingsknop, of sleep ze op de pagina."
+    "message": "Voeg schermafbeeldingen of diagrammen toe met de afbeeldingsknop, of sleep ze op de pagina. Je kunt ook een afbeelding kopiëren met Ctrl+C en op de pagina plakken met Ctrl+V (Cmd+C en Cmd+V op een Mac)."
   },
   "tourSaveTitle": {
     "message": "Opslaan in de PDF"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "Vind elk woord in de PDF en in je eigen notities. Sneltoets: Ctrl+F (Cmd+F op een Mac)."
+  },
+  "whatsNewTitle": {
+    "message": "Wat is er nieuw?"
+  },
+  "whatsNewClose": {
+    "message": "Updates sluiten"
   }
 }

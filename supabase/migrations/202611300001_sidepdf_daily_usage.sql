@@ -1,0 +1,1 @@
+-- Historical migration ID retained for databases that applied daily usage reporting.

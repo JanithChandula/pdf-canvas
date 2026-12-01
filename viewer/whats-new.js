@@ -1,0 +1,137 @@
+import { proUpgradeUrl } from './pro-promotion.js';
+// One compact release tour per installed version. The marker is shared by
+// all viewer tabs; fresh installs get the normal onboarding instead.
+
+const KEY = 'pdfnt.whatsNew.version';
+const PRO_LAUNCH_KEY = 'pdfnt.proLaunch.v1';
+let active = false;
+export const whatsNewBusy = () => active;
+
+export function shouldShowRelease(previous, version, onboarded, proSeen = false) {
+  return Boolean(version && (previous !== version || !proSeen) && (previous || onboarded));
+}
+
+export async function initWhatsNew() {
+  const version = globalThis.chrome?.runtime?.getManifest?.().version;
+  if (!version) return; // dev server is not an installed update
+  if (document.visibilityState === 'hidden') {
+    document.addEventListener('visibilitychange', function onVisible() {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', onVisible);
+      void initWhatsNew();
+    });
+    return;
+  }
+  const claim = () => {
+    try {
+      const previous = localStorage.getItem(KEY);
+      const onboarded = !!localStorage.getItem('pdfnt.onboarded.v1');
+      const proSeen = !!localStorage.getItem(PRO_LAUNCH_KEY);
+      // Record fresh installs too, without competing with their welcome tour.
+      if (!shouldShowRelease(previous, version, onboarded, proSeen)) {
+        localStorage.setItem(KEY, version);
+        if(!previous && !onboarded)localStorage.setItem(PRO_LAUNCH_KEY,'1');
+        return;
+      }
+      if (!onboarded) return; // unfinished onboarding takes priority
+      showRelease(version);
+      localStorage.setItem(PRO_LAUNCH_KEY,'1');
+      localStorage.setItem(KEY, version); // closing early also counts as seen
+    } catch {
+      // Disabled storage must not cause a popup on every open.
+    }
+  };
+  if (navigator.locks) await navigator.locks.request(KEY, claim);
+  else claim();
+}
+
+export const RELEASE_SLIDES = [
+  {feature:'Notebook library',name:'Notebook Library',title:'Every source. One notebook.',
+    body:'Give each course or topic a home for videos, PDF pages and your own notes.',
+    benefits:['Find your notebooks by name and pick up where you left off.','Import existing .sidepdf notebooks. A free example is ready to explore.'],
+    art:'notebook-pro-hero-centered-arrow.png'},
+  {feature:'Video Notes',name:'Video Notes',title:'Keep the moment. Add your thinking.',
+    body:'Capture a video frame as an editable page, with room for your explanation.',
+    benefits:['Add notes, drawings and highlights beside each capture.','Click a compact timestamp to return to that moment in the video.'],
+    art:'notebook-pro-hero-centered-arrow.png'},
+  {feature:'Video Notes',placement:'update_slideshow_slide_scanning',name:'Video Slides',title:'Turn a lesson into study pages.',
+    body:'Scan a recorded video for distinct slides, then choose the ones worth keeping.',
+    benefits:['Review thumbnails and leave unwanted frames behind.','Add slides to an existing notebook, edit them or save a PDF.'],
+    art:'video-slides-hero.png'},
+  {feature:'Editable projects',name:'Editable Projects',title:'Your notes can keep evolving.',
+    body:'Save a portable .sidepdf project and reopen it with your work still editable.',
+    benefits:['Revise text, move images and adjust drawings after reopening.','Keep an editable original alongside the PDF you share.'],
+    art:'editable-project-hero.png'},
+  {feature:'Page layouts',name:'Reusable Layouts',title:'A little structure. More clarity.',
+    body:'Make space for better notes with Cornell, lined, graph and screenshot layouts.',
+    benefits:['Choose spacing, colours and margins for selected pages.','Save your own templates and reuse them across your notes.'],
+    art:'page-layouts-pro-hero.png'},
+  {feature:'Favourite colours',name:'Favourite Colours',title:'Keep your whole palette handy.',
+    body:'Save unlimited favourite colours and switch between them in one click.',
+    benefits:['Use saved colours across pen, arrow, box and text tools.','Free keeps the mixer, two recent colours, red, blue, green and one custom favourite.'],
+    art:'drawing-favourites-pro-hero.png'},
+  {feature:'Favourite sizes',name:'Favourite Sizes',title:'Every stroke, just your size.',
+    body:'Save unlimited favourite sizes for the way you draw and annotate.',
+    benefits:['Keep separate size favourites for the pen, arrow and box.','Free includes basic sizes and one custom favourite per drawing tool.'],
+    art:'drawing-favourites-pro-hero.png'},
+  {feature:'general',name:'Toolbar Themes',free:true,title:'Make SidePDF feel like yours.',
+    body:'A little colour for your workspace. Themes are free for everyone.',
+    benefits:['Explore seasonal palettes, including the new Christmas theme.','Choose button colours and patterns, from flowers to snowflakes.'],
+    art:'drawing-favourites-pro-hero.png'},
+];
+
+export function showRelease(version) {
+  if(active)return;
+  const dialog=document.createElement('dialog');
+  dialog.className='whats-new release-tour';
+  dialog.setAttribute('aria-labelledby','whats-new-title');
+  dialog.innerHTML=`<div class="wn-heading"><span class="wn-version"></span><button class="wn-close" type="button" aria-label="Close update tour">×</button></div>
+    <section class="release-slide" aria-roledescription="slide"><div class="release-hero"><div><p class="release-feature"></p><h2 id="whats-new-title"></h2><p class="release-copy"></p></div><img class="release-art" alt="" width="180" height="180"></div><ul class="release-benefits"></ul></section>
+    <div class="release-progress"><div class="release-dots" role="group" aria-label="Tour slides"></div><span class="wn-count" aria-live="polite" aria-atomic="true"></span></div>
+    <footer><a class="release-upgrade" target="_blank" rel="noopener noreferrer">Explore Pro ↗</a><div class="release-navigation"><button class="wn-back" type="button">Back</button><button class="wn-next" type="button">Next →</button></div></footer>`;
+  const get=selector=>dialog.querySelector(selector),dots=get('.release-dots');
+  let index=0,pro=false;
+  get('.wn-version').textContent='What’s new in SidePDF · '+version;
+  function render(){
+    const slide=RELEASE_SLIDES[index];
+    get('.release-feature').textContent=slide.name+' / '+(slide.free?'Free':'SidePDF Pro');
+    get('#whats-new-title').textContent=slide.title;
+    get('.release-copy').textContent=slide.body;
+    get('.release-art').src=new URL('./assets/'+slide.art,import.meta.url).href;
+    const list=get('.release-benefits');list.replaceChildren();
+    for(const benefit of slide.benefits){const li=document.createElement('li');li.textContent=benefit;list.append(li);}
+    get('.release-slide').setAttribute('aria-label',slide.name+', slide '+(index+1)+' of '+RELEASE_SLIDES.length);
+    get('.wn-count').textContent=(index+1)+' of '+RELEASE_SLIDES.length;
+    get('.wn-back').disabled=index===0;
+    get('.wn-next').textContent=index===RELEASE_SLIDES.length-1?'Done':'Next →';
+    const upgrade=get('.release-upgrade');upgrade.hidden=pro || index!==RELEASE_SLIDES.length-1;
+    upgrade.textContent='Explore Pro ↗';
+    upgrade.href=proUpgradeUrl(slide.feature,slide.placement || 'update_slideshow');
+    [...dots.children].forEach((dot,i)=>{
+      if(i===index)dot.setAttribute('aria-current','step');else dot.removeAttribute('aria-current');
+    });
+  }
+  for(const [i,slide] of RELEASE_SLIDES.entries()){
+    const dot=document.createElement('button');dot.type='button';dot.className='release-dot';
+    dot.setAttribute('aria-label','Go to slide '+(i+1)+': '+slide.name);
+    dot.onclick=()=>{index=i;render();};dots.append(dot);
+  }
+  const close=()=>dialog.close();
+  get('.wn-close').onclick=close;
+  get('.wn-back').onclick=()=>{if(index>0){index--;render();}};
+  get('.wn-next').onclick=()=>{if(index===RELEASE_SLIDES.length-1)close();else{index++;render();}};
+  get('.release-upgrade').onclick=close;
+  dialog.addEventListener('keydown',event=>{
+    event.stopPropagation();
+    if(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)return;
+    const direction=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0;
+    if(direction){event.preventDefault();index=Math.max(0,Math.min(RELEASE_SLIDES.length-1,index+direction));render();}
+  });
+  dialog.addEventListener('close',()=>{active=false;dialog.remove();},{once:true});
+  render();document.body.append(dialog);dialog.showModal();active=true;
+  // Subscribers get the same tour, with no upgrade links.
+  globalThis.chrome?.runtime?.sendMessage?.({type:'video-settings-get'})?.then(state=>{
+    if(!state?.pro)return;
+    pro=true;render();
+  }).catch(()=>{});
+}

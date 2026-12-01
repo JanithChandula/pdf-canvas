@@ -1,9 +1,42 @@
 {
   "appName": {
-    "message": "PDF Note Taker"
+    "message": "SidePDF - PDF Editor, Note Taker & Annotator"
   },
   "appDesc": {
-    "message": "Take notes beside any PDF. Widen the left or right margin, then handwrite, highlight, type and draw — all saved into the PDF."
+    "message": "PDF editor for margin notes: add space beside pages, highlight text, write notes, draw and insert images. Save annotations to PDF."
+  },
+  "createPdf": {
+    "message": "Create PDF"
+  },
+  "blankPdfName": {
+    "message": "Document name"
+  },
+  "blankPdfPages": {
+    "message": "Number of pages"
+  },
+  "blankPdfPaperSize": {
+    "message": "Paper size"
+  },
+  "blankPdfCustom": {
+    "message": "Custom"
+  },
+  "blankPdfWidth": {
+    "message": "Width (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Height (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Cornell notes"
+  },
+  "blankPdfPreview": {
+    "message": "Page preview"
+  },
+  "blankPdfCancel": {
+    "message": "Cancel"
+  },
+  "createPdfFailed": {
+    "message": "Could not create the PDF. Please try again."
   },
   "openPdf": {
     "message": "Open PDF"
@@ -48,25 +81,25 @@
     "message": "Arrow"
   },
   "toolArrowTitle": {
-    "message": "Arrow — drag to point at something (A)"
+    "message": "Arrow: drag to point at something (A)"
   },
   "toolBox": {
     "message": "Box"
   },
   "toolBoxTitle": {
-    "message": "Box — drag a hollow rectangle; hold Shift for a square (R)"
+    "message": "Box: drag a hollow rectangle; hold Shift for a square (R)"
   },
   "toolHighlight": {
     "message": "Highlighter"
   },
   "toolHighlightTitle": {
-    "message": "Highlighter — select text to highlight (H)"
+    "message": "Highlighter: select text to highlight (H)"
   },
   "toolText": {
     "message": "Text note"
   },
   "toolTextTitle": {
-    "message": "Text — click to type a note (T)"
+    "message": "Text: click to type a note (T)"
   },
   "toolEraser": {
     "message": "Eraser"
@@ -111,13 +144,22 @@
     "message": "Bake annotations into the PDF and save it back to the same file (first save may ask where)"
   },
   "draftTitle": {
-    "message": "Draft autosave — your annotations are stored in this browser as you work"
+    "message": "Your annotations are saved automatically in this browser as you work"
   },
   "brandSub": {
     "message": "PDF Note Taker & Editor"
   },
   "brandHint": {
     "message": "…or just navigate to any PDF link."
+  },
+  "pdfRetryWithSession": {
+    "message": "Retry with site sign-in"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Open in browser"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "Could not open the PDF in the browser."
   },
   "loadError": {
     "message": "Could not load $url$ ($reason$). You can still open a local copy above.",
@@ -145,7 +187,7 @@
     "message": "How would you rate SidePDF?"
   },
   "rateBody": {
-    "message": "Your review is valuable to us. SidePDF is free — no ads, no account, no paywall. A review is the main way other people find it."
+    "message": "Your review helps others discover SidePDF and supports its free tools. Share your honest experience."
   },
   "rateSubmit": {
     "message": "Submit"
@@ -190,7 +232,7 @@
     }
   },
   "savedReload": {
-    "message": "Saved — reload the tab to continue"
+    "message": "Saved. Reload the tab to continue."
   },
   "saveFailed": {
     "message": "Save failed: $reason$",
@@ -202,7 +244,7 @@
     }
   },
   "exportCharWarning": {
-    "message": "$count$ note(s) contain $scripts$ characters ($sample$).\n\nThe PDF format needs an embedded font for each script, and this extension only embeds Latin, Greek and Cyrillic. Those characters will be saved as \"?\".\n\nEverything else — ink, highlights, images, and the rest of your text — is unaffected.\n\nSave anyway?",
+    "message": "$count$ note(s) contain $scripts$ characters ($sample$).\n\nThe PDF format needs an embedded font for each script, and this extension only embeds Latin, Greek and Cyrillic. Those characters will be saved as \"?\".\n\nInk, highlights, images and the rest of your text are unaffected.\n\nSave anyway?",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -219,13 +261,13 @@
     }
   },
   "addLeftMargin": {
-    "message": "Add left margin — blank space for notes"
+    "message": "Add left margin for notes"
   },
   "removeLeftMargin": {
     "message": "Remove left margin"
   },
   "addRightMargin": {
-    "message": "Add right margin — blank space for notes"
+    "message": "Add right margin for notes"
   },
   "removeRightMargin": {
     "message": "Remove right margin"
@@ -298,7 +340,7 @@
     "message": "Welcome to SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Handwrite, highlight and type on any PDF — then save it all back into the file. Here's a 30-second tour."
+    "message": "Handwrite, highlight and type on any PDF, then save your changes to the file. Here's a 30-second tour."
   },
   "tourOpenTitle": {
     "message": "Open a PDF to begin"
@@ -331,7 +373,7 @@
     "message": "Add images"
   },
   "tourImagesBody": {
-    "message": "Insert screenshots or diagrams with the image button — or just drag and drop them onto the page."
+    "message": "Insert screenshots or diagrams with the image button, or drag and drop them onto the page. You can also copy an image with Ctrl+C and paste it onto the page with Ctrl+V (Cmd+C and Cmd+V on a Mac)."
   },
   "tourSaveTitle": {
     "message": "Save into the PDF"
@@ -403,7 +445,7 @@
     }
   },
   "saveRestricted": {
-    "message": "This PDF has editing restrictions set by its author, so SidePDF can’t save your notes into it. Your notes are safe — they stay in this browser as a draft."
+    "message": "This PDF has editing restrictions set by its author, so SidePDF can’t save your notes into it. Your notes remain safe in this browser as a draft."
   },
   "tourBookmarksTitle": {
     "message": "Bookmark your pages"
@@ -483,5 +525,11 @@
   },
   "tourSearchBody": {
     "message": "Find any word in the PDF and in your own notes. Shortcut: Ctrl+F (Cmd+F on a Mac)."
+  },
+  "whatsNewTitle": {
+    "message": "What's new"
+  },
+  "whatsNewClose": {
+    "message": "Close updates"
   }
 }

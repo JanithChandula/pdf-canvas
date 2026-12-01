@@ -3,7 +3,40 @@
     "message": "PDF Note Taker"
   },
   "appDesc": {
-    "message": "Buat catatan di samping PDF apa pun. Lebarkan margin kiri atau kanan, lalu tulis tangan, sorot, dan gambar — semua tersimpan ke PDF."
+    "message": "Buat catatan di samping PDF apa pun. Lebarkan margin kiri atau kanan, lalu tulis tangan, sorot, dan gambar, semua tersimpan ke PDF."
+  },
+  "createPdf": {
+    "message": "Buat PDF"
+  },
+  "blankPdfName": {
+    "message": "Nama dokumen"
+  },
+  "blankPdfPages": {
+    "message": "Jumlah halaman"
+  },
+  "blankPdfPaperSize": {
+    "message": "Ukuran kertas"
+  },
+  "blankPdfCustom": {
+    "message": "Kustom"
+  },
+  "blankPdfWidth": {
+    "message": "Lebar (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Tinggi (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Catatan Cornell"
+  },
+  "blankPdfPreview": {
+    "message": "Pratinjau halaman"
+  },
+  "blankPdfCancel": {
+    "message": "Batal"
+  },
+  "createPdfFailed": {
+    "message": "PDF tidak dapat dibuat. Coba lagi."
   },
   "openPdf": {
     "message": "Buka PDF"
@@ -48,25 +81,25 @@
     "message": "Panah"
   },
   "toolArrowTitle": {
-    "message": "Panah — seret untuk menunjuk sesuatu (A)"
+    "message": "Panah: seret untuk menunjuk sesuatu (A)"
   },
   "toolBox": {
     "message": "Kotak"
   },
   "toolBoxTitle": {
-    "message": "Kotak — seret untuk membuat persegi panjang berongga; tahan Shift untuk persegi (R)"
+    "message": "Kotak: seret untuk membuat persegi panjang berongga; tahan Shift untuk persegi (R)"
   },
   "toolHighlight": {
     "message": "Stabilo"
   },
   "toolHighlightTitle": {
-    "message": "Stabilo — pilih teks untuk menyorotnya (H)"
+    "message": "Stabilo: pilih teks untuk menyorotnya (H)"
   },
   "toolText": {
     "message": "Catatan teks"
   },
   "toolTextTitle": {
-    "message": "Teks — klik untuk mengetik catatan (T)"
+    "message": "Teks: klik untuk mengetik catatan (T)"
   },
   "toolEraser": {
     "message": "Penghapus"
@@ -111,13 +144,22 @@
     "message": "Menyatukan anotasi ke dalam PDF dan menyimpannya ke berkas yang sama (penyimpanan pertama mungkin menanyakan lokasi)"
   },
   "draftTitle": {
-    "message": "Draf tersimpan otomatis — anotasi Anda disimpan di peramban ini selama Anda bekerja"
+    "message": "Draf tersimpan otomatis: anotasi Anda disimpan di peramban ini selama Anda bekerja"
   },
   "brandSub": {
     "message": "Catatan & Editor PDF"
   },
   "brandHint": {
     "message": "…atau cukup buka tautan PDF mana pun."
+  },
+  "pdfRetryWithSession": {
+    "message": "Coba lagi dengan sesi masuk situs"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Buka di browser"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "PDF tidak dapat dibuka di browser."
   },
   "loadError": {
     "message": "Tidak dapat memuat $1 ($2). Anda masih bisa membuka salinan lokal di atas."
@@ -135,7 +177,7 @@
     "message": "Bagaimana penilaian Anda untuk SidePDF?"
   },
   "rateBody": {
-    "message": "Ulasan Anda sangat berarti bagi kami. SidePDF gratis — tanpa iklan, tanpa akun, tanpa paywall. Ulasan adalah cara utama orang lain menemukannya."
+    "message": "Ulasan Anda membantu orang lain menemukan SidePDF dan mendukung alat gratisnya. Bagikan pengalaman Anda dengan jujur."
   },
   "rateSubmit": {
     "message": "Kirim"
@@ -168,22 +210,22 @@
     "message": "Disimpan ke $1"
   },
   "savedReload": {
-    "message": "Tersimpan — muat ulang tab untuk melanjutkan"
+    "message": "Tersimpan: muat ulang tab untuk melanjutkan"
   },
   "saveFailed": {
     "message": "Gagal menyimpan: $1"
   },
   "exportCharWarning": {
-    "message": "$1 catatan berisi karakter $2 ($3).\n\nFormat PDF memerlukan font tertanam untuk setiap aksara, dan ekstensi ini hanya menanamkan Latin, Yunani, dan Sirilik. Karakter tersebut akan disimpan sebagai “?”.\n\nSelebihnya — tinta, sorotan, gambar, dan sisa teks Anda — tidak terpengaruh.\n\nTetap simpan?"
+    "message": "$1 catatan berisi karakter $2 ($3).\n\nFormat PDF memerlukan font tertanam untuk setiap aksara, dan ekstensi ini hanya menanamkan Latin, Yunani, dan Sirilik. Karakter tersebut akan disimpan sebagai “?”.\n\nSelebihnya (tinta, sorotan, gambar, dan sisa teks Anda) tidak terpengaruh.\n\nTetap simpan?"
   },
   "addLeftMargin": {
-    "message": "Tambah margin kiri — ruang kosong untuk catatan"
+    "message": "Tambah margin kiri: ruang kosong untuk catatan"
   },
   "removeLeftMargin": {
     "message": "Hapus margin kiri"
   },
   "addRightMargin": {
-    "message": "Tambah margin kanan — ruang kosong untuk catatan"
+    "message": "Tambah margin kanan: ruang kosong untuk catatan"
   },
   "removeRightMargin": {
     "message": "Hapus margin kanan"
@@ -246,7 +288,7 @@
     "message": "Selamat datang di SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Tulis tangan, sorot, dan ketik di PDF apa pun — lalu simpan semuanya ke dalam berkas. Ini tur 30 detiknya."
+    "message": "Tulis tangan, sorot, dan ketik di PDF apa pun, lalu simpan semuanya ke dalam berkas. Ini tur 30 detiknya."
   },
   "tourOpenTitle": {
     "message": "Buka PDF untuk memulai"
@@ -279,7 +321,7 @@
     "message": "Tambahkan gambar"
   },
   "tourImagesBody": {
-    "message": "Sisipkan tangkapan layar atau diagram lewat tombol gambar, atau seret langsung ke halaman."
+    "message": "Sisipkan tangkapan layar atau diagram lewat tombol gambar, atau seret langsung ke halaman. Anda juga dapat menyalin gambar dengan Ctrl+C dan menempelkannya ke halaman dengan Ctrl+V (Cmd+C dan Cmd+V di Mac)."
   },
   "tourSaveTitle": {
     "message": "Simpan ke dalam PDF"
@@ -351,7 +393,7 @@
     }
   },
   "saveRestricted": {
-    "message": "PDF ini memiliki pembatasan pengeditan yang ditetapkan oleh pembuatnya, jadi SidePDF tidak dapat menyimpan catatan Anda ke dalamnya. Catatan Anda aman — tetap tersimpan sebagai draf di peramban ini."
+    "message": "PDF ini memiliki pembatasan pengeditan yang ditetapkan oleh pembuatnya, jadi SidePDF tidak dapat menyimpan catatan Anda ke dalamnya. Catatan Anda aman, tetap tersimpan sebagai draf di peramban ini."
   },
   "tourBookmarksTitle": {
     "message": "Tandai halaman Anda"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "Temukan kata apa pun di PDF dan di catatan Anda sendiri. Pintasan: Ctrl+F (Cmd+F di Mac)."
+  },
+  "whatsNewTitle": {
+    "message": "Yang baru"
+  },
+  "whatsNewClose": {
+    "message": "Tutup pembaruan"
   }
 }

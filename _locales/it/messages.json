@@ -5,6 +5,39 @@
   "appDesc": {
     "message": "Prendi appunti accanto a qualsiasi PDF. Allarga il margine sinistro o destro, poi scrivi a mano, evidenzia e disegna: tutto nel PDF."
   },
+  "createPdf": {
+    "message": "Crea PDF"
+  },
+  "blankPdfName": {
+    "message": "Nome del documento"
+  },
+  "blankPdfPages": {
+    "message": "Numero di pagine"
+  },
+  "blankPdfPaperSize": {
+    "message": "Formato carta"
+  },
+  "blankPdfCustom": {
+    "message": "Personalizzato"
+  },
+  "blankPdfWidth": {
+    "message": "Larghezza (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Altezza (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Appunti Cornell"
+  },
+  "blankPdfPreview": {
+    "message": "Anteprima della pagina"
+  },
+  "blankPdfCancel": {
+    "message": "Annulla"
+  },
+  "createPdfFailed": {
+    "message": "Impossibile creare il PDF. Riprova."
+  },
   "openPdf": {
     "message": "Apri PDF"
   },
@@ -119,6 +152,15 @@
   "brandHint": {
     "message": "…oppure apri semplicemente un link a un PDF."
   },
+  "pdfRetryWithSession": {
+    "message": "Riprova con la sessione del sito"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Apri nel browser"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "Impossibile aprire il PDF nel browser."
+  },
   "loadError": {
     "message": "Impossibile caricare $1 ($2). Puoi comunque aprire una copia locale qui sopra."
   },
@@ -135,7 +177,7 @@
     "message": "Come valuteresti SidePDF?"
   },
   "rateBody": {
-    "message": "La tua recensione è preziosa per noi. SidePDF è gratuito: niente pubblicità, niente account, niente paywall. Una recensione è il modo principale in cui gli altri lo scoprono."
+    "message": "La tua recensione aiuta gli altri a scoprire SidePDF e sostiene i suoi strumenti gratuiti. Condividi la tua esperienza sincera."
   },
   "rateSubmit": {
     "message": "Invia"
@@ -174,7 +216,7 @@
     "message": "Salvataggio non riuscito: $1"
   },
   "exportCharWarning": {
-    "message": "$1 nota/e contengono caratteri $2 ($3).\n\nIl formato PDF richiede un font incorporato per ogni scrittura e questa estensione incorpora solo latino, greco e cirillico. Quei caratteri verranno salvati come «?».\n\nTutto il resto — inchiostro, evidenziazioni, immagini e il resto del testo — non viene toccato.\n\nSalvare comunque?"
+    "message": "$1 nota/e contengono caratteri $2 ($3).\n\nIl formato PDF richiede un font incorporato per ogni scrittura e questa estensione incorpora solo latino, greco e cirillico. Quei caratteri verranno salvati come «?».\n\nTutto il resto (inchiostro, evidenziazioni, immagini e il resto del testo) non viene toccato.\n\nSalvare comunque?"
   },
   "addLeftMargin": {
     "message": "Aggiungi margine sinistro: spazio bianco per le note"
@@ -279,7 +321,7 @@
     "message": "Aggiungi immagini"
   },
   "tourImagesBody": {
-    "message": "Inserisci screenshot o diagrammi con il pulsante immagine, o trascinali direttamente sulla pagina."
+    "message": "Inserisci screenshot o diagrammi con il pulsante immagine, o trascinali direttamente sulla pagina. Puoi anche copiare un’immagine con Ctrl+C e incollarla sulla pagina con Ctrl+V (Cmd+C e Cmd+V su Mac)."
   },
   "tourSaveTitle": {
     "message": "Salva nel PDF"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "Trova qualsiasi parola nel PDF e nelle tue note. Scorciatoia: Ctrl+F (Cmd+F su Mac)."
+  },
+  "whatsNewTitle": {
+    "message": "Novità"
+  },
+  "whatsNewClose": {
+    "message": "Chiudi le novità"
   }
 }

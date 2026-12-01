@@ -9,8 +9,8 @@ horizontally** to create blank margins. You can handwrite in the margins
 with everything baked into the pages — the page boxes are physically expanded,
 so the notes survive in any PDF reader.
 
-Everything runs locally: PDF.js renders, pdf-lib rewrites the binary in a Web
-Worker, annotations persist in IndexedDB. No servers, no accounts.
+PDF.js renders on the device, pdf-lib exports in a Web Worker, and annotations
+persist in IndexedDB. Pro purchases use Google sign-in, Supabase and Paddle.
 
 ## Install (unpacked)
 
@@ -32,8 +32,9 @@ own `#empty-error` element rather than overwriting the tagline.
   stretching, inserting a blank page, images, bookmarks (the toolbar panel,
   then the marker on the page itself — hover-only, so the step reveals it),
   search (with its Ctrl/Cmd+F shortcut), and Save. The opening step is a
-  wide two-column modal (illustration drawn inline as SVG, `welcomeArt()`);
-  every later step is a compact coachmark with a pointer aimed at whatever it
+  white editorial modal with bold typography and an original hand-drawn PDF
+  illustration (`welcomeArt()`); narrow screens stack the art above the copy.
+  Every later step is a compact coachmark with a pointer aimed at whatever it
   describes. Opening straight into a PDF runs the full
   tour continuously; launching the empty viewer (toolbar icon, no PDF) starts
   the tour too but with an extra **“Open a PDF”** gate step — it pauses there
@@ -78,6 +79,19 @@ own `#empty-error` element rather than overwriting the tagline.
   releasing the mouse turns the selection into a tight per-line highlight
   (its own color swatch in the toolbar; multiply-blended so text stays
   legible).
+- **Links (L)**: drag over text or any page area, enter a website address,
+  and optionally set display text. The blue, underlined address or label
+  appears on the page and in the exported PDF. Click it with Pan/select or
+  in View mode. Use the Link tool to
+  edit or remove a newly added link; Undo restores changes. Links persist in
+  drafts and editable projects and export as native clickable PDF links.
+- **Drawing favourites**: the colour mixer, two recent colours, and red/blue/green
+  remain free, along with one custom favourite colour. The 1/3/6 pt presets and
+  one custom favourite size per pen, arrow and box tool are free too. Both **+**
+  controls open a picker; the upgrade pitch appears only when saving an extra
+  favourite. Pro removes the saved-favourite limits. Additional saved choices
+  stay in local storage if access changes and reappear when Pro is active.
+  Upgrade links identify favourite colours and favourite sizes separately.
 - **Text**: click anywhere (page or margin) and type; Enter adds lines,
   Escape finishes. Each note has a **fixed box width** — text wraps within it
   and the box grows downward, so a pasted paragraph stays inside the page
@@ -201,39 +215,33 @@ own `#empty-error` element rather than overwriting the tagline.
 - Images are the **lowest annotation layer**: ink strokes and typed notes go
   on top of them (in text mode, clicking an image places a note right on
   it), and the export bakes the same order.
+- **Crop pasted or inserted images.** Select an image in Edit mode and choose
+  **Crop**. Drag the selection's edges or corners, move it, or enter pixel
+  bounds. Reset restores the full selection; Cancel leaves the image alone.
+  Apply keeps the selected portion in place at the same scale. Undo restores
+  the original during the current editing session. Cropped pixels are stored
+  with the draft and portable project and appear in normal PDF exports.
 - Inserting an image **switches to the pan tool and selects it**, whichever
   tool was active. Every other tool swallows the pointer before it reaches
   an image — pen/arrow/box/eraser sit under the live canvas, and text turns
   a click into a new note — so a freshly pasted image would otherwise have
   an unreachable drag and resize handle.
-- **Rating ask.** A wide two-column modal in the same language as the tour's
-  opening step: navy illustration panel, azure copy, white pill for the
-  primary action. Title, a line explaining that the extension is free and a
-  review is how people find it, five stars pre-filled at **4.5**, and Submit.
+- **Rating ask.** A white editorial modal with a bold title, an original
+  hand-drawn review illustration, five stars pre-filled at **4.5**, and a
+  compact blue Submit button. The copy invites honest feedback. A top-right
+  close button, Escape or the backdrop dismisses it. Narrow screens stack
+  the illustration above the content.
 
-  **Three automatic triggers feed one state machine** (`pdfnt.rating.v1`), so
-  nobody is ever asked twice:
-  - **Three distinct days of use** — the widest reach and the main one.
-    Annotations draft-autosave, so Save is optional and plenty of happy users
-    never press it. Distinct *days*, not sessions: three visits in one evening
-    is one evening, not a habit. It waits 45 s into the session rather than
-    firing on load.
-  - **5 s after the first successful save** — the strongest moment, but it
-    only reaches people who actually export.
-  - **Five distinct documents** — heavy readers who do neither of the above.
-    Distinct documents, not loads: every Save reloads the baked file, so
-    counting opens would ask someone who has read one PDF.
+  Four automatic triggers can ask once per browser profile, including across
+  editor tabs. The triggers are a successful save, three days of use, five
+  distinct documents, or three applied themes followed by time in the editor.
+  The prompt waits for an idle, focused editor. It skips onboarding, open
+  dialogs, typing and active drawing. Users who dismissed a previous release's
+  prompt stay opted out of automatic asks.
 
-  Nothing ever interrupts the first-run tour. There is no visible decline
-  button — **Escape or a click on the backdrop** dismisses it, each counting
-  as one ask, and it gives up permanently after three. Submit opens the
-  store's review page in a new tab and never asks again; *any* score goes to
-  the store, so this is not review gating.
-
-  A **★ in the toolbar** opens the same modal at any time. That route always
-  works regardless of state, and dismissing it spends none of the automatic
-  budget — declining something you asked for isn't a rejection. Reset
-  everything with `pdfNoteTaker.rating.reset()`.
+  The **★ toolbar button** opens the dialog on demand. Submit opens the
+  store's review page for any score. Reset local review state with
+  `pdfNoteTaker.rating.reset()`.
 
   **Submit goes to the right store.** Chrome, Edge and Opera are all Chromium
   and take the same package, so `storeFlavour()` picks the review URL from the
@@ -604,3 +612,296 @@ CropBox≠MediaBox, rotated pages) with `tools/make-fixtures.mjs` (needs
 builds `outline.pdf`, a nested outline for the bookmarks panel.
 `tools/bookmark-test.html` drives the export worker directly and reads the
 saved outline back the way any other reader would.
+
+### Video Notes — Pro feature
+
+Reload the unpacked extension and refresh a supported video webpage. Capture controls are limited to
+the course/video platform allowlist in `video/video-sites.js`, mirrored in the manifest: YouTube,
+Udemy, Coursera, edX, Khan Academy, Skillshare, Pluralsight, LinkedIn Learning and other listed
+course platforms and video hosts. LinkedIn feeds and unrelated sites such as download pages are excluded.
+Controls require a rendered video of at least **400 × 225 px**. YouTube mini-players, hover previews,
+and muted looping videos without native controls are excluded, including on supported sites.
+A small **camera icon** appears over a fully visible eligible video. Click it (or press
+**Alt+Shift+S**) to capture the visible player area. If its notebook is closed, capturing opens and focuses a
+new notebook tab; later captures of the same video append
+pages without opening or focusing another editor. Return to the video tab to
+capture again. While the notebook is open, screenshots are added quietly
+without switching focus or pausing playback. If you close the notebook tab,
+the next capture opens it again. Each page has a screenshot and a compact blue timestamp such as **2:35**;
+the video address stays in the link destination. Timestamps are clickable in notebooks, slide review and
+exported PDFs, with the click target limited to the timestamp text. In SidePDF, clicking a timestamp or
+**Open source video** seeks and focuses a matching open video tab, creating a tab only when needed.
+YouTube video identity ignores timestamp and playlist differences; Udemy lectures match individually.
+YouTube captures and slide scans resolve the current player's watch URL, rather than trusting a
+potentially stale channel URL reported after an in-page navigation. Channel-only URLs are rejected
+as timestamp destinations. Older saved links containing only a channel URL cannot recover a missing
+video ID automatically; correct their destination with the Link tool or recapture the slide.
+The video seek helper works independently of Pro capture controls and waits for video metadata to load.
+Other PDF readers can follow the exported links, but tab reuse is controlled by that reader/browser.
+Add a notes margin with the page’s **+** button whenever you need extra space.
+
+Each capture also attempts to copy the PNG screenshot to the system clipboard,
+ready to paste into another app. The notebook picker includes **Copy current
+frame** for copying without adding a page. Clipboard access is requested only
+from that explicit capture/copy action; if the browser blocks it, the notebook
+capture still succeeds and SidePDF reports that the clipboard copy was unavailable.
+
+Edit the notebook name above the page to rename its next PDF export. Drafts
+and screenshots stay in local IndexedDB. **Save** exports a normal annotated
+PDF; reopening the same video resumes its notebook, including captures made
+after the editor was closed. Clear browser extension data or uninstalling
+can delete local drafts, so save PDFs you want to keep.
+
+Captures wait while a note is being edited. Finish editing (click outside the
+text box) to apply pending captures. A notebook is editable in one window at
+a time. The capture button captures the **visible player area**, keeping subtitles.
+YouTube playback controls and native video controls are temporarily hidden
+during capture, then restored. Custom controls on other websites may still appear. Keep the whole player in view.
+Embedded iframe players, video-element fullscreen, and protected video are
+not supported by this initial preview. Black protected frames may be captured
+as black. Existing webpages need a refresh after installing/reloading.
+
+Use the toolbar **Settings** gear to toggle Video Notes. Verified Pro users
+start with it enabled; an explicit off preference is remembered. Free users
+see a Pro-feature dialog when trying to enable it. Capture is also gated in
+the service worker, and disabled controls disappear from video pages within
+about three seconds. Existing local notebooks remain readable.
+
+Paid access is recorded in Supabase after Paddle confirms payment. See the
+[SidePDF purchase setup](supabase/README.md) for the database migration and
+Edge Functions. PDFs, screenshots and notebooks stay on the device.
+
+### Editable SidePDF projects (Pro)
+
+The folder/download icon beside **Save** saves an editable **`.sidepdf`** file.
+It bundles the original PDF, page layout, margins, text (including bold runs),
+ink, arrows, boxes, highlights, bookmarks and inserted image bytes. Project
+files are portable and do not require browser-local image storage to reopen.
+Use **Open** to select a PDF or `.sidepdf` project. Opening your own project
+is available without Pro; creating/updating project files uses the Pro gate.
+
+After saving or opening a project, the normal **Save** button exports a PDF
+while keeping the working annotations editable. Each PDF export starts from
+the source PDF, preventing duplicated notes and accumulated margin widths.
+Save the **project file again** after later edits to keep its portable copy
+up to date. Local draft autosave alone does not update a project file on disk.
+Normal PDFs continue to use the existing Save/flatten behaviour. A project
+cannot recover editable objects from a PDF that was already flattened before
+project mode was enabled. Browser file handles and access permissions are
+never included in a project file.
+
+The format is versioned and includes its own source PDF, so it can be larger
+than a PDF export. Current size limit: 512 MB. A corrupt or incomplete file is
+rejected, and missing image data prevents saving an incomplete project.
+
+### Shared notebooks (Pro)
+
+The free example in Notebook Library is a five-page walkthrough. Illustrated
+YouTube controls show where to find the camera and slides icons, followed by
+capture steps, slide scanning/review, and an annotated notebook diagram.
+Editable practice notes, a PDF reading and a review plan let users try the
+editor. The example is rebuilt locally on each opening and resets edits.
+
+Open **Settings → Shared notebooks** to create or open a notebook for a course
+or topic. On a video page, **right-click the camera icon** to choose a notebook
+or create one. The first capture on a new video asks where to save it: pick an existing
+notebook, create one, or choose **Separate notebook for each video**. The
+choice is remembered per video, including after a refresh. Later captures
+are added quietly. Different videos can share the same notebook without
+changing each other’s saved destinations. Right-click to change a choice. An open notebook
+receives captures quietly; a closed notebook opens on the next capture.
+
+In the notebook bar, **Add PDF pages** imports all pages or a range such as
+`1, 3-5`, preserving PDF text, graphics, original page dimensions and existing
+notebook annotations. Encrypted PDFs that pdf-lib cannot read are rejected.
+**Add notes page** adds a blank page for handwriting, text and images. Each
+video capture retains its own source URL and timestamp. New screenshot and
+notes pages use the notebook's original template size, regardless of earlier
+margin expansion. Notebook drafts and imported PDFs remain local.
+
+Use **Save** for PDF output or **Save project** to preserve a portable editable
+copy. Shared notebook creation, destination selection and PDF import use the
+same account-based Pro access check.
+
+### Local Pro testing and feature switches
+
+Local Pro testing is disabled in the release source. To test paid features
+in an unpacked development build, enable `SIDEPDF_PRO_TEST_CONTROLS` in
+`video/dev-config.js`, then use **Settings → Enable Pro for local testing**.
+Video Notes, Editable Projects and Shared Notebooks each have a persistent
+switch. Pro features default on unless explicitly switched off. Their toolbar
+and video controls are hidden when disabled; existing documents remain usable.
+
+`tools/package.sh` disables the local Pro testing controls and unlock in
+both store packages and verifies those settings in the ZIP.
+
+### Reusable page layouts (Pro)
+
+Enable **Reusable Page Layouts** in Settings, then use the **Page layouts**
+icon in the toolbar. Presets include Cornell cue/notes columns, lined margins,
+graph margins, and screenshot-above-notes pages. Adjust line spacing, colour,
+and minimum left/right margins, then apply to the current page, `all`, or a
+range such as `1, 3-5`. Existing wider margins are preserved; layouts never
+shrink them or obscure original PDF content with ruled margin lines.
+
+Give a layout a name and choose **Save template** to reuse it in other PDFs.
+Custom templates are stored in local browser storage. Applied layouts are
+stored per page, included in `.sidepdf` projects and baked into PDF exports.
+**Remove guides** removes the rules without shrinking margins or moving
+images. **Undo** reverses a complete multi-page layout application, including
+image positions and margin changes.
+
+Screenshot-above-notes resizes/repositions inserted images into the top of the
+page and rules the lower notes area. It requires inserted images and refuses
+pages with existing handwriting, arrows, boxes, highlights or user text so
+annotations cannot silently become detached from their screenshot. Existing
+video timestamp captions are allowed. Embedded original PDF page content is
+not moved by this preset.
+
+### Type directly on ruled layouts
+
+With the pointer or text tool selected, click a ruled margin or the lined
+notes area below a screenshot to start typing on that line. Text wraps to
+the column width with the layout's line spacing. Each column reuses its
+existing text; no text box placement, border or resize handles are needed.
+The normal text formatting controls remain available, and pen mode still
+supports handwriting. Ruled text is stored as editable rich-text annotations
+in drafts/projects and exported as PDF text with matching line spacing.
+
+### Supabase and Paddle payments
+
+The checkout uses the shared Supabase Google account and separate SidePDF
+purchase records. See the [deployment guide](supabase/README.md) for the SQL,
+Paddle prices, webhook destination and sandbox checks.
+
+### Pro onboarding and update announcement
+
+The first-run tour includes a **Meet SidePDF Pro** step describing Video
+Notes, Editable Projects, Shared Notebooks and Reusable Layouts, with a link
+to the pricing page. The tour's normal Next/Skip/Close controls remain.
+
+Existing users get a compact illustrated slideshow after an update. Eight
+manually controlled slides introduce Notebook Library, video capture, slide
+scanning, editable projects, reusable layouts, unlimited favourite colours,
+unlimited favourite sizes, and free toolbar themes. Back/Next, progress dots,
+arrow keys and a close button let users explore at their own pace. An
+Explore Pro link appears only on the final slide, with update slideshow attribution.
+Seen state is shared across editor tabs, fresh installs receive onboarding
+instead, and background tabs wait until visible. Closing early still marks
+the version seen. Subscribers get the same tour without upgrade links.
+
+### Google sign-in and automatic Pro activation
+
+Choosing **Upgrade to Pro** opens Google sign-in if needed, then opens pricing
+with the account ID and browser/feature attribution. The pricing page offers
+monthly, yearly and lifetime plans. Selecting a plan asks the extension to
+create the Paddle transaction using its authenticated Supabase session.
+
+After checkout starts, the worker checks for payment every 30 seconds for up
+to 10 minutes while the browser is running. The extension picks up the Pro
+grant after the Paddle webhook records it. Returning to the editor or using
+**Settings → Account → Refresh Pro access** can also pick up a purchase.
+Ordinary checks run at most once per day while SidePDF is in use. Signing
+out removes local account access and preserves the user's notebooks and drafts.
+
+### Toolbar themes (Free)
+
+This release defaults to **Summer Coast with the Grid pattern** when no saved
+theme exists. Existing theme choices and the disabled-themes setting are kept.
+
+Enable **Toolbar Themes** in Settings and open the palette icon in the toolbar.
+Choose Classic, Midnight, Forest or Ocean, or seasonal Spring Bloom, Summer
+Coast, Autumn Amber and Winter Frost presets. Adjust the button colour and
+choose dots, stripes, grid or no toolbar pattern. The picker previews the
+result before **Apply theme**; **Reset to Classic** selects the original style.
+
+Selections are stored locally and sync across open editor tabs in the same
+browser profile. Themes colour the toolbar and primary editor buttons such as Open PDF, Save
+and Apply layout. They do not change PDFs, notes or exported pages. Button text switches between black and white for contrast.
+Themes are free without signing in or subscribing. Disabling the feature restores
+the normal toolbar while keeping the saved preference. The palette icon has no
+Pro badge or upgrade gate, and themes have their own free onboarding step.
+
+After applying three different palettes and spending 90 seconds actively using
+the editor, users may see the existing optional review card. Typing, hidden tabs
+and open dialogs pause that timer. The prompt respects the shared review limits
+and asks for honest feedback; it does not infer satisfaction or require a review.
+
+Additional theme palettes: **Blush Rose, Lavender Dream, Peach Blossom,
+Cherry Velvet, Moonlit Lilac and Buttercup**. Existing themes remain available.
+The **Christmas** theme adds an evergreen toolbar, cranberry-red buttons and
+a subtle snowflake pattern. **Snowflakes** is also available in the pattern picker.
+Choose **Flowers** or **Stars** from the pattern picker on any palette. These
+are packaged local vector tiles with sparse spacing and 14% stroke opacity;
+they do not intercept clicks or add animation over the tools.
+
+
+### Video slides → PDF (Video Notes Pro)
+
+Next to the camera control, the stacked-slides button scans a recorded video
+for visually different frames. On YouTube both buttons live in the playback
+controls and follow their visibility; other supported video pages use floating
+buttons. Free users see a Pro badge and upgrade prompt.
+
+Choose a sampling interval (2–30 seconds, default 5). The video is paused and
+muted during the scan. Keep its tab active and the whole video visible. Scanning
+restores the original playback position, mute and playing/paused state before
+opening a separate thumbnail review. **Cancel** deletes the temporary scan;
+**Stop & review** keeps the slides collected so far. Hiding the video tab stops
+the scan and opens a partial review without stealing focus.
+
+In the review, all frames start selected. Untick unwanted slides, use Select all
+or Clear selection, and keep the video title or enter a custom PDF name.
+**Open in SidePDF for editing** is the primary action and creates a separate
+notebook with editable screenshots so users can add notes and margins.
+**Save PDF** downloads the selected pages directly without creating a notebook; it does not alter any existing
+video notebook. The downloaded PDF is a regular flattened PDF.
+
+Detection compares sampled image pixels, not semantic slide boundaries. It
+can miss very brief slides and may include animations, camera movement or
+revisited slides. It ignores outer edges and the lower caption strip to reduce
+noise. The sample count is bounded to 1,500 (long videos automatically use a
+larger interval), with at most 300 slides / 100 MB per scan. Live streams,
+protected video, embedded cross-origin players and unseekable streams are not
+guaranteed to work. Capture uses decoded frames where allowed, otherwise the
+existing visible-tab crop; it requests no new browser permissions.
+
+Scans, thumbnails, PDFs and notebook screenshots stay on this device. Users can
+delete a scan from the review; exported PDFs/notebooks are retained. Temporary
+scans older than 7 days are pruned when another scan starts. The page does not
+upload video frames or use a remote recognition service.
+
+### View / Edit mode and removing pages
+
+The toolbar has **View** and **Edit** choices. A PDF opened from disk (file
+picker or intercepted `file://` navigation) starts in View mode. Online PDFs,
+portable projects, video notebooks and other new editor documents start in
+Edit mode. Saving preserves the mode selected in the current editor.
+
+View mode hides page margin +/−, blank-page insertion +, page removal ×,
+bookmark ribbons, page badges and annotation resize/delete controls. Notes and
+PDF text remain readable/selectable; existing annotations cannot be moved or
+typed into. Select Edit to reveal controls, or choose an editing tool/image
+insertion/layout action to switch automatically. Pasting or dropping an image
+is also an explicit editing action.
+
+In Edit mode, every page has an × removal button, including original PDF
+pages. It asks for confirmation and removes the page and its annotations from
+the current document. Undo restores it before the normal PDF Save reloads the
+flattened file. At least one page must remain. Deleted source-page numbers are
+stored in the draft and portable project without changing stable annotation
+keys; export removes those original pages before inserting blanks and drawing
+annotations. Blank pages anchored after a deleted original page are retained.
+
+Upgrade links include `utm_source=chrome_extension` or `edge_extension`
+(detected from the running browser), `utm_medium=extension`, and
+`utm_campaign=sidepdf_pro`. `utm_content` identifies the feature and placement,
+such as `notebook_library_feature_pitch`, `editable_projects_feature_pitch`,
+`page_layouts_onboarding`, `video_notes_video_capture`, or
+`slide_scanning_slide_scanner`. General links use `general_toolbar`,
+`general_settings`, and `general_whats_new`. Opera and unrecognised browsers
+use `opera_extension` and `unknown_extension` respectively. The account pricing
+redirect and fallback preserve these tags alongside the verified account ID.
+No document names, video addresses or note contents are included in UTM tags.
+Website analytics must record successful purchases to compare paid conversion
+rates; UTM tags provide the campaign attribution, not a purchase event.

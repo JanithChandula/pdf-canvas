@@ -5,6 +5,39 @@
   "appDesc": {
     "message": "どんなPDFでも余白にメモ。左右の余白を広げて、手書き・ハイライト・入力・描画ができ、すべてPDFに保存されます。"
   },
+  "createPdf": {
+    "message": "PDFを作成"
+  },
+  "blankPdfName": {
+    "message": "ドキュメント名"
+  },
+  "blankPdfPages": {
+    "message": "ページ数"
+  },
+  "blankPdfPaperSize": {
+    "message": "用紙サイズ"
+  },
+  "blankPdfCustom": {
+    "message": "カスタム"
+  },
+  "blankPdfWidth": {
+    "message": "幅（mm）"
+  },
+  "blankPdfHeight": {
+    "message": "高さ（mm）"
+  },
+  "blankPdfCornell": {
+    "message": "コーネルノート"
+  },
+  "blankPdfPreview": {
+    "message": "ページのプレビュー"
+  },
+  "blankPdfCancel": {
+    "message": "キャンセル"
+  },
+  "createPdfFailed": {
+    "message": "PDFを作成できませんでした。もう一度お試しください。"
+  },
   "openPdf": {
     "message": "PDFを開く"
   },
@@ -48,25 +81,25 @@
     "message": "矢印"
   },
   "toolArrowTitle": {
-    "message": "矢印 — ドラッグして指し示します (A)"
+    "message": "矢印：ドラッグして指し示します (A)"
   },
   "toolBox": {
     "message": "枠"
   },
   "toolBoxTitle": {
-    "message": "枠 — ドラッグで中抜きの四角形を描きます。Shiftキーで正方形 (R)"
+    "message": "枠：ドラッグで中抜きの四角形を描きます。Shiftキーで正方形 (R)"
   },
   "toolHighlight": {
     "message": "蛍光ペン"
   },
   "toolHighlightTitle": {
-    "message": "蛍光ペン — テキストを選択してハイライトします (H)"
+    "message": "蛍光ペン：テキストを選択してハイライトします (H)"
   },
   "toolText": {
     "message": "テキストメモ"
   },
   "toolTextTitle": {
-    "message": "テキスト — クリックしてメモを入力します (T)"
+    "message": "テキスト：クリックしてメモを入力します (T)"
   },
   "toolEraser": {
     "message": "消しゴム"
@@ -111,13 +144,22 @@
     "message": "注釈をPDFに焼き込み、同じファイルに保存します（初回は保存先を尋ねる場合があります）"
   },
   "draftTitle": {
-    "message": "下書きの自動保存 — 作業中の注釈はこのブラウザーに保存されます"
+    "message": "下書きの自動保存：作業中の注釈はこのブラウザーに保存されます"
   },
   "brandSub": {
     "message": "PDFのメモと編集"
   },
   "brandHint": {
     "message": "…または、PDFのリンクを開くだけでも使えます。"
+  },
+  "pdfRetryWithSession": {
+    "message": "サイトのログイン状態で再試行"
+  },
+  "pdfOpenInBrowser": {
+    "message": "ブラウザーで開く"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "ブラウザーでPDFを開けませんでした。"
   },
   "loadError": {
     "message": "$1 を読み込めませんでした（$2）。上のボタンからローカルのコピーを開くことができます。"
@@ -135,7 +177,7 @@
     "message": "SidePDF の評価をお願いします"
   },
   "rateBody": {
-    "message": "あなたのレビューは私たちにとって大切です。 SidePDF は無料です。広告も、アカウント登録も、有料プランもありません。レビューは、ほかの方に見つけてもらうための一番の手段です。"
+    "message": "レビューはSidePDFを広め、無料ツールを支える助けになります。率直な感想をお聞かせください。"
   },
   "rateSubmit": {
     "message": "送信"
@@ -168,7 +210,7 @@
     "message": "$1 に保存しました"
   },
   "savedReload": {
-    "message": "保存しました — 続けるにはタブを再読み込みしてください"
+    "message": "保存しました：続けるにはタブを再読み込みしてください"
   },
   "saveFailed": {
     "message": "保存に失敗しました: $1"
@@ -177,13 +219,13 @@
     "message": "$1 件のメモに $2 の文字が含まれています（$3）。\n\nPDF 形式では文字体系ごとにフォントの埋め込みが必要ですが、この拡張機能はラテン文字・ギリシャ文字・キリル文字のみを埋め込みます。これらの文字は「?」として保存されます。\n\nそれ以外（手書き、ハイライト、画像、その他の文字）は影響を受けません。\n\nこのまま保存しますか？"
   },
   "addLeftMargin": {
-    "message": "左の余白を追加 — メモ用の空白スペース"
+    "message": "左の余白を追加：メモ用の空白スペース"
   },
   "removeLeftMargin": {
     "message": "左の余白を削除"
   },
   "addRightMargin": {
-    "message": "右の余白を追加 — メモ用の空白スペース"
+    "message": "右の余白を追加：メモ用の空白スペース"
   },
   "removeRightMargin": {
     "message": "右の余白を削除"
@@ -279,7 +321,7 @@
     "message": "画像を追加"
   },
   "tourImagesBody": {
-    "message": "画像ボタンでスクリーンショットや図を挿入できます。ページに直接ドラッグしても構いません。"
+    "message": "画像ボタンでスクリーンショットや図を挿入できます。ページに直接ドラッグしても構いません。Ctrl+Cで画像をコピーし、Ctrl+Vでページに貼り付けることもできます（MacではCmd+CとCmd+V）。"
   },
   "tourSaveTitle": {
     "message": "PDFに保存"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "PDF 内の言葉も、自分のメモの言葉も見つけられます。ショートカット: Ctrl+F（Mac は Cmd+F）"
+  },
+  "whatsNewTitle": {
+    "message": "新機能"
+  },
+  "whatsNewClose": {
+    "message": "新機能を閉じる"
   }
 }

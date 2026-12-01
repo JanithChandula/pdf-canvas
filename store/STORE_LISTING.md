@@ -8,65 +8,35 @@ Character counts are given against the field limits Google enforces.
 ## 1. Extension name
 
 ```
-SidePDF - PDF Note Taker & Annotator
+SidePDF - PDF Editor, Note Taker & Annotator
 ```
-**36 characters, ASCII only.**
+**44 characters.** Keeps the SidePDF brand and describes the two main uses.
+This fits the project's 45-character cross-store name budget.
 
-Length is set by the *strictest* store, not Chrome:
-
-| Store | Name limit |
-|---|---|
-| Chrome Web Store | 75 |
-| Edge Add-ons | 45 |
-| **Opera addons** | **45** |
-
-An earlier 62-character name (`SidePDF - PDF Note Taker & Annotator – Margin
-Notes, Highlight`) was rejected by Opera. It also contained an en dash
-(U+2013); the name is now plain ASCII, since validators differ on non-ASCII
-and it buys nothing.
-
-Almost nothing was lost. Chrome only shows about 40 characters in search
-results, so everything past `…Annotator` was already invisible there. What
-survives is the brand plus **both query families** — people search either
-"pdf note taker" *or* "pdf annotator", and these are largely separate
-audiences.
-
-Alternates, all ASCII and under 45:
-
-| Name | Chars | Leans toward |
-|---|---|---|
-| `SidePDF - PDF Note Taker, Margin Notes` | 38 | The differentiator, at the cost of "annotator" |
-| `SidePDF - PDF Annotator & Margin Notes` | 38 | Higher-volume "annotator" first |
-| `SidePDF - PDF Notes, Annotate & Highlight` | 41 | Three verbs, no brand-category anchor |
-
-> Don't stuff more keywords in. Google rejects listings for keyword spam in
-> the title, and every extra word shrinks what is visible in results.
+Keep additional feature terms in natural sentences in the detailed description. Search ranking improvements are not guaranteed.
 
 ---
 
-## 2. Short description / summary  (limit 132)
+## 2. Short description / summary (limit 132)
 
-This is the `description` field in `manifest.json` — the dashboard reads it
-from there.
+The manifest uses the localized `appDesc` message. English summary:
 
 ```
-Take notes beside any PDF. Widen the left or right margin, then handwrite, highlight, type and draw — all saved into the PDF.
+PDF editor for margin notes: add space beside pages, highlight text, write notes, draw and insert images. Save annotations to PDF.
 ```
-**125 characters.** The old version said “expandable margins,” which was
-vague. This one *shows the mechanic* in the first eight words — the thing
-no other extension does — then names four searchable actions and closes on
-the payoff that answers “will my notes survive?”
+**130 characters.** Describes editing through annotations and keeps margin
+notes prominent. SidePDF does not rewrite existing document text.
 
 ---
 
 ## 3. Detailed description  (limit 16,000)
 
 ```
-Write your notes NEXT TO the text, not on top of it.
+Make room for your notes beside the page.
 
-Every other PDF annotator makes you scribble over the document, cramming notes into whatever white space happens to be left. PDF Note Taker does something no other extension does: it widens the page itself. Add a margin to the left, the right, or both — and that blank space becomes a real part of the page, with room to actually think.
+SidePDF is a PDF editor and annotator for studying and reviewing documents. Expand the left or right margin to create space for your own notes alongside lecture slides, textbooks and research papers.
 
-Then handwrite, highlight, type, draw arrows and drop in images. When you're done, everything is saved back into the PDF file itself — not a proprietary sidecar. Open it in Preview, Acrobat, or on your phone, and your notes are simply part of the document.
+Highlight text, add typed notes, handwrite, draw arrows and insert images. Save your annotations and expanded margins into the PDF so you can read them in other PDF readers. Editing focuses on adding notes and page space; it does not replace existing PDF text.
 
 
 ★ CORNELL NOTES ON ANY PDF
@@ -121,7 +91,7 @@ Students annotating lecture slides and textbooks. Researchers marking up papers.
 
 ★ PRIVATE BY DESIGN — YOUR FILES NEVER LEAVE YOUR COMPUTER
 
-There is no account, no sign-up and no server. Your PDFs are never uploaded anywhere. Every page is rendered, annotated and saved entirely inside your browser, and your notes are stored in local browser storage on your own machine. The extension has no analytics and no tracking of any kind.
+You can open, annotate and save PDFs without signing in. Your PDFs, video notes and annotations stay in your browser. Optional Pro purchases use Google sign-in and Paddle checkout. The upgrade link identifies the browser and the feature you selected.
 
 
 ★ HOW IT WORKS

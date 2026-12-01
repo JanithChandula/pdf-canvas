@@ -1,3 +1,7 @@
+import {safePdfLinkUrl} from './pdf-links.js';
+import {linkText,linkTextMetrics,fitLinkText,linkTextHitRect} from './link-appearance.js';
+import {removeSourcePages} from './page-structure.js';
+import { layoutLines, visualPointToPdf } from './page-layouts.js';
 // Export engine. Runs as a *module Web Worker inside the viewer page* rather
 // than an MV3 Offscreen Document: chrome.runtime messaging is JSON-only, so
 // an offscreen document would force base64 round-trips of the whole PDF,
@@ -105,7 +109,7 @@ async function getFonts(doc) {
 }
 
 self.onmessage = async (e) => {
-  const { bytes, pages, blanks = [], bookmarks = [] } = e.data;
+  const { bytes, pages, blanks = [], removedPages = [], bookmarks = [] } = e.data;
   let stage = 'load'; // reported with any failure: which step broke
   try {
     // ignoreEncryption only so the check below decides, with a clear code,
@@ -130,6 +134,8 @@ self.onmessage = async (e) => {
     // each page's index in the finished document, so the blanks have to be
     // in place before anything is drawn. The indices arrive ascending, and
     // inserting in that order leaves every later index still correct.
+    stage = 'remove pages';
+    removeSourcePages(doc,removedPages,blanks.length);
     stage = 'insert blank pages';
     for (const b of blanks) {
       doc.insertPage(b.index, [b.w, b.h]);
@@ -332,6 +338,7 @@ async function processPage(
   doc,
   {
     pageIndex,
+    layout,
     stretch,
     mL,
     mR,
@@ -341,15 +348,33 @@ async function processPage(
     notes = [],
     arrows = [],
     boxes = [],
+    links = [],
   }
 ) {
   const page = doc.getPage(pageIndex);
   const rot = normalizeRotation(page.getRotation().angle);
+  const originalBox = page.getCropBox();
 
   // `stretch` is the legacy right-only field; mL/mR supersede it.
   const marginL = mL ?? 0;
   const marginR = mR ?? Math.max(0, (stretch || 1) - 1);
   if (marginL > 0 || marginR > 0) expandBoxes(page, rot, marginL, marginR);
+
+  if(layout){
+    const w=rot%180?originalBox.height:originalBox.width,h=rot%180?originalBox.width:originalBox.height;
+    for(const [x1,y1,x2,y2] of layoutLines(layout,w,h,marginL,marginR)){
+      const [ax,ay]=visualPointToPdf(x1,y1,originalBox,rot),[bx,by]=visualPointToPdf(x2,y2,originalBox,rot);
+      page.drawLine({start:{x:ax,y:ay},end:{x:bx,y:by},thickness:layout.lineWidth,color:hexToRgb(layout.color)});
+    }
+  }
+
+  // Link text and its native PDF annotation are drawn together below.
+  const visibleLinks=[];
+  for(const link of links){
+    const url=safePdfLinkUrl(link.url),rect=link.rect;
+    if(!url || !Array.isArray(rect) || rect.length!==4 || !rect.every(Number.isFinite) || rect[2]<=rect[0] || rect[3]<=rect[1])continue;
+    visibleLinks.push(link);
+  }
 
   // Paint order mirrors the on-screen stacking (bottom -> top): highlights
   // (multiply-blended so text stays legible), then IMAGES as the lowest
@@ -430,6 +455,30 @@ async function processPage(
       drawNoteUpright(page, fonts, note, rot);
     }
   }
+  if(visibleLinks.length){
+    const fonts=await getFonts(doc);
+    for(const link of visibleLinks)drawLinkText(doc,page,fonts,link,rot);
+  }
+}
+
+function drawLinkText(doc,page,fonts,link,rot) {
+  const [x1,y1,x2,y2]=link.rect;
+  const width=rot%180?y2-y1:x2-x1,height=rot%180?x2-x1:y2-y1;
+  const {padding,size,maxWidth,baseline}=linkTextMetrics(width,height);
+  const text=fitLinkText(sanitize(linkText(link),fonts),maxWidth,t=>fonts.regular.widthOfTextAtSize(t,size),fonts.canEncode(0x2026)?'…':'...');
+  if(!text)return;
+  const topLeft=({0:[x1,y2],90:[x1,y1],180:[x2,y1],270:[x2,y2]})[rot];
+  const [dx,dy]=VISUAL_DOWN[rot],rx=-dy,ry=dx,color=hexToRgb('#2563eb');
+  const x=topLeft[0]+rx*padding+dx*baseline,y=topLeft[1]+ry*padding+dy*baseline;
+  page.drawText(text,{x,y,size,font:fonts.regular,color,rotate:degrees(rot)});
+  const underline=size*.15,length=fonts.regular.widthOfTextAtSize(text,size);
+  page.drawLine({start:{x:x+dx*underline,y:y+dy*underline},end:{x:x+dx*underline+rx*length,y:y+dy*underline+ry*length},thickness:Math.max(.3,size/18),color});
+  // Only the visible label is clickable, including when it is truncated.
+  const hitRect=linkTextHitRect(link.rect,rot,length);
+  if(hitRect)page.node.addAnnot(doc.context.register(doc.context.obj({
+    Type:'Annot',Subtype:'Link',Rect:hitRect,Border:[0,0,0],
+    A:{S:'URI',URI:PDFString.of(safePdfLinkUrl(link.url))},
+  })));
 }
 
 // Direction that is visually "down" on screen, per /Rotate, in user space.
@@ -558,7 +607,9 @@ function drawNoteUpright(page, fonts, note, rot) {
   const maxWidth = note.w > 0 ? note.w : Infinity;
   const lines = wrapNoteRuns(noteRuns(note), fonts, note.size, maxWidth);
   for (let i = 0; i < lines.length; i++) {
-    const d = (NOTE_BASELINE + i * NOTE_LINE_HEIGHT) * note.size;
+    const customStep = Number.isFinite(note.lineStep) && note.lineStep >= 8 && note.lineStep <= 120 ? note.lineStep : NOTE_LINE_HEIGHT * note.size;
+    const baseline = NOTE_BASELINE * note.size + (customStep - NOTE_LINE_HEIGHT * note.size) / 2;
+    const d = baseline + i * customStep;
     const baseX = note.x + dx * d;
     const baseY = note.y + dy * d;
     // Merge neighbouring tokens of the same weight so each line costs one

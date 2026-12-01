@@ -1,0 +1,2 @@
+-- Historical migration ID retained for previously linked databases.
+-- SidePDF now uses auth.users directly.

@@ -3,7 +3,40 @@
     "message": "PDF Note Taker"
   },
   "appDesc": {
-    "message": "Faça anotações ao lado de qualquer PDF. Amplie a margem esquerda ou direita e escreva à mão, destaque e desenhe — tudo salvo no PDF."
+    "message": "Faça anotações ao lado de qualquer PDF. Amplie a margem esquerda ou direita e escreva à mão, destaque e desenhe, tudo salvo no PDF."
+  },
+  "createPdf": {
+    "message": "Criar PDF"
+  },
+  "blankPdfName": {
+    "message": "Nome do documento"
+  },
+  "blankPdfPages": {
+    "message": "Número de páginas"
+  },
+  "blankPdfPaperSize": {
+    "message": "Tamanho do papel"
+  },
+  "blankPdfCustom": {
+    "message": "Personalizado"
+  },
+  "blankPdfWidth": {
+    "message": "Largura (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Altura (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Anotações Cornell"
+  },
+  "blankPdfPreview": {
+    "message": "Prévia da página"
+  },
+  "blankPdfCancel": {
+    "message": "Cancelar"
+  },
+  "createPdfFailed": {
+    "message": "Não foi possível criar o PDF. Tente novamente."
   },
   "openPdf": {
     "message": "Abrir PDF"
@@ -48,25 +81,25 @@
     "message": "Seta"
   },
   "toolArrowTitle": {
-    "message": "Seta — arraste para apontar algo (A)"
+    "message": "Seta: arraste para apontar algo (A)"
   },
   "toolBox": {
     "message": "Retângulo"
   },
   "toolBoxTitle": {
-    "message": "Retângulo — arraste para desenhar um contorno vazado; segure Shift para um quadrado (R)"
+    "message": "Retângulo: arraste para desenhar um contorno vazado; segure Shift para um quadrado (R)"
   },
   "toolHighlight": {
     "message": "Marca-texto"
   },
   "toolHighlightTitle": {
-    "message": "Marca-texto — selecione o texto para destacá-lo (H)"
+    "message": "Marca-texto: selecione o texto para destacá-lo (H)"
   },
   "toolText": {
     "message": "Nota de texto"
   },
   "toolTextTitle": {
-    "message": "Texto — clique para escrever uma nota (T)"
+    "message": "Texto: clique para escrever uma nota (T)"
   },
   "toolEraser": {
     "message": "Borracha"
@@ -111,13 +144,22 @@
     "message": "Incorpora as anotações no PDF e salva no mesmo arquivo (na primeira vez pode perguntar onde)"
   },
   "draftTitle": {
-    "message": "Salvamento automático do rascunho — suas anotações ficam guardadas neste navegador enquanto você trabalha"
+    "message": "Salvamento automático do rascunho: suas anotações ficam guardadas neste navegador enquanto você trabalha"
   },
   "brandSub": {
     "message": "Notas e edição de PDF"
   },
   "brandHint": {
     "message": "…ou simplesmente abra qualquer link de PDF."
+  },
+  "pdfRetryWithSession": {
+    "message": "Tentar novamente com a sessão do site"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Abrir no navegador"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "Não foi possível abrir o PDF no navegador."
   },
   "loadError": {
     "message": "Não foi possível carregar $1 ($2). Você ainda pode abrir uma cópia local acima."
@@ -135,7 +177,7 @@
     "message": "Como você avaliaria o SidePDF?"
   },
   "rateBody": {
-    "message": "Sua avaliação é valiosa para nós. O SidePDF é gratuito: sem anúncios, sem conta e sem paywall. Uma avaliação é a principal forma de outras pessoas o encontrarem."
+    "message": "Sua avaliação ajuda outras pessoas a descobrir o SidePDF e apoia suas ferramentas gratuitas. Compartilhe sua experiência com sinceridade."
   },
   "rateSubmit": {
     "message": "Enviar"
@@ -168,22 +210,22 @@
     "message": "Salvo em $1"
   },
   "savedReload": {
-    "message": "Salvo — recarregue a aba para continuar"
+    "message": "Salvo: recarregue a aba para continuar"
   },
   "saveFailed": {
     "message": "Falha ao salvar: $1"
   },
   "exportCharWarning": {
-    "message": "$1 nota(s) contêm caracteres de $2 ($3).\n\nO formato PDF precisa de uma fonte incorporada para cada escrita, e esta extensão incorpora apenas latino, grego e cirílico. Esses caracteres serão salvos como “?”.\n\nTodo o resto — traços, destaques, imagens e o restante do seu texto — não é afetado.\n\nSalvar mesmo assim?"
+    "message": "$1 nota(s) contêm caracteres de $2 ($3).\n\nO formato PDF precisa de uma fonte incorporada para cada escrita, e esta extensão incorpora apenas latino, grego e cirílico. Esses caracteres serão salvos como “?”.\n\nTodo o resto (traços, destaques, imagens e o restante do seu texto) não é afetado.\n\nSalvar mesmo assim?"
   },
   "addLeftMargin": {
-    "message": "Adicionar margem esquerda — espaço em branco para notas"
+    "message": "Adicionar margem esquerda: espaço em branco para notas"
   },
   "removeLeftMargin": {
     "message": "Remover a margem esquerda"
   },
   "addRightMargin": {
-    "message": "Adicionar margem direita — espaço em branco para notas"
+    "message": "Adicionar margem direita: espaço em branco para notas"
   },
   "removeRightMargin": {
     "message": "Remover a margem direita"
@@ -246,7 +288,7 @@
     "message": "Boas-vindas ao SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Escreva à mão, destaque e digite em qualquer PDF — e salve tudo de volta no arquivo. Veja este tour de 30 segundos."
+    "message": "Escreva à mão, destaque e digite em qualquer PDF, e salve tudo de volta no arquivo. Veja este tour de 30 segundos."
   },
   "tourOpenTitle": {
     "message": "Abra um PDF para começar"
@@ -279,7 +321,7 @@
     "message": "Adicione imagens"
   },
   "tourImagesBody": {
-    "message": "Insira capturas ou diagramas com o botão de imagem, ou arraste-os direto para a página."
+    "message": "Insira capturas ou diagramas com o botão de imagem, ou arraste-os direto para a página. Você também pode copiar uma imagem com Ctrl+C e colá-la na página com Ctrl+V (Cmd+C e Cmd+V no Mac)."
   },
   "tourSaveTitle": {
     "message": "Salve dentro do PDF"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "Encontre qualquer palavra no PDF e nas suas próprias anotações. Atalho: Ctrl+F (Cmd+F no Mac)."
+  },
+  "whatsNewTitle": {
+    "message": "Novidades"
+  },
+  "whatsNewClose": {
+    "message": "Fechar novidades"
   }
 }

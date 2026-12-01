@@ -1,0 +1,6 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "precise-object-edit",
+  "sourceAsset": "notebook-pro-hero-image.png",
+  "prompt": "Use case: precise-object-edit. Edit this existing clean line-art illustration. Add exactly ONE black curved arrow connecting the purple photo/image card below the open notebook TO the notebook above it. The arrow tail should start in white space just left of the purple card, curve gently outward to the left and upward, and have its arrowhead pointing toward the lower-left edge of the open notebook, ending just short of that edge. Match the two existing black curved arrows in stroke thickness, rounded ends, handmade irregularity and arrowhead shape. Keep the arrow entirely in white space; do not draw over any object. Preserve all existing objects and their exact positions, sizes, linework and colors: red video play, blue document, yellow spark, light green book cover, white notebook pages, purple image card. Preserve the existing two arrows. Same canvas dimensions and pure white opaque background. No additional changes, text, logos, shadows, gradients, texture or glow."
+}

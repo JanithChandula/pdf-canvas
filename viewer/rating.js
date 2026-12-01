@@ -1,33 +1,13 @@
-// Asks for a Chrome Web Store rating once the extension has proved useful.
-//
-// Three triggers, one state machine, so nobody is ever asked twice:
-//
-//   1. Three distinct DAYS of use (recordSession)  — the widest reach, and
-//      the main one. Annotations draft-autosave, so Save is optional and
-//      plenty of happy users never press it; days catch them anyway.
-//      Distinct days, not sessions: three visits in an evening is one
-//      evening, not a habit.
-//   2. The first successful save (askAfterFirstSave) — the strongest moment,
-//      but it only reaches people who actually export.
-//   3. Five distinct DOCUMENTS (recordPdfOpened) — for heavy readers who
-//      neither save nor come back on separate days. Distinct documents, not
-//      loads: every Save reloads the baked file, so counting opens would
-//      fire at someone who has read one PDF.
-//
-// Plus the toolbar star (openRatingManually), which is always available and
-// spends none of the automatic budget.
-//
-// Everything is local. No network call is made; Submit just opens a tab —
-// on whichever store this copy was installed from, detected at runtime so
-// Chrome, Edge and Opera all ship from one branch and one zip.
-
+import { whatsNewBusy } from './whats-new.js';
 import { t } from './i18n.js';
 
+// All automatic triggers share this state and lock across editor tabs.
 const KEY = 'pdfnt.rating.v1';
+const THEME_REVIEW_KEY = 'sidepdf.themeReview.v1';
 const THRESHOLD = 5; // distinct documents before the first ask
 const DAY_THRESHOLD = 3; // distinct DAYS of use before the first ask
 const DAY_DELAY = 45_000; // let the session settle before asking
-const MAX_ASKS = 3; // then stop, permanently
+const IDLE_MS = 2_000;
 
 // The Chrome Web Store id, used only when chrome.runtime is absent (the dev
 // server). Inside any real install chrome.runtime.id returns the id issued by
@@ -37,7 +17,8 @@ const STORE_ID = 'hjkcjckbfhnmanmlepghgpgcnnnblofl';
 const STORE_SLUG = 'pdf-note-taker-annotator';
 
 let shownThisSession = false;
-let openedManually = false; // set while a toolbar-initiated ask is open
+let lastInteractionAt = -Infinity;
+const activePointers = new Set();
 
 /** { state: 'pending' | 'done', asks: number, seen: string[] } */
 function read() {
@@ -62,31 +43,45 @@ function read() {
 function write(v) {
   try {
     localStorage.setItem(KEY, JSON.stringify(v));
+    return true;
   } catch {
-    /* storage blocked (private window, quota) — just don't persist */
+    return false;
   }
 }
 
-/** Stop asking, for good. */
-function settle() {
-  const v = read();
-  write({ state: 'done', asks: MAX_ASKS, seen: [], days: v.days, lastDay: v.lastDay });
-  hide();
+function readThemeEngagement() {
+  try {
+    const state = JSON.parse(localStorage.getItem(THEME_REVIEW_KEY) || 'null');
+    return {seen: Array.isArray(state?.seen) ? state.seen : [], asked: state?.asked === true};
+  } catch {
+    return null;
+  }
 }
 
-/** Dismissed without rating: clear the tally so the next ask needs 5 more. */
-function snooze() {
-  // A prompt the user opened themselves must not spend the automatic-ask
-  // budget — declining something you asked for isn't a rejection.
-  if (openedManually) {
-    hide();
-    return;
-  }
-  const v = read();
-  const asks = v.asks + 1;
-  if (asks >= MAX_ASKS) settle();
-  else write({ state: 'pending', asks, seen: [], days: v.days, lastDay: v.lastDay });
-  hide();
+function ratingPending(state = read()) {
+  // Older builds counted dismissals and recorded the theme prompt separately.
+  return !shownThisSession && state.state === 'pending' && state.asks === 0 && readThemeEngagement()?.asked !== true;
+}
+
+function withRatingLock(action) {
+  const locks = globalThis.navigator?.locks;
+  return locks?.request(KEY, () => action()).catch(() => {});
+}
+
+function editorBusy() {
+  const active = document.activeElement;
+  return document.visibilityState !== 'visible' || !document.hasFocus() || whatsNewBusy() ||
+    activePointers.size > 0 || Date.now() - lastInteractionAt < IDLE_MS ||
+    document.querySelector('dialog[open], .tour-card, #export-overlay:not([hidden])') ||
+    active?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active?.tagName || '');
+}
+
+// Called with the lock held. Persist before showing so closing a tab cannot
+// lose the decision, and suppress the prompt when storage cannot save it.
+function showAutomatically(busy) {
+  const state = read();
+  if (!ratingPending(state) || editorBusy() || busy?.() || !el('rate-modal')?.hidden) return;
+  if (write({...state, state: 'done', asks: 1, seen: []})) show();
 }
 
 /**
@@ -142,7 +137,8 @@ function openStore() {
   } else {
     window.open(url, '_blank', 'noopener');
   }
-  settle();
+  withRatingLock(() => write({...read(), state: 'done', seen: []}));
+  hide();
 }
 
 const STAR_PATH =
@@ -209,11 +205,10 @@ function hide() {
   }, 240);
 }
 
-function show(manual = false) {
-  openedManually = manual;
+function show() {
   const box = el('rate-modal');
   const back = el('rate-backdrop');
-  if (!box) return;
+  if (!box?.hidden) return;
   buildStars();
   stars = DEFAULT_STARS;
   paintStars();
@@ -224,11 +219,11 @@ function show(manual = false) {
     if (back) back.classList.add('in');
     el('rate-submit')?.focus();
   });
-  // Escape declines, like the "No, thanks" button.
+  // Escape dismisses, like the close button and backdrop.
   onKey = (e) => {
     if (e.key === 'Escape') {
       e.stopPropagation();
-      snooze();
+      hide();
     }
   };
   document.addEventListener('keydown', onKey, true);
@@ -237,45 +232,45 @@ function show(manual = false) {
 
 export function recordPdfOpened(fingerprint, busy) {
   if (shownThisSession || !fingerprint) return;
-  const v = read();
-  if (v.state === 'done') return;
-
-  if (!v.seen.includes(fingerprint)) v.seen.push(fingerprint);
-  if (v.seen.length < THRESHOLD) {
-    write(v);
-    return;
-  }
-  // Reached the threshold. Never interrupt the onboarding tour — leave the
-  // tally at five so the very next document opened asks instead.
-  write({ ...v, asks: v.asks, seen: v.seen.slice(0, THRESHOLD) });
-  if (busy && busy()) return;
-  show();
+  return withRatingLock(() => {
+    const state = read();
+    if (!ratingPending(state)) return;
+    if (state.seen.length < THRESHOLD && !state.seen.includes(fingerprint)) {
+      state.seen.push(fingerprint);
+      write(state);
+    }
+    if (state.seen.length >= THRESHOLD) showAutomatically(busy);
+  });
 }
 
 export function initRating() {
   const box = el('rate-modal');
   if (!box) return;
   el('rate-submit').addEventListener('click', openStore);
-  // No visible decline button: Escape and the backdrop are the way out.
-  el('rate-no')?.addEventListener('click', snooze);
-  el('rate-backdrop')?.addEventListener('click', snooze);
+  el('rate-close')?.addEventListener('click', hide);
+  el('rate-backdrop')?.addEventListener('click', hide);
+
+  const noteInteraction = () => { lastInteractionAt = Date.now(); };
+  for (const action of ['keydown', 'wheel']) {
+    document.addEventListener(action, noteInteraction, {capture:true, passive:true});
+  }
+  document.addEventListener('pointerdown', event => {
+    activePointers.add(event.pointerId);
+    noteInteraction();
+  }, {capture:true, passive:true});
+  for (const action of ['pointerup', 'pointercancel']) {
+    document.addEventListener(action, event => {
+      activePointers.delete(event.pointerId);
+      noteInteraction();
+    }, {capture:true, passive:true});
+  }
+  window.addEventListener('blur', () => activePointers.clear());
 }
 
-/**
- * Ask after the first successful save, once the confetti has had its moment.
- *
- * This is the better of the two triggers — the user has just produced a file
- * they can keep — so it runs on a short delay rather than competing with the
- * celebration. recordPdfOpened() remains as a fallback for people who read
- * and annotate but never save.
- */
+/** Give the Save celebration time to finish before asking. */
 export function askAfterFirstSave(delayMs = 5000) {
-  if (shownThisSession) return;
-  if (read().state === 'done') return;
-  setTimeout(() => {
-    if (shownThisSession || read().state === 'done') return;
-    show();
-  }, delayMs);
+  if (!ratingPending()) return;
+  setTimeout(() => withRatingLock(showAutomatically), delayMs);
 }
 
 
@@ -286,38 +281,22 @@ function today() {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-/**
- * Count this session's day and, on the third distinct day, ask.
- *
- * Days beat saves for reach: annotations draft-autosave, so Save is optional
- * and plenty of happy users never press it. Someone opening the extension on
- * three separate days has shown a habit. Distinct DAYS, not sessions — three
- * visits in one evening is one evening, not a habit.
- */
+/** Count distinct days for people who use the editor without exporting. */
 export function recordSession(busy, delayMs = DAY_DELAY) {
-  const v = read();
-  const day = today();
-  if (v.lastDay === day) return; // already counted today
-  const days = v.days + 1;
-  write({ ...v, days, lastDay: day });
-  if (v.state === 'done' || shownThisSession) return;
-  if (days < DAY_THRESHOLD) return;
-  // Never on load: let the session settle so the ask lands on someone who is
-  // actually using the thing, not someone who just opened a tab.
-  setTimeout(() => {
-    if (shownThisSession || read().state === 'done') return;
-    if (busy && busy()) return;
-    show();
-  }, delayMs);
+  return withRatingLock(() => {
+    const state = read();
+    const day = today();
+    if (!ratingPending(state) || state.lastDay === day) return;
+    const days = state.days + 1;
+    if (write({...state, days, lastDay: day}) && days >= DAY_THRESHOLD) {
+      setTimeout(() => withRatingLock(() => showAutomatically(busy)), delayMs);
+    }
+  });
 }
 
-/**
- * Opened from the toolbar star. Always shows — someone who clicks this wants
- * to say something, whatever the automatic state says — and dismissing it
- * costs none of the automatic-ask budget.
- */
+/** The toolbar star is available regardless of the automatic prompt state. */
 export function openRatingManually() {
-  show(true);
+  show();
 }
 
 /** Test/debug hooks, surfaced on window.pdfNoteTaker. */
@@ -328,6 +307,7 @@ export const ratingDebug = {
   reset: () => {
     try {
       localStorage.removeItem(KEY);
+      localStorage.removeItem(THEME_REVIEW_KEY);
     } catch {
       /* ignore */
     }
@@ -335,3 +315,24 @@ export const ratingDebug = {
   },
   show,
 };
+
+// Ask after three applied themes and 90 idle, visible seconds.
+let themeReviewTimer;
+export function recordThemeApplied(theme) {
+  clearTimeout(themeReviewTimer);
+  const engagement = readThemeEngagement();
+  if (!engagement || !ratingPending()) return;
+  const seen = [...new Set([...engagement.seen,theme.themeId])].filter(v=>typeof v==='string').slice(-16);
+  try {
+    localStorage.setItem(THEME_REVIEW_KEY,JSON.stringify({seen}));
+  }catch{return;}
+  if(seen.length<3)return;
+  let dwell=0;
+  const tick=()=>{
+    if(!ratingPending())return;
+    if(!editorBusy())dwell+=5000;
+    if(dwell<90000){themeReviewTimer=setTimeout(tick,5000);return;}
+    withRatingLock(showAutomatically);
+  };
+  themeReviewTimer=setTimeout(tick,5000);
+}

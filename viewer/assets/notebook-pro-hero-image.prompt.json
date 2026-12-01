@@ -1,0 +1,6 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "precise-object-edit",
+  "sourceAsset": "notebook-pro-hero-color.png",
+  "prompt": "Use case: precise-object-edit. Image 1 is the edit target: the existing clean white-background SidePDF notebook hero. Image 2 is a supporting reference ONLY for the purple hue (roughly #a968e8), not for its character or shape. Add exactly one small landscape photo/image card centered BELOW the open book, in the empty lower space, with a slight friendly tilt. This card should have a flat lavender-purple fill, a thick irregular black outline matching the existing linework, and a simple black mountain-and-sun photo icon with white accents. Keep a clear white gap between the book and the new card; do not overlap the book or cover its writing. If necessary extend the white canvas downwards just enough to fit the card without shrinking the existing objects. Preserve the existing red video play symbol, blue document with white folded corner, yellow spark, light green book cover, black arrows, open white pages, line weights and positions exactly. The added card is about one third of the book width. Flat handmade editorial line art. Pure uniform opaque white background. No gradients, shadows, glow, haze, textures, extra objects, text, logos or watermarks."
+}
