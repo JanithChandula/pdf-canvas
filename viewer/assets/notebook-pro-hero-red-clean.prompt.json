@@ -1,0 +1,7 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "precise-object-edit",
+  "sourceAsset": "User-supplied white-background original illustration: codex-clipboard-0fd3085d-453d-4c5b-a79d-c1d61eb00abb.png",
+  "transparent_background": false,
+  "prompt": "Use case: precise-object-edit. Edit the supplied small clean notebook illustration with WHITE background. Make ONE targeted color change: fill the main inside paper surface of the floating folded document card in the UPPER RIGHT with a flat warm coral red (#f56b5d). Keep that card's folded triangular corner WHITE. Preserve its black outline and the two black strokes inside. Keep the rest exactly as in the supplied illustration: open white notebook, white video card, blue play triangle, yellow three-stroke spark, black arrows, all line shapes and weights, all relative positions and proportions. Entire canvas background must remain completely uniform PURE WHITE (#ffffff), fully opaque. No transparency. Absolutely NO grey haze, glow, aura, shadow, vignette, gradients, texture, grain or new decorations anywhere. Maintain the clean simple flat handmade line-art look. Same landscape composition and generous clean white margins. No text, no logos. Do not add detail or redraw into a polished 3D or shaded style."
+}

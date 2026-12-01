@@ -3,7 +3,40 @@
     "message": "PDF Note Taker"
   },
   "appDesc": {
-    "message": "Her PDF'in yanına not alın. Sol veya sağ kenar boşluğunu genişletin; yazın, vurgulayın ve çizin — hepsi PDF'e kaydedilir."
+    "message": "Her PDF'in yanına not alın. Sol veya sağ kenar boşluğunu genişletin; yazın, vurgulayın ve çizin, hepsi PDF'e kaydedilir."
+  },
+  "createPdf": {
+    "message": "PDF oluştur"
+  },
+  "blankPdfName": {
+    "message": "Belge adı"
+  },
+  "blankPdfPages": {
+    "message": "Sayfa sayısı"
+  },
+  "blankPdfPaperSize": {
+    "message": "Kâğıt boyutu"
+  },
+  "blankPdfCustom": {
+    "message": "Özel"
+  },
+  "blankPdfWidth": {
+    "message": "Genişlik (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Yükseklik (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Cornell notları"
+  },
+  "blankPdfPreview": {
+    "message": "Sayfa önizlemesi"
+  },
+  "blankPdfCancel": {
+    "message": "İptal"
+  },
+  "createPdfFailed": {
+    "message": "PDF oluşturulamadı. Tekrar deneyin."
   },
   "openPdf": {
     "message": "PDF aç"
@@ -48,25 +81,25 @@
     "message": "Ok"
   },
   "toolArrowTitle": {
-    "message": "Ok — bir şeyi göstermek için sürükleyin (A)"
+    "message": "Ok: bir şeyi göstermek için sürükleyin (A)"
   },
   "toolBox": {
     "message": "Kutu"
   },
   "toolBoxTitle": {
-    "message": "Kutu — içi boş bir dikdörtgen çizmek için sürükleyin; kare için Shift’i basılı tutun (R)"
+    "message": "Kutu: içi boş bir dikdörtgen çizmek için sürükleyin; kare için Shift’i basılı tutun (R)"
   },
   "toolHighlight": {
     "message": "Fosforlu kalem"
   },
   "toolHighlightTitle": {
-    "message": "Fosforlu kalem — vurgulamak için metni seçin (H)"
+    "message": "Fosforlu kalem: vurgulamak için metni seçin (H)"
   },
   "toolText": {
     "message": "Metin notu"
   },
   "toolTextTitle": {
-    "message": "Metin — not yazmak için tıklayın (T)"
+    "message": "Metin: not yazmak için tıklayın (T)"
   },
   "toolEraser": {
     "message": "Silgi"
@@ -111,13 +144,22 @@
     "message": "Ek açıklamaları PDF’e işler ve aynı dosyaya kaydeder (ilk kayıtta konum sorulabilir)"
   },
   "draftTitle": {
-    "message": "Taslak otomatik kaydediliyor — çalışırken ek açıklamalarınız bu tarayıcıda saklanır"
+    "message": "Taslak otomatik kaydediliyor: çalışırken ek açıklamalarınız bu tarayıcıda saklanır"
   },
   "brandSub": {
     "message": "PDF Not Alma ve Düzenleme"
   },
   "brandHint": {
     "message": "…ya da herhangi bir PDF bağlantısını açmanız yeterli."
+  },
+  "pdfRetryWithSession": {
+    "message": "Site oturumuyla tekrar dene"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Tarayıcıda aç"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "PDF tarayıcıda açılamadı."
   },
   "loadError": {
     "message": "$1 yüklenemedi ($2). Yine de yukarıdan yerel bir kopya açabilirsiniz."
@@ -135,7 +177,7 @@
     "message": "SidePDF'i nasıl değerlendirirsiniz?"
   },
   "rateBody": {
-    "message": "Değerlendirmeniz bizim için değerli. SidePDF ücretsizdir: reklam yok, hesap yok, ödeme duvarı yok. Bir değerlendirme, başkalarının onu bulmasının başlıca yoludur."
+    "message": "Yorumunuz başkalarının SidePDF’yi keşfetmesine ve ücretsiz araçlarımızı desteklemeye yardımcı olur. Dürüst deneyiminizi paylaşın."
   },
   "rateSubmit": {
     "message": "Gönder"
@@ -168,22 +210,22 @@
     "message": "$1 konumuna kaydedildi"
   },
   "savedReload": {
-    "message": "Kaydedildi — devam etmek için sekmeyi yeniden yükleyin"
+    "message": "Kaydedildi: devam etmek için sekmeyi yeniden yükleyin"
   },
   "saveFailed": {
     "message": "Kaydedilemedi: $1"
   },
   "exportCharWarning": {
-    "message": "$1 notta $2 karakterleri var ($3).\n\nPDF biçimi her yazı sistemi için gömülü bir yazı tipi gerektirir; bu uzantı yalnızca Latin, Yunan ve Kiril alfabelerini gömer. Bu karakterler “?” olarak kaydedilecek.\n\nDiğer her şey — mürekkep, vurgular, görseller ve metninizin geri kalanı — etkilenmez.\n\nYine de kaydedilsin mi?"
+    "message": "$1 notta $2 karakterleri var ($3).\n\nPDF biçimi her yazı sistemi için gömülü bir yazı tipi gerektirir; bu uzantı yalnızca Latin, Yunan ve Kiril alfabelerini gömer. Bu karakterler “?” olarak kaydedilecek.\n\nDiğer her şey (mürekkep, vurgular, görseller ve metninizin geri kalanı) etkilenmez.\n\nYine de kaydedilsin mi?"
   },
   "addLeftMargin": {
-    "message": "Sol kenar boşluğu ekle — notlar için boş alan"
+    "message": "Sol kenar boşluğu ekle: notlar için boş alan"
   },
   "removeLeftMargin": {
     "message": "Sol kenar boşluğunu kaldır"
   },
   "addRightMargin": {
-    "message": "Sağ kenar boşluğu ekle — notlar için boş alan"
+    "message": "Sağ kenar boşluğu ekle: notlar için boş alan"
   },
   "removeRightMargin": {
     "message": "Sağ kenar boşluğunu kaldır"
@@ -279,7 +321,7 @@
     "message": "Görsel ekleyin"
   },
   "tourImagesBody": {
-    "message": "Ekran görüntülerini veya şemaları görsel düğmesiyle ekleyin ya da doğrudan sayfaya sürükleyin."
+    "message": "Ekran görüntülerini veya şemaları görsel düğmesiyle ekleyin ya da doğrudan sayfaya sürükleyin. Ayrıca bir görseli Ctrl+C ile kopyalayıp Ctrl+V ile sayfaya yapıştırabilirsiniz (Mac’te Cmd+C ve Cmd+V)."
   },
   "tourSaveTitle": {
     "message": "PDF’in içine kaydedin"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "PDF’deki ve kendi notlarınızdaki her kelimeyi bulun. Kısayol: Ctrl+F (Mac’te Cmd+F)."
+  },
+  "whatsNewTitle": {
+    "message": "Yenilikler"
+  },
+  "whatsNewClose": {
+    "message": "Yenilikleri kapat"
   }
 }

@@ -3,7 +3,40 @@
     "message": "PDF Note Taker"
   },
   "appDesc": {
-    "message": "Notizen neben jedem PDF: Rand links oder rechts verbreitern, dann schreiben, markieren und zeichnen – alles landet im PDF."
+    "message": "Notizen neben jedem PDF: Rand links oder rechts verbreitern, dann schreiben, markieren und zeichnen, alles landet im PDF."
+  },
+  "createPdf": {
+    "message": "PDF erstellen"
+  },
+  "blankPdfName": {
+    "message": "Dokumentname"
+  },
+  "blankPdfPages": {
+    "message": "Seitenanzahl"
+  },
+  "blankPdfPaperSize": {
+    "message": "Papierformat"
+  },
+  "blankPdfCustom": {
+    "message": "Benutzerdefiniert"
+  },
+  "blankPdfWidth": {
+    "message": "Breite (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Höhe (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Cornell-Notizen"
+  },
+  "blankPdfPreview": {
+    "message": "Seitenvorschau"
+  },
+  "blankPdfCancel": {
+    "message": "Abbrechen"
+  },
+  "createPdfFailed": {
+    "message": "PDF konnte nicht erstellt werden. Versuche es erneut."
   },
   "openPdf": {
     "message": "PDF öffnen"
@@ -48,25 +81,25 @@
     "message": "Pfeil"
   },
   "toolArrowTitle": {
-    "message": "Pfeil – ziehen, um auf etwas zu zeigen (A)"
+    "message": "Pfeil: ziehen, um auf etwas zu zeigen (A)"
   },
   "toolBox": {
     "message": "Rahmen"
   },
   "toolBoxTitle": {
-    "message": "Rahmen – ziehen für ein leeres Rechteck; Umschalt für ein Quadrat (R)"
+    "message": "Rahmen: ziehen für ein leeres Rechteck; Umschalt für ein Quadrat (R)"
   },
   "toolHighlight": {
     "message": "Textmarker"
   },
   "toolHighlightTitle": {
-    "message": "Textmarker – Text auswählen, um ihn zu markieren (H)"
+    "message": "Textmarker: Text auswählen, um ihn zu markieren (H)"
   },
   "toolText": {
     "message": "Textnotiz"
   },
   "toolTextTitle": {
-    "message": "Text – klicken, um eine Notiz zu schreiben (T)"
+    "message": "Text: klicken, um eine Notiz zu schreiben (T)"
   },
   "toolEraser": {
     "message": "Radierer"
@@ -111,13 +144,22 @@
     "message": "Annotationen fest ins PDF einbetten und in dieselbe Datei speichern (beim ersten Mal wird ggf. nach dem Ort gefragt)"
   },
   "draftTitle": {
-    "message": "Automatischer Entwurf – deine Annotationen werden während der Arbeit in diesem Browser gespeichert"
+    "message": "Automatischer Entwurf: deine Annotationen werden während der Arbeit in diesem Browser gespeichert"
   },
   "brandSub": {
     "message": "PDF-Notizen und -Bearbeitung"
   },
   "brandHint": {
     "message": "…oder öffne einfach einen beliebigen PDF-Link."
+  },
+  "pdfRetryWithSession": {
+    "message": "Mit Website-Anmeldung erneut versuchen"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Im Browser öffnen"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "Die PDF-Datei konnte im Browser nicht geöffnet werden."
   },
   "loadError": {
     "message": "$1 konnte nicht geladen werden ($2). Du kannst oben weiterhin eine lokale Kopie öffnen."
@@ -135,7 +177,7 @@
     "message": "Wie würdest du SidePDF bewerten?"
   },
   "rateBody": {
-    "message": "Deine Bewertung ist uns wertvoll. SidePDF ist kostenlos – keine Werbung, kein Konto, keine Paywall. Eine Bewertung ist der wichtigste Weg, wie andere es finden."
+    "message": "Deine Bewertung hilft anderen, SidePDF zu entdecken, und unterstützt die kostenlosen Werkzeuge. Teile deine ehrliche Erfahrung."
   },
   "rateSubmit": {
     "message": "Absenden"
@@ -168,22 +210,22 @@
     "message": "Gespeichert in $1"
   },
   "savedReload": {
-    "message": "Gespeichert – Tab neu laden, um weiterzuarbeiten"
+    "message": "Gespeichert: Tab neu laden, um weiterzuarbeiten"
   },
   "saveFailed": {
     "message": "Speichern fehlgeschlagen: $1"
   },
   "exportCharWarning": {
-    "message": "$1 Notiz(en) enthalten $2-Zeichen ($3).\n\nDas PDF-Format benötigt für jede Schrift eine eingebettete Schriftart, und diese Erweiterung bettet nur Lateinisch, Griechisch und Kyrillisch ein. Diese Zeichen werden als „?“ gespeichert.\n\nAlles andere – Tinte, Markierungen, Bilder und der Rest deines Textes – bleibt unverändert.\n\nTrotzdem speichern?"
+    "message": "$1 Notiz(en) enthalten $2-Zeichen ($3).\n\nDas PDF-Format benötigt für jede Schrift eine eingebettete Schriftart, und diese Erweiterung bettet nur Lateinisch, Griechisch und Kyrillisch ein. Diese Zeichen werden als „?“ gespeichert.\n\nAlles andere (Tinte, Markierungen, Bilder und der Rest deines Textes) bleibt unverändert.\n\nTrotzdem speichern?"
   },
   "addLeftMargin": {
-    "message": "Linken Rand hinzufügen – freier Platz für Notizen"
+    "message": "Linken Rand hinzufügen: freier Platz für Notizen"
   },
   "removeLeftMargin": {
     "message": "Linken Rand entfernen"
   },
   "addRightMargin": {
-    "message": "Rechten Rand hinzufügen – freier Platz für Notizen"
+    "message": "Rechten Rand hinzufügen: freier Platz für Notizen"
   },
   "removeRightMargin": {
     "message": "Rechten Rand entfernen"
@@ -246,7 +288,7 @@
     "message": "Willkommen bei SidePDF"
   },
   "tourWelcomeBody": {
-    "message": "Schreibe, markiere und tippe auf jedem PDF – und speichere alles zurück in die Datei. Hier ist eine 30-Sekunden-Tour."
+    "message": "Schreibe, markiere und tippe auf jedem PDF, und speichere alles zurück in die Datei. Hier ist eine 30-Sekunden-Tour."
   },
   "tourOpenTitle": {
     "message": "Öffne ein PDF zum Starten"
@@ -267,7 +309,7 @@
     "message": "Seite für Notizen verbreitern"
   },
   "tourMarginBody": {
-    "message": "Die zentrale Funktion: Fahre über eine Seite und drücke +, um sie zu verbreitern – freier Platz neben dem Text."
+    "message": "Die zentrale Funktion: Fahre über eine Seite und drücke +, um sie zu verbreitern, freier Platz neben dem Text."
   },
   "tourInsertTitle": {
     "message": "Eigene Seite hinzufügen"
@@ -279,7 +321,7 @@
     "message": "Bilder hinzufügen"
   },
   "tourImagesBody": {
-    "message": "Füge Screenshots oder Diagramme über die Bildschaltfläche ein – oder zieh sie einfach auf die Seite."
+    "message": "Füge Screenshots oder Diagramme über die Bildschaltfläche ein, oder zieh sie einfach auf die Seite. Du kannst Bilder auch mit Ctrl+C kopieren und mit Ctrl+V auf der Seite einfügen (Cmd+C und Cmd+V auf dem Mac)."
   },
   "tourSaveTitle": {
     "message": "Ins PDF speichern"
@@ -351,7 +393,7 @@
     }
   },
   "saveRestricted": {
-    "message": "Dieses PDF hat Bearbeitungsbeschränkungen seines Erstellers, daher kann SidePDF deine Notizen nicht hineinspeichern. Deine Notizen sind sicher – sie bleiben als Entwurf in diesem Browser."
+    "message": "Dieses PDF hat Bearbeitungsbeschränkungen seines Erstellers, daher kann SidePDF deine Notizen nicht hineinspeichern. Deine Notizen sind sicher, sie bleiben als Entwurf in diesem Browser."
   },
   "tourBookmarksTitle": {
     "message": "Lesezeichen setzen"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "Finde jedes Wort im PDF und in deinen eigenen Notizen. Tastenkürzel: Strg+F (Cmd+F auf dem Mac)."
+  },
+  "whatsNewTitle": {
+    "message": "Was ist neu?"
+  },
+  "whatsNewClose": {
+    "message": "Neuigkeiten schließen"
   }
 }

@@ -1,0 +1,10 @@
+/* Shared interface typography. Document text uses its own rendering fonts. */
+:root {
+  --ui-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --ui-heading-weight: 750;
+  --ui-heading-tracking: -.035em;
+}
+
+:where(button, input, select, textarea) {
+  font-family: var(--ui-font-family);
+}

@@ -1,0 +1,2 @@
+-- Historical migration ID retained for previously linked databases.
+-- The rerunnable 202611280001_sidepdf_access.sql installs the current schema.

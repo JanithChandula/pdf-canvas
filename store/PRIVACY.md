@@ -1,90 +1,75 @@
-# Privacy Policy — PDF Note Taker & Annotator
+# Privacy Policy — SidePDF
 
-**Last updated: 28 July 2026**
+**Last updated: 28 November 2026**
 
 ## Summary
 
-PDF Note Taker does not collect, transmit, sell or share any personal data.
-There are no servers, no accounts and no analytics. Your PDFs and everything
-you write on them stay on your own computer.
+Your PDFs, video screenshots, notes, handwriting and editable projects are
+processed on your device. SidePDF does not upload this document content to
+our payment service. Optional Pro purchases use account and payment information.
 
-## What the extension accesses
+## Documents and video notes
 
-**The PDF you open.** To display and annotate a document, the extension reads
-that file — either from your disk, or by requesting it from the website you
-navigated to, exactly as your browser would have done anyway. The document is
-never sent to the developer or to any third party, because the extension has
-nowhere to send it: it makes no network requests other than retrieving the
-PDF you asked to view.
+The extension reads PDFs you select, or retrieves a PDF from its source
+website. Those websites receive normal network requests. Video Notes reads
+the visible video/player when you request a capture, and stores screenshots,
+video titles, source links and timestamps locally. This content is not sent
+to Paddle or the SidePDF payment functions.
 
-**Page addresses, momentarily.** To know when to open its viewer, the
-extension checks whether a page you navigate to is a PDF. This check happens
-on your device as the navigation occurs. Addresses are not recorded, stored
-or transmitted, and no browsing history is collected.
+Local browser storage contains annotation drafts, image blobs, notebooks,
+bookmarks, templates, preferences, onboarding/release-tour flags, and rating
+prompt state. A file handle may be retained locally so later saves can write
+to a destination you selected. Exported PDFs and project files are written to
+your selected location or browser download destination.
 
-**A file you choose to save to.** If you use Save, the extension writes the
-annotated PDF back to a file you select through Chrome's own file picker. It
-remembers your choice so later saves go to the same file. It cannot read or
-write any other file on your system.
+## Optional Pro payments, login and activation
 
-## What is stored on your device
+SidePDF uses Google sign-in through the shared JotLayer Supabase project.
+Choosing Upgrade opens a pricing page with the account ID, browser type,
+and the feature and button that led to the upgrade. Selecting a plan lets
+the signed-in extension create a Paddle checkout. Paddle processes billing
+and payment information under its own privacy policy.
 
-Everything below lives in your browser's own storage, on your computer, and
-is never uploaded:
+The payment service records the Supabase user ID, Paddle checkout, transaction
+identifiers, plan, paid-through date,
+revocation status and processed payment event IDs. Referral tags identify
+the upgrade button and browser. The extension stores the login session and
+the most recent access check locally. It checks for payment after checkout
+and refreshes ordinary access once per day while in use. These requests
+carry account information. Your PDFs, notes, video URLs and screenshots stay
+on your device. The hosting provider may log network information such as
+your IP address.
 
-| Stored | Where | Why |
-|---|---|---|
-| Your annotations — ink, highlights, arrows, boxes, typed notes, page margins | IndexedDB (`infinite-margin-pdf`) | So your work reappears when you reopen the same document |
-| Images you insert | IndexedDB | Same |
-| A reference to the file you chose to save to | IndexedDB | So repeat saves overwrite the same file instead of creating copies |
-| A flag recording that you have seen the welcome tour | Local storage (`pdfnt.onboarded.v1`) | So the tour is not shown every time |
-| A count of how many different documents you have opened, and whether you have dismissed the rating prompt | Local storage (`pdfnt.rating.v1`) | So the "rate this extension" prompt appears only once you have used it a while, and stops when you dismiss it |
+## Browser permissions
 
-Annotations are matched to a document by a fingerprint calculated from the
-file's own contents. The fingerprint is derived and used entirely on your
-device.
+SidePDF uses website access to load requested PDFs and provide video capture
+controls on video pages. Tab access supports PDF navigation, opening the
+editor, video screenshots and notebook navigation. Declarative network rules
+route PDF navigations to SidePDF and allow a failed PDF to open natively.
+Unlimited local storage supports larger image and handwriting drafts. The
+extension also uses browser alarms to check for a completed checkout.
 
-## What the extension does not do
+## External pages
 
-- No data of any kind is sent to the developer or to third parties.
-- No analytics, telemetry, tracking pixels, advertising or fingerprinting.
-- No accounts, registration, sign-in or email collection.
-- No browsing history collection or profiling.
-- No remote code: every library ships inside the extension package, and
-  nothing is downloaded or executed from the internet at runtime.
+Choosing Upgrade opens the pricing website. Choosing Rate opens the browser
+store. Uninstalling may open the Jotlayer feedback website. The destination
+websites' privacy practices apply when you visit them.
 
-## Permissions and why each is needed
+## Removing data
 
-| Permission | Reason |
-|---|---|
-| `declarativeNetRequest` | Redirects PDF links to the extension's own viewer. A single static rule; no other traffic is read, blocked or modified. |
-| `tabs` | Chrome's redirect API cannot match local `file://` addresses, so the extension detects those navigations here. Also used to open the viewer from the toolbar icon and to open the extension's own settings page. |
-| `unlimitedStorage` | Handwriting and inserted images can exceed the small default storage quota. All of it stays on your device. |
-| Access to all sites | The viewer must be able to read whichever PDF you open, and a PDF can be hosted anywhere. It is used for nothing else — no other page content is read. |
+Removing the extension or clearing its browser storage deletes local drafts,
+notebooks, preferences and cached account data. Exported files on your device
+remain. Local drafts are not backed up by the licensing service.
 
-## Your data is yours
+Removing the extension does not cancel a paid subscription or erase payment
+and account records held by payment/authentication providers. Use the payment
+provider's subscription controls and contact us for account/licensing data
+requests. Some transaction records may need to be retained for applicable
+billing and legal obligations.
 
-All data is held locally. To delete it:
+## Changes and contact
 
-- Remove the extension, or
-- Clear its site data via `chrome://settings/content/all`.
+Material changes will be reflected in this policy and the extension listing.
+Questions or data requests: **support@jotlayer.com**.
 
-Either permanently deletes every stored annotation. Nothing is stored
-elsewhere, so there is nothing for the developer to delete on your behalf.
-PDFs you have already saved to disk are ordinary files and are unaffected.
-
-## Children's privacy
-
-The extension collects no data from any user, including children under 13.
-
-## Changes to this policy
-
-Any future version will be published at this same address with an updated
-date above. Material changes will also be noted in the extension's Chrome Web
-Store listing.
-
-## Contact
-
-Questions about this policy: **<support@jotlayer.com>**
-
-Published at: <https://jotlayer.com/sidepdf/privacy>
+Published policy: <https://jotlayer.com/sidepdf/privacy>

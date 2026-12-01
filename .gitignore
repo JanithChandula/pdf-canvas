@@ -16,3 +16,10 @@ libs/bundles/
 
 # Local-only Claude Code settings (launch.json is shared, this isn't)
 .claude/settings.local.json
+
+# Server secrets and local Supabase state (public verification keys may ship)
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/

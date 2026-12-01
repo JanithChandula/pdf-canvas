@@ -5,6 +5,39 @@
   "appDesc": {
     "message": "在任意 PDF 旁做笔记。加宽左侧或右侧页边距，然后手写、高亮、输入文字和绘图，全部保存进 PDF。"
   },
+  "createPdf": {
+    "message": "创建 PDF"
+  },
+  "blankPdfName": {
+    "message": "文档名称"
+  },
+  "blankPdfPages": {
+    "message": "页数"
+  },
+  "blankPdfPaperSize": {
+    "message": "纸张尺寸"
+  },
+  "blankPdfCustom": {
+    "message": "自定义"
+  },
+  "blankPdfWidth": {
+    "message": "宽度（毫米）"
+  },
+  "blankPdfHeight": {
+    "message": "高度（毫米）"
+  },
+  "blankPdfCornell": {
+    "message": "康奈尔笔记"
+  },
+  "blankPdfPreview": {
+    "message": "页面预览"
+  },
+  "blankPdfCancel": {
+    "message": "取消"
+  },
+  "createPdfFailed": {
+    "message": "无法创建 PDF。请重试。"
+  },
   "openPdf": {
     "message": "打开 PDF"
   },
@@ -48,25 +81,25 @@
     "message": "箭头"
   },
   "toolArrowTitle": {
-    "message": "箭头 — 拖动以指向某处 (A)"
+    "message": "箭头：拖动以指向某处 (A)"
   },
   "toolBox": {
     "message": "方框"
   },
   "toolBoxTitle": {
-    "message": "方框 — 拖动画出空心矩形；按住 Shift 可画正方形 (R)"
+    "message": "方框：拖动画出空心矩形；按住 Shift 可画正方形 (R)"
   },
   "toolHighlight": {
     "message": "荧光笔"
   },
   "toolHighlightTitle": {
-    "message": "荧光笔 — 选中文字即可高亮 (H)"
+    "message": "荧光笔：选中文字即可高亮 (H)"
   },
   "toolText": {
     "message": "文字备注"
   },
   "toolTextTitle": {
-    "message": "文字 — 点击即可输入备注 (T)"
+    "message": "文字：点击即可输入备注 (T)"
   },
   "toolEraser": {
     "message": "橡皮擦"
@@ -111,13 +144,22 @@
     "message": "将批注写入 PDF 并保存回同一个文件（首次保存可能会询问位置）"
   },
   "draftTitle": {
-    "message": "草稿自动保存 — 编辑时批注会保存在此浏览器中"
+    "message": "草稿自动保存：编辑时批注会保存在此浏览器中"
   },
   "brandSub": {
     "message": "PDF 笔记与编辑"
   },
   "brandHint": {
     "message": "…或者直接打开任意 PDF 链接。"
+  },
+  "pdfRetryWithSession": {
+    "message": "使用网站登录状态重试"
+  },
+  "pdfOpenInBrowser": {
+    "message": "在浏览器中打开"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "无法在浏览器中打开 PDF。"
   },
   "loadError": {
     "message": "无法加载 $1（$2）。你仍然可以在上方打开本地副本。"
@@ -135,7 +177,7 @@
     "message": "你会给 SidePDF 打几分？"
   },
   "rateBody": {
-    "message": "你的评价对我们很重要。 SidePDF 是免费的：没有广告、无需账号、也没有付费墙。评价是别人发现它的主要途径。"
+    "message": "您的评价能帮助更多人发现 SidePDF，并支持其免费工具。请分享您的真实体验。"
   },
   "rateSubmit": {
     "message": "提交"
@@ -168,7 +210,7 @@
     "message": "已保存到 $1"
   },
   "savedReload": {
-    "message": "已保存 — 重新加载标签页即可继续"
+    "message": "已保存：重新加载标签页即可继续"
   },
   "saveFailed": {
     "message": "保存失败：$1"
@@ -177,13 +219,13 @@
     "message": "有 $1 条备注包含 $2 字符（$3）。\n\nPDF 格式需要为每种文字嵌入字体，而本扩展程序只嵌入拉丁文、希腊文和西里尔文。这些字符将被保存为“?”。\n\n其他内容（笔迹、高亮、图片以及其余文字）不受影响。\n\n仍然保存吗？"
   },
   "addLeftMargin": {
-    "message": "添加左页边距 — 用于写笔记的空白"
+    "message": "添加左页边距：用于写笔记的空白"
   },
   "removeLeftMargin": {
     "message": "移除左页边距"
   },
   "addRightMargin": {
-    "message": "添加右页边距 — 用于写笔记的空白"
+    "message": "添加右页边距：用于写笔记的空白"
   },
   "removeRightMargin": {
     "message": "移除右页边距"
@@ -279,7 +321,7 @@
     "message": "添加图片"
   },
   "tourImagesBody": {
-    "message": "用图片按钮插入截图或图表，也可以直接拖放到页面上。"
+    "message": "用图片按钮插入截图或图表，也可以直接拖放到页面上。也可以用 Ctrl+C 复制图片，再用 Ctrl+V 粘贴到页面上（Mac 上用 Cmd+C 和 Cmd+V）。"
   },
   "tourSaveTitle": {
     "message": "保存进 PDF"
@@ -351,7 +393,7 @@
     }
   },
   "saveRestricted": {
-    "message": "此 PDF 设有作者添加的编辑限制，因此 SidePDF 无法将你的笔记保存到其中。你的笔记是安全的——它们作为草稿保存在此浏览器中。"
+    "message": "此 PDF 设有作者添加的编辑限制，因此 SidePDF 无法将你的笔记保存到其中。你的笔记是安全的，它们作为草稿保存在此浏览器中。"
   },
   "tourBookmarksTitle": {
     "message": "为页面添加书签"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "在 PDF 和你自己的笔记中查找任何字词。快捷键：Ctrl+F（Mac 上为 Cmd+F）"
+  },
+  "whatsNewTitle": {
+    "message": "新增功能"
+  },
+  "whatsNewClose": {
+    "message": "关闭新增功能"
   }
 }

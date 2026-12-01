@@ -1,0 +1,9 @@
+project_id = "yolcsrlipcjqhxvjbakn"
+
+# Checkout verifies the user's bearer token with Supabase Auth.
+[functions.sidepdf-checkout]
+verify_jwt = false
+
+# Paddle signs its requests with the destination secret.
+[functions.sidepdf-webhook]
+verify_jwt = false

@@ -5,6 +5,39 @@
   "appDesc": {
     "message": "在任何 PDF 旁做筆記。加寬左側或右側頁邊距，然後手寫、螢光標示、輸入文字與繪圖，全部存進 PDF。"
   },
+  "createPdf": {
+    "message": "建立 PDF"
+  },
+  "blankPdfName": {
+    "message": "文件名稱"
+  },
+  "blankPdfPages": {
+    "message": "頁數"
+  },
+  "blankPdfPaperSize": {
+    "message": "紙張尺寸"
+  },
+  "blankPdfCustom": {
+    "message": "自訂"
+  },
+  "blankPdfWidth": {
+    "message": "寬度（毫米）"
+  },
+  "blankPdfHeight": {
+    "message": "高度（毫米）"
+  },
+  "blankPdfCornell": {
+    "message": "康乃爾筆記"
+  },
+  "blankPdfPreview": {
+    "message": "頁面預覽"
+  },
+  "blankPdfCancel": {
+    "message": "取消"
+  },
+  "createPdfFailed": {
+    "message": "無法建立 PDF。請再試一次。"
+  },
   "openPdf": {
     "message": "開啟 PDF"
   },
@@ -48,25 +81,25 @@
     "message": "箭頭"
   },
   "toolArrowTitle": {
-    "message": "箭頭 — 拖曳以指向某處 (A)"
+    "message": "箭頭：拖曳以指向某處 (A)"
   },
   "toolBox": {
     "message": "方框"
   },
   "toolBoxTitle": {
-    "message": "方框 — 拖曳畫出空心矩形；按住 Shift 可畫正方形 (R)"
+    "message": "方框：拖曳畫出空心矩形；按住 Shift 可畫正方形 (R)"
   },
   "toolHighlight": {
     "message": "螢光筆"
   },
   "toolHighlightTitle": {
-    "message": "螢光筆 — 選取文字即可標示 (H)"
+    "message": "螢光筆：選取文字即可標示 (H)"
   },
   "toolText": {
     "message": "文字註記"
   },
   "toolTextTitle": {
-    "message": "文字 — 點一下即可輸入註記 (T)"
+    "message": "文字：點一下即可輸入註記 (T)"
   },
   "toolEraser": {
     "message": "橡皮擦"
@@ -111,13 +144,22 @@
     "message": "將註解寫入 PDF 並存回同一個檔案（第一次儲存可能會詢問位置）"
   },
   "draftTitle": {
-    "message": "草稿自動儲存 — 編輯時註解會保存在這個瀏覽器中"
+    "message": "草稿自動儲存：編輯時註解會保存在這個瀏覽器中"
   },
   "brandSub": {
     "message": "PDF 筆記與編輯"
   },
   "brandHint": {
     "message": "…或者直接開啟任何 PDF 連結。"
+  },
+  "pdfRetryWithSession": {
+    "message": "使用網站登入狀態重試"
+  },
+  "pdfOpenInBrowser": {
+    "message": "在瀏覽器中開啟"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "無法在瀏覽器中開啟 PDF。"
   },
   "loadError": {
     "message": "無法載入 $1（$2）。你仍然可以在上方開啟本機副本。"
@@ -135,7 +177,7 @@
     "message": "你會給 SidePDF 打幾分？"
   },
   "rateBody": {
-    "message": "你的評價對我們很重要。 SidePDF 是免費的：沒有廣告、無需帳號，也沒有付費牆。評價是別人發現它的主要途徑。"
+    "message": "您的評價能幫助更多人發現 SidePDF，並支持其免費工具。請分享您的真實體驗。"
   },
   "rateSubmit": {
     "message": "送出"
@@ -168,7 +210,7 @@
     "message": "已儲存至 $1"
   },
   "savedReload": {
-    "message": "已儲存 — 重新載入分頁即可繼續"
+    "message": "已儲存：重新載入分頁即可繼續"
   },
   "saveFailed": {
     "message": "儲存失敗：$1"
@@ -177,13 +219,13 @@
     "message": "有 $1 則註記包含 $2 字元（$3）。\n\nPDF 格式需要為每種文字嵌入字型，而本擴充功能只嵌入拉丁文、希臘文和西里爾文。這些字元將被儲存為「?」。\n\n其他內容（筆跡、螢光標示、圖片以及其餘文字）不受影響。\n\n仍要儲存嗎？"
   },
   "addLeftMargin": {
-    "message": "新增左頁邊距 — 寫筆記用的空白"
+    "message": "新增左頁邊距：寫筆記用的空白"
   },
   "removeLeftMargin": {
     "message": "移除左頁邊距"
   },
   "addRightMargin": {
-    "message": "新增右頁邊距 — 寫筆記用的空白"
+    "message": "新增右頁邊距：寫筆記用的空白"
   },
   "removeRightMargin": {
     "message": "移除右頁邊距"
@@ -279,7 +321,7 @@
     "message": "新增圖片"
   },
   "tourImagesBody": {
-    "message": "用圖片按鈕插入螢幕截圖或圖表，也可以直接拖放到頁面上。"
+    "message": "用圖片按鈕插入螢幕截圖或圖表，也可以直接拖放到頁面上。也可以用 Ctrl+C 複製圖片，再用 Ctrl+V 貼到頁面上（Mac 上用 Cmd+C 和 Cmd+V）。"
   },
   "tourSaveTitle": {
     "message": "儲存進 PDF"
@@ -351,7 +393,7 @@
     }
   },
   "saveRestricted": {
-    "message": "此 PDF 設有作者加上的編輯限制，因此 SidePDF 無法將你的筆記儲存到其中。你的筆記是安全的——它們會以草稿形式保存在這個瀏覽器中。"
+    "message": "此 PDF 設有作者加上的編輯限制，因此 SidePDF 無法將你的筆記儲存到其中。你的筆記是安全的，它們會以草稿形式保存在這個瀏覽器中。"
   },
   "tourBookmarksTitle": {
     "message": "為頁面加上書籤"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "在 PDF 和你自己的筆記中尋找任何字詞。快速鍵：Ctrl+F（Mac 為 Cmd+F）"
+  },
+  "whatsNewTitle": {
+    "message": "新增功能"
+  },
+  "whatsNewClose": {
+    "message": "關閉新增功能"
   }
 }

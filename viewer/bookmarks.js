@@ -502,7 +502,7 @@ function appendNodes(ul, items) {
     go.className = 'bm-go';
     const title = document.createElement('span');
     title.className = 'bm-title';
-    markMatches(title, it.title || '—', needle);
+    markMatches(title, it.title || '-', needle);
     if (it.bold) title.style.fontWeight = '600';
     if (it.italic) title.style.fontStyle = 'italic';
     go.append(title);

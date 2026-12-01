@@ -5,6 +5,39 @@
   "appDesc": {
     "message": "Toma notas junto a cualquier PDF. Amplía el margen izquierdo o derecho y escribe a mano, resalta y dibuja: todo se guarda en el PDF."
   },
+  "createPdf": {
+    "message": "Crear PDF"
+  },
+  "blankPdfName": {
+    "message": "Nombre del documento"
+  },
+  "blankPdfPages": {
+    "message": "Número de páginas"
+  },
+  "blankPdfPaperSize": {
+    "message": "Tamaño del papel"
+  },
+  "blankPdfCustom": {
+    "message": "Personalizado"
+  },
+  "blankPdfWidth": {
+    "message": "Ancho (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Alto (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Notas Cornell"
+  },
+  "blankPdfPreview": {
+    "message": "Vista previa de la página"
+  },
+  "blankPdfCancel": {
+    "message": "Cancelar"
+  },
+  "createPdfFailed": {
+    "message": "No se pudo crear el PDF. Inténtalo de nuevo."
+  },
   "openPdf": {
     "message": "Abrir PDF"
   },
@@ -119,6 +152,15 @@
   "brandHint": {
     "message": "…o simplemente abre cualquier enlace a un PDF."
   },
+  "pdfRetryWithSession": {
+    "message": "Reintentar con la sesión del sitio"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Abrir en el navegador"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "No se pudo abrir el PDF en el navegador."
+  },
   "loadError": {
     "message": "No se pudo cargar $1 ($2). Aún puedes abrir una copia local arriba."
   },
@@ -135,7 +177,7 @@
     "message": "¿Cómo valorarías SidePDF?"
   },
   "rateBody": {
-    "message": "Tu reseña es valiosa para nosotros. SidePDF es gratis: sin anuncios, sin cuenta y sin muros de pago. Una reseña es la principal forma de que otras personas lo encuentren."
+    "message": "Tu reseña ayuda a otras personas a descubrir SidePDF y apoya sus herramientas gratuitas. Comparte tu experiencia con sinceridad."
   },
   "rateSubmit": {
     "message": "Enviar"
@@ -174,7 +216,7 @@
     "message": "Error al guardar: $1"
   },
   "exportCharWarning": {
-    "message": "$1 nota(s) contienen caracteres de $2 ($3).\n\nEl formato PDF necesita una fuente incrustada para cada alfabeto, y esta extensión solo incrusta latino, griego y cirílico. Esos caracteres se guardarán como «?».\n\nTodo lo demás —trazos, resaltados, imágenes y el resto de tu texto— no se ve afectado.\n\n¿Guardar de todos modos?"
+    "message": "$1 nota(s) contienen caracteres de $2 ($3).\n\nEl formato PDF necesita una fuente incrustada para cada alfabeto, y esta extensión solo incrusta latino, griego y cirílico. Esos caracteres se guardarán como «?».\n\nTodo lo demás (trazos, resaltados, imágenes y el resto de tu texto) no se ve afectado.\n\n¿Guardar de todos modos?"
   },
   "addLeftMargin": {
     "message": "Añadir margen izquierdo: espacio en blanco para notas"
@@ -279,7 +321,7 @@
     "message": "Añade imágenes"
   },
   "tourImagesBody": {
-    "message": "Inserta capturas o diagramas con el botón de imagen, o arrástralos directamente a la página."
+    "message": "Inserta capturas o diagramas con el botón de imagen, o arrástralos directamente a la página. También puedes copiar una imagen con Ctrl+C y pegarla en la página con Ctrl+V (Cmd+C y Cmd+V en Mac)."
   },
   "tourSaveTitle": {
     "message": "Guarda dentro del PDF"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "Encuentra cualquier palabra en el PDF y en tus propias notas. Atajo: Ctrl+F (Cmd+F en Mac)."
+  },
+  "whatsNewTitle": {
+    "message": "Novedades"
+  },
+  "whatsNewClose": {
+    "message": "Cerrar novedades"
   }
 }

@@ -1,8 +1,28 @@
+import {pageOrder,initialDocumentMode} from './page-structure.js';
+import {
+  blankPaperDimensions, blankPdfFilename, blankPdfFingerprint, blankPdfRequest, createBlankPdf,
+  MAX_BLANK_PAGES, MAX_BLANK_PDF_NAME, MIN_PAPER_MM, MAX_PAPER_MM,
+} from './blank-pdf.js';
+import { initThemes } from './themes.js';
+import { initAccount } from './account.js';
+import { CORNELL_PAGE_LAYOUT, layoutLines, paintLayout } from './page-layouts.js';
+import { openLayoutPicker } from './layout-picker.js';
+import { appendSourcePdf } from './notebook-import.js';
+import { encodeProject, decodeProject } from './project-file.js';
+import { requireProjectPro, showDocumentRequired } from './project-ui.js';
+import { initSettings } from './settings.js';
+import { scheduleJotLayerPromo } from './jotlayer-promo.js';
+import { startVideoNotebook } from './video-notes.js';
+import { initWhatsNew, whatsNewBusy } from './whats-new.js';
+import { initDrawingControls } from './drawing-preferences.js';
+import { renderPdfLinks, clearPdfLinks, pdfLinkDestination } from './pdf-links.js';
+import { attachLinkTool, renderCustomLinks } from './link-tool.js';
 // Viewer orchestration: loads the PDF with PDF.js, virtualizes page
 // rendering (visible page ± ~1 viewport), owns zoom / stretch / undo /
 // autosave, and drives the export worker.
 
 import * as pdfjsLib from '../libs/pdf.min.mjs';
+import { fetchPdfSource, parsePdfSource } from './pdf-source.js';
 import { pdfLenToCss } from './coords.js';
 import * as store from './store.js';
 import {
@@ -119,6 +139,8 @@ export const app = {
   pages: [], // PageView objects, index = pageNum - 1
   scale: 1.25,
   tool: 'pan',
+  mode: 'edit',
+  setMode: mode => setMode(mode),
   penColor: '#d22f2f',
   penSize: 3, // stroke diameter in PDF points (zoom-independent)
   highlightColor: '#ffe234',
@@ -139,6 +161,7 @@ export const app = {
         images: [],
         highlights: [],
         notes: [],
+        links: [],
       };
     }
     return normalizePageData(this.doc.pages[key]);
@@ -150,6 +173,7 @@ export const app = {
   },
 
   scheduleSave,
+  saveVideoImage: (id, blob) => store.saveImageBlob(app.fingerprint, id, blob),
   refreshPageOverlays,
   setTool: (tool) => setTool(tool),
 };
@@ -162,6 +186,7 @@ function normalizePageData(pd) {
   pd.images ??= [];
   pd.highlights ??= [];
   pd.notes ??= [];
+  pd.links ??= [];
   // Margins are stored per side in page-width units (1 = one page width).
   // Records saved when there was only a right margin carry `stretch`, a
   // multiplier of the whole width, so stretch 2 == one page width on the
@@ -176,25 +201,6 @@ function normalizePageData(pd) {
 
 // ---------------------------------------------------------------- boot
 
-function parseFileParam() {
-  // The DNR redirect appends the intercepted URL unencoded after "?file=",
-  // so everything from there to the end of the href (including any query
-  // string or fragment the PDF URL itself had) is the raw URL. The file://
-  // path (tabs.onUpdated) arrives percent-encoded instead.
-  const href = location.href;
-  const i = href.indexOf('?file=');
-  if (i < 0) return null;
-  let raw = href.slice(i + 6);
-  if (!/^(https?|file|blob|data):/i.test(raw)) {
-    try {
-      raw = decodeURIComponent(raw);
-    } catch {
-      /* keep raw as-is */
-    }
-  }
-  return raw;
-}
-
 function nameFromUrl(url) {
   try {
     const path = new URL(url, location.href).pathname;
@@ -205,16 +211,26 @@ function nameFromUrl(url) {
   }
 }
 
+let videoNotebook = null;
+
 async function main() {
+  if (window.top !== window) return;
+  const samplePreview = new URL(location.href).searchParams.get('videoNotebook') === 'sample';
+  const upgradeEntry = new URL(location.href).searchParams.get('upgrade') === '1';
   initI18n();
   wireToolbar();
+  initSettings();
+  initThemes();
+  initAccount(()=>samplePreview || onboardingBusy() || whatsNewBusy());
   initGlobalAnnotationListeners(app);
   initBookmarks({ app, goToPage });
   initSearch({ app, viewerContainer });
   initRating();
+  if (!samplePreview && !upgradeEntry) await initWhatsNew();
+  if (!samplePreview && !upgradeEntry) void scheduleJotLayerPromo(onboardingBusy);
   // Counts today towards the days-of-use trigger; may ask later in the
   // session, never on load, and never over the tour.
-  recordSession(onboardingBusy);
+  if (!samplePreview) recordSession(() => onboardingBusy() || whatsNewBusy());
 
   // Replay/reset the tour on demand (no dedicated UI yet).
   window.pdfNoteTaker = {
@@ -241,52 +257,148 @@ async function main() {
 
   setBodyToolClass();
 
-  const raw = parseFileParam();
-  if (!raw) {
+  if (new URL(location.href).searchParams.has('videoNotebook')) {
+    try {
+      videoNotebook = await startVideoNotebook({ app, openPdf, insertBlankPage,
+        appendPdf: async file => await requireProjectPro('Shared notebooks') ? appendSourcePdf({file,app,openPdf,store,commit:commitActiveNote,
+          refresh:()=>{layoutPages();updatePageIndicator();loadOutline();searchDocumentOpened();},save:()=>store.saveDoc(app.doc)}) : false,
+        refresh: () => { const top = viewerContainer.scrollTop, left = viewerContainer.scrollLeft; layoutPages(); viewerContainer.scrollTop = top; viewerContainer.scrollLeft = left; },
+        save: () => store.saveDoc(app.doc),
+        isBusy: () => !$('export-overlay').hidden,
+      });
+    } catch (err) {
+      $('empty-error').textContent = err.message; $('empty-error').hidden = false;
+    }
+    return;
+  }
+  const source = parsePdfSource(location.href);
+  if (!source && new URLSearchParams(location.search).has('blankPdf')) {
+    try {
+      await openBlankPdf(new URL(location.href));
+    } catch (err) {
+      console.error('Could not create PDF:', err);
+      $('empty-error').textContent = t('createPdfFailed');
+      $('empty-error').hidden = false;
+    }
+    return;
+  }
+  if (!source) {
     // No PDF (opened via the toolbar icon): start the tour on the empty
     // viewer — it begins with the "open a file" gate and continues once a
     // document is opened.
-    setTimeout(maybeStartOnboarding, 400);
+    if(!upgradeEntry)setTimeout(maybeStartOnboarding, 400);
     return;
   }
 
+  await openPdfFromSource(source);
+}
+
+async function openNativePdf(source) {
   try {
-    const resp = await fetchPdf(raw);
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    await openPdf(await resp.arrayBuffer(), nameFromUrl(raw));
+    const result = await globalThis.chrome?.runtime?.sendMessage({ type: 'open-native-pdf', url: source.href });
+    return result?.ok === true;
   } catch (err) {
-    console.error('Failed to load PDF:', err);
-    if (/^file:/i.test(raw)) {
-      $('file-access-banner').hidden = false;
-    } else {
-      const p = $('empty-error');
-      p.textContent = t('loadError', [raw, err.message]);
-      p.hidden = false;
-    }
+    console.warn('Browser viewer fallback failed:', err);
+    return false;
   }
 }
 
-/**
- * Download the PDF the browser was navigating to, as the signed-in user.
- *
- * The viewer runs on the extension's own origin, so a plain fetch() is
- * cross-origin and, by default, sends no cookies. A PDF behind a login — a
- * score report, a bank statement, a course portal — then answers 401, even
- * though the very navigation we took over would have carried the session.
- * `credentials: 'include'` sends the same cookies that navigation would have.
- *
- * The retry is for a server whose CORS policy forbids credentialed requests
- * (`Access-Control-Allow-Origin: *`): there fetch() rejects outright, and an
- * anonymous request is exactly what worked before this existed. Extension
- * pages with host permissions are exempt from CORS, so in the packaged
- * extension this only ever repeats a genuine network failure.
- */
-async function fetchPdf(url) {
-  try {
-    return await fetch(url, { credentials: 'include' });
-  } catch {
-    return fetch(url);
+async function openPdfFromSource(source) {
+  const local = source.protocol === 'file:';
+  const canOpenInBrowser = typeof globalThis.chrome?.runtime?.sendMessage === 'function';
+  const actions = $('pdf-source-actions');
+  const retry = $('btn-pdf-site-session');
+  const native = $('btn-pdf-native');
+  const error = $('empty-error');
+  if (!local && canOpenInBrowser) {
+    retry.addEventListener('click', event => {
+      if (event.isTrusted && !retry.disabled && !app.pdf) void load(true);
+    });
+    native.addEventListener('click', async event => {
+      if (!event.isTrusted || native.disabled || app.pdf) return;
+      retry.disabled = native.disabled = true;
+      if (await openNativePdf(source)) return;
+      error.textContent = t('loadError', [source.origin, t('pdfBrowserOpenFailed')]);
+      retry.disabled = native.disabled = false;
+    });
   }
+
+  async function load(useSiteSession) {
+    const finishLoading = startPdfLoading();
+    let expectedToken = loadToken;
+    retry.disabled = native.disabled = true;
+    let downloaded = false;
+    try {
+      const response = await fetchPdfSource(source, useSiteSession);
+      const bytes = await readPdfResponse(response);
+      if (expectedToken !== loadToken) return;
+      downloaded = true;
+      expectedToken++; // openPdf starts a new document load.
+      await openPdf(bytes, nameFromUrl(source), {mode:initialDocumentMode(local ? 'disk' : 'url')});
+      if (expectedToken === loadToken) actions.hidden = error.hidden = true;
+    } catch (err) {
+      if (expectedToken !== loadToken) return;
+      if (local) {
+        if (!await openNativePdf(source)) $('file-access-banner').hidden = false;
+        return;
+      }
+      error.textContent = t('loadError', [source.origin, err.message]);
+      error.hidden = false;
+      retry.hidden = useSiteSession || downloaded;
+      actions.hidden = !canOpenInBrowser;
+    } finally {
+      retry.disabled = native.disabled = false;
+      finishLoading();
+    }
+  }
+
+  await load(false);
+}
+
+// Nested download/parse operations share one indicator. A stale load cannot
+// hide the bar while another operation is still loading.
+let activePdfLoads = 0;
+function startPdfLoading() {
+  activePdfLoads++;
+  showPdfProgress();
+  let finished = false;
+  return () => {
+    if (finished) return;
+    finished = true;
+    if (--activePdfLoads === 0) $('pdf-loading').hidden = true;
+  };
+}
+function showPdfProgress(fraction) {
+  const bar = $('pdf-loading');
+  bar.hidden = false;
+  const known = Number.isFinite(fraction);
+  bar.classList.toggle('indeterminate', !known);
+  bar.firstElementChild.style.transform = known ? `scaleX(${Math.min(1, Math.max(.01, fraction))})` : '';
+  if (known) bar.setAttribute('aria-valuenow', Math.round(fraction * 100));
+  else bar.removeAttribute('aria-valuenow');
+}
+async function readPdfResponse(response) {
+  if (!response.body) return response.arrayBuffer();
+  const total = Number(response.headers.get('content-length'));
+  const reader = response.body.getReader();
+  const chunks = [];
+  let loaded = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      loaded += value.length;
+      // Compressed responses may report a different wire length.
+      if (total > 0 && !response.headers.get('content-encoding')) showPdfProgress(loaded / total);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(loaded);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
+  return bytes.buffer;
 }
 
 // Every openPdf() run takes a token. Loading spans several awaits, so a
@@ -309,7 +421,18 @@ function releaseDocument(loadingTask) {
   }
 }
 
-async function openPdf(arrayBuffer, name) {
+async function openPdf(arrayBuffer, name, incoming) {
+  commitActiveNote();
+  const finishLoading = startPdfLoading();
+  try {
+    return await loadPdfDocument(arrayBuffer, name, incoming);
+  } finally {
+    finishLoading();
+  }
+}
+
+async function loadPdfDocument(arrayBuffer, name, incoming) {
+  app.projectHandle = null;
   const token = ++loadToken;
   const originalBytes = new Uint8Array(arrayBuffer);
   // PDF.js transfers (detaches) the buffer it is given — hand it a copy.
@@ -317,7 +440,13 @@ async function openPdf(arrayBuffer, name) {
     data: originalBytes.slice(),
     ...PDF_DOC_OPTIONS,
   });
-  const pdf = await loadingTask.promise;
+  let pdf;
+  try {
+    pdf = await loadingTask.promise;
+  } catch (err) {
+    releaseDocument(loadingTask);
+    throw err;
+  }
   // Editing restrictions: pdf.js decrypts to render, the export engine can't
   // (see export-worker.js). Known now so Save can say so before the picker.
   const restricted = (await pdf.getPermissions().catch(() => null)) !== null;
@@ -333,13 +462,18 @@ async function openPdf(arrayBuffer, name) {
   app.originalBytes = originalBytes;
   app.pdf = pdf;
   app.restricted = restricted;
-  app.fingerprint = pdf.fingerprints[0];
+  app.fingerprint = incoming?.fingerprint || pdf.fingerprints[0];
   app.fileName = name;
   document.title = name;
 
-  const rec = await store.loadDoc(app.fingerprint);
+  // Import assets and their annotation record before orphan pruning or page
+  // rendering, so neither can observe an empty intermediate document.
+  if (incoming?.images) for (const [id, blob] of incoming.images) await store.saveImageBlob(app.fingerprint,id,blob);
+  const rec = incoming?.doc || await store.loadDoc(app.fingerprint);
   if (token !== loadToken) return;
   app.doc = rec || { fingerprint: app.fingerprint, pages: {} };
+  app.doc.fingerprint = app.fingerprint;
+  if (incoming?.blankPdf) app.doc.blankPdf = true;
   app.doc.inserts ??= []; // blank pages the user added between existing ones
   Object.values(app.doc.pages).forEach(normalizePageData);
   // A previously chosen save destination survives reloads via the record
@@ -356,6 +490,7 @@ async function openPdf(arrayBuffer, name) {
 
   $('empty-state').hidden = true;
   $('file-access-banner').hidden = true;
+  setMode(incoming?.mode || 'edit');
   await buildPages(token);
   if (token !== loadToken) return;
   scrollToFirstPageContent();
@@ -367,11 +502,11 @@ async function openPdf(arrayBuffer, name) {
 
   // First-run guided tour: resume from the "open a file" gate if the tour was
   // waiting, otherwise auto-start the (gate-less) tour for a PDF-first launch.
-  setTimeout(onboardingPdfOpened, 500);
+  if (!app.sampleNotebook) setTimeout(onboardingPdfOpened, 500);
 
   // Ask for a store rating once five distinct documents have been opened.
   // Delayed past the tour's own start so a first-run user is never asked.
-  setTimeout(() => recordPdfOpened(app.fingerprint, onboardingBusy), 1200);
+  if (!app.sampleNotebook) setTimeout(() => recordPdfOpened(app.fingerprint, () => onboardingBusy() || whatsNewBusy()), 1200);
 }
 
 /**
@@ -384,7 +519,13 @@ async function openPdf(arrayBuffer, name) {
 async function reloadBakedFile(bakedBytes, handle) {
   const scrollTop = viewerContainer.scrollTop;
   const scrollLeft = viewerContainer.scrollLeft;
-  await openPdf(bakedBytes.slice().buffer, app.fileName);
+  const videoState = videoNotebook ? await videoNotebook.checkpoint(bakedBytes) : null;
+  await openPdf(bakedBytes.slice().buffer, app.fileName, {mode:app.mode});
+  if (videoState) {
+    app.doc.videoCaptureIds = videoState.applied;
+    app.doc.videoSources = videoState.sources;
+    await store.saveDoc(app.doc);
+  }
   if (handle) {
     app.fileHandle = handle; // in-memory: this session's next save
     // Only persist a real (structured-cloneable) handle; anything else would
@@ -417,19 +558,7 @@ async function reloadBakedFile(bakedBytes, handle) {
  * page numbers as annotation keys, so inserting never renumbers stored work.
  */
 function viewOrder() {
-  const inserts = app.doc?.inserts || [];
-  const out = [];
-  const emitBlanks = (after) => {
-    for (const b of inserts) {
-      if (b.after === after) out.push({ blank: b });
-    }
-  };
-  emitBlanks(0);
-  for (const page of app.pageProxies) {
-    out.push({ page });
-    emitBlanks(page.pageNumber);
-  }
-  return out;
+  return pageOrder(app.pageProxies,app.doc);
 }
 
 async function buildPages(token) {
@@ -511,6 +640,7 @@ function layoutPages() {
       noteLayer: null,
       searchLayer: null, // match highlights (search.js)
       textLayerDiv: null,
+      linkLayer: null,
       textLayer: null, // pdf.js TextLayer instance, for cancel()
       dividerL: null,
       dividerR: null,
@@ -542,6 +672,8 @@ function createPageShell(pv) {
   pv.highlightCanvas.className = 'highlight-canvas';
   pv.textLayerDiv = document.createElement('div');
   pv.textLayerDiv.className = 'text-layer';
+  pv.linkLayer = document.createElement('div');
+  pv.linkLayer.className = 'pdf-link-layer';
   pv.inkCanvas = document.createElement('canvas');
   pv.inkCanvas.className = 'ink-canvas';
   pv.imageLayer = document.createElement('div');
@@ -604,22 +736,17 @@ function createPageShell(pv) {
     insertAbove.addEventListener('click', () => insertBlankPage(0));
   }
 
-  // Inserted pages can be removed again; original PDF pages cannot.
-  let removeBtn = null;
-  if (pv.blank) {
-    c.classList.add('blank-page');
-    removeBtn = document.createElement('button');
-    removeBtn.className = 'page-remove';
-    removeBtn.title = t('deletePage');
-    removeBtn.setAttribute('aria-label', t('deletePage'));
-    removeBtn.textContent = '\u00d7';
-    removeBtn.addEventListener('click', () => deleteBlankPage(pv));
-  }
+  if(pv.blank)c.classList.add('blank-page');
+  const removeBtn=document.createElement('button');
+  removeBtn.className='page-remove';removeBtn.title=`Delete page ${pv.num}`;
+  removeBtn.setAttribute('aria-label',`Delete page ${pv.num}`);removeBtn.textContent='×';
+  removeBtn.addEventListener('click',event=>{event.stopPropagation();deletePage(pv);});
 
   c.append(
     pv.pdfCanvas,
     pv.highlightCanvas,
     pv.textLayerDiv,
+    pv.linkLayer,
     pv.imageLayer,
     pv.inkCanvas,
     pv.noteLayer,
@@ -640,6 +767,7 @@ function createPageShell(pv) {
 
   sizePageShell(pv);
   attachPageInteraction(pv, app);
+  attachLinkTool(pv, app);
 }
 
 /**
@@ -697,10 +825,10 @@ function newInsertId() {
  * stays visually consistent; falling back to the first page for a leading
  * insert, or US Letter for an empty document.
  */
-function insertBlankPage(gapIndex, record) {
+function insertBlankPage(gapIndex, record, pageSize) {
   commitActiveNote(); // its PageView is about to be replaced
   const before = app.pages[gapIndex - 1] || null; // page above the gap
-  const size = before || app.pages[0];
+  const size = pageSize ? { baseW: pageSize.w, baseH: pageSize.h } : before || app.pages[0];
   const blank = record || {
     id: newInsertId(),
     // `after` is the PDF page number this blank follows, which is what
@@ -721,6 +849,7 @@ function insertBlankPage(gapIndex, record) {
 function lastPdfPageAt(gapIndex) {
   for (let i = gapIndex - 1; i >= 0; i--) {
     if (app.pages[i].page) return app.pages[i].page.pageNumber;
+    if (app.pages[i].blank) return app.pages[i].blank.after;
   }
   return 0;
 }
@@ -732,6 +861,20 @@ function insertArrayIndex(gapIndex) {
     if (app.pages[i].blank) n++;
   }
   return n;
+}
+
+/** Confirm removal of any visible page; the source bytes stay intact until Save. */
+function deletePage(pv) {
+  if(app.mode!=='edit' || !app.pages.includes(pv))return;
+  if(app.pages.length<=1){alert('A PDF must contain at least one page.');return;}
+  if(!confirm(`Delete page ${pv.num} and its annotations? You can undo this before saving the PDF.`))return;
+  if(pv.blank){deleteBlankPage(pv);searchDocumentOpened();return;}
+  commitActiveNote();
+  app.doc.removedPages ??= [];
+  app.doc.removedPages.push(pv.page.pageNumber);
+  const data=app.doc.pages[pv.key];delete app.doc.pages[pv.key];
+  app.pushUndo({type:'source-page-delete',num:pv.page.pageNumber,key:pv.key,data,at:pv.num-1});
+  releaseImageUrls(liveImageIds());relayoutPreservingScroll(pv.num-1);searchDocumentOpened();scheduleSave();
 }
 
 /** Remove an inserted blank page, with its annotations. */
@@ -820,6 +963,15 @@ function sizePageShell(pv) {
   pv.textLayerDiv.style.left = leftCss + 'px';
   pv.textLayerDiv.style.width = pageW + 'px';
   pv.textLayerDiv.style.height = h + 'px';
+  pv.linkLayer.style.left = leftCss + 'px';
+  pv.linkLayer.style.width = pageW + 'px';
+  pv.linkLayer.style.height = h + 'px';
+  if(pv.renderedScale && pv.renderedScale!==app.scale){
+    clearPdfLinks(pv);
+    pv.customLinkLayer?.replaceChildren();
+  }
+
+  paintLayout(pv,app.doc.pages[pv.key],app.scale);
 
   // Dashed rules marking where the original page starts and ends.
   pv.dividerL.style.left = leftCss + 'px';
@@ -884,6 +1036,7 @@ function refreshPageOverlays(pv) {
   redrawInk(pv, app);
   redrawHighlights(pv, app);
   rebuildObjects(pv, app);
+  renderCustomLinks(pv, app);
 }
 
 // Cap on an overlay canvas's backing store, in device pixels. A stretched
@@ -971,6 +1124,7 @@ async function ensureRendered(pv) {
     redrawInk(pv, app);
     redrawHighlights(pv, app);
     rebuildObjects(pv, app);
+    renderCustomLinks(pv, app);
     paintSearch(pv);
     return;
   }
@@ -1002,7 +1156,22 @@ async function ensureRendered(pv) {
     redrawInk(pv, app);
     redrawHighlights(pv, app);
     rebuildObjects(pv, app);
+    renderCustomLinks(pv, app);
     renderTextLayer(pv);
+    const pdf=app.pdf,scale=app.scale;
+    void renderPdfLinks(pv,{
+      isCurrent:()=>app.pdf===pdf && app.pages.includes(pv) && pv.rendered && app.scale===scale,
+      navigate:async destination=>{
+        try{
+          const target=await pdfLinkDestination(pdf,destination,app.pages);
+          if(target && app.pdf===pdf)goToPage(target.page,target.within);
+        }catch{ /* Broken or deleted destinations have nowhere to navigate. */ }
+      },
+      action:(name,page)=>{
+        const number=({NextPage:page.num+1,PrevPage:page.num-1,FirstPage:1,LastPage:app.pages.length})[name];
+        if(number)goToPage(number);
+      },
+    });
   } catch (err) {
     // Cancellations, and pages belonging to a document that has since been
     // replaced (its worker is gone), are expected — not failures.
@@ -1053,6 +1222,8 @@ function teardownPage(pv) {
   }
   pv.textLayerDiv.textContent = '';
   pv.imageLayer.textContent = '';
+  clearPdfLinks(pv);
+  pv.customLinkLayer?.replaceChildren();
   pv.noteLayer.textContent = '';
   pv.searchLayer.textContent = '';
   // Drop pdf.js's cached operator list for this page; without this every
@@ -1066,7 +1237,148 @@ function teardownPage(pv) {
 
 // ------------------------------------------------------------- toolbar
 
+async function openBlankPdf(url) {
+  const request = blankPdfRequest(url.searchParams);
+  const fingerprint = blankPdfFingerprint(request.id);
+  const doc = await store.loadDoc(fingerprint);
+  const filename = blankPdfFilename(doc?.blankPdfName);
+  const pdf = await createBlankPdf({...request, filename});
+  await openPdf(pdf.buffer, filename, {mode: 'edit', blankPdf: true, fingerprint, doc});
+}
+
+function wireCreatePdf() {
+  const dialog = $('create-pdf-dialog');
+  const form = $('create-pdf-form');
+  const options = $('create-pdf-options');
+  const nameInput = $('create-pdf-name');
+  const pageCount = $('create-pdf-pages');
+  const paper = $('create-pdf-paper');
+  const custom = $('create-pdf-custom');
+  const widthInput = $('create-pdf-width');
+  const heightInput = $('create-pdf-height');
+  const cornell = $('create-pdf-cornell');
+  const preview = $('create-pdf-preview');
+  const previewSheet = preview.querySelector('rect');
+  const previewGuides = preview.querySelector('path');
+  const submit = $('create-pdf-submit');
+  const cancel = $('create-pdf-cancel');
+  const error = $('create-pdf-error');
+  nameInput.maxLength = MAX_BLANK_PDF_NAME;
+  pageCount.max = MAX_BLANK_PAGES;
+  for (const input of [widthInput, heightInput]) {
+    input.min = MIN_PAPER_MM;
+    input.max = MAX_PAPER_MM;
+  }
+  previewGuides.setAttribute('stroke', CORNELL_PAGE_LAYOUT.color);
+  previewGuides.setAttribute('stroke-width', '.7');
+
+  function updatePreview() {
+    custom.hidden = paper.value !== 'custom';
+    widthInput.disabled = heightInput.disabled = custom.hidden;
+    const dimensions = blankPaperDimensions(paper.value, widthInput.valueAsNumber, heightInput.valueAsNumber);
+    preview.style.visibility = dimensions ? '' : 'hidden';
+    if (!dimensions) return;
+    const {width, height} = dimensions;
+    preview.setAttribute('viewBox', `-2 -2 ${width + 4} ${height + 4}`);
+    previewSheet.setAttribute('width', width);
+    previewSheet.setAttribute('height', height);
+    const lines = cornell.checked ? layoutLines(CORNELL_PAGE_LAYOUT, width, height) : [];
+    previewGuides.setAttribute('d', lines.map(([x1,y1,x2,y2]) => `M${x1} ${y1}L${x2} ${y2}`).join(' '));
+  }
+
+  const show = () => {
+    if (dialog.open) return;
+    form.reset();
+    updatePreview();
+    error.hidden = true;
+    dialog.showModal();
+  };
+  $('btn-create-pdf').onclick = show;
+  $('btn-create-pdf-empty').onclick = show;
+  cancel.onclick = () => dialog.close();
+  form.addEventListener('input', updatePreview);
+  dialog.addEventListener('keydown', event => event.stopPropagation());
+  dialog.addEventListener('cancel', event => {
+    if (submit.disabled) event.preventDefault();
+  });
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (submit.disabled || !form.reportValidity()) return;
+    submit.disabled = cancel.disabled = options.disabled = true;
+    error.hidden = true;
+    const url = new URL(location.pathname, location.href);
+    const id = crypto.randomUUID();
+    const pages = pageCount.valueAsNumber;
+    url.searchParams.set('blankPdf', id);
+    url.searchParams.set('pages', pages);
+    url.searchParams.set('paper', paper.value);
+    if (paper.value === 'custom') {
+      url.searchParams.set('width', widthInput.valueAsNumber);
+      url.searchParams.set('height', heightInput.valueAsNumber);
+    }
+    try {
+      const draft = {
+        fingerprint: blankPdfFingerprint(id), pages: {},
+        blankPdfName: nameInput.value,
+      };
+      if (cornell.checked) {
+        if (!await requireProjectPro('Page layouts')) return;
+        // Only the verified action creates a styled draft. A URL can
+        // reopen that draft or create a plain sheet of the requested size.
+        for (let page = 1; page <= pages; page++) {
+          draft.pages[page] = normalizePageData({layout: CORNELL_PAGE_LAYOUT});
+        }
+      }
+      await store.saveDoc(draft);
+      if (app.pdf || activePdfLoads || parsePdfSource(location.href) || new URLSearchParams(location.search).has('videoNotebook')) {
+        if (globalThis.chrome?.tabs?.create) await chrome.tabs.create({ url: url.href });
+        else window.open(url.href, '_blank', 'noopener');
+      } else {
+        await openBlankPdf(url);
+        history.replaceState(null, '', url.href);
+      }
+      dialog.close();
+    } catch (err) {
+      console.error('Could not create PDF:', err);
+      error.textContent = t('createPdfFailed');
+      error.hidden = false;
+    } finally {
+      submit.disabled = cancel.disabled = options.disabled = false;
+    }
+  };
+}
+
+async function openLocalPdf(file) {
+  const finishLoading = startPdfLoading();
+  try {
+    if (/\.sidepdf$/i.test(file.name)) {
+      const project = await decodeProject(file); // validate before replacing the open document
+      // Give every imported project an isolated draft namespace.
+      await openPdf(project.pdf.buffer, project.name, {
+        doc:project.doc, images:project.images, fingerprint:'project-' + crypto.randomUUID(),
+      });
+      app.fileHandle = null;
+      app.undoStack.length = 0;
+      layoutPages(); updatePageIndicator(); loadOutline(); searchDocumentOpened();
+      await store.saveDoc(app.doc);
+    } else await openPdf(await file.arrayBuffer(), file.name,{mode:initialDocumentMode('disk')});
+    const url = new URL(location.href);
+    if (url.searchParams.has('blankPdf') && !parsePdfSource(location.href)) {
+      for (const key of ['blankPdf', 'pages', 'paper', 'width', 'height']) url.searchParams.delete(key);
+      history.replaceState(null, '', url.href);
+    }
+  } finally {
+    finishLoading();
+  }
+}
+
 function wireToolbar() {
+  wireCreatePdf();
+  $('mode-view').onclick=()=>setMode('view');
+  $('mode-edit').onclick=()=>{
+    if(!app.pdf){showDocumentRequired('Editing');return;}
+    setMode('edit');
+  };
   const fileInput = $('file-input');
   // Prefer the File System Access picker: it yields a writable handle, so
   // Save can write straight back into the opened file.
@@ -1079,28 +1391,35 @@ function wireToolbar() {
     try {
       [handle] = await window.showOpenFilePicker({
         types: [
-          { description: 'PDF documents', accept: { 'application/pdf': ['.pdf'] } },
+          { description: 'PDF or SidePDF project', accept: { 'application/pdf': ['.pdf'], 'application/octet-stream': ['.sidepdf'] } },
         ],
       });
     } catch {
       return; // user cancelled
     }
-    const file = await handle.getFile();
-    await openPdf(await file.arrayBuffer(), file.name);
-    rememberFileHandle(handle);
+    try {
+      const file = await handle.getFile();
+      await openLocalPdf(file);
+      if (/\.sidepdf$/i.test(file.name)) app.projectHandle = handle;
+      else rememberFileHandle(handle);
+    } catch (err) { alert('Could not open file: ' + err.message); }
   };
+  $('btn-layouts').addEventListener('click',()=>{setMode('edit');openLayoutPicker({app,apply:applyPageLayout});});
+  $('btn-project').addEventListener('click', saveProject);
   $('btn-open').addEventListener('click', pickFile);
   $('btn-open-empty').addEventListener('click', pickFile);
   fileInput.addEventListener('change', async () => {
     const f = fileInput.files[0];
     if (!f) return;
-    await openPdf(await f.arrayBuffer(), f.name);
-    fileInput.value = '';
+    try { await openLocalPdf(f); }
+    catch (err) { alert('Could not open file: ' + err.message); }
+    finally { fileInput.value = ''; }
   });
 
   const imageInput = $('image-input');
   $('btn-add-image').addEventListener('click', () => {
-    if (app.pdf) imageInput.click();
+    if(!app.pdf){showDocumentRequired('Editing');return;}
+    setMode('edit');imageInput.click();
   });
   imageInput.addEventListener('change', async () => {
     await insertImageFiles(app, [...imageInput.files]);
@@ -1124,17 +1443,12 @@ function wireToolbar() {
   pageInput.addEventListener('change', jumpFromInput);
   pageInput.addEventListener('focus', () => pageInput.select());
 
-  for (const tool of ['pan', 'pen', 'arrow', 'box', 'highlight', 'text', 'eraser']) {
+  for (const tool of ['pan', 'pen', 'arrow', 'box', 'highlight', 'text', 'link', 'eraser']) {
     $(`tool-${tool}`).addEventListener('click', () => setTool(tool));
   }
-  $('pen-color').addEventListener('input', (e) => {
-    app.penColor = e.target.value;
-  });
+  app.drawingControls = initDrawingControls(app);
   $('highlight-color').addEventListener('input', (e) => {
     app.highlightColor = e.target.value;
-  });
-  $('pen-size').addEventListener('input', (e) => {
-    app.penSize = parseFloat(e.target.value);
   });
   $('btn-undo').addEventListener('click', undo);
   $('btn-rate').addEventListener('click', openRatingManually);
@@ -1188,6 +1502,7 @@ function wireToolbar() {
     else if (e.key === 'r') setTool('box');
     else if (e.key === 'h') setTool('highlight');
     else if (e.key === 't') setTool('text');
+    else if (e.key === 'l') setTool('link');
     else if (e.key === 'e') setTool('eraser');
     else if (e.key === 'f') toggleFullscreen();
   });
@@ -1198,18 +1513,35 @@ function wireToolbar() {
   });
 }
 
-function setTool(tool) {
+function setTool(tool, activateEdit=true) {
+  if(activateEdit && !app.pdf){showDocumentRequired('Editing');return;}
+  if(activateEdit && app.mode!=='edit')setMode('edit');
   app.tool = tool;
-  for (const t of ['pan', 'pen', 'arrow', 'box', 'highlight', 'text', 'eraser']) {
+  app.drawingControls?.toolChanged(tool);
+  for (const t of ['pan', 'pen', 'arrow', 'box', 'highlight', 'text', 'link', 'eraser']) {
     $(`tool-${t}`).classList.toggle('active', t === tool);
   }
+  setBodyToolClass();
+}
+
+function setMode(mode) {
+  if(mode!=='view' && mode!=='edit')return;
+  if(mode==='view'){
+    commitActiveNote();
+    document.querySelectorAll('.annot-image.selected,.annot-note.selected').forEach(el=>el.classList.remove('selected'));
+  }
+  app.mode=mode;
+  if(mode==='view')setTool('pan',false);
+  document.querySelectorAll('.annot-note .note-text').forEach(el=>el.contentEditable=String(mode==='edit'));
+  $('mode-view').setAttribute('aria-pressed',String(mode==='view'));
+  $('mode-edit').setAttribute('aria-pressed',String(mode==='edit'));
   setBodyToolClass();
 }
 
 function setBodyToolClass() {
   // The tool class owns body.className, so re-apply the flags that live
   // alongside it rather than letting a tool change wipe them.
-  document.body.className = `tool-${app.tool}`;
+  document.body.className = `tool-${app.tool} mode-${app.mode}`;
   if (!document.fullscreenEnabled) document.body.classList.add('no-fullscreen');
   if (document.fullscreenElement) document.body.classList.add('is-fullscreen');
 }
@@ -1347,6 +1679,8 @@ function updatePageIndicator() {
 // ---------------------------------------------------------------- undo
 
 function undo() {
+  if(!app.pdf){showDocumentRequired('Editing');return;}
+  setMode('edit');
   const op = app.undoStack.pop();
   if (!op) return;
 
@@ -1366,6 +1700,11 @@ function undo() {
     }
     return;
   }
+  if(op.type==='source-page-delete'){
+    app.doc.removedPages=(app.doc.removedPages||[]).filter(n=>n!==op.num);
+    if(op.data)app.doc.pages[op.key]=op.data;
+    relayoutPreservingScroll(op.at);searchDocumentOpened();scheduleSave();return;
+  }
   if (op.type === 'page-delete') {
     app.doc.inserts ??= [];
     app.doc.inserts.splice(Math.min(op.at, app.doc.inserts.length), 0, op.blank);
@@ -1376,12 +1715,25 @@ function undo() {
     return;
   }
 
+  if(op.type==='layout-apply'){for(const p of op.pages)app.doc.pages[p.key]=p.data;layoutPages();scheduleSave();return;}
+
   // Ops carry the page's stable key, not its view position: inserting a page
   // renumbers the view but must never redirect an undo to a different page.
   const key = op.key;
   const pd = app.pageData(key);
   const pv = app.pages.find((v) => v.key === key);
   switch (op.type) {
+    case 'link-add':
+      pd.links = pd.links.filter(link => link.id !== op.linkId);
+      break;
+    case 'link-remove':
+      pd.links.splice(op.index, 0, op.link);
+      break;
+    case 'link-edit': {
+      const index = pd.links.findIndex(link => link.id === op.link.id);
+      if(index>=0) pd.links[index]=op.link;
+      break;
+    }
     case 'stroke-add': {
       const i = pd.strokes.findIndex((s) => s.id === op.strokeId);
       if (i >= 0) pd.strokes.splice(i, 1);
@@ -1414,6 +1766,11 @@ function undo() {
     case 'image-remove':
       pd.images.push(op.image);
       break;
+    case 'image-crop': {
+      const i=pd.images.findIndex(im=>im.id===op.imageId);
+      if(i>=0)pd.images.splice(i,1,op.image);
+      break;
+    }
     case 'highlight-add': {
       const i = pd.highlights.findIndex((h) => h.id === op.highlightId);
       if (i >= 0) pd.highlights.splice(i, 1);
@@ -1442,6 +1799,7 @@ function undo() {
     redrawInk(pv, app);
     redrawHighlights(pv, app);
     rebuildObjects(pv, app);
+    renderCustomLinks(pv, app);
   }
   scheduleSave();
 }
@@ -1463,7 +1821,7 @@ async function flushSave() {
   if (!app.doc) return;
   try {
     await store.saveDoc(app.doc);
-    $('save-state').textContent = t('draftSaved');
+    $('save-state').textContent = app.sampleNotebook ? 'Sample changes kept for this session' : t('draftSaved');
   } catch (err) {
     console.error('Autosave failed:', err);
     $('save-state').textContent = t('draftSaveFailed');
@@ -1509,8 +1867,72 @@ async function resolveSaveHandle() {
   return handle;
 }
 
+function applyPageLayout(indices, layout) {
+  commitActiveNote();
+  const targets=indices.map(i=>app.pages[i]);
+  if(targets.some(p=>!p))throw Error('A selected page no longer exists.');
+  if(layout?.type==='screenshot')for(const pv of targets){
+    const pd=app.pageData(pv.key);
+    if(!pd.images.length || pd.strokes.length || pd.arrows.length || pd.boxes.length || pd.highlights.length || pd.links.some(link=>!link.id?.startsWith('timestamp-')) || pd.notes.some(n=>!n.id?.startsWith('caption-')))
+      throw Error('Screenshot layout needs an inserted image and no existing handwritten notes, typed notes or links (page '+pv.num+').');
+  }
+  const before=targets.map(p=>({key:p.key,data:structuredClone(app.pageData(p.key))}));
+  for(const pv of targets){
+    const pd=app.pageData(pv.key);
+    if(!layout){delete pd.layout;continue;}
+    pd.layout=structuredClone(layout);
+    pd.mL=Math.max(pd.mL || 0,layout.mL);pd.mR=Math.max(pd.mR || 0,layout.mR);
+    if(layout.type==='screenshot'){
+      const n=pd.images.length;
+      pd.images.forEach((im,i)=>{
+        const ratio=im.h/im.w;
+        const w=Math.min((pv.baseW-48)/n, pv.baseH*.48/ratio);
+        const [cx,cy]=pv.pdfViewport.convertToPdfPoint((24+(pv.baseW-48)*(i+.5)/n)*app.scale,pv.baseH*.3*app.scale);
+        im.cx=cx;im.cy=cy;im.w=w;im.h=w*ratio;
+      });
+    }
+  }
+  app.pushUndo({type:'layout-apply',pages:before});layoutPages();scheduleSave();
+}
+
+async function saveProject() {
+  if (!app.pdf) { showDocumentRequired('Editable projects'); return; }
+  if (!await requireProjectPro()) return;
+  if (videoNotebook?.busy() || !$('export-overlay').hidden) return;
+  let handle = app.projectHandle;
+  try {
+    if (!handle && window.showSaveFilePicker) handle = await window.showSaveFilePicker({
+      suggestedName: app.fileName.replace(/\.pdf$/i, '') + '.sidepdf',
+      types: [{description:'Editable SidePDF project', accept:{'application/octet-stream':['.sidepdf']}}],
+    });
+    commitActiveNote();
+    $('export-status').textContent = 'Saving editable project…';
+    $('export-overlay').hidden = false;
+    const blob = await encodeProject({ pdf:app.originalBytes, doc:app.doc, name:app.fileName,
+      imageBlob:id => store.getImageBlob(app.fingerprint, id) });
+    if (handle) {
+      const writable = await handle.createWritable();
+      try { await writable.write(blob); await writable.close(); }
+      catch (err) { await writable.abort().catch(() => {}); throw err; }
+      app.projectHandle = handle;
+    } else {
+      const url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url; link.download = app.fileName.replace(/\.pdf$/i, '') + '.sidepdf'; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+    app.doc.editableProject = true;
+    await store.saveDoc(app.doc);
+    $('save-state').textContent = 'Project saved · PDF exports remain editable here';
+  } catch (err) {
+    if (err.name !== 'AbortError') alert('Could not save project: ' + err.message);
+  } finally { $('export-overlay').hidden = true; $('export-status').textContent = t('savingPdf'); }
+}
+
 async function savePdf() {
-  if (!app.pdf) return;
+  if (videoNotebook?.busy()) return;
+  if(!app.pdf){showDocumentRequired('Saving');return;}
+  if (!$('export-overlay').hidden) return;
+  commitActiveNote();
   // Before the picker and before any writing: an encrypted PDF cannot be
   // saved correctly, and an in-place save would overwrite the original with
   // a file that no longer opens. The draft is untouched either way.
@@ -1580,8 +2002,9 @@ async function savePdf() {
         !pd.boxes.length &&
         !pd.images.length &&
         !pd.highlights.length &&
-        !pd.notes.length;
-      if (!mL && !mR && empty) continue;
+        !pd.notes.length &&
+        !(pd.links || []).length;
+      if (!mL && !mR && empty && !pd.layout) continue;
       const images = [];
       for (const im of pd.images) {
         const blob = await store.getImageBlob(app.fingerprint, im.id);
@@ -1592,6 +2015,7 @@ async function savePdf() {
       }
       pagesPayload.push({
         pageIndex,
+        layout:pd.layout,
         mL,
         mR,
         strokes: pd.strokes,
@@ -1599,6 +2023,7 @@ async function savePdf() {
         boxes: pd.boxes,
         highlights: pd.highlights,
         notes: pd.notes,
+        links: pd.links || [],
         images,
       });
     }
@@ -1613,7 +2038,7 @@ async function savePdf() {
       worker.onmessage = (e) => resolve(e.data);
       worker.onerror = (e) => reject(new Error(e.message || 'Worker error'));
       worker.postMessage(
-        { bytes, pages: pagesPayload, blanks, bookmarks: bookmarksPayload(finalIndex) },
+        { bytes, pages: pagesPayload, blanks, removedPages:app.doc.removedPages||[], bookmarks: bookmarksPayload(finalIndex) },
         transfers
       );
     });
@@ -1642,7 +2067,11 @@ async function savePdf() {
       celebrateFirstSave();
       askAfterFirstSave(); // 5s later, once the confetti has had its moment
       try {
-        await reloadBakedFile(result.bytes, handle);
+        if (app.doc.editableProject || app.doc.blankPdf) {
+          // Keep the editable draft for projects and PDFs created in SidePDF.
+          // Each export starts from the same pristine PDF.
+          await store.saveDoc(app.doc);
+        } else await reloadBakedFile(result.bytes, handle);
       } catch (err) {
         // Saved fine; only the post-save reload failed. Say so honestly
         // rather than claiming the save failed.
@@ -1654,7 +2083,7 @@ async function savePdf() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = app.fileName.replace(/\.pdf$/i, '') + '-annotated.pdf';
+      a.download = app.doc.blankPdf ? app.fileName : app.fileName.replace(/\.pdf$/i, '') + '-annotated.pdf';
       a.click();
       celebrateFirstSave();
       askAfterFirstSave();

@@ -3,7 +3,40 @@
     "message": "PDF Note Taker"
   },
   "appDesc": {
-    "message": "Rób notatki obok dowolnego PDF-a. Poszerz lewy lub prawy margines, pisz odręcznie, zakreślaj i rysuj — wszystko zapisze się w PDF."
+    "message": "Rób notatki obok dowolnego PDF-a. Poszerz lewy lub prawy margines, pisz odręcznie, zakreślaj i rysuj, wszystko zapisze się w PDF."
+  },
+  "createPdf": {
+    "message": "Utwórz PDF"
+  },
+  "blankPdfName": {
+    "message": "Nazwa dokumentu"
+  },
+  "blankPdfPages": {
+    "message": "Liczba stron"
+  },
+  "blankPdfPaperSize": {
+    "message": "Format papieru"
+  },
+  "blankPdfCustom": {
+    "message": "Niestandardowy"
+  },
+  "blankPdfWidth": {
+    "message": "Szerokość (mm)"
+  },
+  "blankPdfHeight": {
+    "message": "Wysokość (mm)"
+  },
+  "blankPdfCornell": {
+    "message": "Notatki Cornella"
+  },
+  "blankPdfPreview": {
+    "message": "Podgląd strony"
+  },
+  "blankPdfCancel": {
+    "message": "Anuluj"
+  },
+  "createPdfFailed": {
+    "message": "Nie udało się utworzyć pliku PDF. Spróbuj ponownie."
   },
   "openPdf": {
     "message": "Otwórz PDF"
@@ -48,25 +81,25 @@
     "message": "Strzałka"
   },
   "toolArrowTitle": {
-    "message": "Strzałka — przeciągnij, aby coś wskazać (A)"
+    "message": "Strzałka: przeciągnij, aby coś wskazać (A)"
   },
   "toolBox": {
     "message": "Ramka"
   },
   "toolBoxTitle": {
-    "message": "Ramka — przeciągnij, aby narysować pusty prostokąt; przytrzymaj Shift, aby uzyskać kwadrat (R)"
+    "message": "Ramka: przeciągnij, aby narysować pusty prostokąt; przytrzymaj Shift, aby uzyskać kwadrat (R)"
   },
   "toolHighlight": {
     "message": "Zakreślacz"
   },
   "toolHighlightTitle": {
-    "message": "Zakreślacz — zaznacz tekst, aby go podświetlić (H)"
+    "message": "Zakreślacz: zaznacz tekst, aby go podświetlić (H)"
   },
   "toolText": {
     "message": "Notatka tekstowa"
   },
   "toolTextTitle": {
-    "message": "Tekst — kliknij, aby wpisać notatkę (T)"
+    "message": "Tekst: kliknij, aby wpisać notatkę (T)"
   },
   "toolEraser": {
     "message": "Gumka"
@@ -111,13 +144,22 @@
     "message": "Trwale zapisuje adnotacje w pliku PDF, w tym samym pliku (przy pierwszym zapisie może zapytać, gdzie)"
   },
   "draftTitle": {
-    "message": "Automatyczny zapis wersji roboczej — Twoje adnotacje są przechowywane w tej przeglądarce podczas pracy"
+    "message": "Automatyczny zapis wersji roboczej: Twoje adnotacje są przechowywane w tej przeglądarce podczas pracy"
   },
   "brandSub": {
     "message": "Notatki i edycja PDF"
   },
   "brandHint": {
     "message": "…albo po prostu otwórz dowolny link do pliku PDF."
+  },
+  "pdfRetryWithSession": {
+    "message": "Spróbuj ponownie z sesją witryny"
+  },
+  "pdfOpenInBrowser": {
+    "message": "Otwórz w przeglądarce"
+  },
+  "pdfBrowserOpenFailed": {
+    "message": "Nie udało się otworzyć pliku PDF w przeglądarce."
   },
   "loadError": {
     "message": "Nie udało się wczytać $1 ($2). Nadal możesz otworzyć kopię lokalną powyżej."
@@ -135,7 +177,7 @@
     "message": "Jak oceniasz SidePDF?"
   },
   "rateBody": {
-    "message": "Twoja recenzja jest dla nas cenna. SidePDF jest darmowy — bez reklam, bez konta, bez opłat. Recenzja to główny sposób, w jaki inni go znajdują."
+    "message": "Twoja opinia pomaga innym odkryć SidePDF i wspiera jego bezpłatne narzędzia. Podziel się szczerą opinią."
   },
   "rateSubmit": {
     "message": "Wyślij"
@@ -168,22 +210,22 @@
     "message": "Zapisano w $1"
   },
   "savedReload": {
-    "message": "Zapisano — odśwież kartę, aby kontynuować"
+    "message": "Zapisano: odśwież kartę, aby kontynuować"
   },
   "saveFailed": {
     "message": "Zapis nie powiódł się: $1"
   },
   "exportCharWarning": {
-    "message": "$1 notatka/notatki zawierają znaki: $2 ($3).\n\nFormat PDF wymaga osadzonego kroju pisma dla każdego pisma, a to rozszerzenie osadza tylko łacinkę, grekę i cyrylicę. Te znaki zostaną zapisane jako „?”.\n\nWszystko inne — tusz, zakreślenia, obrazy i reszta tekstu — pozostaje bez zmian.\n\nZapisać mimo to?"
+    "message": "$1 notatka/notatki zawierają znaki: $2 ($3).\n\nFormat PDF wymaga osadzonego kroju pisma dla każdego pisma, a to rozszerzenie osadza tylko łacinkę, grekę i cyrylicę. Te znaki zostaną zapisane jako „?”.\n\nWszystko inne (tusz, zakreślenia, obrazy i reszta tekstu) pozostaje bez zmian.\n\nZapisać mimo to?"
   },
   "addLeftMargin": {
-    "message": "Dodaj lewy margines — puste miejsce na notatki"
+    "message": "Dodaj lewy margines: puste miejsce na notatki"
   },
   "removeLeftMargin": {
     "message": "Usuń lewy margines"
   },
   "addRightMargin": {
-    "message": "Dodaj prawy margines — puste miejsce na notatki"
+    "message": "Dodaj prawy margines: puste miejsce na notatki"
   },
   "removeRightMargin": {
     "message": "Usuń prawy margines"
@@ -267,7 +309,7 @@
     "message": "Poszerz stronę na notatki"
   },
   "tourMarginBody": {
-    "message": "Kluczowa funkcja: najedź na stronę i naciśnij +, aby ją poszerzyć — obok tekstu pojawi się miejsce na notatki."
+    "message": "Kluczowa funkcja: najedź na stronę i naciśnij +, aby ją poszerzyć, obok tekstu pojawi się miejsce na notatki."
   },
   "tourInsertTitle": {
     "message": "Dodaj własną stronę"
@@ -279,7 +321,7 @@
     "message": "Dodawaj obrazy"
   },
   "tourImagesBody": {
-    "message": "Wstaw zrzuty ekranu lub diagramy przyciskiem obrazu albo przeciągnij je na stronę."
+    "message": "Wstaw zrzuty ekranu lub diagramy przyciskiem obrazu albo przeciągnij je na stronę. Możesz też skopiować obraz skrótem Ctrl+C i wkleić go na stronę skrótem Ctrl+V (Cmd+C i Cmd+V na Macu)."
   },
   "tourSaveTitle": {
     "message": "Zapisz w pliku PDF"
@@ -351,7 +393,7 @@
     }
   },
   "saveRestricted": {
-    "message": "Ten plik PDF ma ograniczenia edycji ustawione przez autora, więc SidePDF nie może zapisać w nim Twoich notatek. Twoje notatki są bezpieczne — zostają jako wersja robocza w tej przeglądarce."
+    "message": "Ten plik PDF ma ograniczenia edycji ustawione przez autora, więc SidePDF nie może zapisać w nim Twoich notatek. Twoje notatki są bezpieczne, zostają jako wersja robocza w tej przeglądarce."
   },
   "tourBookmarksTitle": {
     "message": "Dodaj zakładki"
@@ -431,5 +473,11 @@
   },
   "tourSearchBody": {
     "message": "Znajdź dowolne słowo w pliku PDF i we własnych notatkach. Skrót: Ctrl+F (Cmd+F na Macu)."
+  },
+  "whatsNewTitle": {
+    "message": "Nowości"
+  },
+  "whatsNewClose": {
+    "message": "Zamknij nowości"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "precise-object-edit",
+  "sourceAsset": "notebook-pro-hero-red-clean.png",
+  "colorReference": "User-provided codex-clipboard-ace56413-25c9-4646-9825-adf20df9f9a8.png",
+  "transparent_background": false,
+  "prompt": "Use case: precise-object-edit. Image 1 is the edit target: a clean black-line notebook illustration on a white background. Image 2 is a supporting color reference ONLY for a gentle green accent; do not copy its character or shape. Preserve the composition, proportions, positions, black outlines, line weight, black arrows, text-like strokes and white background of Image 1 exactly. Make these three flat color changes only: (1) change the blue PLAY TRIANGLE inside the upper-left video card to warm vivid red, approximately #f04438, leaving the video card and its controls white and black; (2) change the coral-red main paper surface of the upper-right folded document card to a friendly medium light blue, approximately #4f9cf5, keeping its folded corner pure white and its black outline and two strokes intact; (3) fill ONLY the thin exposed outer COVER/UNDERSIDE BAND of the open notebook, the narrow space between the outer black outline and the inner black page outlines along its bottom and outer edges, with a soft light green approximately #b6dfa8. Keep both notebook PAPER PAGES white. Keep the small three-stroke spark yellow. No new objects, no new marks, no labels, text, logos or clutter. Completely uniform opaque pure-white (#ffffff) canvas background. No transparency, gradients, shading, glow, shadows, texture, haze or halos. Clean flat handmade editorial line art, same generous white margins as the original."
+}

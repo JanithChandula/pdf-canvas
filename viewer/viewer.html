@@ -12,7 +12,11 @@
       <button id="btn-open" class="tb-btn" aria-label="Open PDF" data-i18n-label="openPdf" title="Open a local PDF" data-i18n-title="openPdfTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
       </button>
-      <input type="file" id="file-input" accept="application/pdf,.pdf" hidden />
+      <input type="file" id="file-input" accept="application/pdf,.pdf,.sidepdf" hidden />
+      <button id="btn-create-pdf" class="tb-btn tb-create-pdf" type="button" aria-haspopup="dialog" aria-label="Create PDF" data-i18n-label="createPdf" title="Create PDF" data-i18n-title="createPdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6m-3-3v6"/></svg>
+        <span data-i18n="createPdf">Create PDF</span>
+      </button>
       <button id="btn-add-image" class="tb-btn" aria-label="Add image" data-i18n-label="addImage" title="Insert image files onto the current page (or drag-drop / paste them)" data-i18n-title="addImageTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m20 15.5-4.5-4.5L5.5 21"/></svg>
       </button>
@@ -35,7 +39,7 @@
 
     <div class="tb-group tb-field">
       <input type="number" id="page-input" min="1" value="1" aria-label="Page number" data-i18n-label="pageNumber" title="Type a page number and press Enter" data-i18n-title="pageNumberTitle" />
-      <span id="page-total">/ –</span>
+      <span id="page-total">/ -</span>
     </div>
 
     <div class="tb-group tb-stepper" id="zoom-group">
@@ -50,6 +54,11 @@
 
     <span class="tb-sep"></span>
 
+    <div class="tb-group tb-stepper tb-mode" role="group" aria-label="Document mode">
+      <button id="mode-view" class="tb-btn tb-mode-btn" type="button" aria-pressed="false" title="View without page editing controls">View</button>
+      <button id="mode-edit" class="tb-btn tb-mode-btn" type="button" aria-pressed="true" title="Edit pages and annotations">Edit</button>
+    </div>
+
     <div class="tb-group tb-segmented" id="tool-group">
       <button id="tool-pan" class="tb-btn tool active" aria-label="Pan and select" data-i18n-label="toolPan" title="Pan / select (V)" data-i18n-title="toolPanTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 6.5 17 2.2-6.9 6.9-2.2z"/></svg>
@@ -57,17 +66,20 @@
       <button id="tool-pen" class="tb-btn tool" aria-label="Pen" data-i18n-label="toolPen" title="Pen (P)" data-i18n-title="toolPenTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3.5a2.6 2.6 0 0 1 3.7 3.7L7.5 20 3 21.5 4.5 17z"/><path d="m15 5 4.5 4.5"/></svg>
       </button>
-      <button id="tool-arrow" class="tb-btn tool" aria-label="Arrow" data-i18n-label="toolArrow" title="Arrow — drag to point at something (A)" data-i18n-title="toolArrowTitle">
+      <button id="tool-arrow" class="tb-btn tool" aria-label="Arrow" data-i18n-label="toolArrow" title="Arrow: drag to point at something (A)" data-i18n-title="toolArrowTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg>
       </button>
-      <button id="tool-box" class="tb-btn tool" aria-label="Box" data-i18n-label="toolBox" title="Box — drag a hollow rectangle; hold Shift for a square (R)" data-i18n-title="toolBoxTitle">
+      <button id="tool-box" class="tb-btn tool" aria-label="Box" data-i18n-label="toolBox" title="Box: drag a hollow rectangle; hold Shift for a square (R)" data-i18n-title="toolBoxTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="13" rx="1.5"/></svg>
       </button>
-      <button id="tool-highlight" class="tb-btn tool" aria-label="Highlighter" data-i18n-label="toolHighlight" title="Highlighter — select text to highlight (H)" data-i18n-title="toolHighlightTitle">
+      <button id="tool-highlight" class="tb-btn tool" aria-label="Highlighter" data-i18n-label="toolHighlight" title="Highlighter: select text to highlight (H)" data-i18n-title="toolHighlightTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 3.5 6 6-8 8H7l-1.5-4z"/><path d="M4 21h16"/></svg>
       </button>
-      <button id="tool-text" class="tb-btn tool" aria-label="Text note" data-i18n-label="toolText" title="Text — click to type a note (T)" data-i18n-title="toolTextTitle">
+      <button id="tool-text" class="tb-btn tool" aria-label="Text note" data-i18n-label="toolText" title="Text: click to type a note (T)" data-i18n-title="toolTextTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4.5h16V7M12 4.5V20M9 20h6"/></svg>
+      </button>
+      <button id="tool-link" class="tb-btn tool" aria-label="Add link" title="Link: drag over an area to add a clickable link (L)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4M8 15l-1 1a4 4 0 0 1-5.7-5.7l4-4A4 4 0 0 1 11 6M13 18a4 4 0 0 0 5.7-.3l4-4A4 4 0 0 0 17 8l-1 1" transform="translate(0 -1) scale(.95)"/></svg>
       </button>
       <button id="tool-eraser" class="tb-btn tool" aria-label="Eraser" data-i18n-label="toolEraser" title="Eraser (E)" data-i18n-title="toolEraserTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20H9l-5.2-5.2a1.6 1.6 0 0 1 0-2.3l8-8a1.6 1.6 0 0 1 2.3 0l5.7 5.7a1.6 1.6 0 0 1 0 2.3L12.5 20"/><path d="m8.5 8.5 6.5 6.5"/></svg>
@@ -98,20 +110,38 @@
       <svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9H9V3.5M20.5 9H15V3.5M3.5 15H9v5.5M20.5 15H15v5.5"/></svg>
     </button>
 
-    <button id="btn-rate" class="tb-btn" aria-label="Rate SidePDF"
-            data-i18n-label="rateToolbar" title="Rate SidePDF"
-            data-i18n-title="rateToolbar">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
+    <button id="btn-notebooks" class="tb-btn pro-locked" title="Notebook library (Pro)" aria-label="Notebook library (Pro)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h15v18H4zM8 3v18M2 7h4M2 12h4M2 17h4"/></svg>
     </button>
-
+    <button id="btn-layouts" class="tb-btn pro-locked" title="Reusable page layouts (Pro)" aria-label="Page layouts (Pro)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M12 8h6M12 12h6M12 16h6"/></svg></button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <div class="tb-group tb-utilities" role="group" aria-label="Feedback and appearance settings">
+      <button id="btn-rate" class="tb-btn" aria-label="Rate SidePDF"
+              data-i18n-label="rateToolbar" title="Rate SidePDF"
+              data-i18n-title="rateToolbar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
+      </button>
+      <button id="btn-themes" class="tb-btn" title="Customise themes (Free)" aria-label="Customise themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.5 1.5 0 0 1 1-2.8h2A4 4 0 0 0 21 10a9 9 0 0 0-9-7Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="15" cy="8" r=".8"/></svg></button>
+      <button id="btn-settings" class="tb-btn" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.929 9.13 L21.292 10.025 L21.292 13.975 L18.929 14.87 L19.967 17.174 L17.174 19.967 L14.87 18.929 L13.975 21.292 L10.025 21.292 L9.13 18.929 L6.826 19.967 L4.033 17.174 L5.071 14.87 L2.708 13.975 L2.708 10.025 L5.071 9.13 L4.033 6.826 L6.826 4.033 L9.13 5.071 L10.025 2.708 L13.975 2.708 L14.87 5.071 L17.174 4.033 L19.967 6.826 L18.929 9.13 Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+      </button>
+    </div>
     <div class="tb-group tb-right">
-      <span id="save-state" title="Draft autosave — your annotations are stored in this browser as you work" data-i18n-title="draftTitle"></span>
+      <a id="btn-upgrade" class="tb-upgrade" href="https://jotlayer.com/sidepdf/pricing?utm_source=unknown_extension&amp;utm_medium=extension&amp;utm_campaign=sidepdf_pro&amp;utm_content=general_toolbar" target="_blank" rel="noopener noreferrer" title="Upgrade to SidePDF Pro" aria-label="Upgrade to SidePDF Pro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7z"/></svg><span>Upgrade to Pro</span>
+      </a>
+      <span id="save-state" title="Your annotations are saved automatically in this browser as you work" data-i18n-title="draftTitle"></span>
+      <button id="btn-project" class="tb-btn pro-locked" title="Save editable SidePDF project (Pro)" aria-label="Save editable project (Pro)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2-3h9v16H3z"/><path d="M12 10v7m-3-3 3 3 3-3"/></svg>
+      </button>
       <button id="btn-export" class="tb-primary" title="Bake annotations into the PDF and save it back to the same file (first save may ask where)" data-i18n-title="saveTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M8 3v5h6"/></svg>
         <span data-i18n="save">Save</span>
       </button>
     </div>
+    <div id="pdf-loading" hidden role="progressbar" aria-label="Loading PDF"><div></div></div>
   </header>
+  <div class="link-tool-hint" role="status">Drag over text or an area to add a link. Select an existing link to edit it.</div>
 
   <div id="file-access-banner" hidden>
     <span data-i18n="fileAccessBanner">
@@ -122,53 +152,21 @@
     <button id="btn-banner-close" aria-label="Dismiss" data-i18n-label="dismiss">✕</button>
   </div>
 
-  <!-- Rating ask. One modal, two triggers (first save, or five documents);
-       rating.js keeps a single "already asked" state so nobody sees both. -->
+  <!-- The automatic rating prompt is shown once per browser profile. -->
   <div id="rate-backdrop" hidden></div>
   <div id="rate-modal" role="dialog" aria-modal="true"
-       aria-labelledby="rate-title" hidden>
-    <!-- Same shape as the tour's opening step: navy art panel, azure copy. -->
-    <div class="rate-art">
-      <svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMid slice"
-           aria-hidden="true">
-        <rect width="300" height="340" fill="#152663"/>
-        <g fill="none" stroke="#0d1c4d" stroke-width="1.2">
-          <ellipse cx="150" cy="168" rx="66" ry="64"/>
-          <ellipse cx="150" cy="168" rx="112" ry="108"/>
-          <ellipse cx="150" cy="168" rx="152" ry="147"/>
-        </g>
-        <g stroke="#0f1f52" stroke-width="2.4" stroke-linejoin="round">
-          <path d="M150 106l16.8 34.9 37.4 5.1-27.1 26.9 6.4 37.9L150 193l-33.5 17.8 6.4-37.9-27.1-26.9 37.4-5.1z"
-                fill="#f6c945"/>
-          <path d="M136 152c2.4-3.4 6.6-3.4 9 0M155 152c2.4-3.4 6.6-3.4 9 0"
-                fill="none" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M141 166a9.5 9.5 0 0 0 19 0z" fill="#7a3b2e" stroke="none"/>
-          <circle cx="128" cy="166" r="5.4" fill="#f2907e" stroke="none" opacity="0.9"/>
-          <circle cx="173" cy="166" r="5.4" fill="#f2907e" stroke="none" opacity="0.9"/>
-        </g>
-        <g fill="#8b5cf6">
-          <path d="M74 78l3.4 9 9 3.4-9 3.4-3.4 9-3.4-9-9-3.4 9-3.4z"/>
-          <path d="M232 246l2.8 7.6 7.6 2.8-7.6 2.8-2.8 7.6-2.8-7.6-7.6-2.8 7.6-2.8z"/>
-        </g>
-        <path d="M60 258l2.8 7.6 7.6 2.8-7.6 2.8-2.8 7.6-2.8-7.6-7.6-2.8 7.6-2.8z" fill="#fff"/>
-        <path d="M226 74l2.6 7 7 2.6-7 2.6-2.6 7-2.6-7-7-2.6 7-2.6z" fill="#f6c945"/>
-        <circle cx="52" cy="164" r="5" fill="#4f8ef7"/>
-        <circle cx="252" cy="160" r="5" fill="#fff"/>
-        <circle cx="150" cy="34" r="4.5" fill="#43b581"/>
-        <circle cx="150" cy="304" r="4.5" fill="#43b581"/>
-        <circle cx="96" cy="292" r="5" fill="#4f8ef7"/>
-      </svg>
-    </div>
+       aria-labelledby="rate-title" aria-describedby="rate-body" hidden>
+    <button id="rate-close" class="rate-close" type="button" aria-label="Dismiss" data-i18n-label="dismiss">×</button>
     <div class="rate-main">
       <h2 id="rate-title" data-i18n="rateTitle">How would you rate SidePDF?</h2>
-      <p id="rate-body" data-i18n="rateBody">Your review is valuable to us. SidePDF is free — no ads, no account, no paywall. A review is the main way other people find it.</p>
+      <p id="rate-body" data-i18n="rateBody">Your review helps others discover SidePDF and supports its free tools. Share your honest experience.</p>
       <!-- Gradient ids are document-global, so one defs block serves every
            star SVG below. The hard 50% stop is what makes a half star. -->
       <svg width="0" height="0" aria-hidden="true" class="rate-defs">
         <defs>
           <linearGradient id="star-half" x1="0" y1="0" x2="1" y2="0">
             <stop offset="50%" stop-color="#ffd45e"/>
-            <stop offset="50%" stop-color="rgba(255,255,255,0.34)"/>
+            <stop offset="50%" stop-color="#e5e3de"/>
           </linearGradient>
         </defs>
       </svg>
@@ -178,6 +176,7 @@
         <button id="rate-submit" class="rate-primary" data-i18n="rateSubmit">Submit</button>
       </div>
     </div>
+    <div class="rate-art" aria-hidden="true"><img src="./assets/rating-hero.png" alt="" width="280" height="280"></div>
   </div>
   </div>
   </div>
@@ -220,7 +219,7 @@
            as vectors so it stays crisp at logo size: page card, cream margin
            band, divider, body lines, handwritten mark in the margin. -->
       <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="sidepdf">
+        <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="SidePDF">
           <defs>
             <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#4f8ef7"/>
@@ -246,15 +245,69 @@
                 fill="none" stroke="#dc3b32" stroke-width="6.2"
                 stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="brand-word">side<em>pdf</em></span>
+        <span class="brand-word">Side<em>PDF</em></span>
       </div>
       <p class="brand-sub" data-i18n="brandSub">PDF Note Taker &amp; Editor</p>
-      <button id="btn-open-empty" data-i18n="openPdfButton">Open PDF…</button>
+      <div class="empty-actions">
+        <button id="btn-open-empty" data-i18n="openPdfButton">Open PDF…</button>
+        <button id="btn-create-pdf-empty" type="button" aria-haspopup="dialog" data-i18n="createPdf">Create PDF</button>
+      </div>
       <p class="brand-hint" data-i18n="brandHint">…or just navigate to any PDF link.</p>
       <p id="empty-error" role="alert" hidden></p>
+      <div id="pdf-source-actions" class="empty-actions" hidden>
+        <button id="btn-pdf-site-session" type="button" data-i18n="pdfRetryWithSession">Retry with site sign-in</button>
+        <button id="btn-pdf-native" type="button" data-i18n="pdfOpenInBrowser">Open in browser</button>
+      </div>
     </div>
     <div id="pages"></div>
   </main>
+  <dialog id="create-pdf-dialog" class="sidepdf-settings create-pdf-dialog" aria-labelledby="create-pdf-title">
+    <form id="create-pdf-form">
+      <h2 id="create-pdf-title" data-i18n="createPdf">Create PDF</h2>
+      <div class="create-pdf-content">
+        <fieldset id="create-pdf-options" class="create-pdf-options">
+          <label for="create-pdf-name" data-i18n="blankPdfName">Document name</label>
+          <input id="create-pdf-name" type="text" placeholder="Untitled.pdf" autocomplete="off" autofocus />
+          <label for="create-pdf-pages" data-i18n="blankPdfPages">Number of pages</label>
+          <input id="create-pdf-pages" type="number" min="1" step="1" value="1" required />
+          <label for="create-pdf-paper" data-i18n="blankPdfPaperSize">Paper size</label>
+          <select id="create-pdf-paper">
+            <option value="letter">US Letter (8.5 × 11 in)</option>
+            <option value="a4">A4 (210 × 297 mm)</option>
+            <option value="legal">US Legal (8.5 × 14 in)</option>
+            <option value="a5">A5 (148 × 210 mm)</option>
+            <option value="a3">A3 (297 × 420 mm)</option>
+            <option value="custom" data-i18n="blankPdfCustom">Custom</option>
+          </select>
+          <div id="create-pdf-custom" class="create-pdf-custom" hidden>
+            <label><span data-i18n="blankPdfWidth">Width (mm)</span>
+              <input id="create-pdf-width" type="number" value="210" step="any" required disabled />
+            </label>
+            <label><span data-i18n="blankPdfHeight">Height (mm)</span>
+              <input id="create-pdf-height" type="number" value="297" step="any" required disabled />
+            </label>
+          </div>
+          <label class="create-pdf-layout" for="create-pdf-cornell">
+            <input id="create-pdf-cornell" type="checkbox" />
+            <span data-i18n="blankPdfCornell">Cornell notes</span>
+            <small class="plan-badge">Pro</small>
+          </label>
+        </fieldset>
+        <figure class="create-pdf-preview">
+          <figcaption id="create-pdf-preview-title" data-i18n="blankPdfPreview">Page preview</figcaption>
+          <svg id="create-pdf-preview" role="img" aria-labelledby="create-pdf-preview-title">
+            <rect fill="white" stroke="#b9c6d6" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <path fill="none" vector-effect="non-scaling-stroke" />
+          </svg>
+        </figure>
+      </div>
+      <p id="create-pdf-error" role="alert" hidden></p>
+      <div class="settings-actions">
+        <button id="create-pdf-cancel" class="settings-ok" type="button" data-i18n="blankPdfCancel">Cancel</button>
+        <button id="create-pdf-submit" class="settings-ok" type="submit" data-i18n="createPdf">Create PDF</button>
+      </div>
+    </form>
+  </dialog>
   <div id="find-bar" role="search" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
     <input id="find-input" type="text" autocomplete="off" spellcheck="false"

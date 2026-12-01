@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "SidePDF - PDF Note Taker & Annotator",
+  "name": "SidePDF - PDF Editor, Note Taker & Annotator",
   "short_name": "PDF Notes",
-  "version": "1.2.3",
+  "version": "2.0.0",
   "description": "__MSG_appDesc__",
   "default_locale": "en",
   "permissions": [
+    "alarms",
     "declarativeNetRequest",
     "tabs",
     "unlimitedStorage"
@@ -26,7 +27,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "PDF Note Taker",
+    "default_title": "SidePDF - PDF Editor, Note Taker & Annotator",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",
@@ -37,11 +38,66 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "viewer/viewer.html"
+        "viewer/pdf-handoff.html",
+        "viewer/assets/notebook-pro-hero-centered-arrow.png"
       ],
       "matches": [
         "<all_urls>"
       ]
     }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*",
+        "*://*.youtu.be/*",
+        "*://*.udemy.com/*",
+        "*://*.coursera.org/*",
+        "*://*.edx.org/*",
+        "*://*.khanacademy.org/*",
+        "*://*.skillshare.com/*",
+        "*://*.pluralsight.com/*",
+        "*://*.udacity.com/*",
+        "*://*.frontendmasters.com/*",
+        "*://*.egghead.io/*",
+        "*://*.futurelearn.com/*",
+        "*://*.datacamp.com/*",
+        "*://*.oreilly.com/*",
+        "*://*.teachable.com/*",
+        "*://*.thinkific.com/*",
+        "*://*.ted.com/*",
+        "*://*.ocw.mit.edu/*",
+        "*://*.vimeo.com/*",
+        "*://*.wistia.com/*",
+        "*://*.wistia.net/*",
+        "*://*.loom.com/*",
+        "*://*.panopto.com/*",
+        "*://*.kaltura.com/*",
+        "*://*.vidyard.com/*",
+        "*://*.brightcove.com/*",
+        "*://*.brightcove.net/*",
+        "*://*.dailymotion.com/*",
+        "*://*.linkedin.com/learning/*"
+      ],
+      "js": [
+        "video/video-sites.js",
+        "video/clipboard.js",
+        "video/slide-scanner.js",
+        "video/upgrade-attribution.js",
+        "video/video-links.js",
+        "video/seek-video.js",
+        "video/capture.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://jotlayer.com/sidepdf/pricing*"],
+      "js": ["video/pricing-page.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "optional_permissions": [
+    "identity"
   ]
 }
