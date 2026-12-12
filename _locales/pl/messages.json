@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "Pisz odręcznie, zakreślaj i wpisuj tekst na dowolnym PDF-ie, a potem zapisz wszystko w pliku. Oto 30-sekundowy przewodnik."
   },
+  "tourPinTitle": {
+    "message": "Przypnij SidePDF do paska narzędzi"
+  },
+  "tourPinBody": {
+    "message": "Otwórz menu Rozszerzenia (ikona puzzla obok paska adresu) i znajdź SidePDF. Wybierz Przypnij w Chrome lub Pokaż na pasku narzędzi w Edge. Kliknij ikonę SidePDF, kiedy chcesz bezpłatnie tworzyć, opisywać, łączyć lub dzielić pliki PDF."
+  },
   "tourOpenTitle": {
     "message": "Otwórz PDF, aby zacząć"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "Pióro, strzałka, ramka, zakreślacz, tekst i gumka. Kolor i rozmiar obok dotyczą aktywnego narzędzia."
+  },
+  "tourViewModeTitle": {
+    "message": "Tryb czytania"
+  },
+  "tourViewModeBody": {
+    "message": "Użyj „View”, aby czytać i zaznaczać tekst. Twoje adnotacje pozostają widoczne, a elementy sterujące edycją stron są ukryte."
+  },
+  "tourEditModeTitle": {
+    "message": "Tryb edycji"
+  },
+  "tourEditModeBody": {
+    "message": "Użyj „Edit”, aby dodawać lub zmieniać adnotacje i obrazy, poszerzać strony albo wstawiać nowe."
   },
   "tourMarginTitle": {
     "message": "Poszerz stronę na notatki"

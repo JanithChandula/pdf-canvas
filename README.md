@@ -39,8 +39,8 @@ own `#empty-error` element rather than overwriting the tagline.
   tour continuously; launching the empty viewer (toolbar icon, no PDF) starts
   the tour too but with an extra **“Open a PDF”** gate step — it pauses there
   and auto-continues into the rest once you open a file. It shows once
-  (remembered in `localStorage`); replay it anytime from the console with
-  `pdfNoteTaker.startTour()`.
+  (remembered in `localStorage`). Use **Settings → Show me around** to
+  revisit the tour in the current viewer.
 - Hover a page → **+** on either side widens that side's margin (up to 3 page
   widths each, independently). The **left** margin gives you a Cornell-style
   cue column, the **right** a wide notes column; dashed rules mark where the
@@ -79,7 +79,7 @@ own `#empty-error` element rather than overwriting the tagline.
   releasing the mouse turns the selection into a tight per-line highlight
   (its own color swatch in the toolbar; multiply-blended so text stays
   legible).
-- **Links (L)**: drag over text or any page area, enter a website address,
+- **Links (L)**: click where you want to place a link, enter a website address,
   and optionally set display text. The blue, underlined address or label
   appears on the page and in the exported PDF. Click it with Pan/select or
   in View mode. Use the Link tool to
@@ -226,24 +226,22 @@ own `#empty-error` element rather than overwriting the tagline.
   an image — pen/arrow/box/eraser sit under the live canvas, and text turns
   a click into a new note — so a freshly pasted image would otherwise have
   an unreachable drag and resize handle.
-- **Rating ask.** A white editorial modal with a bold title, an original
-  hand-drawn review illustration, five stars pre-filled at **4.5**, and a
-  compact blue Submit button. The copy invites honest feedback. A top-right
-  close button, Escape or the backdrop dismisses it. Narrow screens stack
-  the illustration above the content.
+- **Rating ask.** The optional review dialog offers **Rate SidePDF**. The close
+  button, Escape and the backdrop dismiss it.
 
   Four automatic triggers can ask once per browser profile, including across
-  editor tabs. The triggers are a successful save, three days of use, five
-  distinct documents, or three applied themes followed by time in the editor.
-  The prompt waits for an idle, focused editor. It skips onboarding, open
-  dialogs, typing and active drawing. Users who dismissed a previous release's
-  prompt stay opted out of automatic asks.
+  editor tabs. The triggers are a PDF result, three days of use, five distinct
+  documents, or three applied themes followed by time in the editor. A manual
+  Save or a Merge or Split download handoff starts a ten-second wait. The
+  prompt waits for an idle, focused editor. After a Merge or Split, the review
+  dialog can appear above PDF Tools. Users who dismissed
+  a previous release's prompt stay opted out of automatic asks.
 
-  The **★ toolbar button** opens the dialog on demand. Submit opens the
-  store's review page for any score. Reset local review state with
+  The **★ toolbar button** opens the dialog on demand. **Rate SidePDF** opens
+  the store's review page. Reset local review state with
   `pdfNoteTaker.rating.reset()`.
 
-  **Submit goes to the right store.** Chrome, Edge and Opera are all Chromium
+  Chrome, Edge and Opera are all Chromium
   and take the same package, so `storeFlavour()` picks the review URL from the
   user-agent at runtime (`Edg/` → Edge, `OPR/` → Opera, otherwise Chrome) —
   both tested before the generic `Chrome/` token they all carry.
@@ -613,7 +611,7 @@ builds `outline.pdf`, a nested outline for the bookmarks panel.
 `tools/bookmark-test.html` drives the export worker directly and reads the
 saved outline back the way any other reader would.
 
-### Video Notes — Pro feature
+### Video Notes
 
 Reload the unpacked extension and refresh a supported video webpage. Capture controls are limited to
 the course/video platform allowlist in `video/video-sites.js`, mirrored in the manifest: YouTube,
@@ -661,24 +659,28 @@ Embedded iframe players, video-element fullscreen, and protected video are
 not supported by this initial preview. Black protected frames may be captured
 as black. Existing webpages need a refresh after installing/reloading.
 
-Use the toolbar **Settings** gear to toggle Video Notes. Verified Pro users
-start with it enabled; an explicit off preference is remembered. Free users
-see a Pro-feature dialog when trying to enable it. Capture is also gated in
-the service worker, and disabled controls disappear from video pages within
-about three seconds. Existing local notebooks remain readable.
+Use the toolbar **Settings** gear to toggle Video Notes. It starts enabled and
+remembers an explicit off preference. Disabled controls disappear from video
+pages within about three seconds.
+
+Free users can create five video notebooks per browser installation. Camera
+captures and editable slide notebooks share that allowance. A new notebook
+beyond the limit opens the Pro upgrade prompt. You can keep adding captures
+or slides to an existing notebook.
 
 Paid access is recorded in Supabase after Paddle confirms payment. See the
 [SidePDF purchase setup](supabase/README.md) for the database migration and
 Edge Functions. PDFs, screenshots and notebooks stay on the device.
 
-### Editable SidePDF projects (Pro)
+### Editable SidePDF projects
 
 The folder/download icon beside **Save** saves an editable **`.sidepdf`** file.
 It bundles the original PDF, page layout, margins, text (including bold runs),
 ink, arrows, boxes, highlights, bookmarks and inserted image bytes. Project
 files are portable and do not require browser-local image storage to reopen.
-Use **Open** to select a PDF or `.sidepdf` project. Opening your own project
-is available without Pro; creating/updating project files uses the Pro gate.
+Use **Open** to select a PDF or `.sidepdf` project. Free users can save five
+new editable projects per browser installation and continue saving existing
+projects. Pro removes the free creation limit.
 
 After saving or opening a project, the normal **Save** button exports a PDF
 while keeping the working annotations editable. Each PDF export starts from
@@ -694,7 +696,7 @@ The format is versioned and includes its own source PDF, so it can be larger
 than a PDF export. Current size limit: 512 MB. A corrupt or incomplete file is
 rejected, and missing image data prevents saving an incomplete project.
 
-### Shared notebooks (Pro)
+### Notebook Library
 
 The free example in Notebook Library is a five-page walkthrough. Illustrated
 YouTube controls show where to find the camera and slides icons, followed by
@@ -702,8 +704,11 @@ capture steps, slide scanning/review, and an annotated notebook diagram.
 Editable practice notes, a PDF reading and a review plan let users try the
 editor. The example is rebuilt locally on each opening and resets edits.
 
-Open **Settings → Shared notebooks** to create or open a notebook for a course
-or topic. On a video page, **right-click the camera icon** to choose a notebook
+Open **Notebook Library** to create or open a notebook for a course or topic.
+Free users can create or import five regular notebooks per browser installation
+in addition to the five video notebooks. Hiding a listing keeps the notebook
+and its slot. The example uses no slot.
+With Video Notes enabled, **right-click the camera icon** to choose a notebook
 or create one. The first capture on a new video asks where to save it: pick an existing
 notebook, create one, or choose **Separate notebook for each video**. The
 choice is remembered per video, including after a refresh. Later captures
@@ -720,8 +725,7 @@ notes pages use the notebook's original template size, regardless of earlier
 margin expansion. Notebook drafts and imported PDFs remain local.
 
 Use **Save** for PDF output or **Save project** to preserve a portable editable
-copy. Shared notebook creation, destination selection and PDF import use the
-same account-based Pro access check.
+copy.
 
 ### Local Pro testing and feature switches
 
@@ -735,16 +739,17 @@ and video controls are hidden when disabled; existing documents remain usable.
 `tools/package.sh` disables the local Pro testing controls and unlock in
 both store packages and verifies those settings in the ZIP.
 
-### Reusable page layouts (Pro)
+### Reusable page layouts
 
-Enable **Reusable Page Layouts** in Settings, then use the **Page layouts**
-icon in the toolbar. Presets include Cornell cue/notes columns, lined margins,
+Use the **Page layouts** icon in the toolbar. Presets include Cornell cue/notes columns, lined margins,
 graph margins, and screenshot-above-notes pages. Adjust line spacing, colour,
 and minimum left/right margins, then apply to the current page, `all`, or a
 range such as `1, 3-5`. Existing wider margins are preserved; layouts never
 shrink them or obscure original PDF content with ruled margin lines.
 
 Give a layout a name and choose **Save template** to reuse it in other PDFs.
+Free users can save five custom templates and continue applying and updating
+them. Built-in presets are available on Free.
 Custom templates are stored in local browser storage. Applied layouts are
 stored per page, included in `.sidepdf` projects and baked into PDF exports.
 **Remove guides** removes the rules without shrinking margins or moving
@@ -806,14 +811,14 @@ out removes local account access and preserves the user's notebooks and drafts.
 
 ### Toolbar themes (Free)
 
-This release defaults to **Summer Coast with the Grid pattern** when no saved
-theme exists. Existing theme choices and the disabled-themes setting are kept.
+The default **Snowfall** theme uses a near-black toolbar, snowflakes and sky-blue
+buttons (`#38bdf8`). Existing theme choices and the disabled-themes setting are kept.
 
 Enable **Toolbar Themes** in Settings and open the palette icon in the toolbar.
 Choose Classic, Midnight, Forest or Ocean, or seasonal Spring Bloom, Summer
-Coast, Autumn Amber and Winter Frost presets. Adjust the button colour and
-choose dots, stripes, grid or no toolbar pattern. The picker previews the
-result before **Apply theme**; **Reset to Classic** selects the original style.
+Coast, Autumn Amber and Winter Frost presets. Set the toolbar background, the
+accent for active tools, and the main button colour independently. The picker previews
+your colours and toolbar pattern before **Apply theme**. **Reset to default** selects Snowfall.
 
 Selections are stored locally and sync across open editor tabs in the same
 browser profile. Themes colour the toolbar and primary editor buttons such as Open PDF, Save
@@ -836,12 +841,12 @@ are packaged local vector tiles with sparse spacing and 14% stroke opacity;
 they do not intercept clicks or add animation over the tools.
 
 
-### Video slides → PDF (Video Notes Pro)
+### Video slides → PDF
 
 Next to the camera control, the stacked-slides button scans a recorded video
 for visually different frames. On YouTube both buttons live in the playback
 controls and follow their visibility; other supported video pages use floating
-buttons. Free users see a Pro badge and upgrade prompt.
+buttons.
 
 Choose a sampling interval (2–30 seconds, default 5). The video is paused and
 muted during the scan. Keep its tab active and the whole video visible. Scanning

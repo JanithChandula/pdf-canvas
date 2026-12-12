@@ -1,13 +1,18 @@
 import { proUpgradeUrl } from './pro-promotion.js';
+import { fireConfetti } from './confetti.js';
 // One compact release tour per installed version. The marker is shared by
-// all viewer tabs; fresh installs get the normal onboarding instead.
+// all viewer tabs. First-run onboarding takes priority over announcements.
 
 const KEY = 'pdfnt.whatsNew.version';
 const PRO_LAUNCH_KEY = 'pdfnt.proLaunch.v1';
+const CHRISTMAS_GIFT_VERSION = '2.1.1';
+const CHRISTMAS_GIFT_KEY = 'sidepdf.christmasGift.2026.v1';
 let active = false;
 export const whatsNewBusy = () => active;
 
-export function shouldShowRelease(previous, version, onboarded, proSeen = false) {
+export function shouldShowRelease(previous, version, onboarded, proSeen = false, giftHandled = false) {
+  // Some users have already opened 2.1.0 before the gift was added.
+  if (version === CHRISTMAS_GIFT_VERSION) return !giftHandled && Boolean(previous || onboarded);
   return Boolean(version && (previous !== version || !proSeen) && (previous || onboarded));
 }
 
@@ -23,18 +28,26 @@ export async function initWhatsNew() {
     return;
   }
   const claim = () => {
+    if (document.visibilityState === 'hidden') {
+      void initWhatsNew();
+      return;
+    }
+    if (active) return;
     try {
       const previous = localStorage.getItem(KEY);
       const onboarded = !!localStorage.getItem('pdfnt.onboarded.v1');
       const proSeen = !!localStorage.getItem(PRO_LAUNCH_KEY);
+      const giftRelease = version === CHRISTMAS_GIFT_VERSION;
+      const giftHandled = giftRelease && localStorage.getItem(CHRISTMAS_GIFT_KEY) === 'seen';
       // Record fresh installs too, without competing with their welcome tour.
-      if (!shouldShowRelease(previous, version, onboarded, proSeen)) {
+      if (!shouldShowRelease(previous, version, onboarded, proSeen, giftHandled)) {
         localStorage.setItem(KEY, version);
         if(!previous && !onboarded)localStorage.setItem(PRO_LAUNCH_KEY,'1');
         return;
       }
       if (!onboarded) return; // unfinished onboarding takes priority
       showRelease(version);
+      if (giftRelease) localStorage.setItem(CHRISTMAS_GIFT_KEY, 'seen');
       localStorage.setItem(PRO_LAUNCH_KEY,'1');
       localStorage.setItem(KEY, version); // closing early also counts as seen
     } catch {
@@ -46,23 +59,23 @@ export async function initWhatsNew() {
 }
 
 export const RELEASE_SLIDES = [
-  {feature:'Notebook library',name:'Notebook Library',title:'Every source. One notebook.',
+  {feature:'Notebook library',name:'Notebook Library',access:'Free and Pro',title:'Every source. One notebook.',
     body:'Give each course or topic a home for videos, PDF pages and your own notes.',
     benefits:['Find your notebooks by name and pick up where you left off.','Import existing .sidepdf notebooks. A free example is ready to explore.'],
     art:'notebook-pro-hero-centered-arrow.png'},
-  {feature:'Video Notes',name:'Video Notes',title:'Keep the moment. Add your thinking.',
+  {feature:'Video Notes',name:'Video Notes',access:'Free and Pro',title:'Keep the moment. Add your thinking.',
     body:'Capture a video frame as an editable page, with room for your explanation.',
     benefits:['Add notes, drawings and highlights beside each capture.','Click a compact timestamp to return to that moment in the video.'],
     art:'notebook-pro-hero-centered-arrow.png'},
-  {feature:'Video Notes',placement:'update_slideshow_slide_scanning',name:'Video Slides',title:'Turn a lesson into study pages.',
+  {feature:'Video Notes',placement:'update_slideshow_slide_scanning',name:'Video Slides',access:'Free and Pro',title:'Turn a lesson into study pages.',
     body:'Scan a recorded video for distinct slides, then choose the ones worth keeping.',
     benefits:['Review thumbnails and leave unwanted frames behind.','Add slides to an existing notebook, edit them or save a PDF.'],
     art:'video-slides-hero.png'},
-  {feature:'Editable projects',name:'Editable Projects',title:'Your notes can keep evolving.',
+  {feature:'Editable projects',name:'Editable Projects',access:'Free and Pro',title:'Your notes can keep evolving.',
     body:'Save a portable .sidepdf project and reopen it with your work still editable.',
     benefits:['Revise text, move images and adjust drawings after reopening.','Keep an editable original alongside the PDF you share.'],
     art:'editable-project-hero.png'},
-  {feature:'Page layouts',name:'Reusable Layouts',title:'A little structure. More clarity.',
+  {feature:'Page layouts',name:'Reusable Layouts',access:'Free and Pro',title:'A little structure. More clarity.',
     body:'Make space for better notes with Cornell, lined, graph and screenshot layouts.',
     benefits:['Choose spacing, colours and margins for selected pages.','Save your own templates and reuse them across your notes.'],
     art:'page-layouts-pro-hero.png'},
@@ -87,11 +100,61 @@ const PRO_WELCOME_SLIDE = {
 };
 
 export function showRelease(version) {
+  if (version === CHRISTMAS_GIFT_VERSION) return showChristmasGift();
   showTour(RELEASE_SLIDES, 'What’s new in SidePDF · '+version);
 }
 
 export function showProWelcome() {
   showTour([PRO_WELCOME_SLIDE, ...RELEASE_SLIDES], 'SidePDF Pro', true);
+}
+
+function showChristmasGift() {
+  if(active)return;
+  const dialog=document.createElement('dialog');
+  dialog.className='whats-new christmas-gift';
+  dialog.setAttribute('aria-labelledby','christmas-gift-title');
+  dialog.setAttribute('aria-describedby','christmas-gift-description');
+  dialog.innerHTML=`<button class="wn-close gift-close" type="button" aria-label="Close Christmas gift">×</button>
+    <div class="gift-content">
+      <div class="gift-copy">
+        <p class="gift-eyebrow">SidePDF ${CHRISTMAS_GIFT_VERSION}</p>
+        <div class="gift-announcement" aria-live="polite" aria-atomic="true">
+          <h2 id="christmas-gift-title">A small Christmas gift from SidePDF</h2>
+          <p id="christmas-gift-description">New PDF tools that work offline, free for everyone.</p>
+          <div class="gift-details" hidden>
+            <ul><li>Merge, split and compress PDFs.</li><li>Convert PDFs to or from Word and PowerPoint.</li><li>Free to use, with no account needed.</li></ul>
+          </div>
+        </div>
+        <div class="gift-actions"><button class="gift-action" type="button" autofocus>Reveal the gift</button></div>
+      </div>
+      <div class="gift-scene" aria-hidden="true">
+        <img class="gift-art gift-art-closed" src="${new URL('./assets/christmas-gift-closed.webp',import.meta.url).href}" alt="" width="480" height="480" decoding="async">
+        <img class="gift-art gift-art-open" src="${new URL('./assets/christmas-gift-open.webp',import.meta.url).href}" alt="" width="480" height="480" decoding="async">
+      </div>
+    </div>`;
+  const get=selector=>dialog.querySelector(selector),action=get('.gift-action');
+  let revealed=false;
+  const close=()=>dialog.close();
+  get('.gift-close').onclick=close;
+  action.onclick=()=>{
+    if(revealed){
+      dialog.close();
+      document.getElementById('btn-pdf-tools')?.click();
+      return;
+    }
+    revealed=true;
+    dialog.classList.add('gift-revealed');
+    get('#christmas-gift-title').textContent='Offline PDF Tools';
+    get('#christmas-gift-description').textContent='Files are processed in your browser and never uploaded.';
+    get('.gift-details').hidden=false;
+    action.textContent='Open PDF Tools';
+    // Keep keyboard focus on the same action as its purpose changes.
+    action.focus();
+    fireConfetti(dialog);
+  };
+  dialog.addEventListener('keydown',event=>event.stopPropagation());
+  dialog.addEventListener('close',()=>{active=false;dialog.remove();},{once:true});
+  document.body.append(dialog);dialog.showModal();active=true;action.focus();
 }
 
 function showTour(slides, heading, welcome = false) {
@@ -111,7 +174,7 @@ function showTour(slides, heading, welcome = false) {
     const slide=slides[index];
     const intro=welcome && index===0;
     get('.release-feature').hidden=intro;
-    get('.release-feature').textContent=slide.name+' / '+(slide.free?'Free':'SidePDF Pro');
+    get('.release-feature').textContent=slide.name+' / '+(slide.access || (slide.free?'Free':'SidePDF Pro'));
     get('#whats-new-title').textContent=slide.title;
     get('.release-copy').textContent=slide.body;
     get('.release-art').src=new URL('./assets/'+slide.art,import.meta.url).href;

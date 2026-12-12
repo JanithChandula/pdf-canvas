@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "Écrivez, surlignez et tapez sur n'importe quel PDF, puis enregistrez le tout dans le fichier. Voici une visite de 30 secondes."
   },
+  "tourPinTitle": {
+    "message": "Épinglez SidePDF à la barre d’outils"
+  },
+  "tourPinBody": {
+    "message": "Ouvrez le menu Extensions (la pièce de puzzle près de la barre d’adresse) et repérez SidePDF. Choisissez Épingler dans Chrome ou Afficher dans la barre d’outils dans Edge. Cliquez à tout moment sur l’icône SidePDF pour créer, annoter, fusionner ou scinder des PDF gratuitement."
+  },
   "tourOpenTitle": {
     "message": "Ouvrez un PDF pour commencer"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "Stylo, flèche, cadre, surligneur, texte et gomme. La couleur et la taille à côté s'appliquent à l'outil actif."
+  },
+  "tourViewModeTitle": {
+    "message": "Mode lecture"
+  },
+  "tourViewModeBody": {
+    "message": "Utilisez « View » pour lire et sélectionner du texte. Vos annotations restent visibles et les commandes de modification des pages sont masquées."
+  },
+  "tourEditModeTitle": {
+    "message": "Mode édition"
+  },
+  "tourEditModeBody": {
+    "message": "Utilisez « Edit » pour ajouter ou modifier des annotations et des images, élargir les pages ou en insérer de nouvelles."
   },
   "tourMarginTitle": {
     "message": "Élargissez une page pour vos notes"

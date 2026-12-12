@@ -26,21 +26,21 @@ function element(tag='div') {
  };
 }
 
-function libraryHarness(pro=false) {
+function libraryHarness(atLimit=false) {
  const body=element('body'),messages=[],tabs=[],pitches=[],imports=[],items=[];
  const document={body,createElement:element,querySelector:selector=>body.children.find(node=>!node.removed && node.className.split(' ').includes(selector.slice(1)))||null};
  const chrome={runtime:{getURL:path=>'chrome-extension://test/'+path,async sendMessage(message){
    messages.push(message);
    if(message.type==='notebook-list')return {ok:true,items:[...items]};
-   if(message.type==='video-settings-get')return {pro};
-   if(message.type==='notebook-create')return {ok:true,selected:'a'.repeat(64)};
+   if(message.type==='notebook-create')return atLimit
+    ? {ok:false,code:'FREE_LIMIT'} : {ok:true,selected:'a'.repeat(64)};
    if(message.type==='notebook-library-visibility'){
     items.find(item=>item.id===message.id).hiddenFromLibrary=message.hidden;return {ok:true};
    }
   }},tabs:{async query(){return [];},async create(tab){tabs.push(tab);}}};
  const context=vm.createContext({document,chrome,SAMPLE_NOTEBOOK:{id:'sample',title:'Learning lab example',sample:true},
-  async requireProjectPro(feature){pitches.push(feature);return pro;},
-  async importNotebookProject(file){imports.push(file);const item={id:'b'.repeat(64),title:'Imported course',imported:true};items.push(item);return item;},
+  showProPitch(feature,options){pitches.push([feature,options.freeLimit]);},
+  async importNotebookProject(file){if(atLimit)throw Object.assign(Error('Limit reached'),{code:'FREE_LIMIT'});imports.push(file);const item={id:'b'.repeat(64),title:'Imported course',imported:true};items.push(item);return item;},
  });
  vm.runInContext(fs.readFileSync('viewer/notebook-manager.js','utf8').replace(/^import .*;$/gm,'').replaceAll('export ',''),context);
  return {context,document,messages,tabs,pitches,imports,items};
@@ -61,19 +61,21 @@ test('free library opens and explores sample without showing a pitch or creating
  assert.equal(dialog.removed,true);
 });
 
-test('free create action pitches Notebook library without requiring a name or writing a notebook',async()=>{
- const h=libraryHarness();await h.context.openNotebookManager();
+test('free create action pitches Notebook library only after a quota rejection',async()=>{
+ const h=libraryHarness(true);await h.context.openNotebookManager();
  const dialog=h.document.body.children[0],form=dialog.querySelector('form'),newButton=dialog.querySelector('.library-new');
  await newButton.onclick();
- assert.deepEqual(h.pitches,['Shared notebooks']);
+ assert.deepEqual(h.pitches,[]);
  assert.equal(h.messages.some(message=>message.type==='notebook-create'),false);
- assert.equal(form.hidden,true);assert.equal(dialog.querySelector('.library-actions').hidden,false);
- assert.equal(newButton.disabled,false);
+ assert.equal(form.hidden,false);
+ form.querySelector('input').value='Biology';await form.emit('submit');
+ assert.deepEqual(h.pitches,[['Shared notebooks',true]]);
+ assert.equal(form.querySelector('.library-create-submit').disabled,false);
  assert.equal(h.tabs.length,0);
 });
 
-test('Pro library creates and opens the requested notebook',async()=>{
- const h=libraryHarness(true);await h.context.openNotebookManager();
+test('library creates and opens the requested notebook when there is room',async()=>{
+ const h=libraryHarness();await h.context.openNotebookManager();
  const dialog=h.document.body.children[0],form=dialog.querySelector('form');
  assert.equal(form.hidden,true);await dialog.querySelector('.library-new').onclick();
  assert.equal(form.hidden,false);assert.equal(dialog.querySelector('.library-actions').hidden,true);
@@ -85,7 +87,7 @@ test('Pro library creates and opens the requested notebook',async()=>{
 });
 
 test('canceling notebook creation restores library actions without creating a notebook',async()=>{
- const h=libraryHarness(true);await h.context.openNotebookManager();
+ const h=libraryHarness();await h.context.openNotebookManager();
  const dialog=h.document.body.children[0],form=dialog.querySelector('form'),newButton=dialog.querySelector('.library-new');
  await newButton.onclick();form.querySelector('input').value='Unfinished name';
  form.querySelector('.library-create-cancel').onclick();
@@ -95,18 +97,18 @@ test('canceling notebook creation restores library actions without creating a no
  assert.equal(h.tabs.length,0);
 });
 
-test('library file choice is discoverable free; adding the chosen project remains gated',async()=>{
- const h=libraryHarness();await h.context.openNotebookManager();
+test('import shows the quota dialog when the library rejects a new notebook',async()=>{
+ const h=libraryHarness(true);await h.context.openNotebookManager();
  const dialog=h.document.body.children[0],input=dialog.querySelector('.library-import-file');
  dialog.querySelector('.library-import').onclick();assert.equal(input.clicked,true);assert.equal(h.pitches.length,0);
  input.files=[{name:'Course.sidepdf'}];input.value='Course.sidepdf';await input.onchange();
- assert.deepEqual(h.pitches,['Shared notebooks']);assert.equal(h.imports.length,0);assert.equal(input.value,'');
+ assert.deepEqual(h.pitches,[['Shared notebooks',true]]);assert.equal(h.imports.length,0);assert.equal(input.value,'');
  assert.equal(dialog.querySelector('.library-import').disabled,false);
- assert.match(dialog.querySelector('.library-status').textContent,/free example/);
+ assert.equal(dialog.querySelector('.library-status').textContent,'');
 });
 
-test('Pro import reloads library and labels the preserved editable notebook',async()=>{
- const h=libraryHarness(true);await h.context.openNotebookManager();
+test('import reloads library and labels the preserved editable notebook',async()=>{
+ const h=libraryHarness();await h.context.openNotebookManager();
  const dialog=h.document.body.children[0],input=dialog.querySelector('.library-import-file'),file={name:'Course.sidepdf'};
  input.files=[file];await input.onchange();
  assert.equal(h.imports[0],file);
@@ -146,20 +148,34 @@ function backgroundHarness(pro=false) {
   tabs:{async query(){return tabs;},async create(tab){tabs.push({...tab,id:20,windowId:tab.windowId||2});},async update(id,change){updates.push({id,...change});}},
   windows:{async update(id,change){updates.push({windowId:id,...change});}}};
  const context=vm.createContext({URL,TextEncoder,Uint8Array,crypto,chrome,
-  sidePDFPro:{async state(){return {pro,features:{sharedNotebooks:pro,videoNotes:pro},enabled:pro};}},
-  videoNotebooks:{async get(id){return entries.get(id);},async list(){return [...entries.values()];},async change(id,fn){const value=fn(entries.get(id));entries.set(id,value);return value;}},
+  sidePDFPro:{async state(){return {pro,features:{sharedNotebooks:true,videoNotes:true},enabled:true};}},
+  videoNotebooks:{async get(id){return entries.get(id);},async list(){return [...entries.values()];},async change(id,fn,{freeCreation}={}){
+   const value=fn(entries.get(id));
+   if(freeCreation && [...entries.values()].filter(item=>/^[a-f0-9]{64}$/.test(item.id) && !!item.videoNotebook===!!value.videoNotebook).length>=5)
+    throw Object.assign(Error('Limit reached'),{code:'FREE_LIMIT'});
+   entries.set(id,value);return value;
+  }},
  });
  vm.runInContext(fs.readFileSync('video/video-links.js','utf8'),context);
  vm.runInContext(fs.readFileSync('video/background.js','utf8'),context);
  return {entries,tabs,updates,sender,send:(message,from=sender)=>new Promise(resolve=>listener(message,from,resolve))};
 }
 
-test('free backend allows library listing but denies creation and destination changes',async()=>{
+test('free video pages allow library listing but deny creation and destination changes',async()=>{
  const h=backgroundHarness();h.entries.set('a'.repeat(64),{id:'a'.repeat(64),title:'Existing course'});
  assert.equal((await h.send({type:'notebook-list'})).items.length,1);
  assert.equal((await h.send({type:'notebook-create',title:'New course'})).ok,false);
  assert.equal((await h.send({type:'notebook-select',id:'a'.repeat(64)})).ok,false);
  assert.equal(h.entries.size,1);assert.equal(h.tabs.length,0);
+});
+
+test('free editor creation enforces the notebook quota and returns a typed rejection',async()=>{
+ const h=backgroundHarness(),editor={...h.sender,url:'chrome-extension://test/viewer/viewer.html'};
+ for(let n=1;n<=5;n++)assert.equal((await h.send({type:'notebook-create',title:'Notebook '+n},editor)).ok,true);
+ const result=await h.send({type:'notebook-create',title:'Notebook 6'},editor);
+ assert.equal(result.ok,false);assert.equal(result.code,'FREE_LIMIT');
+ for(let n=1;n<=5;n++)assert.equal((await h.send({type:'notebook-create',forVideo:true,title:'Video Notebook '+n})).ok,true);
+ assert.equal((await h.send({type:'notebook-create',forVideo:true,title:'Video Notebook 6'})).code,'FREE_LIMIT');
 });
 
 test('free sample opens and reuses its tab without creating any persisted notebook',async()=>{

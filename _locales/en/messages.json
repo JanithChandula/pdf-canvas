@@ -342,6 +342,12 @@
   "tourWelcomeBody": {
     "message": "Handwrite, highlight and type on any PDF, then save your changes to the file. Here's a 30-second tour."
   },
+  "tourPinTitle": {
+    "message": "Pin SidePDF to your toolbar"
+  },
+  "tourPinBody": {
+    "message": "Open Extensions (the puzzle piece next to the address bar) and find SidePDF. Select Pin in Chrome or Show in toolbar in Edge. Click the SidePDF icon anytime to create, annotate, merge or split PDFs for free."
+  },
   "tourOpenTitle": {
     "message": "Open a PDF to begin"
   },
@@ -356,6 +362,18 @@
   },
   "tourToolsBody": {
     "message": "Pen, arrow, box, highlighter, text and eraser. The colour and size beside them apply to the active tool."
+  },
+  "tourViewModeTitle": {
+    "message": "View mode"
+  },
+  "tourViewModeBody": {
+    "message": "Use View to read and select text. Your annotations stay visible while the page editing controls are hidden."
+  },
+  "tourEditModeTitle": {
+    "message": "Edit mode"
+  },
+  "tourEditModeBody": {
+    "message": "Use Edit to add or change annotations and images, widen pages, or insert new pages."
   },
   "tourMarginTitle": {
     "message": "Stretch a page for notes"

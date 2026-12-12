@@ -29,127 +29,49 @@ notes prominent. SidePDF does not rewrite existing document text.
 
 ---
 
-## 3. Detailed description  (limit 16,000)
+## 3. Detailed description (limit 16,000)
 
 ```
-Make room for your notes beside the page.
+SidePDF is a PDF editor for Chrome that gives you room to write beside the original page. Widen either margin to take study notes, review a draft or mark up a document. The free offline PDF tools also let you merge, split, compress and convert files in your browser.
 
-SidePDF is a PDF editor and annotator for studying and reviewing documents. Expand the left or right margin to create space for your own notes alongside lecture slides, textbooks and research papers.
+Annotate and take notes
+• Add space on the left, right or both sides of a page for handwriting and typed notes. Build a Cornell-style study page with cues on one side and notes on the other.
+• Draw with a pressure-sensitive pen, highlight selectable text, or add arrows and boxes. Format typed notes with bold, size and colour. Long notes can continue onto the next page.
+• Insert images from files, drag and drop them, or paste from the clipboard. Move, resize, crop and draw on them.
+• Follow existing links or click to place a new link with your own label. Added links stay clickable after export.
+• Mix your own pen colours, switch between recent colours and save favourites. Set stroke widths by tool and adjust the size of the drawing cursor. Free includes one custom colour favourite and one custom size favourite per drawing tool.
 
-Highlight text, add typed notes, handwrite, draw arrows and insert images. Save your annotations and expanded margins into the PDF so you can read them in other PDF readers. Editing focuses on adding notes and page space; it does not replace existing PDF text.
+Create, read and organise documents
+• Create a blank PDF with a name, page count and standard or custom paper size. Insert blank pages or remove pages and undo changes before saving.
+• Switch between View and Edit, zoom in or use full screen. Search the document and your typed notes, jump to a page or navigate with the document outline.
+• Bookmark and rename important pages. Personal bookmarks carry over when you save a PDF with annotations.
+• Open files from your device or the web. Drafts save locally as you work, and exported files include your annotations and added margins.
+• Choose a toolbar theme or customise the background, pattern, accent and button colours. Replay the guided tour or request a feature from Settings. The core editor supports 20 languages, including a right-to-left interface for Arabic.
 
+Free offline PDF tools
+• Merge PDFs in the order you choose.
+• Split a PDF into page ranges or separate pages. Multiple outputs download together as a ZIP.
+• Compress a PDF while keeping text and links, or choose image-based compression.
+• Convert PDF to Word (.docx) as editable extracted text or page images. Convert Word documents to PDF.
+• Convert PDF to PowerPoint (.pptx) as one page image per slide. Convert PowerPoint presentations to PDF.
 
-★ CORNELL NOTES ON ANY PDF
+Start with a file from your device or use the PDF you have open, including its annotations. Complex Word and PowerPoint layouts can change during conversion. These tools work without an account and process your files on your device.
 
-Because margins are independent on each side, you can build a proper Cornell layout on any document: a narrow cue column on the left for questions and keywords, the original page in the middle, and a wide notes column on the right.
+SidePDF Pro
+• Video Notes. Capture a frame from supported video and course sites such as YouTube and Udemy. Copy it to the clipboard or save it as a page with a clickable timestamp.
+• Slide scanning. Scan a video for distinct slides, preview the results and choose the frames to keep. Save them as a PDF, open them for editing or add them to an existing notebook.
+• Notebook Library. Keep video captures, imported PDF pages and notes together by course or project. Search, rename and reopen notebooks, import existing .sidepdf files, or try the free sample.
+• Editable projects. Save a portable .sidepdf file so you can reopen and edit your notes, images, drawings and page layouts later.
+• Reusable page layouts. Apply Cornell, lined or graph guides, or place a screenshot above lined notes. Adjust spacing, margins and colours, apply guides to selected pages and save your own layouts.
+• Unlimited favourites. Save more drawing colours and sizes to switch between them in one click.
 
-No printing. No templates. No copying the reading into a separate notebook — the source and your thinking finally live on the same page.
-
-
-★ WHAT YOU CAN DO
-
-• Widen either margin — The headline feature. Add blank space to the left, right or both sides of any page, one page at a time. It becomes genuine page geometry in the exported file.
-
-• Handwrite naturally — Pressure-sensitive inking for stylus and tablet users, with smooth, tapered strokes. Works with a mouse or trackpad too.
-
-• Highlight real text — Select text the way you normally would and it becomes a clean, per-line highlight. The words stay perfectly readable underneath.
-
-• Type formatted notes — Click anywhere and start typing. Resize the text box and text reflows; bold any word with Ctrl+B; change size and colour. Notes export as real, selectable, searchable PDF text — not flattened images.
-
-• Point with arrows — Drag an arrow to call out anything on the page. Perfect for tying a margin note to the exact line it refers to.
-
-• Box anything — Draw a hollow rectangle around a formula, diagram or clause. The middle stays transparent, so whatever you box is still fully readable.
-
-• Add images — Insert screenshots, diagrams or photos from a file picker, by drag-and-drop, or with a simple paste. Move and resize them freely.
-
-• Draw on top of images — Images sit on the lowest layer, so you can ink and annotate directly over any screenshot or diagram you add.
-
-• Erase and undo — Remove individual strokes, arrows and highlights, with full undo support.
-
-• Jump to any page — Type a page number in the toolbar and go straight there.
-
-• Insert a blank page — Need more space than a margin gives you? Add a whole blank page anywhere in the document: between any two pages, or ahead of the first. Write, draw, highlight and paste images on it exactly like a printed page, and it becomes a real page in the saved PDF, so the page count and page order in the file match what you see on screen.
-
-• Notes that flow onto the next page — Keep typing past the bottom of the page and your note continues at the top of the following one, chaining as far as your writing needs. Shorten it and the text pulls back up on its own. No more squeezing a long thought into a text box that ran out of room.
-
-• Distraction-free full screen — Press F and the document takes over the whole screen, with the browser's tabs and address bar out of the way. The toolbar comes along, so you can keep highlighting and writing while you read.
-
-• Write notes in your own alphabet — Typed notes cover Latin, Greek, Cyrillic and Vietnamese, so Polish, Czech, Turkish, Russian, Ukrainian and Vietnamese text is embedded in the saved PDF exactly as you typed it, accents and all.
-
-• Save into the same file — Saving writes back to the file you opened, so you don't collect a folder of "document-annotated-final-v2.pdf" copies.
-
-
-★ USE IT IN YOUR OWN LANGUAGE
-
-Every tool, tooltip and the guided tour are translated into 20 languages, and Chrome picks yours automatically. Spanish, Portuguese, French, German, Italian and Dutch are covered, along with Polish, Turkish, Russian and Ukrainian. So are Japanese, Korean and both Chinese scripts, plus Hindi, Arabic, Indonesian, Vietnamese and Thai. Arabic reads right-to-left throughout, while the document itself stays the way the page was written.
-
-
-★ BUILT FOR
-
-Students annotating lecture slides and textbooks. Researchers marking up papers. Lawyers and editors reviewing contracts and drafts. Engineers redlining specs and drawings. Anyone who has ever printed a PDF just to scribble in the margins.
-
-
-★ PRIVATE BY DESIGN — YOUR FILES NEVER LEAVE YOUR COMPUTER
-
-You can open, annotate and save PDFs without signing in. Your PDFs, video notes and annotations stay in your browser. Optional Pro purchases use Google sign-in and Paddle checkout. The upgrade link identifies the browser and the feature you selected.
-
-
-★ HOW IT WORKS
-
-1. Open any PDF — click a PDF link, open a local file, or use the toolbar's Open button.
-2. Hover a page and press + on the left or right edge to open up margin space.
-3. Pick a tool — pen, arrow, box, highlighter, text or eraser.
-4. Press Save. Your annotations are baked into the PDF permanently.
-
-A short guided tour walks you through it the first time you open the extension.
-
-
-★ GOOD TO KNOW
-
-• Works with online PDFs and, once you enable "Allow access to file URLs" on the extension's details page, with local files too.
-• Handles real-world documents: scanned pages, JPEG 2000 images, rotated pages, and PDFs whose crop area differs from the page size.
-• Saved files are flattened into the page content, exactly like printing to PDF — so they open identically in every reader.
-• Typed notes are embedded with a real Unicode font covering Latin, Greek, Cyrillic and Vietnamese. Chinese, Japanese, Korean, Arabic, Hindi and Thai are not yet embeddable — you can type and keep them, but the extension tells you plainly before saving rather than silently changing them.
-• Inserted blank pages, page margins and every annotation become genuine page content in the saved file — nothing depends on the extension being installed to read it back.
+Files stay on your device
+SidePDF processes documents, conversions and captured frames in your browser. It never uploads those files. The free editor works without signing in. SidePDF Pro uses Google sign-in and Paddle checkout.
 ```
 
-**4,161 characters** — comfortably inside the 16,000 limit while staying
-scannable.
+**3,826 characters.**
 
-> ### ⚠️ Never add a trailing keyword list
->
-> An earlier version of this file ended the description with a
-> `Keywords: pdf note taker, pdf annotator, …` line, on the reasoning that
-> it's common practice on the store. **That got the submission rejected**
-> (violation "Keyword spam" / reference *Yellow Argon*, item
-> `hjkcjckbfhnmanmlepghgpgcnnnblofl`). Google's spam policy treats a bare
-> list of search terms as excessive metadata no matter how many other
-> listings do it, and it's caught by internal review, not just on appeal.
->
-> The terms are not lost. Every one that actually describes this extension
-> already appears naturally in the copy above — "note", "annotate",
-> "highlight", "handwrite", "margin", "Cornell notes", "stylus", "draw",
-> "arrow", "lecture slides", "research papers". Prose placement is what the
-> store's search indexes anyway; the appended list added nothing but risk.
->
-> If a term you want to rank for isn't in the copy, earn it with a real
-> sentence that a user would recognise — never with a comma-separated tail.
-
-Why this version converts better than the old one:
-
-- **The first line is now a claim, not a category.** “Write your notes NEXT
-  TO the text, not on top of it” states the benefit in words a user would
-  use themselves. The old opener (“Turn any PDF into a notebook”) could
-  describe any of a dozen competitors.
-- **Paragraph two names the enemy.** Saying what every *other* annotator
-  forces you to do makes the differentiator land in one read.
-- **Cornell notes gets its own section.** It's a formally taught method
-  people actively search for, it has effectively no competition in the
-  store, and — now that margins work on both sides — it's genuinely true.
-  It also turns an abstract feature (“wider pages”) into a concrete
-  workflow a student instantly recognises.
-- **Feature order follows value, not history.** Margins moved to the top of
-  the list; ink, highlight and text follow.
+Keep feature terms in context. A trailing keyword list was rejected on an earlier submission.
 
 ---
 

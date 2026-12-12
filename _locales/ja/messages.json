@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "どんな PDF にも手書き・ハイライト・入力ができ、すべてファイルに保存できます。30 秒のツアーをご覧ください。"
   },
+  "tourPinTitle": {
+    "message": "SidePDF をツールバーに固定"
+  },
+  "tourPinBody": {
+    "message": "アドレスバーの横にあるパズルピースのアイコンで拡張機能メニューを開き、SidePDF を探します。Chrome では「固定」、Edge では「ツール バーに表示」を選びます。SidePDF アイコンをクリックすれば、PDF の作成、注釈、結合、分割をいつでも無料で行えます。"
+  },
   "tourOpenTitle": {
     "message": "PDFを開いて始めましょう"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "ペン、矢印、枠、蛍光ペン、テキスト、消しゴム。隣の色とサイズは選択中のツールに適用されます。"
+  },
+  "tourViewModeTitle": {
+    "message": "閲覧モード"
+  },
+  "tourViewModeBody": {
+    "message": "「View」では、文書を読んだりテキストを選択したりできます。ページ編集用のボタンは非表示になり、注釈はそのまま表示されます。"
+  },
+  "tourEditModeTitle": {
+    "message": "編集モード"
+  },
+  "tourEditModeBody": {
+    "message": "「Edit」では、注釈や画像の追加・変更、ページ幅の拡張、新しいページの挿入ができます。"
   },
   "tourMarginTitle": {
     "message": "ページを広げてメモを書く"

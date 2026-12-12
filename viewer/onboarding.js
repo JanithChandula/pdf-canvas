@@ -1,4 +1,3 @@
-import { proUpgradeUrl } from './pro-promotion.js';
 // First-run guided tour — dependency-free coachmarks. Dims the workspace,
 // spotlights one target element per step, and shows a popover card with
 // Back / Next and a step counter. Runs once, then remembers via localStorage.
@@ -6,20 +5,10 @@ import { proUpgradeUrl } from './pro-promotion.js';
 import { t } from './i18n.js';
 
 const STORAGE_KEY = 'pdfnt.onboarded.v1';
+export const ONBOARDING_FINISHED = 'sidepdf-onboarding-finished';
 let autoShown = false; // auto-trigger fires at most once per session
 let active = false; // a tour is currently on screen
 let pendingResume = null; // set while paused on the "open a file" gate step
-
-function proStep(title,body,targetId,feature){
- return {
-  title,body,pro:true,feature,target:()=>document.getElementById(targetId),
-  onShow:()=>{
-   document.getElementById(targetId)?.classList.add('tour-pro-target');
-   try{localStorage.setItem('pdfnt.proLaunch.v1','1');}catch{}
-  },
-  onHide:()=>document.getElementById(targetId)?.classList.remove('tour-pro-target'),
- };
-}
 
 const STEPS = [
   {
@@ -41,6 +30,16 @@ const STEPS = [
     title: t('tourToolsTitle'),
     body: t('tourToolsBody'),
     target: () => document.getElementById('tool-group'),
+  },
+  {
+    title: t('tourViewModeTitle'),
+    body: t('tourViewModeBody'),
+    target: () => document.getElementById('mode-view'),
+  },
+  {
+    title: t('tourEditModeTitle'),
+    body: t('tourEditModeBody'),
+    target: () => document.getElementById('mode-edit'),
   },
   {
     title: t('tourMarginTitle'),
@@ -125,18 +124,31 @@ const STEPS = [
     body:'Themes are free for everyone. Choose seasonal colours, flowers, stars and toolbar patterns. Main action buttons match your theme, while your PDF stays unchanged.',
     target:()=>document.getElementById('btn-themes'),
   },
-  proStep('Capture video notes',
-    'Enable Video Notes in Settings. On a video page, use the camera icon to capture screenshots into a notebook and add your notes.',
-    'btn-settings','Video Notes'),
-  proStep('Keep your projects editable',
-    'Save a SidePDF project to keep text, images and drawings editable, even after exporting a PDF. Reopen it anytime to continue.',
-    'btn-project','Editable projects'),
-  proStep('Bring your sources together',
-    'Open your notebook library to combine screenshots from different videos, PDF pages and handwritten notes in one place.',
-    'btn-notebooks','Notebook library'),
-  proStep('Choose a page layout',
-    'Apply Cornell notes, lined margins or graph paper to selected pages. Save your own templates and type directly on ruled lines.',
-    'btn-layouts','Page layouts'),
+  {
+    title:'Capture video notes',
+    body:'On a supported video page, use the camera icon to capture screenshots into a notebook and add your notes. Manage Video Notes in Settings.',
+    target:()=>document.getElementById('btn-settings'),
+  },
+  {
+    title:'Keep your projects editable',
+    body:'Save a SidePDF project to keep text, images and drawings editable, even after exporting a PDF. Reopen it anytime to continue.',
+    target:()=>document.getElementById('btn-project'),
+  },
+  {
+    title:'Bring your sources together',
+    body:'Open your notebook library to combine PDF pages, screenshots and handwritten notes in one place.',
+    target:()=>document.getElementById('btn-notebooks'),
+  },
+  {
+    title:'Choose a page layout',
+    body:'Apply Cornell notes, lined margins or graph paper to selected pages. Save your own templates and type directly on ruled lines.',
+    target:()=>document.getElementById('btn-layouts'),
+  },
+  {
+    title: t('tourPinTitle'),
+    body: t('tourPinBody'),
+    placement: 'top-right', // near the browser's Extensions menu
+  },
   {
     title: t('tourEndTitle'),
     body: t('tourEndBody'),
@@ -193,10 +205,11 @@ export function onboardingBusy() {
   return active || !!pendingResume;
 }
 
-/** Force the tour (replay hook / testing). Always shows unless one is open. */
+/** Start the tour manually, including after it has been completed. */
 export function startOnboarding() {
   if (active) return;
   active = true;
+  const returnFocus = document.activeElement;
 
   // The "open a file" gate only belongs in a no-PDF launch; once a document
   // is open it's dropped from the journey.
@@ -223,15 +236,7 @@ export function startOnboarding() {
   const actions = div('tour-actions');
   actions.append(secondary, primary);
   foot.append(count, actions);
-  const upgrade=document.createElement('a');
-  upgrade.className='tour-pro-upgrade';upgrade.href=proUpgradeUrl('general','onboarding');
-  upgrade.target='_blank';upgrade.rel='noopener noreferrer';upgrade.textContent='Explore SidePDF Pro ↗';upgrade.hidden=true;
-  let subscriber=false;
-  globalThis.chrome?.runtime?.sendMessage?.({type:'video-settings-get'})?.then(state=>{
-    subscriber=!!state?.pro;
-    if(subscriber)upgrade.hidden=true;
-  }).catch(()=>{});
-  main.append(h, p, upgrade, foot);
+  main.append(h, p, foot);
   card.append(arrow, art, main, close);
   document.body.append(catcher, spot, card);
 
@@ -257,19 +262,23 @@ export function startOnboarding() {
       placeCard(r);
     } else {
       spot.style.display = 'none';
-      catcher.classList.add('dim'); // dim whole screen for centered steps
-      placeCard(null);
+      catcher.classList.add('dim');
+      placeCard(null, step.placement);
     }
   }
 
-  function placeCard(r) {
+  function placeCard(r, placement) {
     const gap = 18; // room for the pointer between card and target
     const cw = card.offsetWidth;
     const ch = card.offsetHeight;
     let top;
     let left;
     let side = null; // which edge the pointer goes on
-    if (!r) {
+    if (placement === 'top-right') {
+      const inset = 12;
+      top = inset;
+      left = Math.max(inset, window.innerWidth - cw - inset);
+    } else if (!r) {
       top = (window.innerHeight - ch) / 2;
       left = (window.innerWidth - cw) / 2;
     } else {
@@ -323,14 +332,8 @@ export function startOnboarding() {
     const step = steps[i];
     // The opening step is a wide two-column modal; the rest are coachmarks.
     card.classList.toggle('with-art', !!step.art);
-    card.classList.toggle('pro-step',!!step.pro);
-    upgrade.hidden=!step.pro || subscriber;
-    upgrade.href=proUpgradeUrl(step.feature || 'general','onboarding');
+    card.classList.toggle('at-top-right', step.placement === 'top-right');
     h.textContent = step.title;
-    if(step.pro){
-      const badge=document.createElement('span');badge.className='tour-pro-badge';badge.textContent='PRO';
-      h.append(' ',badge);
-    }
     p.textContent = step.body;
     count.textContent = t('tourStep', [String(i + 1), String(steps.length)]);
     if (step.onShow) step.onShow();
@@ -352,11 +355,15 @@ export function startOnboarding() {
           : t('tourNext');
 
     // Card must be laid out before we can measure it for positioning.
+    card.scrollTop = 0;
     positionFor(step);
-    requestAnimationFrame(() => positionFor(step));
+    requestAnimationFrame(() => {
+      if (card.isConnected && steps[i] === step) positionFor(step);
+    });
   }
 
   function finish() {
+    const focusWasInTour = card.contains(document.activeElement);
     try {
       localStorage.setItem(STORAGE_KEY, '1');
     } catch {
@@ -371,6 +378,8 @@ export function startOnboarding() {
     window.removeEventListener('resize', onWin, true);
     window.removeEventListener('scroll', onWin, true);
     document.removeEventListener('keydown', onKey, true);
+    if (focusWasInTour && returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
+    document.dispatchEvent(new Event(ONBOARDING_FINISHED));
   }
 
   function onWin() {
@@ -409,6 +418,7 @@ export function startOnboarding() {
   window.addEventListener('scroll', onWin, true);
   document.addEventListener('keydown', onKey, true);
   render();
+  primary.focus({preventScroll:true});
 }
 
 function div(cls) {

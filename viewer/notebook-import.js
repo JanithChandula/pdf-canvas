@@ -11,7 +11,8 @@ export async function importNotebookProject(file, {
 } = {}) {
   const requireAccess = async () => {
     const state = await access();
-    if (!state?.pro || !state.features?.sharedNotebooks) throw Error('Importing notebooks requires Notebook library enabled with SidePDF Pro.');
+    if (!state?.features?.sharedNotebooks) throw Error('Importing notebooks requires Notebook library to be enabled.');
+    return state;
   };
   await requireAccess();
   if (!/\.sidepdf$/i.test(file?.name || '')) throw Error('Choose a .sidepdf notebook to import.');
@@ -37,13 +38,13 @@ export async function importNotebookProject(file, {
     applied:Array.isArray(doc.videoCaptureIds) ? doc.videoCaptureIds : [],
     sources:doc.videoSources || {}, imported:true};
   // Parsing large files can take time; recheck the current licence before writes.
-  await requireAccess();
+  const state = await requireAccess();
   await store.saveImportedDocument(doc, project.images);
   try {
     await notebooks.change(id, previous => {
       if (previous) throw Error('Notebook identity already exists. Please import again.');
       return record;
-    });
+    }, {freeCreation:!state.pro});
   } catch (error) {
     await store.removeImportedDocument(fingerprint, project.images.keys()).catch(() => {});
     throw error;

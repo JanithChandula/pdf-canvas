@@ -1,6 +1,6 @@
 import '../video/notebooks.js';
 import { createSampleNotebook, SAMPLE_NOTEBOOK } from './notebook-sample.js';
-import { requireProjectPro } from './project-ui.js';
+import { featureAccess } from './project-ui.js';
 import { openNotebookManager } from './notebook-manager.js';
 import { PDFDocument } from '../libs/pdf-lib.esm.min.js';
 import {followVideoLink} from './video-navigation.js';
@@ -87,7 +87,7 @@ export async function startVideoNotebook({ app, openPdf, insertBlankPage, refres
   source.href = defaultSource || '#';
   source.hidden = !defaultSource;
   source.addEventListener('click',event=>followVideoLink(event,source.href));
-  const state = document.createElement('span'); state.textContent = 'Video Notes · Pro';
+  const state = document.createElement('span'); state.textContent = 'Notebook';
   const addPdf = document.createElement('button'); addPdf.textContent = 'Add PDF pages';
   const addNotes = document.createElement('button'); addNotes.textContent = 'Add notes page';
   const pdfInput = document.createElement('input'); pdfInput.type='file'; pdfInput.accept='.pdf,application/pdf'; pdfInput.hidden=true;
@@ -107,9 +107,9 @@ export async function startVideoNotebook({ app, openPdf, insertBlankPage, refres
     finally{busy=false;addPdf.disabled=false;addNotes.disabled=false;pdfInput.value='';}
   });
   addNotes.onclick=async()=>{
-    if(busy || isBusy() || !await requireProjectPro('Shared notebooks'))return;
+    if(busy || isBusy())return;
     busy=true;
-    try{insertBlankPage(app.pages.length,undefined,pageSize);await save();state.textContent='Blank notes page added';}
+    try{if(!await featureAccess('Shared notebooks'))return;insertBlankPage(app.pages.length,undefined,pageSize);await save();state.textContent='Blank notes page added';}
     catch(err){state.textContent=err.message;}
     finally{busy=false;}
   };
@@ -196,8 +196,8 @@ async function startSampleNotebook({app,openPdf}) {
   const label=document.createElement('strong');label.textContent='Example notebook';
   const hint=document.createElement('span');hint.textContent='Try editing the notes. This sample resets when reopened.';
   const create=document.createElement('button');create.className='sample-create';create.textContent='Create a notebook like this';
-  create.title='Organize videos, PDF pages and your own notes in a Notebook library with Pro';
-  create.onclick=async()=>{if(await requireProjectPro('Shared notebooks'))await openNotebookManager();};
+  create.title='Organize PDF pages and your own notes in the Notebook library';
+  create.onclick=openNotebookManager;
   const library=document.createElement('button');library.textContent='Notebook library';library.onclick=openNotebookManager;
   strip.append(label,hint,create,library);document.getElementById('toolbar').after(strip);
   return {sample:true,busy:()=>false};

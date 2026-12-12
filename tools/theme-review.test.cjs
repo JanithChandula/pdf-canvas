@@ -21,8 +21,14 @@ function profile() {
   function editor({storageBlocked = false} = {}) {
     const timers = new Set(), nodes = new Map(), events = new Map();
     let clock = Date.parse('2026-12-01T12:00:00Z');
+    function addEventListener(type, fn) {
+      if (!events.has(type)) events.set(type, new Set());
+      events.get(type).add(fn);
+    }
     const element = () => ({
-      hidden: true, children: [], events: {}, classList: {add(){}, remove(){}, toggle(){}},
+      open: false, children: [], events: {}, classList: {add(){}, remove(){}, toggle(){}},
+      showModal() { this.open = true; },
+      close() { this.open = false; },
       addEventListener(type, fn) { this.events[type] = fn; },
       appendChild(child) { this.children.push(child); },
       setAttribute(){}, focus(){},
@@ -35,14 +41,11 @@ function profile() {
       visibilityState: 'visible', activeElement: {tagName:'BODY'},
       hasFocus: () => true, querySelector: () => null, createElement: element,
       getElementById: get,
-      addEventListener(type, fn) {
-        if (!events.has(type)) events.set(type, new Set());
-        events.get(type).add(fn);
-      },
+      addEventListener,
       removeEventListener(type, fn) { events.get(type)?.delete(fn); },
     };
     const ctx = vm.createContext({
-      document, window: {addEventListener(){}}, navigator: {locks},
+      document, window: {addEventListener}, navigator: {locks},
       localStorage: {
         getItem: k => saved.get(k),
         setItem(k, value) {
@@ -54,9 +57,9 @@ function profile() {
         constructor() { super(clock); }
         static now() { return clock; }
       },
-      t: key => key, whatsNewBusy: () => false, requestAnimationFrame: fn => fn(),
+      whatsNewBusy: () => false, requestAnimationFrame: fn => fn(),
       setTimeout: (fn, delay) => {
-        const timer = {fn, delay};
+        const timer = {fn, at: clock + delay};
         timers.add(timer);
         return timer;
       },
@@ -65,16 +68,16 @@ function profile() {
     vm.runInContext(source, ctx);
     ctx.initRating();
     return {
-      ctx, document,
+      ctx, document, now: () => clock,
       fire: (type, event) => { for (const fn of events.get(type) || []) fn(event); },
-      showing: () => !get('rate-modal').hidden,
+      showing: () => get('rate-modal').open,
       dismiss: () => get('rate-close').events.click(),
       advance: ms => { clock += ms; },
       async tick(n) {
         for (let i = 0; i < n && timers.size; i++) {
-          const timer = timers.values().next().value;
+          const timer = [...timers].sort((a, b) => a.at - b.at)[0];
           timers.delete(timer);
-          clock += timer.delay;
+          clock = Math.max(clock, timer.at);
           await timer.fn();
         }
       },
@@ -112,7 +115,7 @@ test('background tabs, typing and dialogs pause theme dwell time', async () => {
   await editor.tick(20);
   assert.equal(editor.showing(),false);
   editor.document.activeElement.isContentEditable = false;
-  editor.document.querySelector = () => ({});
+  editor.document.querySelector = selector => selector === 'dialog[open]' ? {} : null;
   await editor.tick(20);
   assert.equal(editor.showing(),false);
   editor.document.querySelector = () => null;
@@ -120,16 +123,16 @@ test('background tabs, typing and dialogs pause theme dwell time', async () => {
   assert.equal(editor.showing(),true);
 });
 
-test('concurrent save timers and reopening the editor cannot show a second automatic prompt', async () => {
+test('concurrent result timers and reopening the editor cannot show a second automatic prompt', async () => {
   const profileState = profile();
   const first = profileState.editor(), second = profileState.editor();
-  for (const editor of [first,second]) editor.ctx.askAfterFirstSave();
+  for (const editor of [first,second]) await editor.ctx.recordSuccessfulPdfResult();
   await Promise.all([first.tick(1),second.tick(1)]);
   assert.equal([first,second].filter(editor=>editor.showing()).length,1);
   assert.deepEqual(JSON.parse(profileState.saved.get(key)),{state:'done',asks:1,seen:[],days:0,lastDay:''});
 
   const third = profileState.editor();
-  third.ctx.askAfterFirstSave();
+  await third.ctx.recordSuccessfulPdfResult();
   await third.tick(1);
   assert.equal(third.showing(),false,'closing the first tab without dismissing keeps the claim');
   third.ctx.openRatingManually();
@@ -141,7 +144,7 @@ test('legacy dismissals and earlier theme prompts suppress all future automatic 
     const profileState = profile();
     profileState.saved.set(storageKey,JSON.stringify(value));
     const editor = profileState.editor();
-    editor.ctx.askAfterFirstSave();
+    await editor.ctx.recordSuccessfulPdfResult();
     applyTheseThemes(editor);
     for (let i = 0; i < 5; i++) await editor.ctx.recordPdfOpened(String(i));
     await editor.tick(30);
@@ -149,22 +152,87 @@ test('legacy dismissals and earlier theme prompts suppress all future automatic 
   }
 });
 
-test('active drawing and blocked storage prevent the prompt from appearing', async () => {
+test('the first result waits at least ten seconds and outranks a pending usage prompt', async () => {
   const profileState = profile();
   const editor = profileState.editor();
-  editor.ctx.askAfterFirstSave();
+  const firstResult = editor.now();
+  await editor.ctx.recordSuccessfulPdfResult();
+  editor.advance(5_000);
+  await editor.ctx.recordSuccessfulPdfResult();
+  assert.equal(JSON.parse(profileState.saved.get(key)).resultReviewAt, firstResult + 10_000);
+  for (let i = 0; i < 5; i++) await editor.ctx.recordPdfOpened(String(i));
+  assert.equal(editor.showing(), false);
+  await editor.tick(1);
+  assert.equal(editor.now(), firstResult + 10_000);
+  assert.equal(editor.showing(), true);
+});
+
+test('completed results wait for drawing, unrelated dialogs and a visible focused editor', async () => {
+  const profileState = profile(), editor = profileState.editor();
+  await editor.ctx.recordSuccessfulPdfResult();
   editor.fire('pointerdown',{pointerId:1});
   await editor.tick(1);
-  assert.equal(editor.showing(),false);
-  assert(!profileState.saved.has(key));
+  assert.equal(editor.showing(), false);
   editor.fire('pointerup',{pointerId:1});
-  editor.ctx.askAfterFirstSave();
+  editor.document.querySelector = selector => selector === 'dialog[open]' ? {} : null;
+  await editor.tick(3);
+  assert.equal(editor.showing(), false);
+  editor.document.querySelector = () => null;
+  editor.document.visibilityState = 'hidden';
   editor.document.hasFocus = () => false;
   await editor.tick(1);
-  assert.equal(editor.showing(),false);
+  assert.equal(editor.showing(), false);
+  editor.document.visibilityState = 'visible';
+  editor.document.hasFocus = () => true;
+  editor.fire('focus');
+  await editor.tick(1);
+  assert.equal(editor.showing(), true);
+});
 
-  const blocked = profileState.editor({storageBlocked:true});
-  blocked.ctx.askAfterFirstSave();
+test('an idle PDF Tools result opens the full review over its own dialog', async () => {
+  const profileState = profile(), editor = profileState.editor();
+  const dialog = {open:true, dataset:{}};
+  let waitingForAnotherDialog = true;
+  let processing = true;
+  editor.document.querySelectorAll = () => waitingForAnotherDialog ? [dialog, {}] : [dialog];
+  editor.document.querySelector = selector => {
+    if (selector === 'dialog[open]') return dialog;
+    if (selector.includes('data-result-review-ready') && dialog.dataset.resultReviewReady && !processing) return dialog;
+    return null;
+  };
+
+  await editor.ctx.recordSuccessfulPdfResult(dialog);
+  await editor.tick(1);
+  assert.equal(editor.showing(),false,'waits while processing');
+  processing = false;
+  await editor.tick(1);
+  assert.equal(editor.showing(),false,'waits while another dialog is open');
+  waitingForAnotherDialog = false;
+  editor.document.activeElement = {tagName:'INPUT'};
+  await editor.tick(1);
+  assert.equal(editor.showing(),true);
+  editor.dismiss();
+  assert.equal(editor.showing(),false);
+  assert.equal(dialog.open,true);
+  assert.equal(JSON.parse(profileState.saved.get(key)).asks,1);
+
+  editor.document.querySelector = () => null;
+  await editor.ctx.recordSuccessfulPdfResult();
+  await editor.tick(1);
+  assert.equal(editor.showing(),false,'dismissal preserves the shared prompt limit');
+});
+
+test('a queued review survives closing the editor, but blocked storage leaves it quiet', async () => {
+  const profileState = profile(), first = profileState.editor();
+  await first.ctx.recordSuccessfulPdfResult();
+  const restored = profileState.editor();
+  await restored.tick(1);
+  assert.equal(restored.showing(), true);
+  await first.tick(1);
+  assert.equal(first.showing(), false);
+
+  const blocked = profile().editor({storageBlocked:true});
+  await blocked.ctx.recordSuccessfulPdfResult();
   await blocked.tick(1);
   assert.equal(blocked.showing(),false);
 });

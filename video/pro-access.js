@@ -10,11 +10,11 @@
     const testing = testingAvailable ? preview?.enabled === true : globalThis.SIDEPDF_PRO_TEST_MODE === true;
     const pro = testing || account.pro === true;
     const features = {
-      videoNotes: pro && (preferences?.features?.videoNotes ?? preferences?.enabled) !== false,
-      editableProjects: pro && preferences?.features?.editableProjects !== false,
+      videoNotes: (preferences?.features?.videoNotes ?? preferences?.enabled) !== false,
+      editableProjects: !pro || preferences?.features?.editableProjects !== false,
       toolbarThemes: preferences?.features?.toolbarThemes !== false,
-      pageLayouts: pro && preferences?.features?.pageLayouts !== false,
-      sharedNotebooks: pro && preferences?.features?.sharedNotebooks !== false,
+      pageLayouts: !pro || preferences?.features?.pageLayouts !== false,
+      sharedNotebooks: !pro || preferences?.features?.sharedNotebooks !== false,
     };
     return { pro, testing, testingAvailable, features, enabled: features.videoNotes };
   }
@@ -27,7 +27,7 @@
     if (!['videoNotes','editableProjects','sharedNotebooks','pageLayouts','toolbarThemes'].includes(feature)) throw Error('Unknown Pro feature');
     if (typeof enabled !== 'boolean') throw Error('Invalid setting');
     const access = await state();
-    if (enabled && feature !== 'toolbarThemes' && !access.pro) return { ...access, requiresPro: true };
+    if (enabled && !['toolbarThemes','videoNotes'].includes(feature) && !access.pro) return { ...access, requiresPro: true };
     await videoNotebooks.change('video-settings-v1', old => ({ ...old, id:'video-settings-v1', features:{...old?.features, [feature]:enabled} }));
     return state();
   }

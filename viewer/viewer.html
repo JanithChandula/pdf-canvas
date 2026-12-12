@@ -17,6 +17,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6m-3-3v6"/></svg>
         <span data-i18n="createPdf">Create PDF</span>
       </button>
+      <button id="btn-pdf-tools" class="tb-btn tb-pdf-tools" type="button" aria-haspopup="dialog" aria-label="PDF tools" title="Merge, split, compress and convert files">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8m-8 6h8m-6-8v4m4 2v4"/></svg>
+        <span>PDF tools</span>
+      </button>
       <button id="btn-add-image" class="tb-btn" aria-label="Add image" data-i18n-label="addImage" title="Insert image files onto the current page (or drag-drop / paste them)" data-i18n-title="addImageTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m20 15.5-4.5-4.5L5.5 21"/></svg>
       </button>
@@ -78,7 +82,7 @@
       <button id="tool-text" class="tb-btn tool" aria-label="Text note" data-i18n-label="toolText" title="Text: click to type a note (T)" data-i18n-title="toolTextTitle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4.5h16V7M12 4.5V20M9 20h6"/></svg>
       </button>
-      <button id="tool-link" class="tb-btn tool" aria-label="Add link" title="Link: drag over an area to add a clickable link (L)">
+      <button id="tool-link" class="tb-btn tool" aria-label="Add link" title="Link: click where you want to place a link (L)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4M8 15l-1 1a4 4 0 0 1-5.7-5.7l4-4A4 4 0 0 1 11 6M13 18a4 4 0 0 0 5.7-.3l4-4A4 4 0 0 0 17 8l-1 1" transform="translate(0 -1) scale(.95)"/></svg>
       </button>
       <button id="tool-eraser" class="tb-btn tool" aria-label="Eraser" data-i18n-label="toolEraser" title="Eraser (E)" data-i18n-title="toolEraserTitle">
@@ -110,10 +114,10 @@
       <svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9H9V3.5M20.5 9H15V3.5M3.5 15H9v5.5M20.5 15H15v5.5"/></svg>
     </button>
 
-    <button id="btn-notebooks" class="tb-btn pro-locked" title="Notebook library (Pro)" aria-label="Notebook library (Pro)">
+    <button id="btn-notebooks" class="tb-btn" title="Notebook library" aria-label="Notebook library">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h15v18H4zM8 3v18M2 7h4M2 12h4M2 17h4"/></svg>
     </button>
-    <button id="btn-layouts" class="tb-btn pro-locked" title="Reusable page layouts (Pro)" aria-label="Page layouts (Pro)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M12 8h6M12 12h6M12 16h6"/></svg></button>
+    <button id="btn-layouts" class="tb-btn" title="Reusable page layouts" aria-label="Page layouts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M12 8h6M12 12h6M12 16h6"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
     <div class="tb-group tb-utilities" role="group" aria-label="Feedback and appearance settings">
       <button id="btn-rate" class="tb-btn" aria-label="Rate SidePDF"
@@ -127,11 +131,8 @@
       </button>
     </div>
     <div class="tb-group tb-right">
-      <a id="btn-upgrade" class="tb-upgrade" href="https://jotlayer.com/sidepdf/pricing?utm_source=unknown_extension&amp;utm_medium=extension&amp;utm_campaign=sidepdf_pro&amp;utm_content=general_toolbar" target="_blank" rel="noopener noreferrer" title="Upgrade to SidePDF Pro" aria-label="Upgrade to SidePDF Pro">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7z"/></svg><span>Upgrade to Pro</span>
-      </a>
       <span id="save-state" title="Your annotations are saved automatically in this browser as you work" data-i18n-title="draftTitle"></span>
-      <button id="btn-project" class="tb-btn pro-locked" title="Save editable SidePDF project (Pro)" aria-label="Save editable project (Pro)">
+      <button id="btn-project" class="tb-btn" title="Save editable SidePDF project" aria-label="Save editable project">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2-3h9v16H3z"/><path d="M12 10v7m-3-3 3 3 3-3"/></svg>
       </button>
       <button id="btn-export" class="tb-primary" title="Bake annotations into the PDF and save it back to the same file (first save may ask where)" data-i18n-title="saveTitle">
@@ -141,7 +142,7 @@
     </div>
     <div id="pdf-loading" hidden role="progressbar" aria-label="Loading PDF"><div></div></div>
   </header>
-  <div class="link-tool-hint" role="status">Drag over text or an area to add a link. Select an existing link to edit it.</div>
+  <div class="link-tool-hint" role="status">Click where you want to place a link. Click an existing link to edit it.</div>
 
   <div id="file-access-banner" hidden>
     <span data-i18n="fileAccessBanner">
@@ -153,33 +154,15 @@
   </div>
 
   <!-- The automatic rating prompt is shown once per browser profile. -->
-  <div id="rate-backdrop" hidden></div>
-  <div id="rate-modal" role="dialog" aria-modal="true"
-       aria-labelledby="rate-title" aria-describedby="rate-body" hidden>
-    <button id="rate-close" class="rate-close" type="button" aria-label="Dismiss" data-i18n-label="dismiss">×</button>
+  <dialog id="rate-modal" aria-labelledby="rate-title" aria-describedby="rate-body">
+    <button id="rate-close" class="rate-close" type="button" aria-label="Dismiss" data-i18n-label="dismiss" autofocus>×</button>
     <div class="rate-main">
       <h2 id="rate-title" data-i18n="rateTitle">How would you rate SidePDF?</h2>
       <p id="rate-body" data-i18n="rateBody">Your review helps others discover SidePDF and supports its free tools. Share your honest experience.</p>
-      <!-- Gradient ids are document-global, so one defs block serves every
-           star SVG below. The hard 50% stop is what makes a half star. -->
-      <svg width="0" height="0" aria-hidden="true" class="rate-defs">
-        <defs>
-          <linearGradient id="star-half" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="50%" stop-color="#ffd45e"/>
-            <stop offset="50%" stop-color="#e5e3de"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      <div id="rate-stars" class="rate-stars" role="radiogroup"
-           aria-label="Rating" data-i18n-label="rateStarsLabel"></div>
-      <div class="rate-foot">
-        <button id="rate-submit" class="rate-primary" data-i18n="rateSubmit">Submit</button>
-      </div>
+      <button id="rate-submit" class="rate-primary" type="button" data-i18n="rateToolbar">Rate SidePDF</button>
     </div>
     <div class="rate-art" aria-hidden="true"><img src="./assets/rating-hero.png" alt="" width="280" height="280"></div>
-  </div>
-  </div>
-  </div>
+  </dialog>
 
   <div id="workspace">
   <aside id="bookmarks-panel" aria-labelledby="bm-heading" hidden>
@@ -290,7 +273,6 @@
           <label class="create-pdf-layout" for="create-pdf-cornell">
             <input id="create-pdf-cornell" type="checkbox" />
             <span data-i18n="blankPdfCornell">Cornell notes</span>
-            <small class="plan-badge">Pro</small>
           </label>
         </fieldset>
         <figure class="create-pdf-preview">

@@ -1,6 +1,6 @@
 // Runs only after an explicit user click. No remote code or uploads.
 (() => {
-  function init({button,getVideo,isPro,isEnabled,isBusy,setBusy,showUpgrade,hideControls,host}) {
+  function init({button,getVideo,isEnabled,isBusy,setBusy,hideControls,host}) {
     let running=false,controller,stopMode;
     let overlay;
     const paint=()=>new Promise(resolve=>{
@@ -45,7 +45,6 @@
       signal.throwIfAborted();
     }
     button.onclick=()=>{
-      if(!isPro()){showUpgrade();return;}
       if(!isEnabled() || isBusy() || running)return;
       const target=getVideo();if(!target)return;
       const root=panel(),start=root.querySelector('.start'),cancel=root.querySelector('.cancel'),review=root.querySelector('.review'),status=root.querySelector('.status'),progress=root.querySelector('progress'),interval=root.querySelector('input');

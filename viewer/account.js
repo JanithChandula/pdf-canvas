@@ -31,7 +31,7 @@ export function initAccount(busy=()=>false) {
  async function refresh(){try{state=await call('account-status');paintAccountRow();paintDialog?.();}catch{}}
  async function maybeShowWelcome() {
   const userId=state.user?.id;
-  const blocked=()=>busy() || editorBusy() || document.getElementById('rate-modal')?.hidden===false;
+  const blocked=()=>busy() || editorBusy() || document.getElementById('rate-modal')?.open;
   if(!state.pro || !userId || blocked() || !navigator.locks)return;
   const key='sidepdf.proWelcome.v1:'+userId;
   try{

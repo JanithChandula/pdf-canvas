@@ -84,7 +84,7 @@ export async function scheduleJotLayerPromo(onboardingBusy) {
       await navigator.locks.request(PROMO_KEY, () => {
         if (signal.aborted || localStorage.getItem(PROMO_KEY)) return stop();
         if (document.visibilityState !== 'visible' || !document.hasFocus()) return;
-        if (Date.now() < dueAt || onboardingBusy() || editorBusy() || document.getElementById('rate-modal')?.hidden === false) {
+        if (Date.now() < dueAt || onboardingBusy() || editorBusy() || document.getElementById('rate-modal')?.open) {
           queueCheck();
           return;
         }

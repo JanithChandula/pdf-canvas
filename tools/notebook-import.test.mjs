@@ -59,11 +59,11 @@ test('SidePDF import rejects corrupt data before writing a library entry or draf
 
 test('SidePDF import requires current Notebook library access before persisting',async()=>{
  const {file}=await projectFixture();const h=importHarness();
- for(const state of [{pro:false,features:{sharedNotebooks:true}},{pro:true,features:{sharedNotebooks:false}}]){
+ for(const state of [{pro:false,features:{}},{pro:true,features:{sharedNotebooks:false}}]){
    h.options.access=async()=>state;
    await assert.rejects(importNotebookProject(file,h.options),/requires Notebook library/);
  }
- let accessChecks=0;h.options.access=async()=>({pro:++accessChecks===1,features:{sharedNotebooks:true}});
+ let accessChecks=0;h.options.access=async()=>({pro:false,features:{sharedNotebooks:++accessChecks===1}});
  await assert.rejects(importNotebookProject(file,h.options),/requires Notebook library/);
  assert.equal(accessChecks,2);assert.deepEqual(h.writes,[]);
 });

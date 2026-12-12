@@ -4,6 +4,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 function setup(active = true, pro = true) {
   const records = new Map(), windows = [], crops = [], focusChanges = [];
+  let rejectNewVideoNotebook = false;
   let listener;
   const chrome = {
     runtime: { onMessage: { addListener: fn => listener = fn }, getURL: path => 'chrome-extension://test/' + path },
@@ -13,19 +14,23 @@ function setup(active = true, pro = true) {
       async captureVisibleTab() { return 'data:image/png;base64,AA=='; } },
     windows: { async create(w) { windows.push(w); } },
   };
-  const ctx = { sidePDFPro: { async state() { return {pro,enabled:pro,features:{videoNotes:true,editableProjects:true,sharedNotebooks:true}}; } }, chrome, importScripts() {}, URL, TextEncoder, Uint8Array, crypto:require('node:crypto').webcrypto,
+  const ctx = { sidePDFPro: { async state() { return {pro,enabled:true,features:{videoNotes:true,editableProjects:true,sharedNotebooks:true}}; } }, chrome, importScripts() {}, URL, TextEncoder, Uint8Array, crypto:require('node:crypto').webcrypto,
     btoa: value => Buffer.from(value, 'binary').toString('base64'),
     fetch: async () => ({blob:async () => new Blob(['image'])}),
     createImageBitmap: async () => ({width:1920,height:1080,close(){}}),
     OffscreenCanvas: class { constructor(w,h) {this.width=w;this.height=h;} getContext(){return {drawImage:(...args)=>crops.push(args.slice(1))};} async convertToBlob(){return new Blob(['cropped']);} },
-    videoNotebooks: { async list() { return [...records.values()].filter(r=>/^[a-f0-9]{64}$/.test(r.id)).map(r=>({id:r.id,title:r.title})); }, async get(id) { return records.get(id); }, async change(id, fn) {const n=fn(records.get(id)); records.set(id,n);return n;} },
+    videoNotebooks: { async list() { return [...records.values()].filter(r=>/^[a-f0-9]{64}$/.test(r.id)).map(r=>({id:r.id,title:r.title})); }, async get(id) { return records.get(id); }, async change(id, fn, {freeCreation}={}) {
+      const n=fn(records.get(id));
+      if(rejectNewVideoNotebook && freeCreation && n.videoNotebook && !records.has(id))throw Object.assign(Error('Limit reached'),{code:'FREE_LIMIT'});
+      records.set(id,n);return n;
+    } },
   };
   vm.createContext(ctx);vm.runInContext(fs.readFileSync('video/video-links.js','utf8'),ctx);
   vm.runInContext(fs.readFileSync('video/background.js','utf8'),ctx);
   const sender = {tab:{id:7,windowId:2,title:'Lecture'},frameId:0,url:'https://www.youtube.com/watch?v=abc&list=one&t=12'};
   const message = {type:'video-capture',title:'Lecture',time:12,media:'blob:x',rect:{x:10,y:20,w:800,h:450},viewport:{w:960,h:540}};
   const send = (m=message,s=sender) => new Promise(resolve => listener(m,s,resolve));
-  return {send,message,sender,records,windows,crops,focusChanges};
+  return {send,message,sender,records,windows,crops,focusChanges,reachLimit(){rejectNewVideoNotebook=true;}};
 }
 test('two captures reuse notebook and window, preserve title and crop video only',async()=>{
   const h=setup(); assert.equal((await h.send()).ok,true);
@@ -207,7 +212,11 @@ test('new videos require their own choice and remember destinations independentl
  assert.equal(h.records.get(java).captures.length,2);
 });
 
-test('free users can receive the introduction but cannot capture',async()=>{
+test('free users can capture and continue adding to the same notebook after reaching the limit',async()=>{
  const h=setup(true,false);assert.equal((await h.send({type:'video-intro-claim'})).show,true);
- assert.equal((await h.send()).ok,false);assert.equal(h.windows.length,0);
+ const saved=await h.send();assert.equal(saved.ok,true);assert.equal(h.records.get(saved.notebookId).videoNotebook,true);
+ h.reachLimit();
+ assert.equal((await h.send()).ok,true);
+ assert.equal((await h.send(h.message,{...h.sender,url:'https://www.youtube.com/watch?v=another'})).code,'FREE_LIMIT');
+ assert.equal(h.records.get(saved.notebookId).captures.length,2);assert.equal(h.windows.length,1);
 });

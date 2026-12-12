@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "어떤 PDF에도 손글씨, 형광펜, 타이핑을 하고 파일에 그대로 저장하세요. 30초짜리 둘러보기입니다."
   },
+  "tourPinTitle": {
+    "message": "SidePDF를 도구 모음에 고정"
+  },
+  "tourPinBody": {
+    "message": "주소 표시줄 옆 퍼즐 조각 아이콘으로 확장 프로그램 메뉴를 열고 SidePDF를 찾으세요. Chrome에서는 고정, Edge에서는 도구 모음에 표시를 선택하세요. SidePDF 아이콘을 클릭하면 언제든지 무료로 PDF를 만들고, 주석을 달고, 병합하거나 분할할 수 있습니다."
+  },
   "tourOpenTitle": {
     "message": "PDF를 열어 시작하세요"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "펜, 화살표, 사각형, 형광펜, 텍스트, 지우개. 옆의 색상과 크기는 선택한 도구에 적용됩니다."
+  },
+  "tourViewModeTitle": {
+    "message": "보기 모드"
+  },
+  "tourViewModeBody": {
+    "message": "‘View’를 선택하면 문서를 읽고 텍스트를 선택할 수 있습니다. 페이지 편집 컨트롤은 숨겨지고 주석은 계속 표시됩니다."
+  },
+  "tourEditModeTitle": {
+    "message": "편집 모드"
+  },
+  "tourEditModeBody": {
+    "message": "‘Edit’를 선택하면 주석과 이미지를 추가하거나 수정하고, 페이지를 넓히거나 새 페이지를 삽입할 수 있습니다."
   },
   "tourMarginTitle": {
     "message": "메모할 수 있게 페이지 넓히기"

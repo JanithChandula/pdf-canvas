@@ -121,6 +121,10 @@
       nextCheckAt,
     }));
     const state = snapshot(saved);
+    if (state.pro !== snapshot(previous).pro) {
+      // Open settings can repaint as soon as verified access is recorded.
+      void chrome.runtime.sendMessage?.({type:'sidepdf-pro-access-changed'}).catch(() => {});
+    }
     if (state.pro) {
       // A welcome or polling storage failure must not affect paid access.
       await globalThis.sidePDFPurchasePolling?.complete(userId, {

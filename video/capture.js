@@ -13,8 +13,6 @@
     :host([data-youtube-controls]) > button[data-state="success"] { color:#86efac; }
     :host([data-youtube-controls]) > button[data-state="error"] { color:#fca5a5; }
     :host > button { position:relative; }
-    .pro-badge { position:absolute; right:0; bottom:1px; padding:1px 3px; border-radius:3px; background:#f5b544; color:#302208; font:750 8px/1.2 var(--ui-font-family); pointer-events:none; }
-    .pro-badge[hidden] { display:none; }
     .upgrade-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
     .upgrade-actions a { background:white; color:#164c80; padding:7px 12px; border-radius:6px; font-weight:600; text-decoration:none; }
     button { border:1px solid #ffffff50; border-radius:50%; width:34px; height:34px; padding:7px; display:grid; place-items:center; background:#2563eb; color:white; font:600 12px system-ui; cursor:pointer; box-shadow:0 3px 15px #0006; }
@@ -85,18 +83,16 @@
     .video-upgrade .video-extras { border-top:1px solid #eeedea; padding-top:14px; margin:18px 0 0; color:#78756f; font-size:11px; }
     .video-upgrade .upgrade-actions { margin-top:20px; gap:8px; }
     .video-upgrade .upgrade-actions > * { min-height:38px; box-sizing:border-box; padding:9px 13px; border-radius:7px; font:600 12px/1.5 var(--ui-font-family); }
-    .video-upgrade .upgrade-actions a, .video-upgrade .video-sample { background:#087fe7; color:#fff; border:0; text-decoration:none; }
-    .video-upgrade .upgrade-actions a:hover, .video-upgrade .video-sample:hover { background:#066fc9; }
-    .video-upgrade .video-create { background:#f2f1ee; color:#37352f; border:0; }
-    .video-upgrade .video-create:hover { background:#eae8e4; }
+    .video-upgrade .upgrade-actions a { background:#087fe7; color:#fff; border:0; text-decoration:none; }
+    .video-upgrade .upgrade-actions a:hover { background:#066fc9; }
     .video-message:empty { display:none; }
     .video-upgrade .video-message { color:#b42318; font-size:12px; margin:12px 0 0; }
     .video-upgrade button:focus-visible, .video-upgrade a:focus-visible { outline:2px solid #087fe7; outline-offset:3px; }
     @media(max-width:440px) { .intro.video-upgrade { padding:22px; } .video-hero { grid-template-columns:minmax(0,1fr) 110px; gap:10px; } .video-upgrade h2 { font-size:25px; } .video-hero img { height:155px; } }
 
-  </style><button title="Capture video to SidePDF (Alt+Shift+S). Right-click to choose or open a notebook. SidePDF Pro." aria-label="Capture video to SidePDF">
+  </style><button title="Capture video to SidePDF (Alt+Shift+S). Right-click to choose or open a notebook." aria-label="Capture video to SidePDF">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7.5 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.5z"/><circle cx="12" cy="13" r="4"/></svg>
-    <span class="pro-badge" hidden>PRO</span></button><button id="scan-video" title="Create a PDF from this video’s slides · SidePDF Pro" aria-label="Scan video slides to PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="15" height="13" rx="2"/><path d="M7 20h14V8M7 12l3-4 4 5M11 6h.01"/></svg><span class="pro-badge scan-pro-badge" hidden>PRO</span></button><span class="status" role="status" aria-live="polite"></span>
+    </button><button id="scan-video" title="Create a PDF from this video’s slides" aria-label="Scan video slides to PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="15" height="13" rx="2"/><path d="M7 20h14V8M7 12l3-4 4 5M11 6h.01"/></svg></button><span class="status" role="status" aria-live="polite"></span>
     <aside class="intro" hidden role="region" aria-label="SidePDF Video Notes introduction">
       <strong>Video Notes by SidePDF</strong>
       <p>Capture this video into a PDF notebook. Each screenshot becomes a new page and is copied to your clipboard, ready to paste. Use the slides icon to scan a video and choose pages for a PDF.</p>
@@ -108,8 +104,6 @@
   const defaultTitle = button.title;
   const intro = shadow.querySelector('.intro');
   const scanButton = shadow.querySelector('#scan-video');
-  const scanBadge = shadow.querySelector('.scan-pro-badge');
-  const proBadge = shadow.querySelector('.pro-badge');
   let introChecked = false;
   const dismissIntro = () => { intro.hidden = true; };
   intro.querySelector('button').onclick = dismissIntro;
@@ -124,7 +118,7 @@
       if (result?.show && host.style.display !== 'none' && !busy) intro.hidden = false;
     } catch { /* No tooltip when the extension has been reloaded. */ }
   }
-  let enabled = false, pro = true;
+  let enabled = false;
   let sharedEnabled = false;
   let checkingAccess = false;
   async function refreshAccess() {
@@ -132,11 +126,9 @@
     checkingAccess = true;
     try {
       const access = await chrome.runtime.sendMessage({ type:'video-settings-get' });
-      pro = access?.pro !== false;
       enabled = !!access?.enabled; sharedEnabled = !!access?.features?.sharedNotebooks;
-      proBadge.hidden = pro;if(scanBadge)scanBadge.hidden=pro;
-      if (pro) shadow.querySelector('.video-upgrade')?.remove();
-    } catch { enabled = false; pro = true; proBadge.hidden = true;if(scanBadge)scanBadge.hidden=true; }
+      if (access?.pro) shadow.querySelector('.video-upgrade')?.remove();
+    } catch { enabled = false; }
     finally { checkingAccess = false; position(); }
   }
   let notebookId;
@@ -148,7 +140,7 @@
       video=undefined;host.style.display='none';dismissIntro();
       shadow.querySelector('.notebook-picker')?.remove();shadow.querySelector('.video-upgrade')?.remove();return;
     }
-    if (!enabled && pro) { host.style.display = 'none'; dismissIntro(); shadow.querySelector('.notebook-picker')?.remove(); return; }
+    if (!enabled) { host.style.display = 'none'; dismissIntro(); shadow.querySelector('.notebook-picker')?.remove(); shadow.querySelector('.video-upgrade')?.remove(); return; }
     video = [...document.querySelectorAll('video')].filter(v => sitePolicy.eligibleVideo(v))
       .sort((a,b) => b.clientWidth*b.clientHeight - a.clientWidth*a.clientHeight)[0];
     const r = video?.getBoundingClientRect();
@@ -222,11 +214,10 @@
   let udemyHelpAccepted = false;
   async function capture(skipChoice = false, clipboardSession = null) {
     if(!sitePolicy.eligibleVideo(video)){clipboardSession?.cancel();position();return;}
-    if (video && !busy && !checkingChoice && /(^|\.)udemy\.com$/i.test(location.hostname) && !udemyHelpAccepted) {
+    if (busy || checkingChoice || !video || !enabled) { clipboardSession?.cancel(); return; }
+    if (/(^|\.)udemy\.com$/i.test(location.hostname) && !udemyHelpAccepted) {
       clipboardSession?.cancel(); showUdemyCaptureHelp(); return;
     }
-    if (!pro && video) { clipboardSession?.cancel(); showDiscovery(); return; }
-    if (busy || checkingChoice || !video || !enabled) { clipboardSession?.cancel(); return; }
     // Clipboard.write must be initiated within the button/key gesture. The
     // promise is fulfilled with the PNG after the capture finishes.
     let clipboard = clipboardSession || beginClipboardCopy();
@@ -263,7 +254,7 @@
       const result = await chrome.runtime.sendMessage({ type: 'video-capture', frame, requireChoice:true, rect: { x:r.x,y:r.y,w:r.width,h:r.height },
         viewport: {w:innerWidth,h:innerHeight}, time:video.currentTime, title: document.title,
         media: video.currentSrc, sourceUrl, copyToClipboard: !!clipboard });
-      if (!result?.ok) throw Error(result?.error || 'Capture failed');
+      if (!result?.ok) throw Object.assign(Error(result?.error || 'Capture failed'),{code:result?.code});
       notebookId = result.notebookId;
       button.dataset.state = 'success';
       const copied = clipboard ? await clipboard.complete(frame || result.frame) : null;
@@ -279,6 +270,7 @@
       }
     } catch (err) {
       if (!clipboardDone) clipboard?.cancel(err);
+      if (err.code==='FREE_LIMIT') { showVideoLimit(); return; }
       button.dataset.state = 'error'; status.textContent = button.title = 'Capture failed: ' + err.message;
     }
     finally { restoreControls(); host.style.visibility = ''; busy = false; button.disabled = false; toastUntil = Date.now()+3000; }
@@ -305,32 +297,21 @@
   }
   // Explicit reopening is available without adding another floating control.
   button.addEventListener('contextmenu', event => {event.preventDefault();void showNotebookPicker();});
-  function showDiscovery(placement='video_capture') { showVideoPanel(false,placement); }
-  function showUpgrade(placement='video_capture') { showVideoPanel(true,placement); }
-  function showVideoPanel(pitch,placement='video_capture') {
+  function showVideoLimit() {
     dismissIntro();
     shadow.querySelector('.video-upgrade')?.remove();
     shadow.querySelector('.notebook-picker')?.remove();
     const panel=document.createElement('aside');panel.className='intro video-upgrade';
-    panel.setAttribute('role','dialog');panel.setAttribute('aria-label',pitch?'Create a video notebook with Pro':'Explore Video Notes');
+    panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','video-limit-title');
     const art=chrome.runtime.getURL('viewer/assets/notebook-pro-hero-centered-arrow.png');
     panel.innerHTML=`<button class="video-panel-close" type="button" aria-label="Close Video Notes">×</button>
-      <p class="video-eyebrow">Video Notes / SidePDF ${pitch?'Pro':'preview'}</p>
-      <div class="video-hero"><div><h2>${pitch?'Make this video your own notebook':'Explore a video notebook'}</h2><p class="video-description">${pitch?'Capture the useful moments. Add your thinking. Keep it all in one place.':'See how video moments, PDF pages and your notes come together.'}</p></div><img src="${art}" alt="" width="180" height="190"></div>
-      <ul><li>Capture video moments as editable pages.</li><li>Add notes, drawings and highlights.</li><li>Organise everything in your Notebook library.</li></ul>
-      ${pitch?'<p class="video-extras">Also included: slide scanning, editable .sidepdf projects and reusable page layouts.</p>':''}
+      <p class="video-eyebrow">Video Notes / SidePDF Pro</p>
+      <div class="video-hero"><div><h2 id="video-limit-title">You’re out of your free limit.</h2><p class="video-description">You’ve reached the free limit of 5 video notebooks. Upgrade to Pro to create more.</p></div><img src="${art}" alt="" width="180" height="190"></div>
+      <ul><li>Make a separate notebook for every course or video.</li><li>Keep screenshots, slides and notes together.</li><li>Save more editable projects and reusable page layouts.</li></ul>
+      <p class="video-extras">To keep capturing to an existing notebook, right-click the camera and choose a notebook.</p>
       <p class="video-message" role="status"></p>
-      <div class="upgrade-actions">${pitch?'<a href="'+globalThis.sidePDFUpgrade.pricingUrl(placement==='slide_scanner'?'slide_scanning':'video_notes',placement)+'" target="_blank" rel="noopener noreferrer">Upgrade to Pro ↗</a>':'<button class="video-sample" type="button">Explore free sample</button><button class="video-create" type="button">Create notebook · Pro</button>'}</div>`;
-    const sample=panel.querySelector('.video-sample');
-    if(sample)sample.onclick=async()=>{
-      try{
-        const result=await chrome.runtime.sendMessage({type:'notebook-sample-open'});
-        if(!result?.ok)throw Error(result?.error || 'Could not open the sample notebook.');
-        panel.remove();
-      }catch(err){panel.querySelector('.video-message').textContent=err.message;}
-    };
-    const create=panel.querySelector('.video-create');if(create)create.onclick=()=>showUpgrade(placement);
-    if(pitch)panel.querySelector('a').onclick=async event=>{
+      <div class="upgrade-actions"><a href="${globalThis.sidePDFUpgrade.pricingUrl('video_notes','video_capture')}" target="_blank" rel="noopener noreferrer">Upgrade to Pro ↗</a></div>`;
+    panel.querySelector('a').onclick=async event=>{
       event.preventDefault();
       const link=panel.querySelector('a');
       if(link.getAttribute('aria-disabled')==='true')return;
@@ -348,7 +329,7 @@
     shadow.append(panel);
     // The top layer avoids clipping by the player's controls or video edges.
     if(typeof panel.showPopover==='function'){panel.setAttribute('popover','manual');panel.showPopover();}
-    positionVideoPanel(panel);panel.querySelector(pitch?'a':'.video-sample').focus();
+    positionVideoPanel(panel);panel.querySelector('a').focus();
   }
   function positionVideoPanel(panel) {
     const anchor=host.getBoundingClientRect(),width=panel.offsetWidth||Math.min(560,innerWidth-32),height=panel.offsetHeight||400;
@@ -358,7 +339,7 @@
     panel.style.top=top+'px';panel.style.right='auto';panel.style.bottom='auto';
   }
   async function showNotebookPicker(captureAfter = false) {
-    if (!pro) { showDiscovery(); return; }
+    if (!enabled) return;
     dismissIntro();
     if (!sharedEnabled) {
       if (notebookId) await chrome.runtime.sendMessage({type:'video-notebook-open',id:notebookId}).catch(()=>{});
@@ -434,10 +415,14 @@
         const clipboard = captureAfter ? beginClipboardCopy() : null;
         try {
           const reply=await chrome.runtime.sendMessage({type:'notebook-create',title:input.value,forVideo:true,media,sourceUrl});
-          if (!reply?.ok) throw Error(reply?.error || 'Could not create notebook');
+          if (!reply?.ok) throw Object.assign(Error(reply?.error || 'Could not create notebook'),{code:reply?.code});
           notebookId=reply.selected; panel.remove();
           if(captureAfter && validVideo()) await capture(true, clipboard);
-        } catch(err) { clipboard?.cancel(err); error.dataset.state=''; error.textContent=err.message; create.disabled=false; }
+        } catch(err) {
+          clipboard?.cancel(err);
+          if(err.code==='FREE_LIMIT'){showVideoLimit();return;}
+          error.dataset.state=''; error.textContent=err.message; create.disabled=false;
+        }
       };
       const open = document.createElement('button'); open.textContent = 'Open selected notebook ↗';open.className='picker-open';
       open.onclick = async () => {
@@ -462,7 +447,7 @@
       e.preventDefault(); void capture();
     }
   });
-  if(scanButton)globalThis.sidePDFSlideScanner?.init({button:scanButton,host,getVideo:()=>sitePolicy.eligibleVideo(video)?video:null,isPro:()=>pro,isEnabled:()=>enabled,isBusy:()=>busy,setBusy:value=>{busy=value;button.disabled=value;},showUpgrade:()=>showDiscovery('slide_scanner'),hideControls:hidePlaybackControls});
+  if(scanButton)globalThis.sidePDFSlideScanner?.init({button:scanButton,host,getVideo:()=>sitePolicy.eligibleVideo(video)?video:null,isEnabled:()=>enabled,isBusy:()=>busy,setBusy:value=>{busy=value;button.disabled=value;},hideControls:hidePlaybackControls});
   const accessTimer = setInterval(refreshAccess, 3000);
   async function refreshOnReturn() {
     if (document.visibilityState === 'visible') {

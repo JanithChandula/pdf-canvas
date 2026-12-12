@@ -32,7 +32,7 @@
     if(message.type==='video-scan-add-to-notebook') {
       if(!reviewSender(sender) || sender.frameId!==0)throw Error('Add slides from the review page.');
       const access=await sidePDFPro.state();
-      if(!access.enabled || !access.features?.sharedNotebooks)throw Error('Enable Video Notes and Notebook library with SidePDF Pro to add slides.');
+      if(!access.enabled || !access.features?.sharedNotebooks)throw Error('Enable Video Notes and Notebook library in Settings to add slides.');
       if(!/^slide-review-[a-f0-9-]{36}$/.test(message.scanId||'') || !/^[a-f0-9]{64}$/.test(message.notebookId||''))throw Error('Choose a saved notebook.');
       const scan=await videoNotebooks.get(message.scanId),indices=message.indices;
       if(!scan || scan.status!=='ready')throw Error('This scan is no longer available.');
@@ -60,7 +60,7 @@
     }
     if(!sender.tab || sender.frameId!==0 || !/^https?:/.test(sender.url||''))throw Error('Scan from the main video page.');
     if(message.type==='video-scan-start') {
-      if(!(await sidePDFPro.state()).enabled)throw Error('Video Slides requires Video Notes to be enabled with SidePDF Pro.');
+      if(!(await sidePDFPro.state()).enabled)throw Error('Enable Video Notes in Settings to scan slides.');
       const [active]=await chrome.tabs.query({active:true,windowId:sender.tab.windowId});
       if(active?.id!==sender.tab.id)throw Error('Keep the video tab active while scanning.');
       const sampling=sampleTimes(message.duration,message.interval);

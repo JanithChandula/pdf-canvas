@@ -17,10 +17,17 @@ function setup(pro = false, testing = false) {
   vm.runInContext(source, context);
   return {access:context.sidePDFPro, records, account, context};
 }
-test('free users cannot enable video notes',async()=>{
-  const h=await setup();assert.equal((await h.access.state()).enabled,false);
-  assert.equal((await h.access.setEnabled(true)).requiresPro,true);
-  assert.equal(h.records.has('video-settings-v1'),false);
+test('free users can toggle Video Notes and the preference is remembered',async()=>{
+  const h=setup();assert.equal((await h.access.state()).enabled,true);
+  assert.equal((await h.access.setEnabled(false)).enabled,false);
+  assert.equal((await h.access.state()).enabled,false);
+  assert.equal((await h.access.setEnabled(true)).enabled,true);
+});
+test('free users can access notebooks, editable projects and layouts in the editor',async()=>{
+  const h=setup();
+  const {pro,features}=await h.access.state();
+  assert.equal(pro,false);
+  for(const key of ['sharedNotebooks','editableProjects','pageLayouts'])assert.equal(features[key],true);
 });
 test('verified Pro defaults on, remembers off and permits re-enabling',async()=>{
   const h=setup(true);assert.equal((await h.access.state()).enabled,true);
@@ -36,7 +43,7 @@ test('stale licence data cannot grant access and feature flags never contain acc
   const state=await h.access.state();
   assert.equal(state.pro,true);assert.equal(state.user,undefined);
   h.account.pro=false;
-  assert.equal((await h.access.state()).enabled,false);
+  assert.equal((await h.access.state()).pro,false);
 });
 
 test('local testing unlock defaults all features on and toggles persist independently',async()=>{
@@ -53,7 +60,7 @@ test('local testing unlock defaults all features on and toggles persist independ
 
 test('themes are available free and can be toggled without unlocking paid features',async()=>{
  const h=await setup(false);
- const state=await h.access.state();assert.equal(state.pro,false);assert.equal(state.features.toolbarThemes,true);assert.equal(state.features.videoNotes,false);
+ const state=await h.access.state();assert.equal(state.pro,false);assert.equal(state.features.toolbarThemes,true);
  assert.equal((await h.access.setEnabled(false,'toolbarThemes')).features.toolbarThemes,false);
  const enabled=await h.access.setEnabled(true,'toolbarThemes');assert.equal(enabled.features.toolbarThemes,true);assert.equal(enabled.requiresPro,undefined);assert.equal(enabled.pro,false);
 });

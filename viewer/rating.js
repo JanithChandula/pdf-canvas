@@ -1,5 +1,4 @@
 import { whatsNewBusy } from './whats-new.js';
-import { t } from './i18n.js';
 
 // All automatic triggers share this state and lock across editor tabs.
 const KEY = 'pdfnt.rating.v1';
@@ -8,6 +7,8 @@ const THRESHOLD = 5; // distinct documents before the first ask
 const DAY_THRESHOLD = 3; // distinct DAYS of use before the first ask
 const DAY_DELAY = 45_000; // let the session settle before asking
 const IDLE_MS = 2_000;
+const RESULT_DELAY_MS = 10_000;
+const RESULT_RETRY_MS = 1_000;
 
 // The Chrome Web Store id, used only when chrome.runtime is absent (the dev
 // server). Inside any real install chrome.runtime.id returns the id issued by
@@ -18,9 +19,9 @@ const STORE_SLUG = 'pdf-note-taker-annotator';
 
 let shownThisSession = false;
 let lastInteractionAt = -Infinity;
+let resultTimer;
 const activePointers = new Set();
 
-/** { state: 'pending' | 'done', asks: number, seen: string[] } */
 function read() {
   try {
     const raw = localStorage.getItem(KEY);
@@ -34,6 +35,7 @@ function read() {
       // one counted. Two numbers, not a list of dates — nothing to grow.
       days: Number(v.days) || 0,
       lastDay: typeof v.lastDay === 'string' ? v.lastDay : '',
+      ...(Number.isFinite(v.resultReviewAt) && v.resultReviewAt > 0 && {resultReviewAt: v.resultReviewAt}),
     };
   } catch {
     return { state: 'pending', asks: 0, seen: [], days: 0, lastDay: '' };
@@ -68,20 +70,58 @@ function withRatingLock(action) {
   return locks?.request(KEY, () => action()).catch(() => {});
 }
 
-export function editorBusy() {
+export function editorBusy(allowedDialog) {
   const active = document.activeElement;
-  return document.visibilityState !== 'visible' || !document.hasFocus() || whatsNewBusy() ||
+  if (document.visibilityState !== 'visible' || !document.hasFocus() || whatsNewBusy() ||
     activePointers.size > 0 || Date.now() - lastInteractionAt < IDLE_MS ||
-    document.querySelector('dialog[open], .tour-card, #export-overlay:not([hidden])') ||
-    active?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active?.tagName || '');
+    document.querySelector('.tour-card, #export-overlay:not([hidden])') ||
+    active?.isContentEditable || (!allowedDialog && /^(INPUT|TEXTAREA|SELECT)$/.test(active?.tagName || ''))) return true;
+  if (!allowedDialog) return !!document.querySelector('dialog[open]');
+  return [...document.querySelectorAll('dialog[open]')].some(dialog => dialog !== allowedDialog);
 }
 
 // Called with the lock held. Persist before showing so closing a tab cannot
 // lose the decision, and suppress the prompt when storage cannot save it.
+function markAndShow(state) {
+  const next = {...state, state: 'done', asks: 1, seen: []};
+  delete next.resultReviewAt;
+  if (write(next)) show();
+}
+
 function showAutomatically(busy) {
   const state = read();
-  if (!ratingPending(state) || editorBusy() || busy?.() || !el('rate-modal')?.hidden) return;
-  if (write({...state, state: 'done', asks: 1, seen: []})) show();
+  if (!ratingPending(state) || state.resultReviewAt || editorBusy() || busy?.()) return;
+  markAndShow(state);
+}
+
+function scheduleResultReview(minWait = 0) {
+  clearTimeout(resultTimer);
+  const state = read();
+  if (!state.resultReviewAt || !ratingPending(state) || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+  resultTimer = setTimeout(() => withRatingLock(checkResultReview), Math.max(minWait, state.resultReviewAt - Date.now()));
+}
+
+function checkResultReview() {
+  const state = read();
+  if (!state.resultReviewAt || !ratingPending(state)) return;
+  const toolsDialog = document.querySelector('dialog.pdf-tools[open][data-result-review-ready]:not(:has(form[aria-busy="true"]))');
+  if (state.resultReviewAt > Date.now() || editorBusy(toolsDialog)) {
+    scheduleResultReview(RESULT_RETRY_MS);
+    return;
+  }
+  markAndShow(state);
+}
+
+/** Queue the first result from an explicit Save, Merge, or Split action. */
+export function recordSuccessfulPdfResult(dialog) {
+  if (!ratingPending()) return;
+  return withRatingLock(() => {
+    const state = read();
+    if (!ratingPending(state)) return;
+    if (!state.resultReviewAt && !write({...state, resultReviewAt: Date.now() + RESULT_DELAY_MS})) return;
+    if (dialog?.open) dialog.dataset.resultReviewReady = 'true';
+    scheduleResultReview();
+  });
 }
 
 /**
@@ -141,92 +181,18 @@ function openStore() {
   hide();
 }
 
-const STAR_PATH =
-  'M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5-4.8-4.6 6.6-.9z';
-
-// Pre-filled at 4.5: a positive default that reads as a real score rather
-// than a maxed-out slider. Becomes a whole number as soon as anyone clicks.
-const DEFAULT_STARS = 4.5;
-let stars = DEFAULT_STARS;
-let onKey = null;
-
 function el(id) {
   return document.getElementById(id);
 }
 
-/** Paint `value` stars; a .5 leaves the last one half-filled. */
-function paintStars(value = stars) {
-  const row = el('rate-stars');
-  if (!row) return;
-  const whole = Math.floor(value);
-  [...row.children].forEach((b, i) => {
-    b.classList.toggle('on', i < whole);
-    b.classList.toggle('half', i === whole && value - whole >= 0.5);
-    b.setAttribute('aria-checked', String(i + 1 === value));
-  });
-}
-
-function buildStars() {
-  const row = el('rate-stars');
-  if (!row || row.children.length) return;
-  for (let i = 1; i <= 5; i++) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('role', 'radio');
-      b.setAttribute('aria-label', t('rateStarN', [String(i)]));
-    b.innerHTML =
-      `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>`;
-    b.addEventListener('click', () => {
-      stars = i; // a click always lands on a whole star
-      paintStars();
-    });
-    // Hover previews the score without committing it.
-    b.addEventListener('pointerenter', () => paintStars(i));
-    row.appendChild(b);
-  }
-  // Arrow fn, not a bare reference: the handler would pass the event in as
-  // paintStars(value) and Math.floor(PointerEvent) is NaN.
-  row.addEventListener('pointerleave', () => paintStars());
-}
-
 function hide() {
-  const box = el('rate-modal');
-  const back = el('rate-backdrop');
-  if (!box) return;
-  box.classList.remove('in');
-  if (back) back.classList.remove('in');
-  if (onKey) {
-    document.removeEventListener('keydown', onKey, true);
-    onKey = null;
-  }
-  setTimeout(() => {
-    box.hidden = true;
-    if (back) back.hidden = true;
-  }, 240);
+  el('rate-modal')?.close();
 }
 
 function show() {
   const box = el('rate-modal');
-  const back = el('rate-backdrop');
-  if (!box?.hidden) return;
-  buildStars();
-  stars = DEFAULT_STARS;
-  paintStars();
-  box.hidden = false;
-  if (back) back.hidden = false;
-  requestAnimationFrame(() => {
-    box.classList.add('in');
-    if (back) back.classList.add('in');
-    el('rate-submit')?.focus();
-  });
-  // Escape dismisses, like the close button and backdrop.
-  onKey = (e) => {
-    if (e.key === 'Escape') {
-      e.stopPropagation();
-      hide();
-    }
-  };
-  document.addEventListener('keydown', onKey, true);
+  if (!box || box.open) return;
+  box.showModal();
   shownThisSession = true;
 }
 
@@ -248,7 +214,12 @@ export function initRating() {
   if (!box) return;
   el('rate-submit').addEventListener('click', openStore);
   el('rate-close')?.addEventListener('click', hide);
-  el('rate-backdrop')?.addEventListener('click', hide);
+  box.addEventListener('keydown', event => event.stopPropagation());
+  box.addEventListener('click', event => {
+    if (event.target !== box) return;
+    const {left, right, top, bottom} = box.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) hide();
+  });
 
   const noteInteraction = () => { lastInteractionAt = Date.now(); };
   for (const action of ['keydown', 'wheel']) {
@@ -265,14 +236,12 @@ export function initRating() {
     }, {capture:true, passive:true});
   }
   window.addEventListener('blur', () => activePointers.clear());
+  const resume = () => scheduleResultReview();
+  window.addEventListener('focus', resume);
+  window.addEventListener('storage', event => { if (event.key === KEY) resume(); });
+  document.addEventListener('visibilitychange', resume);
+  resume();
 }
-
-/** Give the Save celebration time to finish before asking. */
-export function askAfterFirstSave(delayMs = 5000) {
-  if (!ratingPending()) return;
-  setTimeout(() => withRatingLock(showAutomatically), delayMs);
-}
-
 
 /** Local calendar day, as YYYY-MM-DD. */
 function today() {
@@ -305,6 +274,7 @@ export const ratingDebug = {
   storeFlavour,
   reviewUrl,
   reset: () => {
+    clearTimeout(resultTimer);
     try {
       localStorage.removeItem(KEY);
       localStorage.removeItem(THEME_REVIEW_KEY);

@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "Tulis tangan, sorot, dan ketik di PDF apa pun, lalu simpan semuanya ke dalam berkas. Ini tur 30 detiknya."
   },
+  "tourPinTitle": {
+    "message": "Sematkan SidePDF ke toolbar"
+  },
+  "tourPinBody": {
+    "message": "Buka menu Ekstensi (ikon keping puzzle di samping bilah alamat) dan cari SidePDF. Pilih Sematkan di Chrome atau Tampilkan di toolbar di Edge. Klik ikon SidePDF kapan saja untuk membuat, memberi anotasi, menggabungkan, atau membagi PDF secara gratis."
+  },
   "tourOpenTitle": {
     "message": "Buka PDF untuk memulai"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "Pena, panah, kotak, stabilo, teks, dan penghapus. Warna dan ukuran di sebelahnya berlaku untuk alat aktif."
+  },
+  "tourViewModeTitle": {
+    "message": "Mode baca"
+  },
+  "tourViewModeBody": {
+    "message": "Gunakan “View” untuk membaca dan memilih teks. Anotasi tetap terlihat, sementara kontrol untuk mengedit halaman disembunyikan."
+  },
+  "tourEditModeTitle": {
+    "message": "Mode edit"
+  },
+  "tourEditModeBody": {
+    "message": "Gunakan “Edit” untuk menambah atau mengubah anotasi dan gambar, memperlebar halaman, atau menyisipkan halaman baru."
   },
   "tourMarginTitle": {
     "message": "Lebarkan halaman untuk catatan"
