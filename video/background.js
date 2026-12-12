@@ -111,15 +111,18 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     const page = sender.tab && sender.frameId === 0 && /^https?:/.test(sender.url || '');
     if (!editor && !page) { respond({ok:false}); return; }
     (async () => {
-      if (message.type !== 'notebook-list' && !(await sidePDFPro.state()).features?.sharedNotebooks) throw Error('Enable Notebook library in Settings with SidePDF Pro.');
+      const access = message.type !== 'notebook-list' && await sidePDFPro.state();
       const video = message.forVideo && page ? await videoIdentity(sender,message.media,message.sourceUrl) : null;
+      if (access && (!access.features?.sharedNotebooks || (!editor && (!access.enabled || (!video && !access.pro))))) {
+        throw Error('Enable Video Notes and Notebook library in Settings.');
+      }
       let selectedId;
       if (message.type === 'notebook-create') {
         const title = String(message.title || '').trim().slice(0,180);
         if (!title) throw Error('Enter a notebook name.');
         const bytes = crypto.getRandomValues(new Uint8Array(32));
         const id = Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
-        await videoNotebooks.change(id, () => ({id,title,url:'',captures:[],pageSize:{w:720,h:450},fingerprint:'notebook-'+id}));
+        await videoNotebooks.change(id, () => ({id,title,url:'',videoNotebook:!!video,captures:[],pageSize:{w:720,h:450},fingerprint:'notebook-'+id}), {freeCreation:!access.pro});
         selectedId=id;
         if (!video) await videoNotebooks.change('capture-destination', () => ({id:'capture-destination',notebookId:id}));
       } else if (message.type === 'notebook-select') {
@@ -133,8 +136,8 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
       }
       const selected = await videoNotebooks.get(video ? 'video-choice-' + video.id : 'capture-destination');
       const valid = !selected?.notebookId || !!await videoNotebooks.get(selected.notebookId);
-      respond({ok:true,items:await videoNotebooks.list(),selected:valid ? selected?.notebookId || '' : '',needsChoice:!!video && (!selected?.chosen || !valid)});
-    })().catch(err => respond({ok:false,error:err.message}));
+      respond({ok:true,items:await videoNotebooks.list(),selected:selectedId ?? (valid ? selected?.notebookId || '' : ''),needsChoice:!!video && (!selected?.chosen || !valid)});
+    })().catch(err => respond({ok:false,error:err.message,code:err.code}));
     return true;
   }
   if (message?.type === 'notebook-sample-open') {
@@ -175,7 +178,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     }
     (async () => {
       const access = await sidePDFPro.state();
-      if (access.pro && !access.enabled) { respond({ show:false }); return; }
+      if (!access.enabled) { respond({ show:false }); return; }
       const [tab] = await chrome.tabs.query({ active: true, windowId: sender.tab.windowId });
       if (tab?.id !== sender.tab.id) { respond({ show: false }); return; }
       let show = false;
@@ -193,7 +196,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     if(!sender.tab || sender.frameId!==0 || !/^https?:/.test(sender.url||'')){respond({ok:false});return;}
     captureQueue=captureQueue.catch(()=>{}).then(async()=>{
       const access = await sidePDFPro.state();
-      if(!access.enabled || !access.features?.videoNotes)throw Error('Video Notes requires SidePDF Pro.');
+      if(!access.enabled || !access.features?.videoNotes)throw Error('Enable Video Notes in Settings to copy a frame.');
       const canvas=await captureVideoBitmap(message,sender);
       respond({ok:true,frame:await frameDataUrl(canvas)});
     }).catch(error=>respond({ok:false,error:error.message}));
@@ -205,7 +208,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   }
   captureQueue = captureQueue.catch(() => {}).then(async () => {
     const access = await sidePDFPro.state();
-    if (!access.enabled || !access.features?.videoNotes) throw Error('Video Notes requires SidePDF Pro and must be enabled in Settings.');
+    if (!access.enabled || !access.features?.videoNotes) throw Error('Enable Video Notes in Settings to capture this video.');
     const canvas = await captureVideoBitmap(message, sender);
     const {time} = message;
     const blob = await canvas.convertToBlob({ type: 'image/png' });
@@ -221,9 +224,9 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     const id = chosen?.id || automaticId;
     const capture = { id: crypto.randomUUID(), blob, w: canvas.width, h: canvas.height, time: Math.max(0, time), url };
     await videoNotebooks.change(id, old => {
-      return { ...(old || { id, title: String(message.title || sender.tab.title || 'Video notes').slice(0, 180), url }),
+      return { ...(old || { id, title: String(message.title || sender.tab.title || 'Video notes').slice(0, 180), url, videoNotebook:true }),
         captures: [...(old?.captures || []), capture] };
-    });
+    }, {freeCreation:!access.pro});
     // Only a missing notebook tab is opened/focused. An existing editor
     // receives queued screenshots without changing the video tab's focus.
     const editorUrl = chrome.runtime.getURL('viewer/viewer.html') + '?videoNotebook=' + id;
@@ -243,6 +246,6 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
       catch (error) { copyError = error.message; }
     }
     respond({ ok: true, notebookId: id, openViewer: message.copyToClipboard && openViewer, ...(frame ? {frame} : {}), ...(copyError ? {copyError} : {}) });
-  }).catch(err => respond({ ok: false, error: err.message }));
+  }).catch(err => respond({ ok: false, error: err.message, code:err.code }));
   return true;
 });

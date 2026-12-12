@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "Viết tay, tô sáng và gõ chữ trên mọi tệp PDF, rồi lưu tất cả vào chính tệp đó. Đây là phần giới thiệu 30 giây."
   },
+  "tourPinTitle": {
+    "message": "Ghim SidePDF vào thanh công cụ"
+  },
+  "tourPinBody": {
+    "message": "Mở trình đơn Tiện ích mở rộng (biểu tượng mảnh ghép cạnh thanh địa chỉ) và tìm SidePDF. Chọn Ghim trong Chrome hoặc Hiển thị trên thanh công cụ trong Edge. Bấm vào biểu tượng SidePDF bất cứ lúc nào để tạo, chú thích, gộp hoặc tách tệp PDF miễn phí."
+  },
   "tourOpenTitle": {
     "message": "Mở một tệp PDF để bắt đầu"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "Bút, mũi tên, khung, bút tô sáng, văn bản và tẩy. Màu và kích thước bên cạnh áp dụng cho công cụ đang chọn."
+  },
+  "tourViewModeTitle": {
+    "message": "Chế độ xem"
+  },
+  "tourViewModeBody": {
+    "message": "Dùng “View” để đọc và chọn văn bản. Chú thích vẫn hiển thị trong khi các nút chỉnh sửa trang được ẩn đi."
+  },
+  "tourEditModeTitle": {
+    "message": "Chế độ chỉnh sửa"
+  },
+  "tourEditModeBody": {
+    "message": "Dùng “Edit” để thêm hoặc sửa chú thích và hình ảnh, mở rộng trang hoặc chèn trang mới."
   },
   "tourMarginTitle": {
     "message": "Mở rộng trang để ghi chú"

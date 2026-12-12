@@ -1,4 +1,4 @@
-import { requireProjectPro } from './project-ui.js';
+import { showProPitch } from './project-ui.js';
 import { SAMPLE_NOTEBOOK } from './notebook-sample.js';
 import { importNotebookProject } from './notebook-import.js';
 
@@ -115,38 +115,37 @@ export async function openNotebookManager() {
       dialog.close();
     }finally{opening=false;}
   }
-  newButton.onclick=async()=>{
-    newButton.disabled=true;
-    try{
-      if(!await requireProjectPro('Shared notebooks'))return;
-      form.hidden=false;actions.hidden=true;status.textContent='';name.focus();
-    }finally{newButton.disabled=false;}
+  newButton.onclick=()=>{
+    form.hidden=false;actions.hidden=true;status.textContent='';name.focus();
   };
   form.querySelector('.library-create-cancel').onclick=()=>{
     form.hidden=true;actions.hidden=false;name.value='';status.textContent='';newButton.focus();
   };
   form.addEventListener('submit',async event=>{
-    event.preventDefault();create.disabled=true;
+    event.preventDefault();
+    if(create.disabled)return;
+    create.disabled=true;
     try{
-      if(!await requireProjectPro('Shared notebooks'))return;
       if(!name.value.trim()){status.textContent='Enter a name for your notebook.';name.focus();return;}
       const result=await chrome.runtime.sendMessage({type:'notebook-create',title:name.value});
+      if(result?.code==='FREE_LIMIT'){showProPitch('Shared notebooks',{freeLimit:true});return;}
       if(!result?.ok)throw Error(result?.error || 'Could not create notebook');
       await open(result.selected);
     }catch(err){status.textContent=err.message;}
     finally{create.disabled=false;}
   });
   const importInput=dialog.querySelector('.library-import-file'), importButton=dialog.querySelector('.library-import');
-  // Let users choose a project before pitching the action that adds it to their library.
   importButton.onclick=()=>{if(!importing)importInput.click();};
   importInput.onchange=async()=>{
     const file=importInput.files[0];if(!file || importing)return;
     importing=true;importButton.disabled=true;status.textContent='Checking notebook…';
     try{
-      if(!await requireProjectPro('Shared notebooks')){status.textContent='Explore the free example while you decide.';return;}
       const result=await importNotebookProject(file);
       await reload();status.textContent='Imported '+result.title+'. Your original file is unchanged.';
-    }catch(err){status.textContent='Could not import notebook: '+err.message;}
+    }catch(err){
+      if(err.code==='FREE_LIMIT'){status.textContent='';showProPitch('Shared notebooks',{freeLimit:true});}
+      else status.textContent='Could not import notebook: '+err.message;
+    }
     finally{importing=false;importButton.disabled=false;importInput.value='';}
   };
   search.addEventListener('input',render);

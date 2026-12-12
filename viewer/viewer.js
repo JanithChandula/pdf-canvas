@@ -8,9 +8,10 @@ import { initAccount } from './account.js';
 import { CORNELL_PAGE_LAYOUT, layoutLines, paintLayout } from './page-layouts.js';
 import { openLayoutPicker } from './layout-picker.js';
 import { appendSourcePdf } from './notebook-import.js';
-import { encodeProject, decodeProject } from './project-file.js';
-import { requireProjectPro, showDocumentRequired } from './project-ui.js';
+import { encodeProject, decodeProject, loadSavedFreeProjects, SAVED_FREE_PROJECTS, FREE_PROJECT_LIMIT } from './project-file.js';
+import { featureAccess, showDocumentRequired, showProPitch } from './project-ui.js';
 import { initSettings } from './settings.js';
+import { loadPdfBytes } from './pdf-tool-render.js';
 import { scheduleJotLayerPromo } from './jotlayer-promo.js';
 import { startVideoNotebook } from './video-notes.js';
 import { initWhatsNew, whatsNewBusy } from './whats-new.js';
@@ -38,17 +39,18 @@ import {
 } from './annotations.js';
 import {
   maybeStartOnboarding,
+  ONBOARDING_FINISHED,
   onboardingBusy,
   onboardingPdfOpened,
   startOnboarding,
 } from './onboarding.js';
 import {
-  askAfterFirstSave,
   initRating,
   openRatingManually,
   ratingDebug,
   recordPdfOpened,
   recordSession,
+  recordSuccessfulPdfResult,
 } from './rating.js';
 import { scanNotes } from './text-coverage.js';
 import { celebrateFirstSave, resetCelebration } from './confetti.js';
@@ -59,8 +61,6 @@ import {
   previewedLocale,
   t,
 } from './i18n.js';
-import { ASSET_MODE } from './build-config.js';
-import { bundledFactory } from './asset-bundle.js';
 import {
   initBookmarks,
   loadOutline,
@@ -75,53 +75,6 @@ import {
   paintSearch,
   searchDocumentOpened,
 } from './search.js';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  '../libs/pdf.worker.min.mjs',
-  import.meta.url
-).toString();
-
-// pdf.js loads on-demand assets by URL: WASM image/color decoders
-// (JPEG2000/OpenJPEG, JBIG2, QCMS), the 14 standard fonts, CJK CMaps, and an
-// ICC profile. Without these it can't decode JPEG2000 images ("OpenJPEG
-// failed to initialize") or embed missing standard fonts. All are vendored
-// under libs/ so nothing is fetched remotely (MV3 forbids remote code).
-// getFactoryUrlProp requires each URL to end with a trailing slash.
-const asset = (dir) => new URL(`../libs/${dir}/`, import.meta.url).toString();
-const PDF_DOC_OPTIONS = {
-  wasmUrl: asset('wasm'),
-  cMapPacked: true,
-
-  // Opera's uploader rejects .bcmap, .pfb and .icc by extension, so that
-  // package carries the CMaps and standard fonts base64-encoded in
-  // libs/bundles/*.json and hands them to pdf.js through a factory instead.
-  // Doing so moves asset fetching off the worker, which disables ICC colour
-  // management — hence the split: only the store that forces it pays for it.
-  ...(ASSET_MODE === 'bundle'
-    ? {
-        useWorkerFetch: false,
-        BinaryDataFactory: bundledFactory({
-          bundleUrl: asset('bundles'),
-          wasmUrl: asset('wasm'),
-        }),
-      }
-    : {
-        iccUrl: asset('iccs'),
-        standardFontDataUrl: asset('standard_fonts'),
-        cMapUrl: asset('cmaps'),
-      }),
-
-  // Errors only. Real-world PDFs routinely contain harmless defects that
-  // pdf.js reports at WARNINGS (its default) — e.g. "TT: undefined function:
-  // N" when an embedded TrueType font's glyph program calls a function its
-  // fpgm table never defines. pdf.js recovers on its own (there, by dropping
-  // that font's hinting) and the page still renders correctly, but every such
-  // warning is collected on the extension's chrome://extensions Errors page,
-  // where it looks like a fault in this extension. Genuine failures still
-  // surface: errors are logged and load/render rejections are caught below.
-  // Raise to VerbosityLevel.WARNINGS when debugging a rendering problem.
-  verbosity: pdfjsLib.VerbosityLevel.ERRORS,
-};
 
 const $ = (id) => document.getElementById(id);
 const viewerContainer = $('viewer-container');
@@ -226,13 +179,16 @@ async function main() {
   initBookmarks({ app, goToPage });
   initSearch({ app, viewerContainer });
   initRating();
-  if (!samplePreview && !upgradeEntry) await initWhatsNew();
-  if (!samplePreview && !upgradeEntry) void scheduleJotLayerPromo(onboardingBusy);
+  if (!samplePreview && !upgradeEntry) {
+    document.addEventListener(ONBOARDING_FINISHED, () => void initWhatsNew());
+    await initWhatsNew();
+    void scheduleJotLayerPromo(onboardingBusy);
+  }
   // Counts today towards the days-of-use trigger; may ask later in the
   // session, never on load, and never over the tour.
   if (!samplePreview) recordSession(() => onboardingBusy() || whatsNewBusy());
 
-  // Replay/reset the tour on demand (no dedicated UI yet).
+  // Developer hooks for QA and troubleshooting.
   window.pdfNoteTaker = {
     marginLog, // see MARGIN_LOG — diagnostic for the "+ adds two steps" report
     rating: ratingDebug, // .state() / .reset() / .show()
@@ -260,7 +216,7 @@ async function main() {
   if (new URL(location.href).searchParams.has('videoNotebook')) {
     try {
       videoNotebook = await startVideoNotebook({ app, openPdf, insertBlankPage,
-        appendPdf: async file => await requireProjectPro('Shared notebooks') ? appendSourcePdf({file,app,openPdf,store,commit:commitActiveNote,
+        appendPdf: async file => await featureAccess('Shared notebooks') ? appendSourcePdf({file,app,openPdf,store,commit:commitActiveNote,
           refresh:()=>{layoutPages();updatePageIndicator();loadOutline();searchDocumentOpened();},save:()=>store.saveDoc(app.doc)}) : false,
         refresh: () => { const top = viewerContainer.scrollTop, left = viewerContainer.scrollLeft; layoutPages(); viewerContainer.scrollTop = top; viewerContainer.scrollLeft = left; },
         save: () => store.saveDoc(app.doc),
@@ -436,10 +392,7 @@ async function loadPdfDocument(arrayBuffer, name, incoming) {
   const token = ++loadToken;
   const originalBytes = new Uint8Array(arrayBuffer);
   // PDF.js transfers (detaches) the buffer it is given — hand it a copy.
-  const loadingTask = pdfjsLib.getDocument({
-    data: originalBytes.slice(),
-    ...PDF_DOC_OPTIONS,
-  });
+  const loadingTask = loadPdfBytes(originalBytes.slice());
   let pdf;
   try {
     pdf = await loadingTask.promise;
@@ -1322,7 +1275,7 @@ function wireCreatePdf() {
         blankPdfName: nameInput.value,
       };
       if (cornell.checked) {
-        if (!await requireProjectPro('Page layouts')) return;
+        if (!await featureAccess('Page layouts')) return;
         // Only the verified action creates a styled draft. A URL can
         // reopen that draft or create a plain sheet of the requested size.
         for (let page = 1; page <= pages; page++) {
@@ -1374,6 +1327,23 @@ async function openLocalPdf(file) {
 
 function wireToolbar() {
   wireCreatePdf();
+  $('btn-pdf-tools').onclick = async () => {
+    const {openPdfTools} = await import('./pdf-tools.js');
+    const source = app.pdf;
+    openPdfTools(source && {
+      name: app.fileName,
+      size: app.originalBytes.byteLength,
+      async read() {
+        if (app.pdf !== source || !$('export-overlay').hidden || videoNotebook?.busy()) {
+          throw new Error('The open PDF changed or is busy. Reopen PDF tools and try again.');
+        }
+        if (app.restricted) throw new Error(t('saveRestricted'));
+        commitActiveNote();
+        if (!confirmPdfNoteExport()) throw new Error('The conversion was cancelled.');
+        return new Uint8Array(await buildPdfExport());
+      },
+    });
+  };
   $('mode-view').onclick=()=>setMode('view');
   $('mode-edit').onclick=()=>{
     if(!app.pdf){showDocumentRequired('Editing');return;}
@@ -1897,35 +1867,172 @@ function applyPageLayout(indices, layout) {
 
 async function saveProject() {
   if (!app.pdf) { showDocumentRequired('Editable projects'); return; }
-  if (!await requireProjectPro()) return;
-  if (videoNotebook?.busy() || !$('export-overlay').hidden) return;
-  let handle = app.projectHandle;
+  const button = $('btn-project');
+  if (button.disabled || videoNotebook?.busy() || !$('export-overlay').hidden) return;
+  button.disabled = true;
+  const doc = app.doc;
   try {
-    if (!handle && window.showSaveFilePicker) handle = await window.showSaveFilePicker({
-      suggestedName: app.fileName.replace(/\.pdf$/i, '') + '.sidepdf',
-      types: [{description:'Editable SidePDF project', accept:{'application/octet-stream':['.sidepdf']}}],
+    const access = await featureAccess('Editable projects');
+    if (!access || app.doc !== doc) return;
+    if (access.pro || doc.editableProject && !app.sampleNotebook) {
+      await writeEditableProject(doc);
+      return;
+    }
+    // Serialize first saves across editor tabs. A cancelled picker or a failed
+    // write leaves the allowance available.
+    await navigator.locks.request(SAVED_FREE_PROJECTS, {ifAvailable:true}, async lock => {
+      if (!lock) throw Error('Finish saving the other project first.');
+      const saved = loadSavedFreeProjects();
+      if (!saved.has(doc.fingerprint) && saved.size >= FREE_PROJECT_LIMIT) {
+        showProPitch('Editable projects', {freeLimit:true});
+        return;
+      }
+      if (!await writeEditableProject(doc)) return;
+      saved.add(doc.fingerprint);
+      localStorage.setItem(SAVED_FREE_PROJECTS, JSON.stringify([...saved]));
     });
-    commitActiveNote();
-    $('export-status').textContent = 'Saving editable project…';
-    $('export-overlay').hidden = false;
-    const blob = await encodeProject({ pdf:app.originalBytes, doc:app.doc, name:app.fileName,
-      imageBlob:id => store.getImageBlob(app.fingerprint, id) });
+  } catch (err) {
+    if (err.name !== 'AbortError') alert('Could not save project: ' + err.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function writeEditableProject(doc) {
+  let handle = app.projectHandle;
+  if (!handle && window.showSaveFilePicker) handle = await window.showSaveFilePicker({
+    suggestedName: app.fileName.replace(/\.pdf$/i, '') + '.sidepdf',
+    types: [{description:'Editable SidePDF project', accept:{'application/octet-stream':['.sidepdf']}}],
+  });
+  if (app.doc !== doc || !$('export-overlay').hidden) return false;
+  commitActiveNote();
+  $('export-status').textContent = 'Saving editable project…';
+  $('export-overlay').hidden = false;
+  try {
+    const blob = await encodeProject({ pdf:app.originalBytes, doc, name:app.fileName,
+      imageBlob:id => store.getImageBlob(doc.fingerprint, id) });
     if (handle) {
       const writable = await handle.createWritable();
       try { await writable.write(blob); await writable.close(); }
       catch (err) { await writable.abort().catch(() => {}); throw err; }
-      app.projectHandle = handle;
+      if (app.doc === doc) app.projectHandle = handle;
     } else {
       const url = URL.createObjectURL(blob), link = document.createElement('a');
       link.href = url; link.download = app.fileName.replace(/\.pdf$/i, '') + '.sidepdf'; link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
     }
-    app.doc.editableProject = true;
-    await store.saveDoc(app.doc);
+    doc.editableProject = true;
+    // The file is already saved. A failed draft update must not undo its quota entry.
+    await store.saveDoc(doc).catch(err => console.error('Could not update editable project draft:', err));
     $('save-state').textContent = 'Project saved · PDF exports remain editable here';
-  } catch (err) {
-    if (err.name !== 'AbortError') alert('Could not save project: ' + err.message);
+    return true;
   } finally { $('export-overlay').hidden = true; $('export-status').textContent = t('savingPdf'); }
+}
+
+function confirmPdfNoteExport() {
+  // Typed notes are baked with the embedded Noto Sans subset, which covers
+  // Latin, Greek, Cyrillic and Vietnamese but not CJK, Arabic, Devanagari or
+  // Thai. Those characters become "?" in the file. Warn BEFORE writing —
+  // an in-place save overwrites the original, so telling the user afterwards
+  // would be telling them about damage already done.
+  const gap = scanNotes(app.doc.pages);
+  if (gap.noteCount) {
+    const sample = gap.chars.slice(0, 12).join(' ');
+    return confirm(
+      t('exportCharWarning', [
+        String(gap.noteCount),
+        gap.scripts.join(', '),
+        sample,
+      ])
+    );
+  }
+  return true;
+}
+
+async function buildPdfExport() {
+  // Where each page ends up in the SAVED document. Inserted blanks shift
+  // everything after them, so map annotation key -> final 0-based index
+  // from the view order rather than assuming key N is index N-1.
+  const order = viewOrder();
+  const finalIndex = new Map();
+  const blanks = [];
+  order.forEach((slot, i) => {
+    if (slot.page) {
+      finalIndex.set(String(slot.page.pageNumber), i);
+    } else {
+      finalIndex.set('b' + slot.blank.id, i);
+      blanks.push({ index: i, w: slot.blank.w, h: slot.blank.h });
+    }
+  });
+
+  const pagesPayload = [];
+  const transfers = [];
+  for (const [numStr, pd] of Object.entries(app.doc.pages)) {
+    const pageIndex = finalIndex.get(numStr);
+    // A record whose page no longer exists — a blank the user deleted, or
+    // a key from a document with more pages — has nowhere to be drawn.
+    if (pageIndex === undefined) continue;
+    const mL = pd.mL || 0;
+    const mR = pd.mR || 0;
+    const empty =
+      !pd.strokes.length &&
+      !pd.arrows.length &&
+      !pd.boxes.length &&
+      !pd.images.length &&
+      !pd.highlights.length &&
+      !pd.notes.length &&
+      !(pd.links || []).length;
+    if (!mL && !mR && empty && !pd.layout) continue;
+    const images = [];
+    for (const im of pd.images) {
+      const blob = await store.getImageBlob(app.fingerprint, im.id);
+      if (!blob) continue;
+      const bytes = await blob.arrayBuffer();
+      transfers.push(bytes);
+      images.push({ bytes, mime: blob.type, cx: im.cx, cy: im.cy, w: im.w, h: im.h });
+    }
+    pagesPayload.push({
+      pageIndex,
+      layout:pd.layout,
+      mL,
+      mR,
+      strokes: pd.strokes,
+      arrows: pd.arrows,
+      boxes: pd.boxes,
+      highlights: pd.highlights,
+      notes: pd.notes,
+      links: pd.links || [],
+      images,
+    });
+  }
+
+  const bytes = app.originalBytes.slice().buffer;
+  transfers.push(bytes);
+
+  const worker = new Worker(new URL('./export-worker.js', import.meta.url), {
+    type: 'module',
+  });
+  let result;
+  try {
+    result = await new Promise((resolve, reject) => {
+      worker.onmessage = (e) => resolve(e.data);
+      worker.onerror = (e) => reject(new Error(e.message || 'Worker error'));
+      worker.postMessage(
+        { bytes, pages: pagesPayload, blanks, removedPages:app.doc.removedPages||[], bookmarks: bookmarksPayload(finalIndex) },
+        transfers
+      );
+    });
+  } finally {
+    worker.terminate();
+  }
+  if (!result.ok) {
+    const err = new Error(result.error);
+    err.code = result.code;
+    err.stage = result.stage;
+    err.workerStack = result.stack;
+    throw err;
+  }
+  return result.bytes;
 }
 
 async function savePdf() {
@@ -1941,23 +2048,7 @@ async function savePdf() {
     return;
   }
 
-  // Typed notes are baked with the embedded Noto Sans subset, which covers
-  // Latin, Greek, Cyrillic and Vietnamese but not CJK, Arabic, Devanagari or
-  // Thai. Those characters become "?" in the file. Warn BEFORE writing —
-  // an in-place save overwrites the original, so telling the user afterwards
-  // would be telling them about damage already done.
-  const gap = scanNotes(app.doc.pages);
-  if (gap.noteCount) {
-    const sample = gap.chars.slice(0, 12).join(' ');
-    const ok = confirm(
-      t('exportCharWarning', [
-        String(gap.noteCount),
-        gap.scripts.join(', '),
-        sample,
-      ])
-    );
-    if (!ok) return;
-  }
+  if (!confirmPdfNoteExport()) return;
 
   // Resolve the destination FIRST, while the click's user activation is
   // fresh — permission prompts and pickers refuse stale activations, and
@@ -1972,86 +2063,8 @@ async function savePdf() {
   const overlay = $('export-overlay');
   overlay.hidden = false;
   try {
-    // Where each page ends up in the SAVED document. Inserted blanks shift
-    // everything after them, so map annotation key -> final 0-based index
-    // from the view order rather than assuming key N is index N-1.
-    const order = viewOrder();
-    const finalIndex = new Map();
-    const blanks = [];
-    order.forEach((slot, i) => {
-      if (slot.page) {
-        finalIndex.set(String(slot.page.pageNumber), i);
-      } else {
-        finalIndex.set('b' + slot.blank.id, i);
-        blanks.push({ index: i, w: slot.blank.w, h: slot.blank.h });
-      }
-    });
-
-    const pagesPayload = [];
-    const transfers = [];
-    for (const [numStr, pd] of Object.entries(app.doc.pages)) {
-      const pageIndex = finalIndex.get(numStr);
-      // A record whose page no longer exists — a blank the user deleted, or
-      // a key from a document with more pages — has nowhere to be drawn.
-      if (pageIndex === undefined) continue;
-      const mL = pd.mL || 0;
-      const mR = pd.mR || 0;
-      const empty =
-        !pd.strokes.length &&
-        !pd.arrows.length &&
-        !pd.boxes.length &&
-        !pd.images.length &&
-        !pd.highlights.length &&
-        !pd.notes.length &&
-        !(pd.links || []).length;
-      if (!mL && !mR && empty && !pd.layout) continue;
-      const images = [];
-      for (const im of pd.images) {
-        const blob = await store.getImageBlob(app.fingerprint, im.id);
-        if (!blob) continue;
-        const bytes = await blob.arrayBuffer();
-        transfers.push(bytes);
-        images.push({ bytes, mime: blob.type, cx: im.cx, cy: im.cy, w: im.w, h: im.h });
-      }
-      pagesPayload.push({
-        pageIndex,
-        layout:pd.layout,
-        mL,
-        mR,
-        strokes: pd.strokes,
-        arrows: pd.arrows,
-        boxes: pd.boxes,
-        highlights: pd.highlights,
-        notes: pd.notes,
-        links: pd.links || [],
-        images,
-      });
-    }
-
-    const bytes = app.originalBytes.slice().buffer;
-    transfers.push(bytes);
-
-    const worker = new Worker(new URL('./export-worker.js', import.meta.url), {
-      type: 'module',
-    });
-    const result = await new Promise((resolve, reject) => {
-      worker.onmessage = (e) => resolve(e.data);
-      worker.onerror = (e) => reject(new Error(e.message || 'Worker error'));
-      worker.postMessage(
-        { bytes, pages: pagesPayload, blanks, removedPages:app.doc.removedPages||[], bookmarks: bookmarksPayload(finalIndex) },
-        transfers
-      );
-    });
-    worker.terminate();
-    if (!result.ok) {
-      const err = new Error(result.error);
-      err.code = result.code;
-      err.stage = result.stage;
-      err.workerStack = result.stack;
-      throw err;
-    }
-
-    const blob = new Blob([result.bytes], { type: 'application/pdf' });
+    const bytes = await buildPdfExport();
+    const blob = new Blob([bytes], { type: 'application/pdf' });
     if (handle) {
       // Overwrite the same file every save — no new copies.
       const writable = await handle.createWritable();
@@ -2065,13 +2078,13 @@ async function savePdf() {
       // reload: reloadBakedFile() only rebuilds the page list, so the
       // canvas (appended to <body>) survives and keeps animating.
       celebrateFirstSave();
-      askAfterFirstSave(); // 5s later, once the confetti has had its moment
+      void recordSuccessfulPdfResult();
       try {
         if (app.doc.editableProject || app.doc.blankPdf) {
           // Keep the editable draft for projects and PDFs created in SidePDF.
           // Each export starts from the same pristine PDF.
           await store.saveDoc(app.doc);
-        } else await reloadBakedFile(result.bytes, handle);
+        } else await reloadBakedFile(bytes, handle);
       } catch (err) {
         // Saved fine; only the post-save reload failed. Say so honestly
         // rather than claiming the save failed.
@@ -2086,7 +2099,7 @@ async function savePdf() {
       a.download = app.doc.blankPdf ? app.fileName : app.fileName.replace(/\.pdf$/i, '') + '-annotated.pdf';
       a.click();
       celebrateFirstSave();
-      askAfterFirstSave();
+      void recordSuccessfulPdfResult();
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
     }
   } catch (err) {

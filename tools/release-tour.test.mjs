@@ -5,22 +5,25 @@ import {RELEASE_SLIDES,showProWelcome,showRelease,whatsNewBusy} from '../viewer/
 import {PRO_PITCHES,proFeatureKey} from '../viewer/pro-promotion.js';
 
 function setup(pro=false){
- const dialogs=[];
- const previous={document:globalThis.document,chrome:globalThis.chrome};
+ const dialogs=[],toolsOpened=[];
+ const previous={document:globalThis.document,chrome:globalThis.chrome,matchMedia:globalThis.matchMedia};
  function node(){
   return {children:[],attributes:{},listeners:{},hidden:false,textContent:'',classList:{add(){}},
    append(child){this.children.push(child);},replaceChildren(){this.children=[];},
    setAttribute(key,value){this.attributes[key]=value;},removeAttribute(key){delete this.attributes[key];},
-   addEventListener(key,fn){this.listeners[key]=fn;},showModal(){this.open=true;},
+   addEventListener(key,fn){this.listeners[key]=fn;},focus(){this.focused=true;},showModal(){this.open=true;},
    close(){this.open=false;this.listeners.close?.();},remove(){this.removed=true;}};
  }
- globalThis.document={body:{append(dialog){dialogs.push(dialog);}},createElement(tag){
+ globalThis.document={body:{append(dialog){dialogs.push(dialog);}},getElementById(id){
+  return id==='btn-pdf-tools'?{click(){assert(!dialogs.some(dialog=>dialog.open));toolsOpened.push(id);}}:null;
+ },createElement(tag){
   const el=node();if(tag==='dialog'){
    const nodes=new Map();el.querySelector=selector=>{if(!nodes.has(selector))nodes.set(selector,node());return nodes.get(selector);};
   }return el;
  }};
  globalThis.chrome={runtime:{async sendMessage(){return {pro};}}};
- return {dialogs,restore(){for(const dialog of dialogs)if(dialog.open)dialog.close();Object.assign(globalThis,previous);}};
+ globalThis.matchMedia=()=>({matches:true});
+ return {dialogs,toolsOpened,restore(){for(const dialog of dialogs)if(dialog.open)dialog.close();Object.assign(globalThis,previous);}};
 }
 
 test('release tour covers every Pro feature with packaged matching art and a free themes bonus',async()=>{
@@ -84,5 +87,32 @@ test('purchase welcome opens the existing walkthrough without upgrade prompts', 
   }
   assert.equal(get('.wn-next').textContent,'Done');
   get('.wn-next').onclick();assert.equal(whatsNewBusy(),false);
+ }finally{h.restore();}
+});
+
+test('Christmas release reveals free offline tools, then opens Tools after closing the announcement',()=>{
+ const h=setup();try{
+  showRelease('2.1.1');const dialog=h.dialogs[0],get=selector=>dialog.querySelector(selector);
+  assert.equal(dialog.className,'whats-new christmas-gift');assert.equal(whatsNewBusy(),true);
+  assert.equal(dialog.attributes['aria-labelledby'],'christmas-gift-title');
+  assert(dialog.innerHTML.includes('A small Christmas gift from SidePDF'));
+  assert(dialog.innerHTML.includes('christmas-gift-closed.webp'));assert(dialog.innerHTML.includes('christmas-gift-open.webp'));
+  assert.equal(get('.gift-action').focused,true);
+  showRelease('2.1.1');assert.equal(h.dialogs.length,1);
+  get('.gift-action').onclick();
+  assert.equal(get('#christmas-gift-title').textContent,'Offline PDF Tools');
+  assert.equal(get('.gift-details').hidden,false);assert.equal(get('.gift-action').textContent,'Open PDF Tools');
+  assert.equal(h.toolsOpened.length,0);assert.equal(dialog.open,true);
+  get('.gift-action').onclick();
+  assert.deepEqual(h.toolsOpened,['btn-pdf-tools']);assert.equal(dialog.removed,true);assert.equal(whatsNewBusy(),false);
+ }finally{h.restore();}
+});
+
+test('dismissing the gift never opens PDF Tools and keeps Pro welcome available',()=>{
+ const h=setup(true);try{
+  showRelease('2.1.1');h.dialogs[0].querySelector('.gift-close').onclick();
+  assert.equal(whatsNewBusy(),false);assert.equal(h.toolsOpened.length,0);
+  showProWelcome();
+  assert.equal(h.dialogs[1].querySelector('#whats-new-title').textContent,'Welcome to SidePDF Pro');
  }finally{h.restore();}
 });

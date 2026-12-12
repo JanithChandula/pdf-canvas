@@ -22,7 +22,7 @@ function setup(cancel=false){
  vm.runInContext(fs.readFileSync('video/video-links.js','utf8'),ctx);
  vm.runInContext(fs.readFileSync('video/slide-scanner.js','utf8'),ctx);
  const button=basic();
- ctx.sidePDFSlideScanner.init({button,getVideo:()=>video,isPro:()=>true,isEnabled:()=>true,isBusy:()=>busy,setBusy:v=>busy=v,showUpgrade(){throw Error('Not expected');},hideControls:()=>()=>restores++,host:basic()});
+ ctx.sidePDFSlideScanner.init({button,getVideo:()=>video,isEnabled:()=>true,isBusy:()=>busy,setBusy:v=>busy=v,hideControls:()=>()=>restores++,host:basic()});
  return {button,get,messages,video,get busy(){return busy;},get restores(){return restores;}};
 }
 test('scan restores playback time, mute and playing state before opening review',async()=>{

@@ -37,19 +37,23 @@ export function resetCelebration() {
 // A tiny dependency-free burst: colourful squares fired outward from the
 // upper-middle, pulled down by gravity, fading over ~2.6s. The canvas removes
 // itself when done, so it can outlive whatever triggered it.
-function fireConfetti() {
+export function fireConfetti(container = document.body) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'celebrate-confetti';
+  canvas.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   const dpr = window.devicePixelRatio || 1;
   const w = () => window.innerWidth;
   const hh = () => window.innerHeight;
   canvas.width = w() * dpr;
   canvas.height = hh() * dpr;
+  canvas.style.width = w() + 'px';
+  canvas.style.height = hh() + 'px';
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  document.body.appendChild(canvas);
+  container.appendChild(canvas);
 
   const colors = ['#3b82f6', '#ef4444', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#eab308'];
   const cx = w() / 2;
@@ -71,8 +75,8 @@ function fireConfetti() {
 
   const start = performance.now();
   const DURATION = 2600;
-  let raf = 0;
   function frame(now) {
+    if (!canvas.isConnected) return;
     const t = now - start;
     ctx.clearRect(0, 0, w(), hh());
     let alive = 0;
@@ -93,8 +97,8 @@ function fireConfetti() {
       ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
       ctx.restore();
     }
-    if (t < DURATION && alive > 0) raf = requestAnimationFrame(frame);
+    if (t < DURATION && alive > 0) requestAnimationFrame(frame);
     else canvas.remove();
   }
-  raf = requestAnimationFrame(frame);
+  requestAnimationFrame(frame);
 }

@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "在任意 PDF 上手写、高亮和输入文字，然后把这些内容全部保存回文件。这是一个 30 秒的导览。"
   },
+  "tourPinTitle": {
+    "message": "将 SidePDF 固定到工具栏"
+  },
+  "tourPinBody": {
+    "message": "打开扩展程序菜单（地址栏旁的拼图图标），找到 SidePDF。在 Chrome 中选择「固定」，或在 Edge 中选择「在工具栏中显示」。随时点击 SidePDF 图标，免费创建、批注、合并或拆分 PDF。"
+  },
   "tourOpenTitle": {
     "message": "打开一个 PDF 开始使用"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "画笔、箭头、方框、荧光笔、文字和橡皮擦。旁边的颜色和粗细会应用到当前工具。"
+  },
+  "tourViewModeTitle": {
+    "message": "阅读模式"
+  },
+  "tourViewModeBody": {
+    "message": "选择「View」可阅读和选择文字。页面编辑控件会隐藏，已有批注仍会显示。"
+  },
+  "tourEditModeTitle": {
+    "message": "编辑模式"
+  },
+  "tourEditModeBody": {
+    "message": "选择「Edit」可添加或修改批注和图片、加宽页面或插入新页面。"
   },
   "tourMarginTitle": {
     "message": "加宽页面来写笔记"

@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "Schreibe, markiere und tippe auf jedem PDF, und speichere alles zurück in die Datei. Hier ist eine 30-Sekunden-Tour."
   },
+  "tourPinTitle": {
+    "message": "SidePDF an die Symbolleiste anheften"
+  },
+  "tourPinBody": {
+    "message": "Öffne das Menü „Erweiterungen“ über das Puzzleteil neben der Adressleiste und suche SidePDF. Wähle in Chrome „Anpinnen“ oder in Edge „In Symbolleiste anzeigen“. Klicke jederzeit auf das SidePDF-Symbol, um PDFs kostenlos zu erstellen, zu kommentieren, zusammenzuführen oder zu teilen."
+  },
   "tourOpenTitle": {
     "message": "Öffne ein PDF zum Starten"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "Stift, Pfeil, Rahmen, Textmarker, Text und Radierer. Farbe und Größe daneben gelten für das aktive Werkzeug."
+  },
+  "tourViewModeTitle": {
+    "message": "Lesemodus"
+  },
+  "tourViewModeBody": {
+    "message": "Wähle „View“, um zu lesen und Text auszuwählen. Deine Anmerkungen bleiben sichtbar, während die Steuerelemente zur Seitenbearbeitung ausgeblendet sind."
+  },
+  "tourEditModeTitle": {
+    "message": "Bearbeitungsmodus"
+  },
+  "tourEditModeBody": {
+    "message": "Wähle „Edit“, um Anmerkungen und Bilder hinzuzufügen oder zu ändern, Seiten zu verbreitern oder neue Seiten einzufügen."
   },
   "tourMarginTitle": {
     "message": "Seite für Notizen verbreitern"

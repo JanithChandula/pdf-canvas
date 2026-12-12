@@ -6,6 +6,13 @@ const MAGIC = new TextEncoder().encode('SIDEPDF1\n');
 const MAX_SIZE = 512 * 1024 * 1024;
 const MAX_HEADER = 16 * 1024 * 1024;
 
+export const SAVED_FREE_PROJECTS = 'sidepdf.freeProjects.v1';
+export const FREE_PROJECT_LIMIT = 5;
+
+export function loadSavedFreeProjects(storage = localStorage) {
+  return new Set(JSON.parse(storage.getItem(SAVED_FREE_PROJECTS) || '[]'));
+}
+
 export async function encodeProject({ pdf, doc, name, imageBlob }) {
   const clean = JSON.parse(JSON.stringify(doc, (key, value) => key === 'fileHandle' ? undefined : value));
   delete clean.fingerprint;

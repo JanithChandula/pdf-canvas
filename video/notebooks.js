@@ -1,6 +1,11 @@
 // Shared by the classic service worker and the editor ES module.
 (() => {
   const INSTALLATION_ID = 'sidepdf-installation';
+  const FREE_NOTEBOOK_LIMIT = 5;
+  const isNotebookId = id => /^[a-f0-9]{64}$/.test(id);
+  // Older automatic captures and slide notebooks have a source URL. Regular
+  // notebooks keep their own allowance even after video pages are added.
+  const isVideoNotebook = record => record.videoNotebook === true || !!record.url;
   let opened;
   const db = () => opened ||= new Promise((resolve, reject) => {
     const r = indexedDB.open('sidepdf-video-notes', 1);
@@ -8,7 +13,7 @@
     r.onsuccess = () => resolve(r.result);
     r.onerror = () => reject(r.error);
   });
-  async function change(id, update) {
+  async function change(id, update, { freeCreation = false } = {}) {
     const database = await db();
     return new Promise((resolve, reject) => {
       const tx = database.transaction('notebooks', update ? 'readwrite' : 'readonly');
@@ -17,10 +22,39 @@
       let value;
       request.onsuccess = () => {
         value = request.result;
-        if (update) {
-          try { const createdAt = value?.createdAt; value = update(value); value.createdAt ||= createdAt || Date.now(); value.updatedAt = Date.now(); store.put(value); }
-          catch(error) { tx.abort(); reject(error); }
+        if (!update) return;
+        const previous = value;
+        try {
+          value = update(previous);
+          value.createdAt ||= previous?.createdAt || Date.now();
+          value.updatedAt = Date.now();
+        } catch (error) {
+          tx.abort();
+          reject(error);
+          return;
         }
+        const save = () => {
+          try { store.put(value); }
+          catch(error) { tx.abort(); reject(error); }
+        };
+        if (previous || !freeCreation || !isNotebookId(id)) {
+          save();
+          return;
+        }
+        // Count and write in the same transaction, including across editor tabs.
+        let count = 0;
+        const video = isVideoNotebook(value);
+        const records = store.openCursor();
+        records.onsuccess = () => {
+          const cursor = records.result;
+          if (!cursor) { save(); return; }
+          if (isNotebookId(cursor.key) && isVideoNotebook(cursor.value) === video && ++count >= FREE_NOTEBOOK_LIMIT) {
+            tx.abort();
+            reject(Object.assign(new Error('You’re out of your free limit.'), {code:'FREE_LIMIT'}));
+            return;
+          }
+          cursor.continue();
+        };
       };
       tx.oncomplete = () => resolve(value);
       tx.onerror = () => reject(tx.error);
@@ -37,7 +71,7 @@
         const cursor = request.result;
         if (!cursor) return;
         const record = cursor.value;
-        if (/^[a-f0-9]{64}$/.test(record.id)) items.push({id:record.id,title:record.title,imported:!!record.imported,hiddenFromLibrary:record.hiddenFromLibrary===true,captures:record.captures?.length || 0,updatedAt:record.updatedAt || 0,createdAt:record.createdAt || 0});
+        if (isNotebookId(record.id)) items.push({id:record.id,title:record.title,videoNotebook:isVideoNotebook(record),imported:!!record.imported,hiddenFromLibrary:record.hiddenFromLibrary===true,captures:record.captures?.length || 0,updatedAt:record.updatedAt || 0,createdAt:record.createdAt || 0});
         cursor.continue();
       };
       tx.oncomplete = () => resolve(items);
@@ -70,5 +104,5 @@
     if (existing || pending === undefined) return existing;
     return change(id, record => record || {id, pending});
   }
-  globalThis.videoNotebooks = { get: id => change(id), change, list, remove, pruneReviews, getInstallation, proWelcome };
+  globalThis.videoNotebooks = { get: id => change(id), change, list, remove, pruneReviews, getInstallation, proWelcome, freeNotebookLimit:FREE_NOTEBOOK_LIMIT };
 })();

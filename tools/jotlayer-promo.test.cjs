@@ -38,7 +38,7 @@ function profile({blockWrites = false} = {}) {
     let busy = false;
     let focused = true;
     const window = new EventTarget();
-    const rating = {hidden:true};
+    const rating = {open:false};
     const document = Object.assign(new EventTarget(), {
       visibilityState:'visible', hasFocus:() => focused,
       querySelector:() => visible,
@@ -117,10 +117,10 @@ test('the introduction waits for an idle, focused editor and an existing review 
   await p.advance(5000);
   assert.equal(editor.visible(), null);
   editor.setBusy(false);
-  editor.rating.hidden = false;
+  editor.rating.open = true;
   await p.advance(5000);
   assert.equal(editor.visible(), null);
-  editor.rating.hidden = true;
+  editor.rating.open = false;
   await p.advance(5000);
   assert(editor.visible());
 });

@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "Escribe a mano, resalta y teclea sobre cualquier PDF, y guárdalo todo en el archivo. Aquí tienes un tutorial de 30 segundos."
   },
+  "tourPinTitle": {
+    "message": "Fija SidePDF en la barra de herramientas"
+  },
+  "tourPinBody": {
+    "message": "Abre Extensiones (la pieza de puzle junto a la barra de direcciones) y busca SidePDF. Selecciona Fijar en Chrome o Mostrar en la barra de herramientas en Edge. Haz clic en el icono de SidePDF cuando quieras crear, anotar, combinar o dividir archivos PDF gratis."
+  },
   "tourOpenTitle": {
     "message": "Abre un PDF para empezar"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "Lápiz, flecha, rectángulo, marcador, texto y borrador. El color y el grosor de al lado se aplican a la herramienta activa."
+  },
+  "tourViewModeTitle": {
+    "message": "Modo de lectura"
+  },
+  "tourViewModeBody": {
+    "message": "Usa «View» para leer y seleccionar texto. Tus anotaciones siguen visibles y los controles de edición de páginas se ocultan."
+  },
+  "tourEditModeTitle": {
+    "message": "Modo de edición"
+  },
+  "tourEditModeBody": {
+    "message": "Usa «Edit» para añadir o modificar anotaciones e imágenes, ensanchar páginas o insertar páginas nuevas."
   },
   "tourMarginTitle": {
     "message": "Amplía una página para tus notas"

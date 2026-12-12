@@ -1,4 +1,5 @@
 import '../video/notebooks.js';
+import '../video/upgrade-attribution.js';
 import {slideFilename} from './slide-export.js';
 import {followVideoLink} from './video-navigation.js';
 const $=id=>document.getElementById(id),notebooks=globalThis.videoNotebooks;
@@ -55,8 +56,7 @@ $('export').onclick=async()=>{
  setBusy(true);
  try{
   const access=await chrome.runtime.sendMessage({type:'video-settings-get'});
-  // This extension page is read-only review for non-subscribers.
-  if(!access?.enabled)throw Error('Enable Video Notes with SidePDF Pro to export this scan.');
+  if(!access?.enabled)throw Error('Enable Video Notes in Settings to export this scan.');
   const title=slideFilename($('title').value||scan.title).slice(0,-4);
   const captures=scan.captures.filter((_,i)=>selected.has(i));
   const bytes=await generate(captures,title);
@@ -71,21 +71,33 @@ $('open-editor').onclick=async()=>{
  setBusy(true);
  try{
   const access=await chrome.runtime.sendMessage({type:'video-settings-get'});
-  if(!access?.enabled)throw Error('Enable Video Notes with SidePDF Pro to edit this scan.');
+  if(!access?.enabled)throw Error('Enable Video Notes in Settings to edit this scan.');
   const title=slideFilename($('title').value||scan.title).slice(0,-4);
   const captures=scan.captures.filter((_,i)=>selected.has(i));
   const selection=JSON.stringify([title,[...selected].sort((a,b)=>a-b)]);
   if(selection!==notebookSelection || !notebookId || !await notebooks.get(notebookId)){
     const id=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
-    await notebooks.change(id,()=>({id,title,url:scan.url,captures,pageSize:{w:720,h:450}}));
+    await notebooks.change(id,()=>({id,title,url:scan.url,videoNotebook:true,captures,pageSize:{w:720,h:450}}),{freeCreation:!access.pro});
     notebookId=id;notebookSelection=selection;
   }
   const result=await chrome.runtime.sendMessage({type:'video-scan-open-editor',id:notebookId});
   if(!result?.ok)throw Error(result?.error||'Could not open notebook.');
   $('status').textContent=`Opened ${captures.length} slides in SidePDF for editing.`;
- }catch(error){$('status').textContent=error.message;}
+ }catch(error){
+  if(error.code==='FREE_LIMIT')showNotebookLimit();
+  else $('status').textContent=error.message;
+ }
  finally{setBusy(false);}
 };
+function showNotebookLimit(){
+ const pricing=new URL(globalThis.sidePDFUpgrade.pricingUrl('slide_scanning','slide_scanner'));
+ const entry=new URL('./viewer.html',location.href);
+ entry.search=pricing.search;
+ entry.searchParams.set('upgrade','1');
+ $('video-limit-upgrade').href=entry.href;
+ $('video-notebook-limit').showModal();
+}
+$('video-limit-close').onclick=()=>$('video-notebook-limit').close();
 const picker=$('notebook-picker'),destination=$('notebook-destination'),add=$('notebook-picker-add');
 let adding=false;
 $('add-to-notebook').onclick=async()=>{
@@ -95,7 +107,7 @@ $('add-to-notebook').onclick=async()=>{
  $('notebook-picker-status').textContent='Loading notebooks…';picker.showModal();
  try{
   const access=await chrome.runtime.sendMessage({type:'video-settings-get'});
-  if(!access?.enabled || !access.features?.sharedNotebooks)throw Error('Enable Video Notes and Notebook library with SidePDF Pro to add slides.');
+  if(!access?.enabled || !access.features?.sharedNotebooks)throw Error('Enable Video Notes and Notebook library in Settings to add slides.');
   const items=await notebooks.list();
   if(!picker.open)return;
   items.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0) || String(a.title).localeCompare(String(b.title)));

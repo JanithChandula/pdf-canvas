@@ -1,15 +1,23 @@
 import { LAYOUT_PRESETS, validateLayout, layoutLines } from './page-layouts.js';
 import { pageSelection } from './notebook-import.js';
-import { requireProjectPro, showDocumentRequired } from './project-ui.js';
+import { featureAccess, showDocumentRequired, showProPitch } from './project-ui.js';
 const KEY='sidepdf.layoutTemplates.v1';
+export const FREE_LAYOUT_LIMIT=5;
+export function loadTemplates() {
+ try {
+  return JSON.parse(localStorage.getItem(KEY)||'[]').filter(template=>{
+   try { validateLayout(template); return typeof template.name==='string'; }
+   catch { return false; }
+  });
+ } catch { return []; }
+}
 export async function openLayoutPicker({app,apply}) {
  if(document.querySelector('.layout-picker'))return;
- let custom=[];
- try{custom=JSON.parse(localStorage.getItem(KEY)||'[]').filter(t=>{try{validateLayout(t);return typeof t.name==='string';}catch{return false;}});}catch{}
+ let custom=loadTemplates();
  const dialog=document.createElement('dialog');dialog.className='sidepdf-settings layout-picker';
  dialog.setAttribute('aria-labelledby','layout-title');
  dialog.innerHTML=`<div class="settings-heading"><h2 id="layout-title">Page layouts</h2><button class="settings-close" aria-label="Close page layouts">×</button></div>
- <p class="layout-discovery">Explore every layout and adjust the preview. Apply it to your pages or save a reusable template with Pro.</p>
+ <p class="layout-discovery">Choose a layout, adjust the preview and apply it to your pages. Save a custom template to use it again.</p>
  <label>Template<select class="layout-template" aria-label="Layout template"></select></label>
  <div class="layout-preview" role="img" aria-label="Page layout preview"></div>
  <div class="layout-fields"><label>Line spacing (pt)<input class="spacing" type="number" min="8" max="60" step="1"></label><label>Line colour<input class="color" type="color"></label><label>Left margin (page widths)<input class="left" type="number" min="0" max="3" step=".05"></label><label>Right margin (page widths)<input class="right" type="number" min="0" max="3" step=".05"></label></div>
@@ -35,8 +43,33 @@ export async function openLayoutPicker({app,apply}) {
  function choose(){const t=entries()[+select.value];get('.spacing').value=t.spacing;get('.color').value=t.color;get('.left').value=t.mL;get('.right').value=t.mR;preview();}
  select.onchange=choose;dialog.querySelectorAll('.layout-fields input').forEach(input=>input.oninput=preview);
  get('.pages').value=String(app.currentPageNum || 1);
- get('.save-template').onclick=async()=>{try{const name=get('.template-name').value.trim();if(!name)throw Error('Enter a template name.');const t={...read(),name};if(!await requireProjectPro('Page layouts'))return;const existing=custom.findIndex(v=>v.name===name);if(existing>=0)custom[existing]=t;else custom.push(t);if(custom.length>50)throw Error('Up to 50 custom templates are supported.');localStorage.setItem(KEY,JSON.stringify(custom));populate();select.value=LAYOUT_PRESETS.length+custom.findIndex(v=>v.name===name);choose();status.textContent='Template saved for reuse.';}catch(err){status.textContent=err.message;}};
- async function perform(clear=false){try{if(!await requireProjectPro('Page layouts'))return;if(!app.pdf){showDocumentRequired('Page layouts');return;}const pages=pageSelection(get('.pages').value,app.pages.length);await apply(pages,clear?null:read());dialog.close();}catch(err){status.textContent=err.message;}}
+ const saveTemplate=get('.save-template');
+ saveTemplate.onclick=async()=>{
+  if(saveTemplate.disabled)return;
+  saveTemplate.disabled=true;
+  try {
+   const name=get('.template-name').value.trim();
+   if(!name)throw Error('Enter a template name.');
+   const template={...read(),name};
+   const access=await featureAccess('Page layouts');
+   if(!access)return;
+   await navigator.locks.request(KEY,()=>{
+    const templates=loadTemplates();
+    const index=templates.findIndex(item=>item.name===name);
+    if(index<0 && !access.pro && templates.length>=FREE_LAYOUT_LIMIT){
+     showProPitch('Page layouts',{freeLimit:true});return;
+    }
+    if(index<0 && templates.length>=50)throw Error('Up to 50 custom templates are supported.');
+    if(index<0)templates.push(template);
+    else templates[index]=template;
+    localStorage.setItem(KEY,JSON.stringify(templates));
+    custom=templates;populate();select.value=LAYOUT_PRESETS.length+custom.findIndex(item=>item.name===name);
+    choose();status.textContent='Template saved for reuse.';
+   });
+  } catch(err){status.textContent=err.message;}
+  finally{saveTemplate.disabled=false;}
+ };
+ async function perform(clear=false){try{if(!app.pdf){showDocumentRequired('Page layouts');return;}if(!await featureAccess('Page layouts'))return;const pages=pageSelection(get('.pages').value,app.pages.length);await apply(pages,clear?null:read());dialog.close();}catch(err){status.textContent=err.message;}}
  get('.apply').onclick=()=>perform();get('.clear').onclick=()=>perform(true);
  get('.settings-close').onclick=()=>dialog.close();dialog.addEventListener('keydown',e=>e.stopPropagation());dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  document.body.append(dialog);populate();choose();dialog.showModal();

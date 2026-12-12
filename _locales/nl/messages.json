@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "Schrijf, markeer en typ op elke PDF, en sla alles op in het bestand zelf. Hier is een rondleiding van 30 seconden."
   },
+  "tourPinTitle": {
+    "message": "Maak SidePDF vast aan de werkbalk"
+  },
+  "tourPinBody": {
+    "message": "Open Extensies (het puzzelstukje naast de adresbalk) en zoek SidePDF. Kies Vastzetten in Chrome of Weergeven op werkbalk in Edge. Klik op het SidePDF-pictogram wanneer je gratis pdf’s wilt maken, annoteren, samenvoegen of splitsen."
+  },
   "tourOpenTitle": {
     "message": "Open een PDF om te beginnen"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "Pen, pijl, kader, markeerstift, tekst en gum. De kleur en grootte ernaast gelden voor het actieve gereedschap."
+  },
+  "tourViewModeTitle": {
+    "message": "Leesmodus"
+  },
+  "tourViewModeBody": {
+    "message": "Gebruik ‘View’ om te lezen en tekst te selecteren. Je annotaties blijven zichtbaar terwijl de bediening voor paginabewerking wordt verborgen."
+  },
+  "tourEditModeTitle": {
+    "message": "Bewerkingsmodus"
+  },
+  "tourEditModeBody": {
+    "message": "Gebruik ‘Edit’ om annotaties en afbeeldingen toe te voegen of te wijzigen, pagina’s te verbreden of nieuwe pagina’s in te voegen."
   },
   "tourMarginTitle": {
     "message": "Maak een pagina breder voor notities"

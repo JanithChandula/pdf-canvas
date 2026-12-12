@@ -18,7 +18,7 @@ function editorHarness({doc={pages:{}},captures=[]}={}) {
  const context=vm.createContext({URL,location:{href:'chrome-extension://test/viewer/viewer.html?videoNotebook='+id},document,console,
   window:{addEventListener(){}},navigator:{locks:{async request(_key,_options,fn){return fn({});}}},
   chrome:{runtime:{async sendMessage(){return {pro:true,features:{sharedNotebooks:true}};}}},
-  requireProjectPro:async()=>true,
+  featureAccess:async()=>({pro:true}),
   videoNotebooks:{async get(){return structuredClone(record);},async change(_id,fn){record=fn(structuredClone(record));return structuredClone(record);}},
   setInterval(fn){poll=fn;return 1;},clearInterval(){},
  });
@@ -95,23 +95,22 @@ test('appending PDF pages preserves an imported notebook namespace instead of re
 });
 
 test('sample editor uses fresh memory namespaces without touching saved notebooks or capture locks',async()=>{
- const nodes=new Map(),openings=[],pitches=[];let pro=false,libraryOpens=0;
+ const nodes=new Map(),openings=[];let libraryOpens=0;
  const document={createElement:element,getElementById(id){if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);}};
  const context=vm.createContext({URL,crypto:require('node:crypto').webcrypto,location:{href:'chrome-extension://test/viewer/viewer.html?videoNotebook=sample'},document,
   SAMPLE_NOTEBOOK:{title:'Sample course'},async createSampleNotebook(){return {bytes:new Uint8Array([1]),doc:{pages:{'1':{notes:[{text:'Try editing'}]}}},images:new Map()};},
   videoNotebooks:new Proxy({}, {get(){throw Error('Sample touched saved notebooks');}}),
   navigator:{locks:{request(){throw Error('Sample acquired capture lock');}}},
-  async requireProjectPro(feature){pitches.push(feature);return pro;},async openNotebookManager(){libraryOpens++;},
+  async openNotebookManager(){libraryOpens++;},
  });
  vm.runInContext(fs.readFileSync('viewer/video-notes.js','utf8').replace(/^import .*;$/gm,'').replaceAll('export ',''),context);
  const app={},api={app,async openPdf(bytes,name,incoming){openings.push(incoming);app.doc=incoming.doc;}};
  const sample=await context.startVideoNotebook(api);
  assert.equal(sample.sample,true);assert.equal(app.sampleNotebook,true);assert.match(openings[0].fingerprint,/^sample-/);
- assert.equal(pitches.length,0);assert.equal(nodes.get('btn-open').disabled,true);
+ assert.equal(nodes.get('btn-open').disabled,true);
  app.doc.pages['1'].notes[0].text='My experiment';
  await context.startVideoNotebook(api);
  assert.notEqual(openings[0].fingerprint,openings[1].fingerprint);assert.equal(app.doc.pages['1'].notes[0].text,'Try editing');
  const create=nodes.get('toolbar').children[0].children.find(node=>node.className==='sample-create');
- await create.onclick();assert.deepEqual(pitches,['Shared notebooks']);assert.equal(libraryOpens,0);
- pro=true;await create.onclick();assert.equal(libraryOpens,1);
+ await create.onclick();assert.equal(libraryOpens,1);
 });

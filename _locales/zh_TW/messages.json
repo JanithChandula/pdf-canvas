@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "在任何 PDF 上手寫、螢光標示和輸入文字，然後把這些內容全部存回檔案。這是一段 30 秒的導覽。"
   },
+  "tourPinTitle": {
+    "message": "將 SidePDF 釘選到工具列"
+  },
+  "tourPinBody": {
+    "message": "開啟擴充功能選單（網址列旁的拼圖圖示），找到 SidePDF。在 Chrome 中選取「釘選」，或在 Edge 中選取「在工具列中顯示」。隨時點選 SidePDF 圖示，即可免費建立、註解、合併或分割 PDF。"
+  },
   "tourOpenTitle": {
     "message": "開啟一個 PDF 開始使用"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "筆、箭頭、方框、螢光筆、文字和橡皮擦。旁邊的顏色和粗細會套用到目前的工具。"
+  },
+  "tourViewModeTitle": {
+    "message": "閱讀模式"
+  },
+  "tourViewModeBody": {
+    "message": "選取「View」即可閱讀和選取文字。頁面編輯控制項會隱藏，現有註解仍會顯示。"
+  },
+  "tourEditModeTitle": {
+    "message": "編輯模式"
+  },
+  "tourEditModeBody": {
+    "message": "選取「Edit」即可新增或修改註解和圖片、加寬頁面或插入新頁面。"
   },
   "tourMarginTitle": {
     "message": "加寬頁面來寫筆記"

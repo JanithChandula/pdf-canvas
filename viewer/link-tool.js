@@ -7,10 +7,18 @@ export function linkInputUrl(value) {
   return safePdfLinkUrl(text) || (!/^[a-z][a-z\d+.-]*:/i.test(text) && /^[^\s/]+\.[^\s]+$/.test(text) ? safePdfLinkUrl('https://'+text) : null);
 }
 
-export function linkRectFromDrag(viewport,start,end) {
-  if(Math.abs(end[0]-start[0])<6 || Math.abs(end[1]-start[1])<6)return null;
-  const points=[[start[0],start[1]],[end[0],start[1]],[end[0],end[1]],[start[0],end[1]]].map(p=>viewport.convertToPdfPoint(...p));
-  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+export function linkRectAtPoint(viewport, x, y, {width, height}) {
+  if (!(width > 0 && height > 0)) return null;
+  const scale = viewport.scale || 1;
+  const lineHeight = Math.min(height, 20 * scale);
+  const minWidth = Math.min(width, 96 * scale);
+  // Start the label at the click, with room for text near the page edges.
+  const left = Math.max(0, Math.min(x, width - minWidth));
+  const top = Math.max(0, Math.min(y - lineHeight / 2, height - lineHeight));
+  const bottom = top + lineHeight;
+  const points = [[left,top],[width,top],[width,bottom],[left,bottom]]
+    .map(point => viewport.convertToPdfPoint(...point));
+  const xs = points.map(point => point[0]), ys = points.map(point => point[1]);
   return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];
 }
 
@@ -22,7 +30,7 @@ function openLinkDialog(pv,app,rect,existing) {
   dialog.innerHTML=`<form><div class="settings-heading"><h2 id="link-dialog-title">${existing?'Edit link':'Add link'}</h2><button type="button" class="settings-close" aria-label="Close link dialog">×</button></div>
     <label for="link-url">Link address</label><input id="link-url" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" required aria-describedby="link-help link-error">
     <label for="link-label">Display text <span class="link-optional">(optional)</span></label><input id="link-label" type="text" maxlength="2048" placeholder="Use the link address">
-    <p id="link-help">Blue, underlined text will appear in the selected area. It stays visible and clickable in your exported PDF.</p>
+    <p id="link-help">The blue, underlined text stays visible and clickable in your exported PDF.</p>
     <p id="link-error" role="alert"></p><div class="settings-actions"><button class="settings-ok link-save" type="submit">${existing?'Save link':'Add link'}</button><button class="settings-ok link-cancel" type="button">Cancel</button>${existing?'<button class="settings-ok link-remove" type="button">Remove link</button>':''}</div></form>`;
   const input=dialog.querySelector('#link-url');input.value=existing?.url||'';
   const labelInput=dialog.querySelector('#link-label');labelInput.value=existing?.label||'';
@@ -56,7 +64,7 @@ export function renderCustomLinks(pv,app) {
   if(!pv.rendered)return;
   for(const record of app.doc.pages[pv.key]?.links||[]){
     const bounds=pdfLinkBounds(record.rect,pv.viewport),url=safePdfLinkUrl(record.url);if(!bounds || !url)continue;
-    // The dragged box controls placement and truncation, not the click target.
+    // The placement box limits the label width. Only the label receives clicks.
     const frame=document.createElement('div');frame.className='custom-link-frame';
     Object.assign(frame.style,{left:bounds.left+'px',top:bounds.top+'px',width:bounds.width+'px',height:bounds.height+'px'});
     const link=document.createElement('a');link.className='pdf-link custom-pdf-link';
@@ -72,22 +80,33 @@ export function renderCustomLinks(pv,app) {
 
 export function attachLinkTool(pv,app) {
   const layer=document.createElement('div');layer.className='custom-link-layer';pv.customLinkLayer=layer;pv.container.append(layer);
-  const preview=document.createElement('div');preview.className='link-drag-preview';preview.hidden=true;pv.container.append(preview);
-  const canvas=pv.liveCanvas;let drag=null;
-  const point=e=>{const box=canvas.getBoundingClientRect();return [Math.max(0,Math.min(box.width,e.clientX-box.left)),Math.max(0,Math.min(box.height,e.clientY-box.top))];};
-  canvas.addEventListener('pointerdown',e=>{
-    if(app.tool!=='link'||app.mode!=='edit'||!pv.rendered||e.button!==0||drag)return;
-    e.preventDefault();const start=point(e);drag={start,end:start,id:e.pointerId};
-    try{canvas.setPointerCapture(e.pointerId);}catch{ /* Some stylus drivers do not support capture. */ }
+  const canvas = pv.liveCanvas;
+  const canPlaceLink = () => app.tool === 'link' && app.mode === 'edit' && pv.rendered && app.pages.includes(pv);
+  let press = null;
+
+  function moved(event) {
+    return Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6;
+  }
+
+  canvas.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || !canPlaceLink()) return;
+    press = {id:event.pointerId, x:event.clientX, y:event.clientY};
   });
-  canvas.addEventListener('pointermove',e=>{
-    if(!drag||e.pointerId!==drag.id)return;drag.end=point(e);preview.hidden=false;
-    const [x,y]=drag.start,[ex,ey]=drag.end;Object.assign(preview.style,{left:Math.min(x,ex)+'px',top:Math.min(y,ey)+'px',width:Math.abs(ex-x)+'px',height:Math.abs(ey-y)+'px'});
+  canvas.addEventListener('pointermove', event => {
+    if (press?.id === event.pointerId && moved(event)) press = null;
   });
-  canvas.addEventListener('pointerup',e=>{
-    if(!drag||e.pointerId!==drag.id)return;const {start}=drag;drag=null;preview.hidden=true;
-    if(app.tool!=='link'||app.mode!=='edit'||!app.pages.includes(pv))return;
-    const rect=linkRectFromDrag(pv.viewport,start,point(e));if(rect)openLinkDialog(pv,app,rect);
+  canvas.addEventListener('pointerup', event => {
+    if (press?.id !== event.pointerId) return;
+    const isClick = !moved(event);
+    press = null;
+    if (!isClick || event.button !== 0 || !canPlaceLink()) return;
+    const box = canvas.getBoundingClientRect();
+    const rect = linkRectAtPoint(pv.viewport, event.clientX - box.left, event.clientY - box.top, box);
+    if (rect) openLinkDialog(pv, app, rect);
   });
-  for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{drag=null;preview.hidden=true;});
+  for (const type of ['pointercancel','pointerleave']) {
+    canvas.addEventListener(type, event => {
+      if (press?.id === event.pointerId) press = null;
+    });
+  }
 }

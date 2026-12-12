@@ -290,6 +290,12 @@
   "tourWelcomeBody": {
     "message": "Her PDF'in üzerine el yazısıyla yazın, vurgulayın ve metin girin; sonra hepsini dosyaya kaydedin. İşte 30 saniyelik tanıtım."
   },
+  "tourPinTitle": {
+    "message": "SidePDF’yi araç çubuğuna sabitleyin"
+  },
+  "tourPinBody": {
+    "message": "Adres çubuğunun yanındaki yapboz simgesinden Uzantılar menüsünü açın ve SidePDF’yi bulun. Chrome’da Sabitle’yi, Edge’de Araç çubuğunda göster’i seçin. Ücretsiz olarak PDF oluşturmak, not eklemek, birleştirmek veya bölmek için istediğiniz zaman SidePDF simgesine tıklayın."
+  },
   "tourOpenTitle": {
     "message": "Başlamak için bir PDF açın"
   },
@@ -304,6 +310,18 @@
   },
   "tourToolsBody": {
     "message": "Kalem, ok, kutu, fosforlu kalem, metin ve silgi. Yanlarındaki renk ve boyut etkin araca uygulanır."
+  },
+  "tourViewModeTitle": {
+    "message": "Görüntüleme modu"
+  },
+  "tourViewModeBody": {
+    "message": "Okumak ve metin seçmek için “View” düğmesini kullanın. Sayfa düzenleme kontrolleri gizlenirken ek açıklamalarınız görünür kalır."
+  },
+  "tourEditModeTitle": {
+    "message": "Düzenleme modu"
+  },
+  "tourEditModeBody": {
+    "message": "Ek açıklama ve görsel eklemek veya değiştirmek, sayfaları genişletmek ya da yeni sayfa eklemek için “Edit” düğmesini kullanın."
   },
   "tourMarginTitle": {
     "message": "Notlar için sayfayı genişletin"

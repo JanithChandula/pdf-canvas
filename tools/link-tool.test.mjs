@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {linkInputUrl,linkRectFromDrag,renderCustomLinks} from '../viewer/link-tool.js';
+import {linkInputUrl,linkRectAtPoint,renderCustomLinks} from '../viewer/link-tool.js';
 import {PDFDocument,PDFName,PDFDict,PDFArray,PDFString,degrees,decodePDFRawStream} from '../libs/pdf-lib.esm.min.js';
 import {linkText,linkTextMetrics,fitLinkText,linkTextHitRect} from '../viewer/link-appearance.js';
 import {readFile} from 'node:fs/promises';
@@ -13,12 +13,17 @@ test('link entry accepts website/email/phone addresses and normalizes bare domai
   assert.equal(linkInputUrl('tel:+94112223333'),'tel:+94112223333');
   for(const value of ['javascript:alert(1)','data:text/html,hello','file:///a.pdf','bad address','https://',''])assert.equal(linkInputUrl(value),null);
 });
-test('drag rectangles use PDF coordinates including rotation and left note margins',()=>{
-  const viewport={convertToPdfPoint:(x,y)=>[(x-100)/2,800-y/2]};
-  assert.deepEqual(linkRectFromDrag(viewport,[140,160],[340,200]),[20,700,120,720]);
-  assert.deepEqual(linkRectFromDrag(viewport,[340,200],[140,160]),[20,700,120,720]);
-  assert.deepEqual(linkRectFromDrag({convertToPdfPoint:(x,y)=>[y,x-100]},[140,160],[340,200]),[160,40,200,240]);
-  assert.equal(linkRectFromDrag(viewport,[0,0],[2,30]),null);
+test('a link click maps to the same PDF position at different zoom levels and accounts for the left margin',()=>{
+  const viewport={scale:1,convertToPdfPoint:(x,y)=>[x-50,800-y]};
+  const zoomed={scale:2,convertToPdfPoint:(x,y)=>[(x-100)/2,800-y/2]};
+  const rect=[20,710,250,730];
+  assert.deepEqual(linkRectAtPoint(viewport,70,80,{width:300,height:400}),rect);
+  assert.deepEqual(linkRectAtPoint(zoomed,140,160,{width:600,height:800}),rect);
+});
+test('a link click near a rotated page edge keeps the label inside the page',()=>{
+  const rotated={scale:1,convertToPdfPoint:(x,y)=>[y,x-100]};
+  assert.deepEqual(linkRectAtPoint(rotated,398,298,{width:400,height:300}),[280,204,300,300]);
+  assert.equal(linkRectAtPoint(rotated,0,0,{width:0,height:300}),null);
 });
 test('custom links render on inserted blank pages using the margin-shifted viewport',()=>{
   const oldDocument=globalThis.document,frames=[];
@@ -63,7 +68,7 @@ test('export creates native links, preserves original links and places links on 
     assert.equal(links[0][0].lookup(PDFName.of('A'),PDFDict).lookup(PDFName.of('URI'),PDFString).decodeText(),'https://original.example/');
     assert.equal(links[0][1].lookup(PDFName.of('A'),PDFDict).lookup(PDFName.of('URI'),PDFString).decodeText(),'https://example.com/one');
     const hit=links[0][1].lookup(PDFName.of('Rect'),PDFArray).asArray().map(v=>v.asNumber());
-    assert(hit[0]>20 && hit[1]>-100 && hit[2]<60 && hit[3]<-50); // no click target in unused dragged area
+    assert(hit[0]>20 && hit[1]>-100 && hit[2]<60 && hit[3]<-50); // no click target outside the label
     assert.equal(links[1][0].lookup(PDFName.of('A'),PDFDict).lookup(PDFName.of('URI'),PDFString).decodeText(),'mailto:hello@example.com');
     for(const page of saved.getPages()){
       const streams=page.node.Contents();
@@ -75,7 +80,7 @@ test('export creates native links, preserves original links and places links on 
   }finally{globalThis.self=oldSelf;globalThis.fetch=oldFetch;}
 });
 
-test('PDF click bounds follow the visible label at every rotation and stay inside the dragged area',()=>{
+test('PDF click bounds follow the visible label at every rotation and stay inside the placement box',()=>{
   const rect=[10,20,210,120];
   for(const rot of [0,90,180,270]){
     const hit=linkTextHitRect(rect,rot,30);
